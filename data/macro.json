@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T22:30:34Z",
+  "updatedAt": "2026-12-13T03:05:06Z",
   "sgs": {
     "ipca": [
       [
@@ -40043,131 +40043,11 @@
         "Data": "2026-10-29",
         "DataReferencia": "2026",
         "Mediana": 5.0651
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-10-28",
-        "DataReferencia": "2030",
-        "Mediana": 10.0
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-10-28",
-        "DataReferencia": "2029",
-        "Mediana": 10.0
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-10-28",
-        "DataReferencia": "2028",
-        "Mediana": 10.25
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-10-28",
-        "DataReferencia": "2027",
-        "Mediana": 11.75
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-10-28",
-        "DataReferencia": "2026",
-        "Mediana": 13.25
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-10-28",
-        "DataReferencia": "2030",
-        "Mediana": 2.0
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-10-28",
-        "DataReferencia": "2029",
-        "Mediana": 2.0
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-10-28",
-        "DataReferencia": "2028",
-        "Mediana": 1.8
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-10-28",
-        "DataReferencia": "2027",
-        "Mediana": 1.2782
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-10-28",
-        "DataReferencia": "2026",
-        "Mediana": 1.7998
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-10-28",
-        "DataReferencia": "2030",
-        "Mediana": 3.5
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-10-28",
-        "DataReferencia": "2029",
-        "Mediana": 3.5
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-10-28",
-        "DataReferencia": "2028",
-        "Mediana": 3.78
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-10-28",
-        "DataReferencia": "2027",
-        "Mediana": 4.4
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-10-28",
-        "DataReferencia": "2026",
-        "Mediana": 5.1928
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-10-28",
-        "DataReferencia": "2030",
-        "Mediana": 5.33
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-10-28",
-        "DataReferencia": "2029",
-        "Mediana": 5.29
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-10-28",
-        "DataReferencia": "2028",
-        "Mediana": 5.215
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-10-28",
-        "DataReferencia": "2027",
-        "Mediana": 5.2
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-10-28",
-        "DataReferencia": "2026",
-        "Mediana": 5.063
       }
     ]
   },
   "di": {
-    "asOf": "2026-12-12 19:30:34",
+    "asOf": "2026-12-13 00:05:07",
     "source": "B3",
     "vertices": [
       [
@@ -40593,8 +40473,8 @@
     ]
   },
   "calendar": {
-    "from": "2026-12-12",
-    "to": "2026-12-19",
+    "from": "2026-12-13",
+    "to": "2026-12-20",
     "source": "TradingView",
     "events": [
       {
