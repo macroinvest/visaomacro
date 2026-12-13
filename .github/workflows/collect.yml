@@ -1,4 +1,4 @@
-name: Atualizar dados
+name: Atualizar dados Macro Brasil e EUA
 on:
   schedule:
     - cron: '17 * * * *'
@@ -17,17 +17,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Coletar
+      - name: Coletar Macro Brasil e Macro EUA
         run: python scripts/collect.py
       - name: Commit se houve mudança
         run: |
           git config user.name "macro-brasil-bot"
           git config user.email "macro-brasil-bot@users.noreply.github.com"
-          git add data
+          git add data/macro.json data/macro.js data/macro_eua.json
           if git diff --cached --quiet; then
             echo "sem mudanças"
           else
-            git commit -m "chore: atualiza dados $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "chore: atualiza dados BR e EUA $(date -u +%Y-%m-%dT%H:%MZ)"
             git pull --rebase origin main
             git push
           fi

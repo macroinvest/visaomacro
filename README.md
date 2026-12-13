@@ -1,28 +1,17 @@
-# MacroBrasil
+# MacroBrasil Portal — Painéis Macro BR/EUA, Boletim & Operacional
 
-Painel de macroeconomia do Brasil estático (`index.html`), sem dependências externas no frontend nem no coletor Python.
+Portal publicado diretamente no **GitHub Pages**:
+- **URL ao vivo**: https://renatonogueirabatera-png.github.io/macro-brasil/
 
-## Fontes de dados
+## Módulos incluídos
+1. **Macro Brasil**: IPCA, IPCA-15, IGP-M, Selic/CDI, Boletim Focus, Curva DI1 futuro B3, Atividade, Fiscal, PTAX, Calendário e Explorar Base 100 (`SGS 11` / `SGS 12`).
+2. **Macro EUA**: Core PCE, CPI, Core CPI, PPI, Fed Funds (EFFR + faixa FOMC), SOFR, Expectativas TIPS/Breakeven, Curva US Treasuries (`1M` a `30Y`), **Pedidos Iniciais por Seguro-Desemprego (semanal + média 4 semanas)**, Payroll, Desemprego, PIB Real, Consumo Real, Fiscal EUA, DXY, VIX, Calendário EUA e Explorar Base 100 (`ACT/360`).
+3. **Boletim Macro**: edições diárias e acervo pesquisável (Cronologia + Análise Macro & Política).
+4. **Calendário do Boletim**: agenda tática diária em horário de Brasília separada em aba própria.
+5. **Operacional WDOFUT**: módulo restrito por criptografia independente (`K_op`).
 
-- **Banco Central do Brasil (SGS)**: IPCA, IPCA-15, IGP-M, Meta de inflação, Selic, CDI, Dólar PTAX, Euro PTAX, Vendas no varejo, PIB mensal, IBC-Br, Dívida líquida / PIB e Resultado primário 12m / PIB (ao vivo no navegador, com fallback para `data/macro.js`). Na seção **Explore e compare séries**, Selic e CDI utilizam as séries diárias oficiais (`SGS 11` e `SGS 12`) para exibir rendimento acumulado em base 100.
-- **Boletim Focus (BCB / Olinda)**: medianas anuais para IPCA, Selic, PIB Total e Câmbio (ao vivo em consulta única, com fallback para snapshot).
-- **Curva de juros DI1 futuro (B3)**: vértices futuros ao vivo via endpoint público da B3 com cálculo de dias úteis ANBIMA, taxa a termo composta (base 252 DU) e variação frente ao ajuste anterior, com fallback para snapshot.
-- **Calendário econômico (Brasil e EUA)**: eventos dos próximos 7 dias em horário de Brasília coletados por `scripts/collect.py` (TradingView, com fallback na API de calendário do IBGE).
-
-## Como usar localmente
-
-- **Direto no navegador**: abra `index.html` (o snapshot `data/macro.js` é carregado inclusive via `file://`).
-- **Com servidor HTTP local**:
-  ```bash
-  python -m http.server 8765
-  ```
-  Depois acesse `http://localhost:8765/`.
-
-## Atualização dos snapshots (`data/`)
-
-- **Manual** (Python 3.10+, apenas biblioteca padrão):
-  ```bash
-  python scripts/collect.py
-  ```
-  O script atualiza `data/macro.json` e `data/macro.js` somente quando há alteração efetiva nos dados, preservando a seção anterior em caso de falha temporária em alguma fonte.
-- **Automática**: o workflow `.github/workflows/collect.yml` executa a coleta de hora em hora (e sob demanda via `workflow_dispatch`) e faz commit em `data/` apenas quando houver mudanças.
+## Segurança & Atualização Automática
+- O portal exige **login e senha** desde a entrada (`PBKDF2-HMAC-SHA256`, 260.000 iterações).
+- Todos os boletins e dados operacionais em `data/boletins/` são criptografados com **AES-256-GCM** usando duas chaves independentes (`K_macro` e `K_op`): usuários com perfil `macro` matematicamente não recebem a chave `K_op`.
+- O workflow `.github/workflows/collect.yml` atualiza automaticamente `data/macro.json` e `data/macro_eua.json` de hora em hora via **GitHub Actions**.
+- Novos boletins e alterações de usuários são publicados pelo painel Admin local (`http://localhost:8780/` → **Publicar no GitHub Pages**) ou via `Publicar-GitHub.bat`.
