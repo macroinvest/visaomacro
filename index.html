@@ -378,6 +378,48 @@
     white-space: nowrap;
     box-shadow: 0 6px 18px rgba(0,0,0,.22);
   }
+  .spark-box {
+    position: relative;
+    height: 42px;
+    cursor: crosshair;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .sp-vline {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    width: 1px;
+    background: var(--muted);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sp-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid var(--card);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,.28);
+  }
+  .sp-tip {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    padding: 4px 8px;
+    font-size: 11.5px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 8;
+    box-shadow: 0 5px 14px rgba(0,0,0,.22);
+    display: none;
+  }
 
   /* ===== Boletim & Operacional Reader ===== */
   .reader-toolbar {
@@ -1225,6 +1267,7 @@ const pct = (v, d = 2) => nf(v, d) + '%';
 const sgn = (v, d = 2) => (v > 0 ? '+' : '') + nf(v, d);
 const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const fmtMes = d => `${MESES[d.getMonth()]}/${String(d.getFullYear()).slice(2)}`;
+const fmtMesAno = d => `${MESES[d.getMonth()]}/${d.getFullYear()}`;
 const fmtDiaMes = d => `${String(d.getDate()).padStart(2,'0')}/${MESES[d.getMonth()]}`;
 const fmtDia = d => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
 const fmtISOBr = s => /^\d{4}-\d{2}-\d{2}/.test(s || '') ? `${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}` : (s || '—');
@@ -2019,12 +2062,72 @@ async function sgs(code, from) {
   return cache[key];
 }
 
-function sparkline(pts, w = 120, h = 36) {
+const SPARK_REG = new Map();
+let SPARK_SEQ = 0;
+
+function sparkline(pts, opts = {}) {
+  const w = opts.w || 120, h = opts.h || 42;
   if (!pts || pts.length < 2) return '';
+  if (SPARK_REG.size > 140) {
+    for (const k of SPARK_REG.keys()) {
+      if (!document.querySelector(`[data-spark-id="${k}"]`)) SPARK_REG.delete(k);
+    }
+  }
   const vs = pts.map(p => p.v), mn = Math.min(...vs), mx = Math.max(...vs), r = mx - mn || 1;
-  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${(i / (pts.length - 1) * w).toFixed(1)},${(h - 3 - (p.v - mn) / r * (h - 6)).toFixed(1)}`).join('');
-  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;display:block" preserveAspectRatio="none"><path d="${d}" fill="none" style="stroke:var(--primary)" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${(i / (pts.length - 1) * w).toFixed(1)},${(h - 4 - (p.v - mn) / r * (h - 8)).toFixed(1)}`).join('');
+  const id = 'sp' + (++SPARK_SEQ);
+  const fmtVal = opts.fmtVal || (v => nf(v));
+  const fmtDate = opts.fmtDate || (dt => fmtDia(dt));
+  SPARK_REG.set(id, { pts, mn, r, h, fmtVal, fmtDate });
+  return `<div class="spark-box" data-spark-id="${id}"><svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;display:block;pointer-events:none" preserveAspectRatio="none"><path d="${d}" fill="none" style="stroke:var(--primary)" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg><span class="sp-vline"></span><span class="sp-dot"></span><div class="sp-tip" aria-live="polite"></div></div>`;
 }
+
+function _sparkShow(box, clientX) {
+  const cfg = SPARK_REG.get(box.dataset.sparkId);
+  if (!cfg || !cfg.pts.length) return;
+  const rect = box.getBoundingClientRect();
+  if (!rect.width) return;
+  const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+  const n = cfg.pts.length;
+  const idx = Math.max(0, Math.min(n - 1, Math.round(ratio * (n - 1))));
+  const pt = cfg.pts[idx];
+  const xPct = (idx / (n - 1)) * 100;
+  const yPx = cfg.h - 4 - ((pt.v - cfg.mn) / cfg.r) * (cfg.h - 8);
+  const yPct = (yPx / cfg.h) * 100;
+  const vline = box.querySelector('.sp-vline');
+  const dot = box.querySelector('.sp-dot');
+  const tip = box.querySelector('.sp-tip');
+  if (vline) { vline.style.left = xPct + '%'; vline.style.opacity = '.65'; }
+  if (dot) { dot.style.left = xPct + '%'; dot.style.top = yPct + '%'; dot.style.opacity = '1'; }
+  if (tip) {
+    tip.style.display = 'block';
+    tip.innerHTML = `<span class="muted">${esc(cfg.fmtDate(pt.t))}</span> · <b class="num">${esc(cfg.fmtVal(pt.v))}</b>`;
+    const tw = tip.offsetWidth || 120;
+    const xPx = (xPct / 100) * rect.width;
+    tip.style.left = Math.max(0, Math.min(xPx - tw / 2, rect.width - tw)) + 'px';
+  }
+}
+function _sparkHide(box) {
+  const vline = box.querySelector('.sp-vline');
+  const dot = box.querySelector('.sp-dot');
+  const tip = box.querySelector('.sp-tip');
+  if (vline) vline.style.opacity = '0';
+  if (dot) dot.style.opacity = '0';
+  if (tip) tip.style.display = 'none';
+}
+document.addEventListener('pointermove', ev => {
+  const box = ev.target && ev.target.closest ? ev.target.closest('.spark-box[data-spark-id]') : null;
+  if (box) _sparkShow(box, ev.clientX);
+});
+document.addEventListener('pointerdown', ev => {
+  const box = ev.target && ev.target.closest ? ev.target.closest('.spark-box[data-spark-id]') : null;
+  if (box) _sparkShow(box, ev.clientX);
+});
+document.addEventListener('pointerout', ev => {
+  const box = ev.target && ev.target.closest ? ev.target.closest('.spark-box[data-spark-id]') : null;
+  if (!box) return;
+  if (!ev.relatedTarget || !box.contains(ev.relatedTarget)) _sparkHide(box);
+});
 
 function lineChart(el, series, opts = {}) {
   const draw = () => {
@@ -2060,24 +2163,29 @@ function lineChart(el, series, opts = {}) {
       return `<path d="${d}" fill="none" style="stroke:${s.color}" stroke-width="2" stroke-linejoin="round" ${dash}/>` +
         (s.pts.length < 40 ? s.pts.map(p => `<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="2.5" style="fill:${s.color}"/>`).join('') : '');
     }).join('');
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="display:block;touch-action:pan-y" role="img" tabindex="0">${g}${paths}<line class="cx" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--muted)" opacity="0"/></svg><div class="tip" style="display:none" aria-live="polite"></div>`;
-    const svg = el.firstChild, tip = el.lastChild, cx = svg.querySelector('.cx');
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="display:block;touch-action:pan-y;cursor:crosshair" role="img" tabindex="0">${g}${paths}<line class="cx" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--muted)" opacity="0"/><g class="hl-dots"></g></svg><div class="tip" style="display:none" aria-live="polite"></div>`;
+    const svg = el.firstChild, tip = el.lastChild, cx = svg.querySelector('.cx'), hlDots = svg.querySelector('.hl-dots');
     const showAt = t => {
-      const rows = []; let tx = null;
+      const rows = [], dots = []; let tx = null;
       series.forEach(s => {
         let b = null;
         s.pts.forEach(p => { if (!b || Math.abs(+p.t - t) < Math.abs(+b.t - t)) b = p; });
-        if (b) { rows.push(`<div><span style="color:${s.color}">●</span> ${esc(s.name)}: <b class="num">${tf(b.v)}</b></div>`); tx = b.t; }
+        if (b) {
+          rows.push(`<div><span style="color:${s.color}">●</span> ${esc(s.name)}: <b class="num">${tf(b.v)}</b></div>`);
+          dots.push(`<circle cx="${X(b.t).toFixed(1)}" cy="${Y(b.v).toFixed(1)}" r="4" style="fill:${s.color};stroke:var(--card);stroke-width:2"/>`);
+          tx = b.t;
+        }
       });
       if (tx == null) return;
       cx.setAttribute('x1', X(tx)); cx.setAttribute('x2', X(tx)); cx.setAttribute('opacity', '.7');
+      hlDots.innerHTML = dots.join('');
       tip.style.display = 'block';
       tip.innerHTML = `<div class="muted">${opts.tipx ? opts.tipx(tx) : fmtDia(new Date(tx))}</div>${rows.join('')}`;
       const maxLeft = Math.max(4, el.clientWidth - tip.offsetWidth - 4);
       tip.style.left = Math.max(4, Math.min(X(tx) + 12, maxLeft)) + 'px';
       tip.style.top = '8px';
     };
-    const hide = () => { tip.style.display = 'none'; cx.setAttribute('opacity', '0'); };
+    const hide = () => { tip.style.display = 'none'; cx.setAttribute('opacity', '0'); hlDots.innerHTML = ''; };
     const onPtr = ev => { const rc = svg.getBoundingClientRect(); if (!rc.width) return; const px = (ev.clientX - rc.left) / rc.width * W; showAt(x0 + (px - m.l) / (W - m.l - m.r) * (x1 - x0)); };
     svg.onpointermove = onPtr; svg.onpointerdown = onPtr; svg.onpointerleave = hide; svg.onblur = hide;
   };
@@ -2127,7 +2235,7 @@ function parseB3DI(json) {
     const cur = q.curPrc, prv = q.prvsDayAdjstmntPric, rate = cur != null ? cur : prv;
     if (rate == null || rate <= 0) return;
     const chg = cur != null && prv != null ? Math.round((cur - prv) * 1000) / 10 : 0;
-    byDu.set(du, [fmtMes(mat), du, Math.round(rate * 1000) / 1000, 0, chg, Math.round(sum.traddCtrctsQty || 0)]);
+    byDu.set(du, [fmtMes(mat), du, Math.round(rate * 1000) / 1000, 0, chg, Math.round(sum.traddCtrctsQty || 0), String(item.symb || ''), isoDate(mat)]);
   });
   const vertices = [...byDu.keys()].sort((a, b) => a - b).map(du => byDu.get(du));
   if (!vertices.length) return null;
@@ -2140,17 +2248,38 @@ function parseB3DI(json) {
   return { asOf, vertices };
 }
 
+function _cardTipValFmt(o) {
+  if (o.fmtTip) return o.fmtTip;
+  const u = String(o.unit || '');
+  if (u === 'tri') return v => 'R$ ' + nf(v / 1e6, 2) + ' tri';
+  if (u === 'por US$') return v => 'R$ ' + nf(v, 4);
+  if (u === 'mil vagas') return v => sgn(v, 0) + ' mil vagas';
+  if (u === 'mil pedidos') return v => nf(v, 0) + ' mil pedidos';
+  if (u === 'mi vagas') return v => nf(v, 2) + ' mi vagas';
+  if (u.includes('%')) {
+    const dec = u === '%' || u.includes('t/t') ? 1 : 2;
+    return v => pct(v, o.tipDec != null ? o.tipDec : dec);
+  }
+  return v => nf(v, 2) + (u ? ' ' + u : '');
+}
+function _cardTipDateFmt(o, pts) {
+  if (o.fmtTipDate) return o.fmtTipDate;
+  if (o.fmtDate === fmtQuarter) return d => fmtQuarter(d);
+  if (pts.some(p => p.t instanceof Date && p.t.getDate() !== 1)) return d => fmtDia(d);
+  return d => fmtMesAno(d);
+}
 function cardHTML(o) {
   const s = o.pts || [];
   const loPt = s.length ? s.reduce((a, b) => b.v < a.v ? b : a) : null;
   const hiPt = s.length ? s.reduce((a, b) => b.v > a.v ? b : a) : null;
   const rf = o.fmtRange || (v => nf(v)), df = o.fmtDate || fmtMes;
   const dcls = o.delta == null ? '' : o.delta > 0 ? 'up' : o.delta < 0 ? 'down' : '';
+  const sp = sparkline(s, { fmtVal: _cardTipValFmt(o), fmtDate: _cardTipDateFmt(o, s) });
   return `<article class="card kpi-card">
     <div class="row-between"><span style="font-size:13.5px;font-weight:600;">${o.title}</span><span class="badge live">ao vivo</span></div>
     <div style="display:flex;align-items:baseline;gap:6px;"><span class="kpi-val num">${o.value}</span><span class="muted" style="font-size:12px;">${o.unit || ''}</span></div>
     <div class="${dcls} num" style="font-size:12px;min-height:16px;">${o.deltaText || ''}</div>
-    ${sparkline(s)}
+    ${sp}
     ${loPt && hiPt ? `<div class="kpi-range num"><span>Mín ${rf(loPt.v)} (${df(loPt.t)})</span><span>Máx ${rf(hiPt.v)} (${df(hiPt.t)})</span></div>` : ''}
     <p class="kpi-note"><b>Por que importa —</b> ${o.why}</p>
     <p class="kpi-note" style="font-size:11.5px;">${o.src}</p>
@@ -2303,7 +2432,7 @@ function buildInflation() {
   const render = () => {
     $('#infl-chips').innerHTML = Object.entries(S).map(([k, s]) => `<button type="button" class="chip ${on.has(k) ? 'on' : ''}" data-k="${k}">${s.name}</button>`).join('');
     $('#infl-chips').querySelectorAll('button').forEach(b => b.onclick = () => { on.has(b.dataset.k) ? (on.size > 1 && on.delete(b.dataset.k)) : on.add(b.dataset.k); render(); });
-    lineChart($('#chart-infl'), [...on].map(k => S[k]), { fmt: v => nf(v) + '%', zero: true, tipx: t => fmtMes(new Date(t)) });
+    lineChart($('#chart-infl'), [...on].map(k => S[k]), { fmt: v => nf(v) + '%', zero: true, tipx: t => fmtMesAno(new Date(t)) });
     const a = last(D.ipca), p = previous(D.ipca);
     $('#infl-headline').textContent = a && p ? `IPCA ${a.v < p.v ? 'desacelerou' : 'acelerou'} de ${pct(p.v)} para ${pct(a.v)} no mês (${sgn(a.v - p.v)} p.p.)` : 'Inflação mensal';
   };
@@ -2339,7 +2468,15 @@ function buildDI() {
   const draw = () => {
     const idx = { atual: 2, fwd: 3, chg: 4 }[diView], names = { atual: 'Taxa atual', fwd: 'Forward', chg: 'Δ D-1 (bps)' };
     lineChart($('#chart-di'), [{ name: names[diView], color: 'var(--chart-1)', pts: rows.map((r, i) => ({ t: i, v: r[idx] })) }], {
-      fmt: v => diView === 'chg' ? nf(v, 1) : nf(v, 2) + '%', xfmt: t => (rows[Math.round(t)] || [''])[0], tipx: t => (rows[t] || [''])[0], zero: diView === 'chg'
+      fmt: v => diView === 'chg' ? nf(v, 1) : nf(v, 2) + '%',
+      tipfmt: v => diView === 'chg' ? sgn(v, 1) + ' bps' : pct(v, 3),
+      xfmt: t => (rows[Math.round(t)] || [''])[0],
+      tipx: t => {
+        const r = rows[Math.round(t)];
+        if (!r) return '';
+        return r[7] ? `${r[0]} · Venc. ${fmtISOBr(r[7])} (${r[1]} DU)` : `${r[0]} (${r[1]} DU)`;
+      },
+      zero: diView === 'chg'
     });
   };
   document.querySelectorAll('[data-di]').forEach(b => {
@@ -2358,7 +2495,7 @@ function buildFX() {
   $('#fx-val').innerHTML = `R$ ${nf(l.v, 4)} <span class="${l.v >= prev.v ? 'up' : 'down'}" style="font-size:14px;">${sgn((l.v / prev.v - 1) * 100)}%</span>`;
   const st = (n, v) => `<div><div class="muted" style="font-size:12px;">${n}</div><div class="num" style="font-weight:600;">R$ ${nf(v, 4)}</div></div>`;
   $('#fx-stats').innerHTML = st('Mínima', Math.min(...vs)) + st('Máxima', Math.max(...vs)) + st('Média', vs.reduce((a, b) => a + b, 0) / vs.length);
-  lineChart($('#chart-fx'), [{ name: 'PTAX venda', color: 'var(--chart-1)', pts: p }], { fmt: v => nf(v, 2), h: 235, xfmt: t => fmtDiaMes(new Date(t)) });
+  lineChart($('#chart-fx'), [{ name: 'PTAX venda', color: 'var(--chart-1)', pts: p }], { fmt: v => nf(v, 2), tipfmt: v => 'R$ ' + nf(v, 4), h: 235, xfmt: t => fmtDiaMes(new Date(t)) });
 }
 
 let calFilter = 'all', calScope = null;
@@ -2560,96 +2697,153 @@ function buildUSKeyMonitor() {
   const S = US_SERIES;
   const oil = (window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.oil) || {};
   const bb = (window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.beigeBook) || {};
-  const l = k => last(S[k] || []);
-  const p = k => previous(S[k] || []);
+  const nth = (k, back = 0) => {
+    const arr = S[k] || [];
+    return arr.length > back ? arr[arr.length - 1 - back] : null;
+  };
+  const rCell = (mainHtml, subTxt, bold = false) => {
+    if (!mainHtml) return '<td class="tl muted">—</td>';
+    const body = bold ? `<b>${mainHtml}</b>` : mainHtml;
+    const sub = subTxt ? `<div class="muted" style="font-size:11.5px;margin-top:1px;">${esc(subTxt)}</div>` : '';
+    return `<td class="tl num">${body}${sub}</td>`;
+  };
+  const makeSeries3 = (fn) => [0, 1, 2].map(b => fn(b));
+
+  const bbRecent = Array.isArray(bb.recentEditions) && bb.recentEditions.length
+    ? bb.recentEditions
+    : ((bb.schedule || []).filter(s => s.published).slice(-3).reverse().map(s => ({ edition: s.date, date: s.date, htmlUrl: s.htmlUrl, shortPt: '' })));
 
   const rows = [
     {
       name: 'PCE & Core PCE',
       href: '#us-inflacao',
-      val: l('core_pce_yoy') ? `Core ${pct(l('core_pce_yoy').v)} · Cheio ${l('pce_yoy') ? pct(l('pce_yoy').v) : '—'}` : '—',
-      det: l('core_pce_mom') ? `Mensal: Core ${sgn(l('core_pce_mom').v)}% / Cheio ${l('pce_mom') ? sgn(l('pce_mom').v) + '%' : '—'}` : '—',
-      ref: l('core_pce_yoy') ? fmtMes(l('core_pce_yoy').t) : '—',
-      src: 'BEA NIPA'
+      src: 'BEA NIPA',
+      cols: makeSeries3(b => {
+        const cp = nth('core_pce_yoy', b), p = nth('pce_yoy', b), cpm = nth('core_pce_mom', b);
+        if (!cp) return [null, ''];
+        return [
+          `Core ${pct(cp.v)} · Cheio ${p ? pct(p.v) : '—'}`,
+          `${fmtMes(cp.t)}${cpm ? ' · Core ' + sgn(cpm.v) + '% m/m' : ''}`
+        ];
+      })
     },
     {
       name: 'CPI & Core CPI',
       href: '#us-inflacao',
-      val: l('cpi_yoy') ? `Cheio ${pct(l('cpi_yoy').v)} · Core ${l('core_cpi_yoy') ? pct(l('core_cpi_yoy').v) : '—'}` : '—',
-      det: l('cpi_mom') ? `Mensal: Cheio ${sgn(l('cpi_mom').v)}% / Core ${l('core_cpi_mom') ? sgn(l('core_cpi_mom').v) + '%' : '—'}` : '—',
-      ref: l('cpi_yoy') ? fmtMes(l('cpi_yoy').t) : '—',
-      src: 'BLS'
+      src: 'BLS',
+      cols: makeSeries3(b => {
+        const c = nth('cpi_yoy', b), cc = nth('core_cpi_yoy', b), cm = nth('cpi_mom', b);
+        if (!c) return [null, ''];
+        return [
+          `Cheio ${pct(c.v)} · Core ${cc ? pct(cc.v) : '—'}`,
+          `${fmtMes(c.t)}${cm ? ' · Cheio ' + sgn(cm.v) + '% m/m' : ''}`
+        ];
+      })
     },
     {
       name: 'PPI (Inflação ao Produtor)',
       href: '#us-inflacao',
-      val: l('ppi_yoy') ? `${pct(l('ppi_yoy').v)} (12m)` : '—',
-      det: l('ppi_mom') ? `Mensal: ${sgn(l('ppi_mom').v)}% a.m.` : '—',
-      ref: l('ppi_yoy') ? fmtMes(l('ppi_yoy').t) : (l('ppi_mom') ? fmtMes(l('ppi_mom').t) : '—'),
-      src: 'BLS'
+      src: 'BLS',
+      cols: makeSeries3(b => {
+        const py = nth('ppi_yoy', b), pm = nth('ppi_mom', b);
+        if (!py) return [null, ''];
+        return [
+          `${pct(py.v)} (12m)`,
+          `${fmtMes(py.t)}${pm ? ' · ' + sgn(pm.v) + '% m/m' : ''}`
+        ];
+      })
     },
     {
       name: 'JOLTS (Ofertas de Emprego)',
       href: '#us-atividade',
-      val: l('jolts') ? `${nf(l('jolts').v, 2)} mi vagas` : '—',
-      det: l('jolts_chg') ? `${sgn(l('jolts_chg').v, 0)} mil vs. mês anterior` : '—',
-      ref: l('jolts') ? fmtMes(l('jolts').t) : '—',
-      src: 'BLS JOLTS'
+      src: 'BLS JOLTS',
+      cols: makeSeries3(b => {
+        const j = nth('jolts', b), jc = nth('jolts_chg', b);
+        if (!j) return [null, ''];
+        return [
+          `${nf(j.v, 2)} mi vagas`,
+          `${fmtMes(j.t)}${jc ? ' · ' + sgn(jc.v, 0) + ' mil' : ''}`
+        ];
+      })
     },
     {
       name: 'Pedidos Iniciais Seguro-Desemprego',
       href: '#us-atividade',
-      val: l('initial_claims') ? `${nf(l('initial_claims').v, 0)} mil` : '—',
-      det: (l('initial_claims') && p('initial_claims'))
-        ? `${sgn(l('initial_claims').v - p('initial_claims').v, 0)} mil na sem.${l('initial_claims_ma4') ? ' · Média 4s: ' + nf(l('initial_claims_ma4').v, 1) + ' mil' : ''}`
-        : '—',
-      ref: l('initial_claims') ? fmtDia(l('initial_claims').t) : '—',
-      src: 'U.S. DOL'
+      src: 'U.S. DOL',
+      cols: makeSeries3(b => {
+        const ic = nth('initial_claims', b), ma4 = nth('initial_claims_ma4', b);
+        if (!ic) return [null, ''];
+        return [
+          `${nf(ic.v, 0)} mil`,
+          `${fmtDia(ic.t)}${b === 0 && ma4 ? ' · Média 4s: ' + nf(ma4.v, 1) + ' mil' : ''}`
+        ];
+      })
     },
     {
       name: 'Payroll Não-Agrícola',
       href: '#us-atividade',
-      val: l('payroll') ? `${sgn(l('payroll').v, 0)} mil vagas` : '—',
-      det: (l('payroll') && p('payroll')) ? `${sgn(l('payroll').v - p('payroll').v, 0)} mil vs. ${fmtMes(p('payroll').t)}` : '—',
-      ref: l('payroll') ? fmtMes(l('payroll').t) : '—',
-      src: 'BLS'
+      src: 'BLS',
+      cols: makeSeries3(b => {
+        const pay = nth('payroll', b);
+        if (!pay) return [null, ''];
+        return [`${sgn(pay.v, 0)} mil vagas`, fmtMes(pay.t)];
+      })
     },
     {
       name: 'Taxa de Desemprego',
       href: '#us-atividade',
-      val: l('unrate') ? pct(l('unrate').v, 1) : '—',
-      det: (l('unrate') && p('unrate')) ? `${sgn(l('unrate').v - p('unrate').v, 1)} p.p. vs. ${fmtMes(p('unrate').t)}` : '—',
-      ref: l('unrate') ? fmtMes(l('unrate').t) : '—',
-      src: 'BLS'
+      src: 'BLS',
+      cols: makeSeries3(b => {
+        const un = nth('unrate', b);
+        if (!un) return [null, ''];
+        return [pct(un.v, 1), fmtMes(un.t)];
+      })
     },
     {
       name: 'Ganho Médio por Hora (AHE)',
       href: '#us-atividade',
-      val: l('ahe_yoy') ? `${pct(l('ahe_yoy').v)} (12m)` : '—',
-      det: `${l('ahe_mom') ? sgn(l('ahe_mom').v) + '% m/m' : '—'}${l('ahe_usd') ? ' · US$ ' + nf(l('ahe_usd').v, 2) + '/h' : ''}`,
-      ref: l('ahe_yoy') ? fmtMes(l('ahe_yoy').t) : '—',
-      src: 'BLS'
+      src: 'BLS',
+      cols: makeSeries3(b => {
+        const ay = nth('ahe_yoy', b), am = nth('ahe_mom', b), au = nth('ahe_usd', b);
+        if (!ay) return [null, ''];
+        return [
+          `${pct(ay.v)} (12m)`,
+          `${fmtMes(ay.t)}${am ? ' · ' + sgn(am.v) + '% m/m' : ''}${au ? ' · US$ ' + nf(au.v, 2) + '/h' : ''}`
+        ];
+      })
     },
     {
       name: 'Estoque de Petróleo (EIA)',
       href: '#us-externo',
-      val: l('eia_crude_chg') ? `${sgn(l('eia_crude_chg').v, 2)} mi barris` : '—',
-      det: `${oil.forecast != null ? 'Consenso: ' + sgn(oil.forecast, 2) + ' mi' : (l('eia_crude_ma4') ? 'Média 4s: ' + sgn(l('eia_crude_ma4').v, 2) + ' mi' : '—')}${oil.cushing != null ? ' · Cushing: ' + sgn(oil.cushing, 2) + ' mi' : ''}`,
-      ref: l('eia_crude_chg') ? fmtDia(l('eia_crude_chg').t) : '—',
-      src: 'EIA / DOE'
+      src: 'EIA / DOE',
+      cols: makeSeries3(b => {
+        const op = nth('eia_crude_chg', b);
+        if (!op) return [null, ''];
+        const extra = b === 0 && oil.cushing != null ? ` · Cushing ${sgn(oil.cushing, 2)} mi` : '';
+        return [`${sgn(op.v, 2)} mi barris`, `${fmtDia(op.t)}${extra}`];
+      })
     },
     {
       name: 'Livro Bege (Beige Book)',
       href: '#us-beigebook',
-      val: bb.edition || '—',
-      det: bb.summaryPt && bb.summaryPt.activity ? bb.summaryPt.activity.slice(0, 86) + (bb.summaryPt.activity.length > 86 ? '…' : '') : 'Relatório qualitativo dos 12 distritos',
-      ref: bb.releaseDate || '—',
-      src: 'Federal Reserve'
+      src: 'Federal Reserve',
+      isHtml: true,
+      cols: [0, 1, 2].map(b => {
+        const ed = bbRecent[b];
+        if (!ed) return [null, ''];
+        const lbl = ed.htmlUrl
+          ? `<a href="${esc(ed.htmlUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:2px;">${esc(ed.edition)} ↗</a>`
+          : esc(ed.edition);
+        return [lbl, `${ed.date}${ed.shortPt ? ' · ' + ed.shortPt : ''}`];
+      })
     }
   ];
 
-  const html = '<table class="t"><thead><tr><th class="tl">Indicador</th><th class="tl">Última leitura</th><th class="tl">Detalhe / Variação</th><th>Referência</th><th class="tl">Fonte</th></tr></thead><tbody>' +
-    rows.map(r => `<tr><td class="tl"><a href="${r.href}" style="font-weight:650;color:var(--primary);text-decoration:underline;text-underline-offset:2px;">${esc(r.name)}</a></td><td class="tl num"><b>${esc(r.val)}</b></td><td class="tl muted" style="font-size:12.5px;">${esc(r.det)}</td><td class="num" style="white-space:nowrap;">${esc(r.ref)}</td><td class="tl muted" style="font-size:12px;">${esc(r.src)}</td></tr>`).join('') +
+  const html = '<table class="t"><thead><tr><th class="tl">Indicador</th><th class="tl">Última leitura</th><th class="tl">Penúltima</th><th class="tl">Antepenúltima</th><th class="tl">Fonte</th></tr></thead><tbody>' +
+    rows.map(r => {
+      const cells = r.cols.map(([m, s], idx) => rCell(r.isHtml ? m : (m != null ? esc(m) : null), s, idx === 0)).join('');
+      return `<tr><td class="tl"><a href="${r.href}" style="font-weight:650;color:var(--primary);text-decoration:underline;text-underline-offset:2px;">${esc(r.name)}</a></td>${cells}<td class="tl muted" style="font-size:12px;white-space:nowrap;">${esc(r.src)}</td></tr>`;
+    }).join('') +
     '</tbody></table>';
   $('#us-key-monitor').innerHTML = html;
 }
@@ -2781,7 +2975,7 @@ function buildUSClaims() {
   lineChart($('#us-chart-wage'), [
     { name: 'Ganho Médio 12m (%)', color: 'var(--chart-1)', pts: ahe },
     { name: 'Taxa de Desemprego (%)', color: 'var(--chart-2)', pts: un, dash: true }
-  ], { fmt: v => nf(v, 1) + '%', tipfmt: v => pct(v, 2), h: 245, tipx: t => fmtMes(new Date(t)), retry: 'us' });
+  ], { fmt: v => nf(v, 1) + '%', tipfmt: v => pct(v, 2), h: 245, tipx: t => fmtMesAno(new Date(t)), retry: 'us' });
 }
 function buildUSBeigeBook() {
   const bb = window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.beigeBook;
@@ -2830,7 +3024,7 @@ function buildUSInflation() {
   const render = () => {
     $('#us-infl-chips').innerHTML = Object.entries(S).map(([k, s]) => `<button type="button" class="chip ${on.has(k) ? 'on' : ''}" data-k="${k}">${s.name}</button>`).join('');
     $('#us-infl-chips').querySelectorAll('button').forEach(b => b.onclick = () => { on.has(b.dataset.k) ? (on.size > 1 && on.delete(b.dataset.k)) : on.add(b.dataset.k); render(); });
-    lineChart($('#us-chart-infl'), [...on].map(k => S[k]), { fmt: v => nf(v) + '%', zero: true, tipx: t => fmtMes(new Date(t)), retry: 'us' });
+    lineChart($('#us-chart-infl'), [...on].map(k => S[k]), { fmt: v => nf(v) + '%', zero: true, tipx: t => fmtMesAno(new Date(t)), retry: 'us' });
     const a = last(US_SERIES.core_pce_mom), p = previous(US_SERIES.core_pce_mom);
     $('#us-infl-headline').textContent = a && p
       ? `Core PCE ${a.v < p.v ? 'desacelerou' : a.v > p.v ? 'acelerou' : 'manteve-se'} de ${pct(p.v)} para ${pct(a.v)} em ${fmtMes(a.t)} (${sgn(a.v - p.v)} p.p.)`
@@ -2897,8 +3091,12 @@ function buildUSTreasury() {
     const names = { atual: 'Taxa atual', fwd: 'Forward', chg: 'Δ D-1 (bps)' };
     lineChart($('#us-chart-tsy'), [{ name: names[tsyView], color: 'var(--chart-1)', pts: rows.map((r, i) => ({ t: i, v: r[idx] })) }], {
       fmt: v => tsyView === 'chg' ? nf(v, 1) : nf(v, 2) + '%',
+      tipfmt: v => tsyView === 'chg' ? sgn(v, 1) + ' bps' : pct(v, 3),
       xfmt: t => (rows[Math.round(t)] || [''])[0],
-      tipx: t => (rows[t] || [''])[0],
+      tipx: t => {
+        const r = rows[Math.round(t)];
+        return r ? `Vértice ${r[0]}${tsy && tsy.asOf ? ' · Ref. ' + fmtISOBr(tsy.asOf) : ''}` : '';
+      },
       zero: tsyView === 'chg',
       retry: 'us'
     });

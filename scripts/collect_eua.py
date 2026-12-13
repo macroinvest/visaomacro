@@ -1162,33 +1162,76 @@ def collect_beige_book(today: date, prev_bb: dict[str, Any]) -> tuple[dict[str, 
         upcoming = [s for s in schedule if not s["published"] and s["iso"] >= today.isoformat()]
         next_rel = upcoming[0]["date"] if upcoming else "Calendário próximo ano (Fed)"
 
+        def _parse_bb_summary(raw_html: str) -> tuple[str, str, str, str]:
+            body = raw_html.split("<body", 1)[-1]
+            h2_m = re.search(r"<h2[^>]*>(.*?)</h2>", body, flags=re.S | re.I)
+            title = _strip_html(h2_m.group(1)) if h2_m else ""
+            ns_m = re.search(
+                r"<h3[^>]*>\s*National Summary\s*</h3>(.*?)(?:<h4[^>]*>\s*Highlights by Federal Reserve District|<div[^>]*id=[\"']footer)",
+                body,
+                flags=re.S | re.I,
+            )
+            ns_chunk = ns_m.group(1) if ns_m else body
+
+            def _extract_sec(heading_pat: str) -> str:
+                pat = rf"<h4[^>]*>[^<]*{heading_pat}[^<]*</h4>(.*?)(?=<h4\b|<h3\b|$)"
+                m_sec = re.search(pat, ns_chunk, flags=re.S | re.I)
+                if not m_sec:
+                    return ""
+                paras = [_strip_html(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", m_sec.group(1), flags=re.S | re.I)]
+                return " ".join(p for p in paras if p)
+
+            return (
+                title,
+                _extract_sec(r"Overall\s+Economic\s+Activity"),
+                _extract_sec(r"Labor\s+Markets?"),
+                _extract_sec(r"Prices"),
+            )
+
         sum_html = _fetch_text(latest["htmlUrl"], tries=2)
-        sum_body = sum_html.split("<body", 1)[-1]
-        h2_m = re.search(r"<h2[^>]*>(.*?)</h2>", sum_body, flags=re.S | re.I)
-        ed_raw = _strip_html(h2_m.group(1)) if h2_m else f"Beige Book ({latest['date']})"
+        ed_raw, act_en, lab_en, prc_en = _parse_bb_summary(sum_html)
+        if not ed_raw:
+            ed_raw = f"Beige Book ({latest['date']})"
         dt_latest = parse_br_date(latest["date"])
         ed_pt = f"{_PT_MONTHS_FULL[dt_latest.month - 1]}/{dt_latest.year}"
-
-        ns_m = re.search(
-            r"<h3[^>]*>\s*National Summary\s*</h3>(.*?)(?:<h4[^>]*>\s*Highlights by Federal Reserve District|<div[^>]*id=[\"']footer)",
-            sum_body,
-            flags=re.S | re.I,
-        )
-        ns_chunk = ns_m.group(1) if ns_m else sum_body
-
-        def _extract_sec(heading_pat: str) -> str:
-            pat = rf"<h4[^>]*>[^<]*{heading_pat}[^<]*</h4>(.*?)(?=<h4\b|<h3\b|$)"
-            m_sec = re.search(pat, ns_chunk, flags=re.S | re.I)
-            if not m_sec:
-                return ""
-            paras = [_strip_html(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", m_sec.group(1), flags=re.S | re.I)]
-            return " ".join(p for p in paras if p)
-
-        act_en = _extract_sec(r"Overall\s+Economic\s+Activity")
-        lab_en = _extract_sec(r"Labor\s+Markets?")
-        prc_en = _extract_sec(r"Prices")
         if not (act_en and lab_en and prc_en):
             raise ValueError("blocos do National Summary incompletos")
+
+        latest_pt = _summarize_beige_pt(act_en, lab_en, prc_en)
+
+        def _first_sentence(txt: str, max_len: int = 72) -> str:
+            first = txt.split(".")[0].strip() if txt else ""
+            if len(first) > max_len:
+                return first[: max_len - 1].rstrip() + "…"
+            return first
+
+        recent_editions: list[dict[str, str]] = [
+            {
+                "edition": ed_pt,
+                "date": latest["date"],
+                "htmlUrl": latest["htmlUrl"],
+                "shortPt": _first_sentence(latest_pt.get("activity", "")),
+            }
+        ]
+        for prev_pub in reversed(published_list[-3:-1]):
+            dt_p = parse_br_date(prev_pub["date"])
+            p_ed = f"{_PT_MONTHS_FULL[dt_p.month - 1]}/{dt_p.year}"
+            short_pt = ""
+            try:
+                p_html = _fetch_text(prev_pub["htmlUrl"], tries=2)
+                _, p_act, p_lab, p_prc = _parse_bb_summary(p_html)
+                if p_act:
+                    short_pt = _first_sentence(_summarize_beige_pt(p_act, p_lab, p_prc).get("activity", ""))
+            except Exception as p_exc:
+                log_warn(f"Fed Beige Book edição anterior ({prev_pub['date']}): {p_exc}")
+            recent_editions.append(
+                {
+                    "edition": p_ed,
+                    "date": prev_pub["date"],
+                    "htmlUrl": prev_pub["htmlUrl"],
+                    "shortPt": short_pt,
+                }
+            )
 
         bb_obj = {
             "edition": ed_pt,
@@ -1198,12 +1241,13 @@ def collect_beige_book(today: date, prev_bb: dict[str, Any]) -> tuple[dict[str, 
             "htmlUrl": latest["htmlUrl"],
             "pdfUrl": latest["pdfUrl"],
             "indexUrl": index_url,
-            "summaryPt": _summarize_beige_pt(act_en, lab_en, prc_en),
+            "summaryPt": latest_pt,
             "nationalSummaryEn": {
                 "activity": act_en,
                 "labor": lab_en,
                 "prices": prc_en,
             },
+            "recentEditions": recent_editions,
             "schedule": [
                 {"date": s["date"], "published": s["published"], "htmlUrl": s["htmlUrl"], "pdfUrl": s["pdfUrl"]}
                 for s in schedule
