@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import csv
+import html as html_lib
 import io
 import json
 import math
@@ -51,13 +52,16 @@ TIMEOUT = 25
 
 BLS_URL = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 BLS_SERIES = [
-    "CUSR0000SA0",     # CPI Headline SA
-    "CUUR0000SA0",     # CPI Headline NSA
-    "CUSR0000SA0L1E",  # Core CPI SA
-    "CUUR0000SA0L1E",  # Core CPI NSA
-    "WPSFD4",          # PPI Final Demand SA
-    "LNS14000000",     # Unemployment Rate SA
-    "CES0000000001",   # Total Nonfarm Payrolls SA (thousands)
+    "CUSR0000SA0",            # CPI Headline SA
+    "CUUR0000SA0",            # CPI Headline NSA
+    "CUSR0000SA0L1E",         # Core CPI SA
+    "CUUR0000SA0L1E",         # Core CPI NSA
+    "WPSFD4",                 # PPI Final Demand SA
+    "WPUFD4",                 # PPI Final Demand NSA (12m YoY)
+    "LNS14000000",            # Unemployment Rate SA
+    "CES0000000001",          # Total Nonfarm Payrolls SA (thousands)
+    "CES0500000003",          # Average Hourly Earnings, Total Private SA (USD/h)
+    "JTS000000000000000JOL",  # JOLTS Job Openings, Total Nonfarm SA (thousands)
 ]
 
 BEA_SERIES = {
@@ -247,9 +251,15 @@ def collect_bls(today: date, prev_series: dict[str, Any]) -> tuple[dict[str, Any
         "core_cpi_mom": _compute_mom(raw_map["CUSR0000SA0L1E"], min_10y),
         "core_cpi_yoy": _compute_yoy(raw_map["CUUR0000SA0L1E"], min_10y),
         "ppi_mom": _compute_mom(raw_map["WPSFD4"], min_10y),
+        "ppi_yoy": _compute_yoy(raw_map["WPUFD4"], min_10y),
         "unrate": _to_pairs(raw_map["LNS14000000"], min_date=min_10y, decimals=2),
         "payroll": _compute_diff_month(raw_map["CES0000000001"], min_10y),
         "payroll_total": _to_pairs({d: v / 1000.0 for d, v in raw_map["CES0000000001"].items()}, min_date=min_10y, decimals=3),
+        "ahe_usd": _to_pairs(raw_map["CES0500000003"], min_date=min_10y, decimals=2),
+        "ahe_mom": _compute_mom(raw_map["CES0500000003"], min_10y),
+        "ahe_yoy": _compute_yoy(raw_map["CES0500000003"], min_10y),
+        "jolts": _to_pairs({d: v / 1000.0 for d, v in raw_map["JTS000000000000000JOL"].items()}, min_date=min_10y, decimals=3),
+        "jolts_chg": _compute_diff_month(raw_map["JTS000000000000000JOL"], min_10y),
     }
     out: dict[str, Any] = {}
     ok_keys = 0
@@ -833,27 +843,43 @@ def collect_us_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str
         return prev_cal or {"from": today.isoformat(), "to": end_date.isoformat(), "source": "", "events": []}, False
 
 
-def collect_jobless_claims(today: date, prev_series: dict[str, Any]) -> tuple[dict[str, Any], bool]:
-    """Coleta histórico semanal de Pedidos Iniciais por Seguro-Desemprego (U.S. DOL via TradingView)."""
+def _rolling_ma4(data_map: dict[date, float], min_keep: date, decimals: int = 2) -> list[list[Any]]:
+    ordered = sorted(data_map)
+    ma4_map: dict[date, float] = {}
+    for i, dt in enumerate(ordered):
+        if i >= 3:
+            vals = [data_map[ordered[j]] for j in range(i - 3, i + 1)]
+            ma4_map[dt] = sum(vals) / 4.0
+    return _to_pairs(ma4_map, min_date=min_keep, decimals=decimals)
+
+
+def collect_weekly_tv_series(
+    today: date,
+    prev_series: dict[str, Any],
+    prev_oil: dict[str, Any],
+) -> tuple[dict[str, Any], dict[str, Any], bool]:
+    """Coleta histórico semanal de Seguro-Desemprego (DOL) e Estoque de Petróleo (EIA/Cushing/API)."""
     min_keep = today - timedelta(days=760)
     claims_map: dict[date, float] = {}
-    prev_raw = prev_series.get("initial_claims") or []
-    for pair in prev_raw:
-        try:
-            dt = parse_br_date(pair[0])
-            val = float(pair[1])
-            if dt >= min_keep and not math.isnan(val):
-                claims_map[dt] = val
-        except Exception:
-            continue
+    oil_map: dict[date, float] = {}
 
-    num_chunks = 2 if len(claims_map) >= 80 else 13
+    for key, target_map in (("initial_claims", claims_map), ("eia_crude_chg", oil_map)):
+        for pair in prev_series.get(key) or []:
+            try:
+                dt = parse_br_date(pair[0])
+                val = float(pair[1])
+                if dt >= min_keep and not math.isnan(val):
+                    target_map[dt] = val
+            except Exception:
+                continue
+
+    num_chunks = 2 if (len(claims_map) >= 80 and len(oil_map) >= 80) else 13
     headers = {
         "Origin": "https://www.tradingview.com",
         "Referer": "https://www.tradingview.com/",
     }
 
-    def _fetch_chunk(idx: int) -> list[tuple[date, float]]:
+    def _fetch_chunk(idx: int) -> dict[str, list[tuple[date, float, float | None, float | None]]]:
         d1 = today - timedelta(days=60 * idx)
         d0 = d1 - timedelta(days=59)
         url = (
@@ -864,12 +890,16 @@ def collect_jobless_claims(today: date, prev_series: dict[str, Any]) -> tuple[di
         )
         payload = fetch_json(url, headers=headers, tries=2)
         items = payload.get("result") if isinstance(payload, dict) else None
+        out_chunk: dict[str, list[tuple[date, float, float | None, float | None]]] = {
+            "claims": [],
+            "oil": [],
+            "cushing": [],
+            "api": [],
+        }
         if not isinstance(items, list):
-            return []
-        found: list[tuple[date, float]] = []
+            return out_chunk
         for ev in items:
-            if str(ev.get("title") or "").strip().lower() != "initial jobless claims":
-                continue
+            t_low = str(ev.get("title") or "").strip().lower()
             act = _parse_float(ev.get("actual"))
             raw_dt = str(ev.get("date") or "")
             if act is None or not raw_dt:
@@ -878,38 +908,311 @@ def collect_jobless_claims(today: date, prev_series: dict[str, Any]) -> tuple[di
                 dt_brt = datetime.fromisoformat(raw_dt.replace("Z", "+00:00")).astimezone(BRT).date()
             except ValueError:
                 continue
-            val_k = act / 1000.0 if act >= 10000.0 else act
-            found.append((dt_brt, val_k))
-        return found
+            prv = _parse_float(ev.get("previous"))
+            fc = _parse_float(ev.get("forecast"))
+            if t_low == "initial jobless claims":
+                val_k = act / 1000.0 if abs(act) >= 10000.0 else act
+                out_chunk["claims"].append((dt_brt, val_k, prv, fc))
+            elif t_low == "eia crude oil stocks change":
+                val_m = act / 1_000_000.0 if abs(act) >= 100000.0 else act
+                prv_m = (prv / 1_000_000.0 if abs(prv) >= 100000.0 else prv) if prv is not None else None
+                fc_m = (fc / 1_000_000.0 if abs(fc) >= 100000.0 else fc) if fc is not None else None
+                out_chunk["oil"].append((dt_brt, val_m, prv_m, fc_m))
+            elif t_low == "eia cushing crude oil stocks change":
+                val_m = act / 1_000_000.0 if abs(act) >= 100000.0 else act
+                out_chunk["cushing"].append((dt_brt, val_m, prv, fc))
+            elif t_low == "api crude oil stock change":
+                val_m = act / 1_000_000.0 if abs(act) >= 100000.0 else act
+                out_chunk["api"].append((dt_brt, val_m, prv, fc))
+        return out_chunk
 
+    latest_oil: tuple[date, float, float | None, float | None] | None = None
+    latest_cushing: tuple[date, float] | None = None
+    latest_api: tuple[date, float] | None = None
     ok_chunks = 0
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         futs = [pool.submit(_fetch_chunk, i) for i in range(num_chunks)]
         for fut in concurrent.futures.as_completed(futs):
             try:
-                for dt, val_k in fut.result():
+                res = fut.result()
+                for dt, val_k, _, _ in res["claims"]:
                     if dt >= min_keep:
                         claims_map[dt] = val_k
+                for dt, val_m, prv_m, fc_m in res["oil"]:
+                    if dt >= min_keep:
+                        oil_map[dt] = val_m
+                    if latest_oil is None or dt >= latest_oil[0]:
+                        latest_oil = (dt, val_m, prv_m, fc_m)
+                for dt, val_m, _, _ in res["cushing"]:
+                    if latest_cushing is None or dt >= latest_cushing[0]:
+                        latest_cushing = (dt, val_m)
+                for dt, val_m, _, _ in res["api"]:
+                    if latest_api is None or dt >= latest_api[0]:
+                        latest_api = (dt, val_m)
                 ok_chunks += 1
             except Exception as exc:
-                log_warn(f"US Initial Jobless Claims chunk: {exc}")
+                log_warn(f"US weekly TV series chunk: {exc}")
 
     out: dict[str, Any] = {}
     if claims_map:
-        ordered_dates = sorted(claims_map)
         out["initial_claims"] = _to_pairs(claims_map, min_date=min_keep, decimals=1)
-        ma4_map: dict[date, float] = {}
-        for i, dt in enumerate(ordered_dates):
-            if i >= 3:
-                window_vals = [claims_map[ordered_dates[j]] for j in range(i - 3, i + 1)]
-                ma4_map[dt] = sum(window_vals) / 4.0
-        if ma4_map:
-            out["initial_claims_ma4"] = _to_pairs(ma4_map, min_date=min_keep, decimals=2)
+        ma4 = _rolling_ma4(claims_map, min_keep, decimals=2)
+        if ma4:
+            out["initial_claims_ma4"] = ma4
     else:
         for k in ("initial_claims", "initial_claims_ma4"):
             if k in prev_series:
                 out[k] = prev_series[k]
-    return out, (ok_chunks > 0 and bool(out.get("initial_claims")))
+
+    if oil_map:
+        out["eia_crude_chg"] = _to_pairs(oil_map, min_date=min_keep, decimals=3)
+        oil_ma4 = _rolling_ma4(oil_map, min_keep, decimals=3)
+        if oil_ma4:
+            out["eia_crude_ma4"] = oil_ma4
+    else:
+        for k in ("eia_crude_chg", "eia_crude_ma4"):
+            if k in prev_series:
+                out[k] = prev_series[k]
+
+    oil_meta: dict[str, Any] = dict(prev_oil) if isinstance(prev_oil, dict) else {}
+    if latest_oil:
+        oil_meta["asOf"] = br_date(latest_oil[0])
+        oil_meta["actual"] = round(latest_oil[1], 3)
+        if latest_oil[2] is not None:
+            oil_meta["prev"] = round(latest_oil[2], 3)
+        if latest_oil[3] is not None:
+            oil_meta["forecast"] = round(latest_oil[3], 3)
+    if latest_cushing:
+        oil_meta["cushing"] = round(latest_cushing[1], 3)
+        oil_meta["cushingAsOf"] = br_date(latest_cushing[0])
+    if latest_api:
+        oil_meta["api"] = round(latest_api[1], 3)
+        oil_meta["apiAsOf"] = br_date(latest_api[0])
+
+    return out, oil_meta, (ok_chunks > 0 and (bool(out.get("initial_claims")) or bool(out.get("eia_crude_chg"))))
+
+
+_PT_MONTHS_FULL = [
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
+]
+_EN_NUM_WORDS = {
+    "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
+    "seven": "7", "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12",
+}
+
+
+def _strip_html(fragment: str) -> str:
+    txt = re.sub(r"<[^>]+>", " ", fragment)
+    return " ".join(html_lib.unescape(txt).split())
+
+
+def _pace_pt(text_low: str) -> str:
+    if "robust" in text_low or "strong" in text_low:
+        return "forte / robusto"
+    if "slight to moderate" in text_low or "slight-to-moderate" in text_low:
+        return "leve a moderado"
+    if "modest to moderate" in text_low:
+        return "modesto a moderado"
+    if "moderate" in text_low:
+        return "moderado"
+    if "modest" in text_low:
+        return "modesto"
+    if "slight" in text_low:
+        return "leve"
+    if "little changed" in text_low or "unchanged" in text_low or "flat" in text_low:
+        return "estável / pouco alterado"
+    if "declin" in text_low or "contract" in text_low or "weak" in text_low:
+        return "em desaceleração / queda"
+    return "misto"
+
+
+def _summarize_beige_pt(act_en: str, lab_en: str, prc_en: str) -> dict[str, str]:
+    # 1. Atividade Econômica
+    al = act_en.lower()
+    act_parts: list[str] = []
+    m_dist = re.search(
+        r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+of\s+the\s+twelve\s+(?:federal\s+reserve\s+)?districts\s+reported\s+([^.,;]+)",
+        al,
+    )
+    if m_dist:
+        cnt = _EN_NUM_WORDS.get(m_dist.group(1), m_dist.group(1))
+        desc = m_dist.group(2)
+        if "growth" in desc or "expan" in desc or "increas" in desc:
+            act_parts.append(f"{cnt} de 12 distritos do Fed reportaram crescimento ({_pace_pt(desc)}).")
+        elif "no change" in desc or "unchanged" in desc or "flat" in desc or "little" in desc:
+            act_parts.append(f"{cnt} de 12 distritos do Fed reportaram atividade estável.")
+        elif "declin" in desc or "contract" in desc:
+            act_parts.append(f"{cnt} de 12 distritos do Fed reportaram retração.")
+        else:
+            act_parts.append(f"{cnt} de 12 distritos indicaram ritmo {_pace_pt(desc)}.")
+    else:
+        act_parts.append(f"Atividade econômica em ritmo {_pace_pt(al)} nos 12 distritos do Fed.")
+
+    m_while = re.search(r"while\s+(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+districts?\s+reported\s+([^.,;]+)", al)
+    if m_while:
+        wcnt = _EN_NUM_WORDS.get(m_while.group(1), m_while.group(1))
+        wdesc = m_while.group(2)
+        if "no change" in wdesc or "unchanged" in wdesc or "flat" in wdesc:
+            act_parts.append(f"Outros {wcnt} distritos registraram estabilidade.")
+        elif "declin" in wdesc:
+            act_parts.append(f"Outros {wcnt} distritos registraram retração.")
+        elif "growth" in wdesc or "increas" in wdesc:
+            act_parts.append(f"Outros {wcnt} distritos registraram expansão ({_pace_pt(wdesc)}).")
+
+    if "consumer spending" in al:
+        cs_m = re.search(r"consumer spending[^.]{0,120}", al)
+        cs_txt = cs_m.group(0) if cs_m else ""
+        act_parts.append(f"Consumo das famílias: {_pace_pt(cs_txt)}" + (" (consumidores sensíveis a preços)." if "price sensitive" in al else "."))
+    if "manufacturing" in al:
+        mf_m = re.search(r"manufacturing[^.]{0,90}", al)
+        act_parts.append(f"Indústria/manufatura em ritmo {_pace_pt(mf_m.group(0) if mf_m else al)}.")
+    if "real estate" in al or "housing" in al:
+        re_m = re.search(r"(?:residential\s+)?real estate[^.]{0,90}", al)
+        act_parts.append(f"Setor imobiliário {_pace_pt(re_m.group(0) if re_m else al)}.")
+
+    # 2. Mercado de Trabalho
+    ll = lab_en.lower()
+    lab_parts: list[str] = []
+    if "rose slightly" in ll or "increased slightly" in ll or "edged up" in ll:
+        lab_parts.append("Emprego apresentou alta leve no consolidado dos distritos.")
+    elif "unchanged" in ll or "little changed" in ll or "stable" in ll:
+        lab_parts.append("Nível de emprego permaneceu estável / pouco alterado.")
+    elif "declined" in ll or "soften" in ll:
+        lab_parts.append("Mercado de trabalho mostrou sinais de enfraquecimento.")
+    else:
+        lab_parts.append(f"Mercado de trabalho com ritmo {_pace_pt(ll)}.")
+    if "attrition" in ll or "replace" in ll:
+        lab_parts.append("Empresas mantiveram quadros estáveis, contratando principalmente para reposição.")
+    if "hesitancy" in ll or "cautious" in ll:
+        lab_parts.append("Relatos de cautela para novas contratações diante das incertezas.")
+    if "wage" in ll:
+        wg_m = re.search(r"wage[^.]{0,110}", ll)
+        lab_parts.append(f"Salários cresceram em ritmo {_pace_pt(wg_m.group(0) if wg_m else ll)}.")
+
+    # 3. Preços e Custos
+    pl = prc_en.lower()
+    prc_parts: list[str] = [f"Preços avançaram em ritmo {_pace_pt(pl[:140])} no período."]
+    driver_map = [
+        ("tariff", "tarifas"),
+        ("energy", "energia"),
+        ("transportation", "transporte/frete"),
+        ("healthcare", "saúde"),
+        ("insurance", "seguros"),
+        ("raw materials", "matérias-primas"),
+        ("food", "alimentos"),
+        ("housing", "habitação"),
+        ("input", "insumos"),
+    ]
+    found_drivers = [pt for eng, pt in driver_map if eng in pl]
+    if found_drivers:
+        prc_parts.append("Principais pressões de custos citadas: " + ", ".join(found_drivers[:6]) + ".")
+    if "pass" in pl and ("cost" in pl or "price" in pl):
+        prc_parts.append("Empresas relataram repasse seletivo de custos ao consumidor final.")
+
+    return {
+        "activity": " ".join(act_parts),
+        "labor": " ".join(lab_parts),
+        "prices": " ".join(prc_parts),
+    }
+
+
+def collect_beige_book(today: date, prev_bb: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    """Coleta a edição mais recente e o calendário anual do Livro Bege oficial do Federal Reserve."""
+    base_host = "https://www.federalreserve.gov"
+    index_url = f"{base_host}/monetarypolicy/publications/beige-book-default.htm"
+    try:
+        idx_html = _fetch_text(index_url, tries=2)
+        idx_body = idx_html.split("<body", 1)[-1]
+        tb_m = re.search(r"<table[^>]*>(.*?)</table>", idx_body, flags=re.S | re.I)
+        if not tb_m:
+            raise ValueError("tabela de edições do Beige Book não encontrada")
+        tb_html = tb_m.group(1)
+        yr_m = re.search(r"<th[^>]*>(?:[^<]*?)(202\d)", tb_html, flags=re.S | re.I)
+        yr = int(yr_m.group(1)) if yr_m else today.year
+
+        schedule: list[dict[str, Any]] = []
+        month_pat = "|".join(EN_MONTHS.keys())
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", tb_html, flags=re.S | re.I):
+            m_md = re.search(rf"\b({month_pat})\s+(\d{{1,2}})\b", tr, flags=re.I)
+            if not m_md:
+                continue
+            mo = EN_MONTHS[m_md.group(1).lower()]
+            dy = int(m_md.group(2))
+            dt = date(yr, mo, dy)
+            m_htm = re.search(r'href="([^"]*beigebook[^"]*\.htm)"', tr, flags=re.I)
+            m_pdf = re.search(r'href="([^"]*BeigeBook[^"]*\.pdf)"', tr, flags=re.I)
+            h_url = (base_host + m_htm.group(1)) if (m_htm and m_htm.group(1).startswith("/")) else (m_htm.group(1) if m_htm else "")
+            p_url = (base_host + m_pdf.group(1)) if (m_pdf and m_pdf.group(1).startswith("/")) else (m_pdf.group(1) if m_pdf else "")
+            schedule.append(
+                {
+                    "date": br_date(dt),
+                    "iso": dt.isoformat(),
+                    "published": bool(h_url),
+                    "htmlUrl": h_url,
+                    "pdfUrl": p_url,
+                }
+            )
+
+        published_list = [s for s in schedule if s["published"]]
+        if not published_list:
+            raise ValueError("nenhuma edição publicada encontrada no índice do Beige Book")
+        latest = published_list[-1]
+        upcoming = [s for s in schedule if not s["published"] and s["iso"] >= today.isoformat()]
+        next_rel = upcoming[0]["date"] if upcoming else "Calendário próximo ano (Fed)"
+
+        sum_html = _fetch_text(latest["htmlUrl"], tries=2)
+        sum_body = sum_html.split("<body", 1)[-1]
+        h2_m = re.search(r"<h2[^>]*>(.*?)</h2>", sum_body, flags=re.S | re.I)
+        ed_raw = _strip_html(h2_m.group(1)) if h2_m else f"Beige Book ({latest['date']})"
+        dt_latest = parse_br_date(latest["date"])
+        ed_pt = f"{_PT_MONTHS_FULL[dt_latest.month - 1]}/{dt_latest.year}"
+
+        ns_m = re.search(
+            r"<h3[^>]*>\s*National Summary\s*</h3>(.*?)(?:<h4[^>]*>\s*Highlights by Federal Reserve District|<div[^>]*id=[\"']footer)",
+            sum_body,
+            flags=re.S | re.I,
+        )
+        ns_chunk = ns_m.group(1) if ns_m else sum_body
+
+        def _extract_sec(heading_pat: str) -> str:
+            pat = rf"<h4[^>]*>[^<]*{heading_pat}[^<]*</h4>(.*?)(?=<h4\b|<h3\b|$)"
+            m_sec = re.search(pat, ns_chunk, flags=re.S | re.I)
+            if not m_sec:
+                return ""
+            paras = [_strip_html(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", m_sec.group(1), flags=re.S | re.I)]
+            return " ".join(p for p in paras if p)
+
+        act_en = _extract_sec(r"Overall\s+Economic\s+Activity")
+        lab_en = _extract_sec(r"Labor\s+Markets?")
+        prc_en = _extract_sec(r"Prices")
+        if not (act_en and lab_en and prc_en):
+            raise ValueError("blocos do National Summary incompletos")
+
+        bb_obj = {
+            "edition": ed_pt,
+            "editionRaw": ed_raw,
+            "releaseDate": latest["date"],
+            "nextRelease": next_rel,
+            "htmlUrl": latest["htmlUrl"],
+            "pdfUrl": latest["pdfUrl"],
+            "indexUrl": index_url,
+            "summaryPt": _summarize_beige_pt(act_en, lab_en, prc_en),
+            "nationalSummaryEn": {
+                "activity": act_en,
+                "labor": lab_en,
+                "prices": prc_en,
+            },
+            "schedule": [
+                {"date": s["date"], "published": s["published"], "htmlUrl": s["htmlUrl"], "pdfUrl": s["pdfUrl"]}
+                for s in schedule
+            ],
+        }
+        return bb_obj, True
+    except Exception as exc:
+        log_warn(f"Fed Beige Book: {exc}")
+        return prev_bb or {}, False
 
 
 def load_existing() -> dict[str, Any]:
@@ -930,7 +1233,7 @@ def main() -> int:
     prev = load_existing()
     prev_series = prev.get("series") if isinstance(prev.get("series"), dict) else {}
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
         f_bls = pool.submit(collect_bls, today_brt, prev_series)
         f_bea = pool.submit(collect_bea, today_brt, prev_series)
         f_nyf = pool.submit(collect_nyfed, today_brt, prev_series, prev.get("fomc") or {})
@@ -943,7 +1246,8 @@ def main() -> int:
         )
         f_yah = pool.submit(collect_yahoo, today_brt, prev_series)
         f_cal = pool.submit(collect_us_calendar, today_brt, prev.get("calendar") or {})
-        f_clm = pool.submit(collect_jobless_claims, today_brt, prev_series)
+        f_wk = pool.submit(collect_weekly_tv_series, today_brt, prev_series, prev.get("oil") or {})
+        f_bb = pool.submit(collect_beige_book, today_brt, prev.get("beigeBook") or {})
 
         bea_s, gdp_pts, bea_ok = f_bea.result()
         f_fisc = pool.submit(collect_fiscal, today_brt, gdp_pts, prev_series)
@@ -953,15 +1257,16 @@ def main() -> int:
         tsy_s, tsy, exp, tsy_ok = f_tsy.result()
         yah_s, yah_ok = f_yah.result()
         cal, cal_ok = f_cal.result()
-        clm_s, clm_ok = f_clm.result()
+        wk_s, oil_meta, wk_ok = f_wk.result()
+        bb_data, bb_ok = f_bb.result()
         fisc_s, fisc_ok = f_fisc.result()
 
-    if not any([bls_ok, bea_ok, nyf_ok, tsy_ok, fisc_ok, yah_ok, cal_ok, clm_ok]) and not prev:
+    if not any([bls_ok, bea_ok, nyf_ok, tsy_ok, fisc_ok, yah_ok, cal_ok, wk_ok, bb_ok]) and not prev:
         log_warn("Todas as fontes do Macro EUA falharam e não há snapshot anterior.")
         return 1
 
     series: dict[str, Any] = {}
-    for chunk in (bls_s, bea_s, nyf_s, tsy_s, fisc_s, yah_s, clm_s):
+    for chunk in (bls_s, bea_s, nyf_s, tsy_s, fisc_s, yah_s, wk_s):
         series.update(chunk)
 
     payload = {
@@ -970,6 +1275,8 @@ def main() -> int:
         "series": series,
         "treasury": tsy,
         "expectations": exp,
+        "oil": oil_meta,
+        "beigeBook": bb_data,
         "calendar": cal,
     }
     STORAGE_DIR.mkdir(parents=True, exist_ok=True)
@@ -979,7 +1286,7 @@ def main() -> int:
     )
     print(
         f"Snapshot Macro EUA atualizado em {MACRO_EUA_JSON_PATH}: "
-        f"series={len(series)} (bls={bls_ok}, bea={bea_ok}, nyfed={nyf_ok}, tsy={tsy_ok}, fiscal={fisc_ok}, yahoo={yah_ok}, claims={clm_ok}), "
+        f"series={len(series)} (bls={bls_ok}, bea={bea_ok}, nyfed={nyf_ok}, tsy={tsy_ok}, fiscal={fisc_ok}, yahoo={yah_ok}, weekly={wk_ok}, beige={bb_ok}), "
         f"treasury={len(tsy.get('vertices') or [])} vértices, "
         f"expect={len(exp.get('rows') or [])} linhas, "
         f"cal={len(cal.get('events') or [])} eventos."

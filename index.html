@@ -29,6 +29,7 @@
     --chart-2: #d97706;
     --chart-3: #15803d;
     --chart-4: #7c3aed;
+    --chart-5: #0891b2;
   }
   [data-theme="dark"] {
     --bg: #0c1018;
@@ -52,6 +53,7 @@
     --chart-2: #f5b94a;
     --chart-3: #3ecf8e;
     --chart-4: #a78bfa;
+    --chart-5: #22d3ee;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -788,11 +790,12 @@
   <div class="subnav-wrap">
     <nav class="subnav" id="usSubnav" aria-label="Seções do painel macroeconômico dos EUA">
       <a href="#us-geral" class="active">Visão geral</a>
-      <a href="#us-inflacao">Inflação</a>
+      <a href="#us-inflacao">Inflação (PCE·CPI·PPI)</a>
       <a href="#us-juros">Juros &amp; Treasuries</a>
-      <a href="#us-atividade">Atividade &amp; Emprego</a>
+      <a href="#us-atividade">Trabalho &amp; Atividade</a>
+      <a href="#us-beigebook">Livro Bege</a>
       <a href="#us-fiscal">Fiscal</a>
-      <a href="#us-externo">Dólar &amp; Risco</a>
+      <a href="#us-externo">Dólar, Petróleo &amp; Risco</a>
       <a href="#us-calendario">Calendário EUA</a>
       <a href="#us-explorar">Explorar EUA</a>
     </nav>
@@ -811,6 +814,16 @@
         <h3 style="margin:0;font-size:17px;font-weight:700;">EUA em 60 segundos</h3>
         <p class="muted" style="margin:2px 0 12px;font-size:13px;">Os principais sinais da economia norte-americana em uma única leitura.</p>
         <div id="us-sixty" class="grid g-3"></div>
+      </div>
+      <div class="card">
+        <div class="row-between" style="margin-bottom:8px;">
+          <div>
+            <h3 class="card-h3">Monitoramento Macro EUA — 10 Indicadores-Chave</h3>
+            <p class="muted" style="margin:2px 0 0;font-size:12.5px;">PCE, CPI, PPI, JOLTS, Seguro-Desemprego, Payroll, Desemprego, Ganho Médio, Estoque de Petróleo (EIA) e Livro Bege.</p>
+          </div>
+          <span class="badge live">fontes oficiais</span>
+        </div>
+        <div id="us-key-monitor" class="tbl-scroll"></div>
       </div>
       <div class="grid g-2">
         <div class="card">
@@ -836,7 +849,7 @@
         </div>
         <div id="us-chart-infl" class="chart-box"></div>
       </div>
-      <div id="us-infl-cards" class="grid g-4"></div>
+      <div id="us-infl-cards" class="grid g-3"></div>
     </section>
 
     <section id="us-juros" class="stack-md">
@@ -879,18 +892,46 @@
 
     <section id="us-atividade" class="stack-md">
       <div>
-        <h2 class="sec-h2">Atividade &amp; Mercado de Trabalho</h2>
-        <p class="muted" style="margin:2px 0 0;font-size:13px;">Pedidos semanais de seguro-desemprego, geração de vagas (Payroll), desemprego, PIB real e consumo das famílias.</p>
+        <h2 class="sec-h2">Trabalho &amp; Atividade EUA</h2>
+        <p class="muted" style="margin:2px 0 0;font-size:13px;">Pedidos Iniciais de Seguro-Desemprego, Payroll, Taxa de Desemprego, Ganho Médio por Hora, JOLTS, PIB real e Consumo real.</p>
       </div>
-      <div class="card">
-        <div class="row-between" style="margin-bottom:4px;">
-          <h3 class="card-h3">EUA - Pedidos Iniciais por Seguro-Desemprego (semanal)</h3>
-          <span class="badge live">semanal · DOL</span>
+      <div class="grid g-2">
+        <div class="card">
+          <div class="row-between" style="margin-bottom:4px;">
+            <h3 class="card-h3">EUA - Pedidos Iniciais por Seguro-Desemprego (semanal)</h3>
+            <span class="badge live">semanal · DOL</span>
+          </div>
+          <p id="us-claims-headline" class="muted" style="margin:2px 0 10px;font-size:13px;"></p>
+          <div id="us-chart-claims" class="chart-box"></div>
         </div>
-        <p id="us-claims-headline" class="muted" style="margin:2px 0 10px;font-size:13px;"></p>
-        <div id="us-chart-claims" class="chart-box"></div>
+        <div class="card">
+          <div class="row-between" style="margin-bottom:4px;">
+            <h3 class="card-h3">Salários &amp; Desemprego — Ganho Médio (% 12m) vs. Desemprego (%)</h3>
+            <span class="badge live">mensal · BLS</span>
+          </div>
+          <p id="us-wage-headline" class="muted" style="margin:2px 0 10px;font-size:13px;"></p>
+          <div id="us-chart-wage" class="chart-box"></div>
+        </div>
       </div>
       <div id="us-ativ-cards" class="grid g-3"></div>
+    </section>
+
+    <section id="us-beigebook" class="stack-md">
+      <div class="row-between" style="align-items:flex-end;">
+        <div>
+          <h2 class="sec-h2">Livro Bege — Federal Reserve <span id="us-bb-badge" class="badge" style="margin-left:6px;">carregando…</span></h2>
+          <p id="us-bb-sub" class="muted" style="margin:2px 0 0;font-size:13px;">Resumo qualitativo oficial dos 12 distritos do Federal Reserve (publicado 8 vezes ao ano, duas semanas antes do FOMC).</p>
+        </div>
+        <div id="us-bb-links" class="row" style="gap:6px;"></div>
+      </div>
+      <div id="us-bb-cards" class="grid g-3"></div>
+      <div class="card stack-sm">
+        <details style="font-size:13px;">
+          <summary style="cursor:pointer;font-weight:600;">Ler texto integral oficial do National Summary (Federal Reserve)</summary>
+          <div id="us-bb-full" class="stack-sm" style="margin-top:10px;line-height:1.55;"></div>
+        </details>
+        <div id="us-bb-schedule" class="row" style="gap:6px;margin-top:4px;font-size:12px;"></div>
+      </div>
     </section>
 
     <section id="us-fiscal" class="stack-md">
@@ -903,8 +944,19 @@
 
     <section id="us-externo" class="stack-md">
       <div>
-        <h2 class="sec-h2">Dólar Global &amp; Risco</h2>
-        <p class="muted" style="margin:2px 0 0;font-size:13px;">Força internacional do dólar (DXY) e volatilidade implícita do S&amp;P 500 (CBOE VIX).</p>
+        <h2 class="sec-h2">Dólar Global, Petróleo &amp; Risco</h2>
+        <p class="muted" style="margin:2px 0 0;font-size:13px;">Estoque semanal de petróleo bruto dos EUA (EIA), força global do dólar (DXY) e volatilidade do S&amp;P 500 (CBOE VIX).</p>
+      </div>
+      <div class="card">
+        <div class="row-between" style="align-items:baseline;">
+          <div>
+            <div class="muted" style="font-size:13px;">Estoque de Petróleo Bruto dos EUA — EIA (variação semanal · milhões de barris)</div>
+            <div id="us-oil-val" class="num" style="font-size:26px;font-weight:750;"></div>
+          </div>
+          <div id="us-oil-stats" class="row" style="gap:16px;"></div>
+        </div>
+        <p id="us-oil-note" class="muted" style="margin:4px 0 8px;font-size:12.5px;"></p>
+        <div id="us-chart-oil" class="chart-box"></div>
       </div>
       <div class="grid g-2">
         <div class="card">
@@ -2431,7 +2483,9 @@ function buildUSTicker() {
   const chg = a => { const l = last(a), p = previous(a); if (!l || !p || !p.v) return ''; const c = (l.v / p.v - 1) * 100; return `<span class="${c > 0 ? 'up' : c < 0 ? 'down' : ''}">${sgn(c)}%</span>`; };
   const S = US_SERIES, items = [];
   if (S.core_pce_yoy.length) items.push(it('CORE PCE 12m', pct(last(S.core_pce_yoy).v)));
+  if (S.pce_yoy.length) items.push(it('PCE 12m', pct(last(S.pce_yoy).v)));
   if (S.cpi_yoy.length) items.push(it('CPI 12m', pct(last(S.cpi_yoy).v)));
+  if (S.ppi_yoy.length) items.push(it('PPI 12m', pct(last(S.ppi_yoy).v)));
   const rangeTxt = usFomcRangeText();
   if (rangeTxt !== '—') items.push(it('FED FUNDS', rangeTxt));
   if (S.effr.length) items.push(it('EFFR', pct(last(S.effr).v)));
@@ -2440,11 +2494,19 @@ function buildUSTicker() {
   if (S.us10y.length) items.push(it('TREASURY 10Y', pct(last(S.us10y).v)));
   if (S.tips10y.length) items.push(it('JURO REAL 10Y (TIPS)', pct(last(S.tips10y).v)));
   if (S.breakeven10y.length) items.push(it('BREAKEVEN 10Y', pct(last(S.breakeven10y).v)));
+  if (S.payroll.length) items.push(it('PAYROLL', sgn(last(S.payroll).v, 0) + ' mil'));
+  if (S.unrate.length) items.push(it('DESEMPREGO', pct(last(S.unrate).v, 1)));
+  if (S.ahe_yoy.length) items.push(it('GANHO MÉDIO 12m', pct(last(S.ahe_yoy).v)));
+  if (S.jolts.length) items.push(it('JOLTS', nf(last(S.jolts).v, 2) + ' mi'));
   if (S.initial_claims.length) {
     const lc = last(S.initial_claims), pc = previous(S.initial_claims);
     const dc = pc ? lc.v - pc.v : 0;
     const dHtml = pc ? `<span class="${dc > 0 ? 'down' : dc < 0 ? 'up' : ''}">${sgn(dc, 0)} mil</span>` : '';
-    items.push(it('PEDIDOS SEGURO-DESEMPREGO', nf(lc.v, 0) + ' mil', dHtml));
+    items.push(it('SEGURO-DESEMPREGO', nf(lc.v, 0) + ' mil', dHtml));
+  }
+  if (S.eia_crude_chg.length) {
+    const lo = last(S.eia_crude_chg);
+    items.push(it('PETRÓLEO EIA', sgn(lo.v, 2) + ' mi bbl'));
   }
   if (S.dxy.length) items.push(it('DXY', nf(last(S.dxy).v, 2), chg(S.dxy)));
   if (S.vix.length) items.push(it('VIX', nf(last(S.vix).v, 2), chg(S.vix)));
@@ -2494,20 +2556,126 @@ function buildUSHero() {
     ? finalList.map(c => `<li style="display:flex;gap:12px;"><span class="num muted" style="min-width:48px;white-space:nowrap;">${esc(tlbl(c))}</span><span>${esc(c.title)}</span></li>`).join('') + '<li class="muted" style="font-size:12px;">Horário de Brasília.</li>'
     : '<li class="muted">Sem eventos dos EUA nos próximos dias.</li>';
 }
+function buildUSKeyMonitor() {
+  const S = US_SERIES;
+  const oil = (window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.oil) || {};
+  const bb = (window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.beigeBook) || {};
+  const l = k => last(S[k] || []);
+  const p = k => previous(S[k] || []);
+
+  const rows = [
+    {
+      name: 'PCE & Core PCE',
+      href: '#us-inflacao',
+      val: l('core_pce_yoy') ? `Core ${pct(l('core_pce_yoy').v)} · Cheio ${l('pce_yoy') ? pct(l('pce_yoy').v) : '—'}` : '—',
+      det: l('core_pce_mom') ? `Mensal: Core ${sgn(l('core_pce_mom').v)}% / Cheio ${l('pce_mom') ? sgn(l('pce_mom').v) + '%' : '—'}` : '—',
+      ref: l('core_pce_yoy') ? fmtMes(l('core_pce_yoy').t) : '—',
+      src: 'BEA NIPA'
+    },
+    {
+      name: 'CPI & Core CPI',
+      href: '#us-inflacao',
+      val: l('cpi_yoy') ? `Cheio ${pct(l('cpi_yoy').v)} · Core ${l('core_cpi_yoy') ? pct(l('core_cpi_yoy').v) : '—'}` : '—',
+      det: l('cpi_mom') ? `Mensal: Cheio ${sgn(l('cpi_mom').v)}% / Core ${l('core_cpi_mom') ? sgn(l('core_cpi_mom').v) + '%' : '—'}` : '—',
+      ref: l('cpi_yoy') ? fmtMes(l('cpi_yoy').t) : '—',
+      src: 'BLS'
+    },
+    {
+      name: 'PPI (Inflação ao Produtor)',
+      href: '#us-inflacao',
+      val: l('ppi_yoy') ? `${pct(l('ppi_yoy').v)} (12m)` : '—',
+      det: l('ppi_mom') ? `Mensal: ${sgn(l('ppi_mom').v)}% a.m.` : '—',
+      ref: l('ppi_yoy') ? fmtMes(l('ppi_yoy').t) : (l('ppi_mom') ? fmtMes(l('ppi_mom').t) : '—'),
+      src: 'BLS'
+    },
+    {
+      name: 'JOLTS (Ofertas de Emprego)',
+      href: '#us-atividade',
+      val: l('jolts') ? `${nf(l('jolts').v, 2)} mi vagas` : '—',
+      det: l('jolts_chg') ? `${sgn(l('jolts_chg').v, 0)} mil vs. mês anterior` : '—',
+      ref: l('jolts') ? fmtMes(l('jolts').t) : '—',
+      src: 'BLS JOLTS'
+    },
+    {
+      name: 'Pedidos Iniciais Seguro-Desemprego',
+      href: '#us-atividade',
+      val: l('initial_claims') ? `${nf(l('initial_claims').v, 0)} mil` : '—',
+      det: (l('initial_claims') && p('initial_claims'))
+        ? `${sgn(l('initial_claims').v - p('initial_claims').v, 0)} mil na sem.${l('initial_claims_ma4') ? ' · Média 4s: ' + nf(l('initial_claims_ma4').v, 1) + ' mil' : ''}`
+        : '—',
+      ref: l('initial_claims') ? fmtDia(l('initial_claims').t) : '—',
+      src: 'U.S. DOL'
+    },
+    {
+      name: 'Payroll Não-Agrícola',
+      href: '#us-atividade',
+      val: l('payroll') ? `${sgn(l('payroll').v, 0)} mil vagas` : '—',
+      det: (l('payroll') && p('payroll')) ? `${sgn(l('payroll').v - p('payroll').v, 0)} mil vs. ${fmtMes(p('payroll').t)}` : '—',
+      ref: l('payroll') ? fmtMes(l('payroll').t) : '—',
+      src: 'BLS'
+    },
+    {
+      name: 'Taxa de Desemprego',
+      href: '#us-atividade',
+      val: l('unrate') ? pct(l('unrate').v, 1) : '—',
+      det: (l('unrate') && p('unrate')) ? `${sgn(l('unrate').v - p('unrate').v, 1)} p.p. vs. ${fmtMes(p('unrate').t)}` : '—',
+      ref: l('unrate') ? fmtMes(l('unrate').t) : '—',
+      src: 'BLS'
+    },
+    {
+      name: 'Ganho Médio por Hora (AHE)',
+      href: '#us-atividade',
+      val: l('ahe_yoy') ? `${pct(l('ahe_yoy').v)} (12m)` : '—',
+      det: `${l('ahe_mom') ? sgn(l('ahe_mom').v) + '% m/m' : '—'}${l('ahe_usd') ? ' · US$ ' + nf(l('ahe_usd').v, 2) + '/h' : ''}`,
+      ref: l('ahe_yoy') ? fmtMes(l('ahe_yoy').t) : '—',
+      src: 'BLS'
+    },
+    {
+      name: 'Estoque de Petróleo (EIA)',
+      href: '#us-externo',
+      val: l('eia_crude_chg') ? `${sgn(l('eia_crude_chg').v, 2)} mi barris` : '—',
+      det: `${oil.forecast != null ? 'Consenso: ' + sgn(oil.forecast, 2) + ' mi' : (l('eia_crude_ma4') ? 'Média 4s: ' + sgn(l('eia_crude_ma4').v, 2) + ' mi' : '—')}${oil.cushing != null ? ' · Cushing: ' + sgn(oil.cushing, 2) + ' mi' : ''}`,
+      ref: l('eia_crude_chg') ? fmtDia(l('eia_crude_chg').t) : '—',
+      src: 'EIA / DOE'
+    },
+    {
+      name: 'Livro Bege (Beige Book)',
+      href: '#us-beigebook',
+      val: bb.edition || '—',
+      det: bb.summaryPt && bb.summaryPt.activity ? bb.summaryPt.activity.slice(0, 86) + (bb.summaryPt.activity.length > 86 ? '…' : '') : 'Relatório qualitativo dos 12 distritos',
+      ref: bb.releaseDate || '—',
+      src: 'Federal Reserve'
+    }
+  ];
+
+  const html = '<table class="t"><thead><tr><th class="tl">Indicador</th><th class="tl">Última leitura</th><th class="tl">Detalhe / Variação</th><th>Referência</th><th class="tl">Fonte</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td class="tl"><a href="${r.href}" style="font-weight:650;color:var(--primary);text-decoration:underline;text-underline-offset:2px;">${esc(r.name)}</a></td><td class="tl num"><b>${esc(r.val)}</b></td><td class="tl muted" style="font-size:12.5px;">${esc(r.det)}</td><td class="num" style="white-space:nowrap;">${esc(r.ref)}</td><td class="tl muted" style="font-size:12px;">${esc(r.src)}</td></tr>`).join('') +
+    '</tbody></table>';
+  $('#us-key-monitor').innerHTML = html;
+}
+
 function buildUSCards() {
   const S = US_SERIES, cs = {};
   const rangeTxt = usFomcRangeText();
   if (S.core_pce_yoy.length) {
-    const d = deltaPP(S.core_pce_yoy), l = last(S.core_pce_yoy);
-    cs.cpce12 = { title: 'Core PCE em 12 meses', value: nf(l.v), unit: '% em 12m', delta: d.delta, deltaText: d.text, pts: S.core_pce_yoy, fmtRange: v => nf(v) + '%', why: 'Métrica oficial de inflação perseguida pelo Federal Reserve (meta de 2,00%).', src: `BEA NIPA · ${fmtMes(l.t)}` };
+    const d = deltaPP(S.core_pce_yoy), l = last(S.core_pce_yoy), lm = last(S.core_pce_mom);
+    cs.cpce12 = { title: 'Core PCE em 12 meses', value: nf(l.v), unit: '% em 12m', delta: d.delta, deltaText: `${lm ? sgn(lm.v) + '% m/m · ' : ''}${d.text || ''}`, pts: S.core_pce_yoy, fmtRange: v => nf(v) + '%', why: 'Métrica oficial de inflação perseguida pelo Federal Reserve (meta de 2,00%).', src: `BEA NIPA · ${fmtMes(l.t)}` };
+  }
+  if (S.pce_yoy.length) {
+    const d = deltaPP(S.pce_yoy), l = last(S.pce_yoy), lm = last(S.pce_mom);
+    cs.pce12 = { title: 'PCE em 12 meses (cheio)', value: nf(l.v), unit: '% em 12m', delta: d.delta, deltaText: `${lm ? sgn(lm.v) + '% m/m · ' : ''}${d.text || ''}`, pts: S.pce_yoy, fmtRange: v => nf(v) + '%', why: 'Índice amplo de preços de despesas de consumo pessoal (inclui alimentos e energia).', src: `BEA NIPA · ${fmtMes(l.t)}` };
   }
   if (S.cpi_yoy.length) {
-    const d = deltaPP(S.cpi_yoy), l = last(S.cpi_yoy);
-    cs.cpi12 = { title: 'CPI em 12 meses', value: nf(l.v), unit: '% em 12m', delta: d.delta, deltaText: d.text, pts: S.cpi_yoy, fmtRange: v => nf(v) + '%', why: 'Principal índice de inflação ao consumidor acompanhado pelo mercado (BLS).', src: `BLS · ${fmtMes(l.t)}` };
+    const d = deltaPP(S.cpi_yoy), l = last(S.cpi_yoy), lm = last(S.cpi_mom);
+    cs.cpi12 = { title: 'CPI em 12 meses', value: nf(l.v), unit: '% em 12m', delta: d.delta, deltaText: `${lm ? sgn(lm.v) + '% m/m · ' : ''}${d.text || ''}`, pts: S.cpi_yoy, fmtRange: v => nf(v) + '%', why: 'Principal índice de inflação ao consumidor acompanhado pelo mercado (BLS).', src: `BLS · ${fmtMes(l.t)}` };
   }
   if (S.core_cpi_yoy.length) {
-    const d = deltaPP(S.core_cpi_yoy), l = last(S.core_cpi_yoy);
-    cs.ccpi12 = { title: 'Core CPI em 12 meses', value: nf(l.v), unit: '% em 12m', delta: d.delta, deltaText: d.text, pts: S.core_cpi_yoy, fmtRange: v => nf(v) + '%', why: 'Exclui alimentos e energia para capturar a inflação subjacente.', src: `BLS · ${fmtMes(l.t)}` };
+    const d = deltaPP(S.core_cpi_yoy), l = last(S.core_cpi_yoy), lm = last(S.core_cpi_mom);
+    cs.ccpi12 = { title: 'Core CPI em 12 meses', value: nf(l.v), unit: '% em 12m', delta: d.delta, deltaText: `${lm ? sgn(lm.v) + '% m/m · ' : ''}${d.text || ''}`, pts: S.core_cpi_yoy, fmtRange: v => nf(v) + '%', why: 'Exclui alimentos e energia para capturar a inflação subjacente ao consumidor.', src: `BLS · ${fmtMes(l.t)}` };
+  }
+  if (S.ppi_yoy.length) {
+    const d = deltaPP(S.ppi_yoy), l = last(S.ppi_yoy), lm = last(S.ppi_mom);
+    cs.ppi12 = { title: 'PPI em 12 meses (Produtor)', value: nf(l.v), unit: '% em 12m', delta: d.delta, deltaText: `${lm ? sgn(lm.v) + '% m/m · ' : ''}${d.text || ''}`, pts: S.ppi_yoy, fmtRange: v => nf(v) + '%', why: 'Preços na porta da fábrica/atacado — antecede repasses de custos para o CPI e o PCE.', src: `BLS · ${fmtMes(l.t)}` };
   }
   if (S.fed_meta.length) {
     cs.fmeta = { title: 'Meta de inflação (FOMC)', value: '2,00', unit: '% a.a.', deltaText: 'Referência de longo prazo (PCE)', pts: S.fed_meta, fmtRange: v => nf(v) + '%', why: 'Âncora nominal do duplo mandato do Federal Reserve.', src: 'Federal Reserve · FOMC' };
@@ -2549,6 +2717,17 @@ function buildUSCards() {
     const d = deltaPP(S.unrate), l = last(S.unrate);
     cs.unrate = { title: 'Taxa de desemprego', value: nf(l.v, 1), unit: '%', delta: d.delta, deltaText: d.text, pts: S.unrate, fmtRange: v => nf(v, 1) + '%', why: 'Segundo pilar do duplo mandato do Fed (máximo emprego).', src: `BLS · ${fmtMes(l.t)}` };
   }
+  if (S.ahe_yoy.length) {
+    const d = deltaPP(S.ahe_yoy), l = last(S.ahe_yoy), lm = last(S.ahe_mom), lu = last(S.ahe_usd);
+    const parts = [];
+    if (lm) parts.push(`${sgn(lm.v, 2)}% m/m`);
+    if (lu) parts.push(`US$ ${nf(lu.v, 2)}/h`);
+    cs.ahe = { title: 'Ganho médio por hora (AHE)', value: nf(l.v, 2), unit: '% em 12m', delta: d.delta, deltaText: parts.join(' · ') || d.text, pts: S.ahe_yoy, fmtRange: v => nf(v, 2) + '%', why: 'Mede a inflação salarial nos EUA — determinante para a persistência da inflação de serviços.', src: `BLS · ${fmtMes(l.t)}` };
+  }
+  if (S.jolts.length) {
+    const l = last(S.jolts), chg = last(S.jolts_chg);
+    cs.jolts = { title: 'Ofertas de emprego (JOLTS)', value: nf(l.v, 2), unit: 'mi vagas', delta: chg ? chg.v : null, deltaText: chg ? `${sgn(chg.v, 0)} mil vagas vs. mês ant.` : '', pts: S.jolts, fmtRange: v => nf(v, 2) + ' mi', why: 'Mede a demanda por mão de obra (vagas em aberto); muito acompanhado pelo Fed para calibrar aperto do mercado de trabalho.', src: `BLS JOLTS · ${fmtMes(l.t)}` };
+  }
   if (S.gdp_qoq.length) {
     const l = last(S.gdp_qoq), p = previous(S.gdp_qoq);
     const dif = p ? l.v - p.v : null;
@@ -2574,9 +2753,9 @@ function buildUSCards() {
   const errC = '<article class="card muted" style="font-size:13px;">Dados indisponíveis no momento.</article>';
   const put = (id, ks) => { $(id).innerHTML = ks.map(k => cs[k] ? cardHTML(cs[k]) : errC).join(''); };
   put('#us-sixty', ['cpce12', 'effr', 'payroll', 'claims', 'debt', 'dxy']);
-  put('#us-infl-cards', ['cpce12', 'cpi12', 'ccpi12', 'fmeta']);
+  put('#us-infl-cards', ['cpce12', 'pce12', 'cpi12', 'ccpi12', 'ppi12', 'fmeta']);
   put('#us-juros-cards', ['effr', 'sofr']);
-  put('#us-ativ-cards', ['claims', 'payroll', 'unrate', 'gdp', 'cons']);
+  put('#us-ativ-cards', ['claims', 'payroll', 'unrate', 'ahe', 'jolts', 'gdp', 'cons']);
   put('#us-fisc-cards', ['debt', 'fbal']);
 }
 function buildUSClaims() {
@@ -2593,15 +2772,61 @@ function buildUSClaims() {
     { name: 'Pedidos Iniciais (mil)', color: 'var(--chart-1)', pts: c },
     { name: 'Média 4 semanas (mil)', color: 'var(--chart-2)', pts: m4, dash: true }
   ], { fmt: v => nf(v, 0) + 'k', tipfmt: v => nf(v, 1) + ' mil', h: 245, tipx: t => fmtDia(new Date(t)), retry: 'us' });
+
+  const ahe = US_SERIES.ahe_yoy || [], un = US_SERIES.unrate || [];
+  const la = last(ahe), lu = last(US_SERIES.ahe_usd || []), lun = last(un);
+  $('#us-wage-headline').textContent = la
+    ? `Ganho médio em ${pct(la.v)} (12m · ${fmtMes(la.t)})${lu ? ` · US$ ${nf(lu.v, 2)}/hora` : ''}${lun ? ` · Desemprego: ${pct(lun.v, 1)}` : ''}.`
+    : 'Evolução comparada de ganho médio por hora (12m) e taxa de desemprego.';
+  lineChart($('#us-chart-wage'), [
+    { name: 'Ganho Médio 12m (%)', color: 'var(--chart-1)', pts: ahe },
+    { name: 'Taxa de Desemprego (%)', color: 'var(--chart-2)', pts: un, dash: true }
+  ], { fmt: v => nf(v, 1) + '%', tipfmt: v => pct(v, 2), h: 245, tipx: t => fmtMes(new Date(t)), retry: 'us' });
+}
+function buildUSBeigeBook() {
+  const bb = window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.beigeBook;
+  const badge = $('#us-bb-badge'), sub = $('#us-bb-sub'), links = $('#us-bb-links'), cards = $('#us-bb-cards'), full = $('#us-bb-full'), sched = $('#us-bb-schedule');
+  if (!bb || !bb.releaseDate) {
+    badge.textContent = 'indisponível'; badge.className = 'badge';
+    cards.innerHTML = '<article class="card muted" style="font-size:13px;">Livro Bege indisponível no momento.</article>';
+    links.innerHTML = ''; full.innerHTML = ''; sched.innerHTML = '';
+    return;
+  }
+  badge.textContent = `${bb.edition || 'Fed'} · ${bb.releaseDate}`;
+  badge.className = 'badge live';
+  sub.textContent = `Edição oficial ${bb.editionRaw || bb.edition} publicada em ${bb.releaseDate} pelo Federal Reserve.${bb.nextRelease ? ' Próxima divulgação: ' + bb.nextRelease + '.' : ''}`;
+  links.innerHTML =
+    (bb.htmlUrl ? `<a class="btn sm primary" href="${esc(bb.htmlUrl)}" target="_blank" rel="noopener noreferrer">Relatório oficial (HTML) ↗</a>` : '') +
+    (bb.pdfUrl ? `<a class="btn sm" href="${esc(bb.pdfUrl)}" target="_blank" rel="noopener noreferrer">PDF oficial (Fed) ↗</a>` : '');
+  const pt = bb.summaryPt || {};
+  cards.innerHTML = [
+    ['Atividade Econômica (12 Distritos)', pt.activity || '—', 'var(--primary)'],
+    ['Mercado de Trabalho & Salários', pt.labor || '—', '#0f766e'],
+    ['Preços & Pressões de Custos', pt.prices || '—', 'var(--warning)']
+  ].map(([t, body, col]) => `<article class="card" style="border-top:3px solid ${col};"><h3 class="card-h3" style="margin-bottom:8px;">${esc(t)}</h3><p style="margin:0;font-size:13px;line-height:1.5;">${esc(body)}</p></article>`).join('');
+  const en = bb.nationalSummaryEn || {};
+  full.innerHTML =
+    (en.activity ? `<div><b>Overall Economic Activity:</b><p class="muted" style="margin:4px 0 0;">${esc(en.activity)}</p></div>` : '') +
+    (en.labor ? `<div><b>Labor Markets:</b><p class="muted" style="margin:4px 0 0;">${esc(en.labor)}</p></div>` : '') +
+    (en.prices ? `<div><b>Prices:</b><p class="muted" style="margin:4px 0 0;">${esc(en.prices)}</p></div>` : '');
+  const sc = Array.isArray(bb.schedule) ? bb.schedule : [];
+  sched.innerHTML = sc.length
+    ? '<span class="muted" style="font-weight:600;">Edições do ano:</span>' + sc.map(s =>
+        s.published && s.htmlUrl
+          ? `<a class="chip" href="${esc(s.htmlUrl)}" target="_blank" rel="noopener noreferrer">${esc(s.date)}</a>`
+          : `<span class="badge">${esc(s.date)}</span>`
+      ).join('')
+    : '';
 }
 function buildUSInflation() {
   const S = {
     core_pce_mom: { name: 'Core PCE mensal', color: 'var(--chart-1)', pts: US_SERIES.core_pce_mom },
+    pce_mom: { name: 'PCE mensal', color: 'var(--chart-5)', pts: US_SERIES.pce_mom },
     cpi_mom: { name: 'CPI mensal', color: 'var(--chart-2)', pts: US_SERIES.cpi_mom },
     core_cpi_mom: { name: 'Core CPI mensal', color: 'var(--chart-3)', pts: US_SERIES.core_cpi_mom },
     ppi_mom: { name: 'PPI mensal', color: 'var(--chart-4)', pts: US_SERIES.ppi_mom }
   };
-  const on = new Set(['core_pce_mom', 'cpi_mom']);
+  const on = new Set(['core_pce_mom', 'cpi_mom', 'ppi_mom']);
   const render = () => {
     $('#us-infl-chips').innerHTML = Object.entries(S).map(([k, s]) => `<button type="button" class="chip ${on.has(k) ? 'on' : ''}" data-k="${k}">${s.name}</button>`).join('');
     $('#us-infl-chips').querySelectorAll('button').forEach(b => b.onclick = () => { on.has(b.dataset.k) ? (on.size > 1 && on.delete(b.dataset.k)) : on.add(b.dataset.k); render(); });
@@ -2685,6 +2910,31 @@ function buildUSTreasury() {
   draw();
   $('#us-tsy-table').innerHTML = '<table class="t"><thead><tr><th class="tl">Vértice</th><th>DU aprox.</th><th>Atual</th><th>Forward</th><th>Δ D-1</th></tr></thead><tbody>' +
     rows.map(r => `<tr><td class="tl">${esc(r[0])}</td><td>${Number(r[1]).toLocaleString('pt-BR')}</td><td>${nf(r[2], 3)}%</td><td>${nf(r[3], 3)}%</td><td class="${r[4] > 0 ? 'up' : r[4] < 0 ? 'down' : ''}">${sgn(r[4], 1)} bps</td></tr>`).join('') + '</tbody></table>';
+}
+function buildUSOil() {
+  const pts = US_SERIES.eia_crude_chg || [], m4 = US_SERIES.eia_crude_ma4 || [];
+  const oil = (window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.oil) || {};
+  if (!pts.length) {
+    $('#us-oil-val').textContent = '—'; $('#us-oil-stats').innerHTML = '';
+    $('#us-oil-note').textContent = 'Dados semanais da EIA indisponíveis no momento.';
+    lineChart($('#us-chart-oil'), [{ name: 'EIA Estoque Petróleo', color: 'var(--chart-1)', pts: [] }], { retry: 'us' });
+    return;
+  }
+  const l = last(pts), p = previous(pts), lm4 = last(m4);
+  const cls = l.v > 0 ? 'down' : l.v < 0 ? 'up' : '';
+  $('#us-oil-val').innerHTML = `${sgn(l.v, 2)} <span style="font-size:15px;font-weight:600;" class="muted">mi barris</span> <span class="${cls}" style="font-size:13px;">(${fmtDia(l.t)})</span>`;
+  const st = (n, v) => `<div><div class="muted" style="font-size:11.5px;">${n}</div><div class="num" style="font-weight:600;font-size:13px;">${v}</div></div>`;
+  $('#us-oil-stats').innerHTML =
+    st('Anterior', p ? sgn(p.v, 2) + ' mi' : (oil.prev != null ? sgn(oil.prev, 2) + ' mi' : '—')) +
+    st('Consenso', oil.forecast != null ? sgn(oil.forecast, 2) + ' mi' : '—') +
+    st('Média 4 sem.', lm4 ? sgn(lm4.v, 2) + ' mi' : '—') +
+    st('Cushing (EIA)', oil.cushing != null ? sgn(oil.cushing, 2) + ' mi' : '—') +
+    st('Prévia API', oil.api != null ? sgn(oil.api, 2) + ' mi' : '—');
+  $('#us-oil-note').textContent = 'Leitura semanal às quartas-feiras (EIA/DOE): acúmulo positivo (+) indica alta de estoques (pressão baixista no petróleo/inflação); queda (-) indica retirada de estoques (aperto de oferta).';
+  lineChart($('#us-chart-oil'), [
+    { name: 'Variação semanal EIA (mi bbl)', color: 'var(--chart-1)', pts },
+    { name: 'Média 4 semanas (mi bbl)', color: 'var(--chart-2)', pts: m4, dash: true }
+  ], { fmt: v => sgn(v, 1) + 'M', tipfmt: v => sgn(v, 2) + ' mi barris', zero: true, h: 235, tipx: t => fmtDia(new Date(t)), retry: 'us' });
 }
 function buildUSFX() {
   const renderPair = (pts, valSel, statsSel, chartSel, label, color) => {
@@ -2773,12 +3023,12 @@ async function reloadMacroUS(clear = false) {
   if (r.ok) window.MACRO_EUA_SNAPSHOT = await r.json();
   US_LOADED = true;
   const m24 = monthsAgo(24);
-  ['core_pce_mom', 'core_pce_yoy', 'cpi_mom', 'cpi_yoy', 'core_cpi_mom', 'core_cpi_yoy', 'ppi_mom', 'unrate', 'payroll', 'initial_claims', 'initial_claims_ma4', 'pce_real_idx', 'pce_real_mom', 'fed_meta', 'effr', 'sofr', 'us3m', 'us2y', 'us10y', 'us30y', 'tips10y', 'breakeven10y', 'debt_tri', 'debt_gdp', 'fiscal_bal_12m_tri', 'fiscal_bal_12m_gdp', 'vix'].forEach(k => {
+  ['core_pce_mom', 'core_pce_yoy', 'pce_mom', 'pce_yoy', 'cpi_mom', 'cpi_yoy', 'core_cpi_mom', 'core_cpi_yoy', 'ppi_mom', 'ppi_yoy', 'unrate', 'payroll', 'ahe_usd', 'ahe_mom', 'ahe_yoy', 'jolts', 'jolts_chg', 'initial_claims', 'initial_claims_ma4', 'eia_crude_chg', 'eia_crude_ma4', 'pce_real_idx', 'pce_real_mom', 'fed_meta', 'effr', 'sofr', 'us3m', 'us2y', 'us10y', 'us30y', 'tips10y', 'breakeven10y', 'debt_tri', 'debt_gdp', 'fiscal_bal_12m_tri', 'fiscal_bal_12m_gdp', 'vix'].forEach(k => {
     US_SERIES[k] = usPts(k, m24);
   });
   US_SERIES.gdp_qoq = usPts('gdp_qoq', monthsAgo(48));
   US_SERIES.dxy = usPts('dxy', monthsAgo(12));
-  buildUSTicker(); buildUSHero(); buildUSCards(); buildUSInflation(); buildUSJuros(); buildUSExpectations(); buildUSTreasury(); buildUSClaims(); buildUSFX(); buildUSCal(); buildUSExplore();
+  buildUSTicker(); buildUSHero(); buildUSKeyMonitor(); buildUSCards(); buildUSInflation(); buildUSJuros(); buildUSExpectations(); buildUSTreasury(); buildUSClaims(); buildUSBeigeBook(); buildUSOil(); buildUSFX(); buildUSCal(); buildUSExplore();
   const snapAt = window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.updatedAt
     ? new Date(window.MACRO_EUA_SNAPSHOT.updatedAt).toLocaleString('pt-BR')
     : new Date().toLocaleString('pt-BR');
