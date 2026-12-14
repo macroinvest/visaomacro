@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>window.PORTAL_STATIC_MODE = true;</script>
-<title>MacroBrasil Portal — Macro Brasil, Macro EUA, Boletim &amp; Operacional</title>
+<title>Visão Macro — Macro Brasil, Macro EUA, Boletim &amp; Operacional</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -517,6 +517,40 @@
   .toast.ok { border-color: var(--success); background: var(--success-soft); color: var(--success); }
   .toast.err { border-color: var(--error); background: var(--error-soft); color: var(--error); }
 
+  .perm-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .perm-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .perm-chk input {
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .perm-chk.op input { accent-color: #0f766e; }
+  .perm-chk.adm {
+    border-color: rgba(37, 99, 235, .35);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .perm-chk.disabled { opacity: .6; cursor: default; }
+  .perm-chk.disabled input { cursor: default; }
+
   dialog.modal {
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -538,7 +572,12 @@
   .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
 
   /* ===== Static GitHub Pages Login Gate ===== */
-  .static-boot #portalBar, .static-boot #view-macro { display: none !important; }
+  .static-boot #portalBar,
+  .static-boot #view-macro,
+  .static-boot #view-eua,
+  .static-boot #view-boletim,
+  .static-boot #view-operacional,
+  .static-boot #view-admin { display: none !important; }
   .static-login-wrap {
     min-height: 100vh;
     display: grid;
@@ -591,9 +630,9 @@
       <span class="brand-icon" style="width:34px;height:34px;border-radius:9px;" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 32 32"><path d="M6 22l6-7 5 4 9-11" stroke="white" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
-      <div class="static-login-title">Macro<span>Brasil</span> Portal</div>
+      <div class="static-login-title">Visão<span>Macro</span></div>
     </div>
-    <p class="static-login-sub">Acesso restrito aos painéis Macro Brasil &amp; EUA, Boletim Macro, Calendário e Operacional WDOFUT.</p>
+    <p class="static-login-sub">Acesso restrito aos painéis Macro Brasil, Macro EUA, Boletim Macro e Operacional WDOFUT.</p>
     <div id="staticLoginErr" class="toast err" hidden role="alert" style="margin-bottom:12px;"></div>
     <form id="staticLoginForm" class="stack-sm">
       <div class="field">
@@ -616,14 +655,13 @@
       <span class="brand-icon" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 32 32"><path d="M6 22l6-7 5 4 9-11" stroke="white" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
-      Macro<span>Brasil</span>
+      Visão<span>Macro</span>
     </a>
 
     <nav class="mod-tabs" id="modTabs" aria-label="Módulos do portal">
-      <button type="button" class="mod-tab active" data-view="macro">Macro Brasil</button>
-      <button type="button" class="mod-tab" data-view="eua">Macro EUA</button>
-      <button type="button" class="mod-tab" data-view="boletim">Boletim Macro</button>
-      <button type="button" class="mod-tab" data-view="calendario">Calendário do Boletim</button>
+      <button type="button" class="mod-tab active" data-view="macro" id="tabMacroBr">Macro Brasil</button>
+      <button type="button" class="mod-tab" data-view="eua" id="tabMacroEua">Macro EUA</button>
+      <button type="button" class="mod-tab" data-view="boletim" id="tabBoletim">Boletim Macro</button>
       <button type="button" class="mod-tab op-tab" data-view="operacional" id="tabOperacional" hidden>Operacional WDOFUT</button>
       <button type="button" class="mod-tab" data-view="admin" id="tabAdmin" hidden>Administração</button>
     </nav>
@@ -817,7 +855,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div>MacroBrasil Portal — Painel independente com dados do Banco Central (SGS/Focus), B3 (DI1 futuro), calendário automatizado e acervo editorial próprio.</div>
+      <div>Visão Macro — Painel independente com dados do Banco Central (SGS/Focus), B3 (DI1 futuro), calendário automatizado e acervo editorial próprio.</div>
       <div id="updated"></div>
       <div>Informação de caráter educativo. Não constitui recomendação de investimento.</div>
     </div>
@@ -1069,7 +1107,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div>MacroBrasil Portal · Painel EUA — Fontes oficiais: BLS (CPI, PPI, Payroll, Desemprego), BEA/NIPA via DBnomics (PCE, Core PCE, PIB), NY Fed (EFFR, SOFR), U.S. Department of the Treasury (Curvas Nominal/TIPS e Fiscal Data), Yahoo Finance (DXY, VIX, S&amp;P 500) e agenda TradingView.</div>
+      <div>Visão Macro · Painel EUA — Fontes oficiais: BLS (CPI, PPI, Payroll, Desemprego), BEA/NIPA via DBnomics (PCE, Core PCE, PIB), NY Fed (EFFR, SOFR), U.S. Department of the Treasury (Curvas Nominal/TIPS e Fiscal Data), Yahoo Finance (DXY, VIX, S&amp;P 500) e agenda TradingView.</div>
       <div id="us-updated"></div>
       <div>Informação de caráter educativo. Não constitui recomendação de investimento.</div>
     </div>
@@ -1088,7 +1126,6 @@
       <button type="button" class="btn sm" id="bolPrev">← Anterior</button>
       <select class="select num" id="bolSelect" aria-label="Selecionar edição"></select>
       <button type="button" class="btn sm" id="bolNext">Próxima →</button>
-      <button type="button" class="btn sm" id="jumpToCalFromBolBtn">Calendário desta data →</button>
       <button type="button" class="btn sm teal" id="jumpToOpBtn" hidden>Operacional desta data →</button>
     </div>
   </div>
@@ -1104,45 +1141,23 @@
   </div>
 </div>
 
-<!-- ==================== VIEW 2B: CALENDÁRIO ECONÔMICO DO BOLETIM ==================== -->
-<div id="view-calendario" class="container-wide" hidden>
-  <div class="reader-toolbar">
-    <div class="row">
-      <strong style="font-size:14px;">Calendário Econômico do Boletim</strong>
-      <span class="badge live">Agenda Tática BRT</span>
-    </div>
-    <div class="row">
-      <button type="button" class="btn sm" id="calBolPrev">← Anterior</button>
-      <select class="select num" id="calBolSelect" aria-label="Selecionar edição do calendário"></select>
-      <button type="button" class="btn sm" id="calBolNext">Próxima →</button>
-      <button type="button" class="btn sm primary" id="jumpToMacroFromCalBtn">← Boletim Macro desta data</button>
-      <button type="button" class="btn sm teal" id="jumpToOpFromCalBtn" hidden>Operacional desta data →</button>
-    </div>
-  </div>
-  <div id="calBolSummary" class="card" style="margin-bottom:12px;padding:12px 16px;"></div>
-  <div class="frame-shell">
-    <iframe id="frame-calendario" class="doc-frame" title="Calendário Econômico do Boletim"></iframe>
-  </div>
-</div>
-
 <!-- ==================== VIEW 3: OPERACIONAL WDOFUT (RESTRITO) ==================== -->
 <div id="view-operacional" class="container-wide" hidden>
   <div class="reader-toolbar">
     <div class="row">
-      <strong style="font-size:14px;">Mesa Operacional WDOFUT</strong>
-      <span class="badge live">Acesso restrito</span>
+      <strong style="font-size:14px;">Operacional WDOFUT</strong>
+      <span class="badge live">Painel · Agenda · Mapa</span>
     </div>
     <div class="row">
       <button type="button" class="btn sm" id="opPrev">← Anterior</button>
       <select class="select num" id="opSelect" aria-label="Selecionar edição operacional"></select>
       <button type="button" class="btn sm" id="opNext">Próxima →</button>
-      <button type="button" class="btn sm" id="jumpToCalFromOpBtn">Calendário desta data</button>
       <button type="button" class="btn sm primary" id="jumpToMacroBtn">← Boletim Macro desta data</button>
     </div>
   </div>
   <div id="opSummary" class="card" style="margin-bottom:12px;padding:12px 16px;"></div>
   <div class="frame-shell">
-    <iframe id="frame-operacional" class="doc-frame" title="Mesa Operacional WDOFUT"></iframe>
+    <iframe id="frame-operacional" class="doc-frame" title="Operacional WDOFUT"></iframe>
   </div>
 </div>
 
@@ -1150,8 +1165,8 @@
 <div id="view-admin" class="container stack-md" hidden>
   <div class="row-between">
     <div>
-      <h2 class="sec-h2">Administração do Portal</h2>
-      <p class="muted" style="margin:2px 0 0;font-size:13px;">Gerencie acessos, perfis (<i>Macro</i> vs. <i>Macro + Operacional WDOFUT</i>) e sincronização de cópias.</p>
+      <h2 class="sec-h2">Administração — Visão Macro</h2>
+      <p class="muted" style="margin:2px 0 0;font-size:13px;">Gerencie usuários, marque ou desmarque as caixas de seleção para liberar o acesso a cada aba e sincronize cópias.</p>
     </div>
   </div>
 
@@ -1217,15 +1232,17 @@
         <label for="nuPass">Senha inicial</label>
         <input id="nuPass" class="input" type="password" required minlength="6" placeholder="Mínimo 6 caracteres">
       </div>
-      <div class="field">
-        <label for="nuRole">Perfil de acesso</label>
-        <select id="nuRole" class="select">
-          <option value="macro">Macro (BR/EUA + Boletim &amp; Calendário)</option>
-          <option value="operacional">Macro + Operacional WDOFUT</option>
-          <option value="admin">Administrador</option>
-        </select>
-      </div>
       <button type="submit" class="btn primary" style="height:35px;justify-content:center;">Criar usuário</button>
+      <div class="field" style="grid-column:1 / -1;">
+        <label>Liberar acesso às abas</label>
+        <div class="perm-group" id="nuPermsGroup">
+          <label class="perm-chk"><input type="checkbox" name="nuPerm" value="macro_br" checked> Macro Brasil</label>
+          <label class="perm-chk"><input type="checkbox" name="nuPerm" value="macro_eua" checked> Macro EUA</label>
+          <label class="perm-chk"><input type="checkbox" name="nuPerm" value="boletim" checked> Boletim Macro</label>
+          <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="operacional"> Operacional WDOFUT</label>
+          <label class="perm-chk adm"><input type="checkbox" id="nuIsAdmin"> Administrador (acesso total + gestão)</label>
+        </div>
+      </div>
     </form>
   </div>
 
@@ -1288,15 +1305,24 @@ const minDailyDate = () => {
 };
 
 const STATIC_MODE = window.PORTAL_STATIC_MODE === true;
-const GH_SESS_KEY = 'portal:gh_session:v1';
+const GH_SESS_KEY = 'portal:gh_session:v2';
 let STATIC_AUTH = null;
-let STATIC_K_MACRO = null;
+let STATIC_K_INDEX = null;
+let STATIC_K_BOLETIM = null;
 let STATIC_K_OP = null;
 let STATIC_INDEX = null;
 let STATIC_FRAME_CACHE = {};
 
-const ROLE_LABELS = { admin: 'Admin', operacional: 'Macro + Operacional', macro: 'Macro (BR/EUA)' };
+const PERM_DEFS = [
+  { key: 'macro_br', label: 'Macro Brasil', short: 'BR', view: 'macro' },
+  { key: 'macro_eua', label: 'Macro EUA', short: 'EUA', view: 'eua' },
+  { key: 'boletim', label: 'Boletim Macro', short: 'Boletim', view: 'boletim' },
+  { key: 'operacional', label: 'Operacional WDOFUT', short: 'WDOFUT', view: 'operacional', isOp: true }
+];
 let CURRENT_USER = null;
+let CAN_MACRO_BR = false;
+let CAN_MACRO_EUA = false;
+let CAN_BOLETIM = false;
 let CAN_OP = false;
 let IS_ADMIN = false;
 let ACTIVE_VIEW = 'macro';
@@ -1304,7 +1330,6 @@ let ALL_BULLETINS = [];
 let FILTERED_BULLETINS = [];
 let SELECTED_DATE = null;
 let LOADED_MACRO_FRAME_DATE = null;
-let LOADED_CAL_FRAME_DATE = null;
 let LOADED_OP_FRAME_DATE = null;
 let FULL_API_KEY = '';
 let KEY_VISIBLE = false;
@@ -1372,13 +1397,19 @@ async function staticAttemptLogin(username, password) {
   const entry = (auth.users || []).find(u => u.uid === uid);
   if (!entry) throw new Error('Usuário ou senha inválidos (ou conta bloqueada).');
   const dk = await derivePbkdf2(password, entry.salt, entry.iters || 260000);
-  let macroSecret;
+  let profile;
   try {
-    const kwMacro = await importAesGcm(await hmacSha256(dk, 'wrap-macro'));
-    const plainMacro = await decryptAesGcmBytes(kwMacro, b64ToBytes(entry.wrapMacro));
-    macroSecret = JSON.parse(new TextDecoder().decode(plainMacro));
+    const kwProfile = await importAesGcm(await hmacSha256(dk, 'wrap-profile'));
+    const plainProfile = await decryptAesGcmBytes(kwProfile, b64ToBytes(entry.wrapProfile));
+    profile = JSON.parse(new TextDecoder().decode(plainProfile));
   } catch {
     throw new Error('Usuário ou senha inválidos (ou conta bloqueada).');
+  }
+  let kBoletimHex = null;
+  if (entry.wrapBoletim) {
+    const kwBol = await importAesGcm(await hmacSha256(dk, 'wrap-boletim'));
+    const plainBol = await decryptAesGcmBytes(kwBol, b64ToBytes(entry.wrapBoletim));
+    kBoletimHex = bytesToHex(new Uint8Array(plainBol));
   }
   let kOpHex = null;
   if (entry.wrapOp) {
@@ -1388,9 +1419,10 @@ async function staticAttemptLogin(username, password) {
   }
   const sess = {
     keyId: auth.keyId,
-    kMacro: macroSecret.kMacro,
+    kIndex: profile.kIndex || null,
+    kBoletim: kBoletimHex,
     kOp: kOpHex,
-    user: macroSecret.user,
+    user: profile.user,
     exp: Date.now() + 7 * 86400 * 1000
   };
   try { localStorage.setItem(GH_SESS_KEY, JSON.stringify(sess)); } catch {}
@@ -1400,7 +1432,7 @@ async function staticTryRestoreSession() {
   const auth = await loadStaticAuth();
   let raw = null;
   try { raw = JSON.parse(localStorage.getItem(GH_SESS_KEY) || 'null'); } catch {}
-  if (!raw || !raw.kMacro || !raw.user || raw.keyId !== auth.keyId || !raw.exp || raw.exp <= Date.now()) {
+  if (!raw || !raw.user || raw.keyId !== auth.keyId || !raw.exp || raw.exp <= Date.now()) {
     try { localStorage.removeItem(GH_SESS_KEY); } catch {}
     return null;
   }
@@ -1424,7 +1456,7 @@ function broadcastTheme() {
   const theme = currentTheme();
   $('#themeBtn').textContent = theme === 'dark' ? '☀ Claro' : '☾ Escuro';
   const msgTarget = STATIC_MODE ? '*' : window.location.origin;
-  ['#frame-macro', '#frame-calendario', '#frame-operacional'].forEach(sel => {
+  ['#frame-macro', '#frame-operacional'].forEach(sel => {
     const fr = $(sel);
     if (fr && fr.contentWindow) {
       try { fr.contentWindow.postMessage({ type: 'portal-theme', theme }, msgTarget); } catch {}
@@ -1440,24 +1472,42 @@ $('#themeBtn').onclick = () => {
 broadcastTheme();
 
 window.addEventListener('message', ev => {
-  const validWins = ['#frame-macro', '#frame-calendario', '#frame-operacional']
+  const validWins = ['#frame-macro', '#frame-operacional']
     .map(sel => { const f = $(sel); return f ? f.contentWindow : null; })
     .filter(Boolean);
   if (!ev.data || !validWins.includes(ev.source)) return;
   if (ev.data.type === 'portal-frame-height' && typeof ev.data.height === 'number') {
-    const map = { macro: '#frame-macro', calendario: '#frame-calendario', operacional: '#frame-operacional' };
+    const map = { macro: '#frame-macro', operacional: '#frame-operacional' };
     const fr = $(map[ev.data.kind] || '#frame-macro');
     if (fr) fr.style.height = Math.max(620, Math.ceil(ev.data.height)) + 'px';
   }
 });
 
 /* ============ View Switching ============ */
+function firstAllowedView() {
+  const order = [
+    ['macro', CAN_MACRO_BR],
+    ['eua', CAN_MACRO_EUA],
+    ['boletim', CAN_BOLETIM],
+    ['operacional', CAN_OP],
+    ['admin', IS_ADMIN]
+  ];
+  const hit = order.find(([, ok]) => ok);
+  return hit ? hit[0] : 'macro';
+}
+function isViewAllowed(view) {
+  if (view === 'macro') return CAN_MACRO_BR;
+  if (view === 'eua') return CAN_MACRO_EUA;
+  if (view === 'boletim') return CAN_BOLETIM;
+  if (view === 'operacional') return CAN_OP;
+  if (view === 'admin') return IS_ADMIN;
+  return false;
+}
 function switchView(view, editionDate = null) {
-  if (view === 'operacional' && !CAN_OP) return;
-  if (view === 'admin' && !IS_ADMIN) return;
+  if (!isViewAllowed(view)) return;
   ACTIVE_VIEW = view;
   document.querySelectorAll('.mod-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
-  ['macro', 'eua', 'boletim', 'calendario', 'operacional', 'admin'].forEach(v => {
+  ['macro', 'eua', 'boletim', 'operacional', 'admin'].forEach(v => {
     const el = $('#view-' + v);
     if (el) el.hidden = (v !== view);
   });
@@ -1467,9 +1517,6 @@ function switchView(view, editionDate = null) {
   } else if (view === 'boletim') {
     renderBulletinList();
     ensureBulletinFrame('macro');
-  } else if (view === 'calendario') {
-    syncCalBolControls();
-    ensureBulletinFrame('calendario');
   } else if (view === 'operacional') {
     syncOpControls();
     ensureBulletinFrame('operacional');
@@ -1478,7 +1525,7 @@ function switchView(view, editionDate = null) {
   }
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
-$('#brandHome').onclick = ev => { ev.preventDefault(); switchView('macro'); };
+$('#brandHome').onclick = ev => { ev.preventDefault(); switchView(firstAllowedView()); };
 document.querySelectorAll('.mod-tab').forEach(b => {
   b.onclick = () => switchView(b.dataset.view);
 });
@@ -1523,37 +1570,47 @@ $('#pwForm').onsubmit = async ev => {
 /* ============ Bulletins Archive & Reader ============ */
 function renderTodayBridge() {
   const wrap = $('#today-bridge');
-  const latest = ALL_BULLETINS[0];
-  if (!latest) {
-    wrap.innerHTML = '<div class="bridge-card"><div class="bridge-kicker">Boletim Macro &amp; Político</div><p class="bridge-text muted">Nenhuma edição importada ainda no acervo.</p></div>';
+  if (!wrap) return;
+  if (!CAN_BOLETIM && !CAN_OP) {
+    wrap.hidden = true;
+    wrap.innerHTML = '';
     return;
   }
-  wrap.className = CAN_OP ? 'grid g-2' : 'grid';
-  let html = `
-    <article class="bridge-card">
-      <div>
-        <div class="row-between">
-          <span class="bridge-kicker">Boletim Macro &amp; Político · ${esc(fmtISOBr(latest.date))}</span>
-          <span class="badge">${ALL_BULLETINS.length} edições no acervo</span>
+  wrap.hidden = false;
+  const latest = ALL_BULLETINS[0];
+  if (!latest) {
+    wrap.className = 'grid';
+    wrap.innerHTML = '<div class="bridge-card"><div class="bridge-kicker">Boletim Macro &amp; Operacional</div><p class="bridge-text muted">Nenhuma edição importada ainda no acervo.</p></div>';
+    return;
+  }
+  wrap.className = (CAN_BOLETIM && CAN_OP) ? 'grid g-2' : 'grid';
+  let html = '';
+  if (CAN_BOLETIM) {
+    html += `
+      <article class="bridge-card">
+        <div>
+          <div class="row-between">
+            <span class="bridge-kicker">Boletim Macro &amp; Político · ${esc(fmtISOBr(latest.date))}</span>
+            <span class="badge">${ALL_BULLETINS.length} edições no acervo</span>
+          </div>
+          <p class="bridge-text">${esc(latest.subtitle)}</p>
         </div>
-        <p class="bridge-text">${esc(latest.subtitle)}</p>
-      </div>
-      <div class="row" style="gap:8px;">
-        <button type="button" class="btn primary sm" onclick="switchView('boletim', '${esc(latest.date)}')">Ler boletim macro →</button>
-        <button type="button" class="btn sm" onclick="switchView('calendario', '${esc(latest.date)}')">Calendário do boletim →</button>
-      </div>
-    </article>`;
+        <div class="row" style="gap:8px;">
+          <button type="button" class="btn primary sm" onclick="switchView('boletim', '${esc(latest.date)}')">Ler boletim macro →</button>
+        </div>
+      </article>`;
+  }
   if (CAN_OP) {
     const vCls = ['up', 'dn', 'neu'].includes(latest.viesDir) ? latest.viesDir : 'neu';
     html += `
       <article class="bridge-card op">
         <div>
           <div class="row-between">
-            <span class="bridge-kicker">Mesa Operacional WDOFUT · ${esc(fmtISOBr(latest.date))}</span>
-            ${latest.hasChart ? '<span class="badge live">Mapa gráfico</span>' : '<span class="badge">Restrito</span>'}
+            <span class="bridge-kicker">Operacional WDOFUT · ${esc(fmtISOBr(latest.date))}</span>
+            ${latest.hasChart ? '<span class="badge live">Painel · Agenda · Mapa</span>' : '<span class="badge">Restrito</span>'}
           </div>
           <div style="margin-top:6px;">
-            ${latest.viesText ? `<span class="badge ${vCls}">${esc(latest.viesText)}</span>` : '<span class="muted" style="font-size:13px;">Estudo operacional pronto para abertura.</span>'}
+            ${latest.viesText ? `<span class="badge ${vCls}">${esc(latest.viesText)}</span>` : '<span class="muted" style="font-size:13px;">Painel de abertura, calendário e estudo operacional prontos.</span>'}
           </div>
           ${latest.levelsText ? `<div class="bridge-levels num">${esc(latest.levelsText)}</div>` : ''}
         </div>
@@ -1566,11 +1623,30 @@ function renderTodayBridge() {
 }
 
 async function fetchBulletins({ q = '', month = '', initial = false } = {}) {
+  if (!CAN_BOLETIM && !CAN_OP) {
+    ALL_BULLETINS = [];
+    FILTERED_BULLETINS = [];
+    renderTodayBridge();
+    return;
+  }
   let data;
   if (STATIC_MODE) {
+    if (!STATIC_K_INDEX) {
+      ALL_BULLETINS = [];
+      FILTERED_BULLETINS = [];
+      renderTodayBridge();
+      return;
+    }
     if (!STATIC_INDEX) {
-      const idxText = await fetchAndDecryptText('./data/boletins/index.enc?t=' + (STATIC_AUTH ? STATIC_AUTH.keyId : ''), STATIC_K_MACRO);
+      const idxText = await fetchAndDecryptText('./data/boletins/index.enc?t=' + (STATIC_AUTH ? STATIC_AUTH.keyId : ''), STATIC_K_INDEX);
       const idxObj = JSON.parse(idxText);
+      let macroMap = {};
+      if (CAN_BOLETIM && STATIC_K_BOLETIM) {
+        try {
+          const mText = await fetchAndDecryptText('./data/boletins/macro_index.enc?t=' + (STATIC_AUTH ? STATIC_AUTH.keyId : ''), STATIC_K_BOLETIM);
+          macroMap = JSON.parse(mText);
+        } catch {}
+      }
       let opMap = {};
       if (CAN_OP && STATIC_K_OP) {
         try {
@@ -1579,8 +1655,16 @@ async function fetchBulletins({ q = '', month = '', initial = false } = {}) {
         } catch {}
       }
       const merged = (idxObj.items || []).map(it => {
+        const out = { ...it, searchText: CAN_BOLETIM ? (macroMap[it.date] || '') : '' };
         const op = CAN_OP ? opMap[it.date] : null;
-        return op ? { ...it, viesDir: op.viesDir, viesText: op.viesText, levelsText: op.levelsText, hasChart: op.hasChart, searchOp: op.searchOp || '' } : it;
+        if (op) {
+          out.viesDir = op.viesDir;
+          out.viesText = op.viesText;
+          out.levelsText = op.levelsText;
+          out.hasChart = op.hasChart;
+          out.searchOp = op.searchOp || '';
+        }
+        return out;
       });
       STATIC_INDEX = { items: merged, months: idxObj.months || [] };
     }
@@ -1588,41 +1672,41 @@ async function fetchBulletins({ q = '', month = '', initial = false } = {}) {
     const filtered = STATIC_INDEX.items.filter(b => {
       if (month && b.yearMonth !== month) return false;
       if (!ql) return true;
-      const hay = `${b.date} ${b.subtitle} ${b.searchText || ''} ${CAN_OP ? (b.searchOp || '') : ''}`.toLowerCase();
+      const hay = `${b.date} ${b.subtitle} ${CAN_BOLETIM ? (b.searchText || '') : ''} ${CAN_OP ? (b.searchOp || '') : ''}`.toLowerCase();
       return hay.includes(ql);
     });
-    data = { items: filtered, months: STATIC_INDEX.months, canOperacional: CAN_OP };
+    data = { items: filtered, months: STATIC_INDEX.months, canOperacional: CAN_OP, canBoletim: CAN_BOLETIM };
   } else {
     const params = new URLSearchParams();
     if (q) params.set('q', q);
     if (month) params.set('month', month);
     const r = await apiFetch('/api/boletins' + (params.toString() ? '?' + params.toString() : ''));
+    if (!r.ok) return;
     data = await r.json();
   }
   FILTERED_BULLETINS = data.items || [];
   if (initial || (!q && !month)) {
     ALL_BULLETINS = FILTERED_BULLETINS.slice();
     const mSel = $('#bolMonth');
-    const prevM = mSel.value;
-    mSel.innerHTML = `<option value="">Todos os meses (${ALL_BULLETINS.length})</option>` +
-      (data.months || []).map(m => `<option value="${esc(m.yearMonth)}">${esc(fmtYM(m.yearMonth))} (${m.count})</option>`).join('');
-    if (prevM) mSel.value = prevM;
+    if (mSel) {
+      const prevM = mSel.value;
+      mSel.innerHTML = `<option value="">Todos os meses (${ALL_BULLETINS.length})</option>` +
+        (data.months || []).map(m => `<option value="${esc(m.yearMonth)}">${esc(fmtYM(m.yearMonth))} (${m.count})</option>`).join('');
+      if (prevM) mSel.value = prevM;
+    }
     if (!SELECTED_DATE && ALL_BULLETINS.length) SELECTED_DATE = ALL_BULLETINS[0].date;
     renderTodayBridge();
   }
   renderBulletinList();
-  syncCalBolControls();
   syncOpControls();
 }
 
 function renderBulletinList() {
+  if (!CAN_BOLETIM || !$('#bolList')) return;
   const list = FILTERED_BULLETINS;
   $('#bolCount').textContent = `${list.length} ${list.length === 1 ? 'edição encontrada' : 'edições encontradas'}`;
   const sel = $('#bolSelect');
   sel.innerHTML = list.map(b => `<option value="${esc(b.date)}">${esc(fmtISOBr(b.date))}</option>`).join('');
-  if (list.length && !list.some(b => b.date === SELECTED_DATE)) {
-    // mantém SELECTED_DATE se veio do acervo completo; caso seja busca ativa, destaca primeiro resultado ao clicar
-  }
   if (SELECTED_DATE) sel.value = SELECTED_DATE;
   $('#bolList').innerHTML = list.length
     ? list.map(b => `
@@ -1671,36 +1755,13 @@ function syncOpControls() {
     ${cur.levelsText ? `<div class="bridge-levels num" style="margin-top:8px;">${esc(cur.levelsText)}</div>` : ''}`;
 }
 
-function syncCalBolControls() {
-  const sel = $('#calBolSelect');
-  if (!sel) return;
-  sel.innerHTML = ALL_BULLETINS.map(b => `<option value="${esc(b.date)}">${esc(fmtISOBr(b.date))}</option>`).join('');
-  if (SELECTED_DATE) sel.value = SELECTED_DATE;
-  const idx = ALL_BULLETINS.findIndex(b => b.date === SELECTED_DATE);
-  $('#calBolPrev').disabled = idx < 0 || idx >= ALL_BULLETINS.length - 1;
-  $('#calBolNext').disabled = idx <= 0;
-  const cur = ALL_BULLETINS[idx];
-  const box = $('#calBolSummary');
-  if (!cur) {
-    box.innerHTML = '<span class="muted">Nenhuma edição selecionada.</span>';
-    return;
-  }
-  box.innerHTML = `
-    <div class="row-between">
-      <div>
-        <strong class="num">Edição ${esc(fmtISOBr(cur.date))}</strong>
-        <span class="muted" style="font-size:12.5px;margin-left:8px;">${esc(cur.subtitle)}</span>
-      </div>
-      <span class="badge">Horário de Brasília</span>
-    </div>`;
-}
-
 async function ensureBulletinFrame(kind, force = false) {
   if (!SELECTED_DATE) return;
+  if (kind === 'macro' && !CAN_BOLETIM) return;
   if (kind === 'operacional' && !CAN_OP) return;
-  const frameMap = { macro: '#frame-macro', calendario: '#frame-calendario', operacional: '#frame-operacional' };
+  const frameMap = { macro: '#frame-macro', operacional: '#frame-operacional' };
   const frame = $(frameMap[kind]);
-  const loaded = kind === 'operacional' ? LOADED_OP_FRAME_DATE : kind === 'calendario' ? LOADED_CAL_FRAME_DATE : LOADED_MACRO_FRAME_DATE;
+  const loaded = kind === 'operacional' ? LOADED_OP_FRAME_DATE : LOADED_MACRO_FRAME_DATE;
   if (!frame) return;
   if (!force && loaded === SELECTED_DATE) {
     broadcastTheme();
@@ -1709,7 +1770,7 @@ async function ensureBulletinFrame(kind, force = false) {
   frame.style.height = '720px';
   const targetDate = SELECTED_DATE;
   if (STATIC_MODE) {
-    const key = kind === 'operacional' ? STATIC_K_OP : STATIC_K_MACRO;
+    const key = kind === 'operacional' ? STATIC_K_OP : STATIC_K_BOLETIM;
     if (!key) return;
     const cacheKey = `${targetDate}|${kind}`;
     try {
@@ -1729,38 +1790,24 @@ async function ensureBulletinFrame(kind, force = false) {
     frame.src = `/api/boletins/${encodeURIComponent(targetDate)}/${kind}?theme=${currentTheme()}`;
   }
   if (kind === 'operacional') LOADED_OP_FRAME_DATE = targetDate;
-  else if (kind === 'calendario') LOADED_CAL_FRAME_DATE = targetDate;
   else LOADED_MACRO_FRAME_DATE = targetDate;
 }
 
-$('#toggleSidebarBtn').onclick = () => $('#bolLayout').classList.toggle('no-sidebar');
+if ($('#toggleSidebarBtn')) $('#toggleSidebarBtn').onclick = () => $('#bolLayout').classList.toggle('no-sidebar');
 let searchTimer = null;
-$('#bolSearch').oninput = () => {
+if ($('#bolSearch')) $('#bolSearch').oninput = () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => fetchBulletins({ q: $('#bolSearch').value.trim(), month: $('#bolMonth').value }), 240);
 };
-$('#bolMonth').onchange = () => fetchBulletins({ q: $('#bolSearch').value.trim(), month: $('#bolMonth').value });
-$('#bolSelect').onchange = () => { SELECTED_DATE = $('#bolSelect').value; renderBulletinList(); ensureBulletinFrame('macro', true); };
-$('#bolPrev').onclick = () => {
+if ($('#bolMonth')) $('#bolMonth').onchange = () => fetchBulletins({ q: $('#bolSearch').value.trim(), month: $('#bolMonth').value });
+if ($('#bolSelect')) $('#bolSelect').onchange = () => { SELECTED_DATE = $('#bolSelect').value; renderBulletinList(); ensureBulletinFrame('macro', true); };
+if ($('#bolPrev')) $('#bolPrev').onclick = () => {
   const i = ALL_BULLETINS.findIndex(b => b.date === SELECTED_DATE);
   if (i >= 0 && i < ALL_BULLETINS.length - 1) { SELECTED_DATE = ALL_BULLETINS[i + 1].date; renderBulletinList(); ensureBulletinFrame('macro', true); }
 };
-$('#bolNext').onclick = () => {
+if ($('#bolNext')) $('#bolNext').onclick = () => {
   const i = ALL_BULLETINS.findIndex(b => b.date === SELECTED_DATE);
   if (i > 0) { SELECTED_DATE = ALL_BULLETINS[i - 1].date; renderBulletinList(); ensureBulletinFrame('macro', true); }
-};
-if ($('#jumpToCalFromBolBtn')) $('#jumpToCalFromBolBtn').onclick = () => switchView('calendario', SELECTED_DATE);
-if ($('#jumpToCalFromOpBtn')) $('#jumpToCalFromOpBtn').onclick = () => switchView('calendario', SELECTED_DATE);
-if ($('#jumpToMacroFromCalBtn')) $('#jumpToMacroFromCalBtn').onclick = () => switchView('boletim', SELECTED_DATE);
-if ($('#jumpToOpFromCalBtn')) $('#jumpToOpFromCalBtn').onclick = () => switchView('operacional', SELECTED_DATE);
-if ($('#calBolSelect')) $('#calBolSelect').onchange = () => { SELECTED_DATE = $('#calBolSelect').value; syncCalBolControls(); ensureBulletinFrame('calendario', true); };
-if ($('#calBolPrev')) $('#calBolPrev').onclick = () => {
-  const i = ALL_BULLETINS.findIndex(b => b.date === SELECTED_DATE);
-  if (i >= 0 && i < ALL_BULLETINS.length - 1) { SELECTED_DATE = ALL_BULLETINS[i + 1].date; syncCalBolControls(); ensureBulletinFrame('calendario', true); }
-};
-if ($('#calBolNext')) $('#calBolNext').onclick = () => {
-  const i = ALL_BULLETINS.findIndex(b => b.date === SELECTED_DATE);
-  if (i > 0) { SELECTED_DATE = ALL_BULLETINS[i - 1].date; syncCalBolControls(); ensureBulletinFrame('calendario', true); }
 };
 if ($('#jumpToOpBtn')) $('#jumpToOpBtn').onclick = () => switchView('operacional', SELECTED_DATE);
 if ($('#jumpToMacroBtn')) $('#jumpToMacroBtn').onclick = () => switchView('boletim', SELECTED_DATE);
@@ -1833,16 +1880,19 @@ async function loadAdmin() {
   const rows = (data.users || []).map(u => {
     const isSelf = u.id === CURRENT_USER.id;
     const lastAt = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString('pt-BR') : 'Nunca entrou';
+    const uAdmin = Boolean(u.isAdmin || u.role === 'admin');
+    const uPerms = Array.isArray(u.permissions) ? u.permissions : [];
+    const tabChecks = PERM_DEFS.map(p => {
+      const checked = uAdmin || uPerms.includes(p.key);
+      const disabled = isSelf || uAdmin;
+      const cls = `perm-chk${p.isOp ? ' op' : ''}${disabled ? ' disabled' : ''}`;
+      return `<label class="${cls}"><input type="checkbox" data-perm-uid="${u.id}" data-perm-key="${p.key}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}> ${esc(p.label)}</label>`;
+    }).join('');
+    const adminCheck = `<label class="perm-chk adm${isSelf ? ' disabled' : ''}"><input type="checkbox" data-admin-uid="${u.id}" ${uAdmin ? 'checked' : ''} ${isSelf ? 'disabled' : ''}> Admin</label>`;
     return `<tr>
       <td class="tl"><b>${esc(u.displayName)}</b></td>
       <td class="tl mono">${esc(u.username)}</td>
-      <td class="tl">
-        <select class="select" style="padding:3px 7px;font-size:12px;" data-role-id="${u.id}" ${isSelf ? 'disabled' : ''}>
-          <option value="macro" ${u.role === 'macro' ? 'selected' : ''}>Macro (BR/EUA + Boletim &amp; Calendário)</option>
-          <option value="operacional" ${u.role === 'operacional' ? 'selected' : ''}>Macro + Operacional WDOFUT</option>
-          <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Administrador</option>
-        </select>
-      </td>
+      <td class="tl"><div class="perm-group">${tabChecks}${adminCheck}</div></td>
       <td class="tl"><span class="badge ${u.isActive ? 'live' : 'dn'}">${u.isActive ? 'Ativo' : 'Bloqueado'}</span></td>
       <td class="tl muted" style="font-size:12px;">${esc(lastAt)}</td>
       <td style="white-space:nowrap;">
@@ -1852,16 +1902,39 @@ async function loadAdmin() {
       </td>
     </tr>`;
   }).join('');
-  $('#usersTable').innerHTML = `<table class="t"><thead><tr><th class="tl">Nome</th><th class="tl">Login</th><th class="tl">Perfil</th><th class="tl">Status</th><th class="tl">Último acesso</th><th>Ações</th></tr></thead><tbody>${rows}</tbody></table>`;
+  $('#usersTable').innerHTML = `<table class="t"><thead><tr><th class="tl">Nome</th><th class="tl">Login</th><th class="tl">Abas liberadas (acesso)</th><th class="tl">Status</th><th class="tl">Último acesso</th><th>Ações</th></tr></thead><tbody>${rows}</tbody></table>`;
 
-  $('#usersTable').querySelectorAll('[data-role-id]').forEach(sel => {
-    sel.onchange = async () => {
-      const r = await apiFetch('/api/admin/users/' + sel.dataset.roleId, {
+  $('#usersTable').querySelectorAll('[data-perm-uid]').forEach(cb => {
+    cb.onchange = async () => {
+      const uid = cb.dataset.permUid;
+      const checkedPerms = [...$('#usersTable').querySelectorAll(`[data-perm-uid="${uid}"]:checked`)].map(el => el.dataset.permKey);
+      if (!checkedPerms.length) {
+        cb.checked = true;
+        showAdminToast('Mantenha ao menos uma aba marcada (ou clique em Bloquear para suspender o usuário).', false);
+        return;
+      }
+      const r = await apiFetch('/api/admin/users/' + uid, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ role: sel.value })
+        body: JSON.stringify({ permissions: checkedPerms, isAdmin: false })
       });
       const d = await r.json().catch(() => ({}));
-      showAdminToast(r.ok ? `Perfil de ${d.user.username} atualizado para ${ROLE_LABELS[d.user.role]}.` : (d.error || 'Erro ao alterar perfil.'), r.ok);
+      showAdminToast(r.ok ? `Abas liberadas para ${d.user.username} atualizadas.` : (d.error || 'Erro ao atualizar acessos.'), r.ok);
+      loadAdmin();
+    };
+  });
+  $('#usersTable').querySelectorAll('[data-admin-uid]').forEach(cb => {
+    cb.onchange = async () => {
+      const uid = cb.dataset.adminUid;
+      const nextAdmin = cb.checked;
+      const payload = nextAdmin
+        ? { isAdmin: true, permissions: ['macro_br', 'macro_eua', 'boletim', 'operacional'] }
+        : { isAdmin: false, permissions: ['macro_br', 'macro_eua', 'boletim'] };
+      const r = await apiFetch('/api/admin/users/' + uid, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const d = await r.json().catch(() => ({}));
+      showAdminToast(r.ok ? `Perfil de ${d.user.username} atualizado (${nextAdmin ? 'Administrador' : 'Usuário padrão'}).` : (d.error || 'Erro ao alterar perfil.'), r.ok);
       loadAdmin();
     };
   });
@@ -1908,20 +1981,44 @@ if ($('#toggleKeyBtn')) $('#toggleKeyBtn').onclick = () => {
 if ($('#copyKeyBtn')) $('#copyKeyBtn').onclick = async () => {
   try { await navigator.clipboard.writeText(FULL_API_KEY); showAdminToast('API Key copiada para a área de transferência.'); } catch {}
 };
+if ($('#nuIsAdmin')) $('#nuIsAdmin').onchange = () => {
+  const adm = $('#nuIsAdmin').checked;
+  document.querySelectorAll('input[name="nuPerm"]').forEach(cb => {
+    if (adm) cb.checked = true;
+    cb.disabled = adm;
+    if (cb.parentElement) cb.parentElement.classList.toggle('disabled', adm);
+  });
+};
 if ($('#createUserForm')) $('#createUserForm').onsubmit = async ev => {
   ev.preventDefault();
+  const isAdmin = Boolean($('#nuIsAdmin') && $('#nuIsAdmin').checked);
+  const permissions = isAdmin
+    ? ['macro_br', 'macro_eua', 'boletim', 'operacional']
+    : [...document.querySelectorAll('input[name="nuPerm"]:checked')].map(el => el.value);
+  if (!isAdmin && !permissions.length) {
+    showAdminToast('Selecione pelo menos uma aba para liberar o acesso.', false);
+    return;
+  }
   const r = await apiFetch('/api/admin/users', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       displayName: $('#nuName').value.trim(),
       username: $('#nuUser').value.trim(),
       password: $('#nuPass').value,
-      role: $('#nuRole').value
+      permissions,
+      isAdmin
     })
   });
   const d = await r.json().catch(() => ({}));
-  showAdminToast(r.ok ? `Usuário "${d.user.username}" criado com perfil ${ROLE_LABELS[d.user.role]}.` : (d.error || 'Erro ao criar usuário.'), r.ok);
-  if (r.ok) { $('#createUserForm').reset(); loadAdmin(); }
+  showAdminToast(r.ok ? `Usuário "${d.user.username}" criado com sucesso.` : (d.error || 'Erro ao criar usuário.'), r.ok);
+  if (r.ok) {
+    $('#createUserForm').reset();
+    document.querySelectorAll('input[name="nuPerm"]').forEach(cb => {
+      cb.disabled = false;
+      if (cb.parentElement) cb.parentElement.classList.remove('disabled');
+    });
+    loadAdmin();
+  }
 };
 if ($('#btnSyncDrive')) $('#btnSyncDrive').onclick = async () => {
   const b = $('#btnSyncDrive'); b.disabled = true; b.textContent = 'Sincronizando…';
@@ -1929,7 +2026,7 @@ if ($('#btnSyncDrive')) $('#btnSyncDrive').onclick = async () => {
     const r = await apiFetch('/api/admin/sync-boletins', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
     const d = await r.json();
     showAdminToast(`Sincronização concluída: ${d.imported} importado(s), ${d.unchanged} inalterado(s), ${d.totalInDb} no banco.`, r.ok);
-    LOADED_MACRO_FRAME_DATE = null; LOADED_CAL_FRAME_DATE = null; LOADED_OP_FRAME_DATE = null;
+    LOADED_MACRO_FRAME_DATE = null; LOADED_OP_FRAME_DATE = null;
     await fetchBulletins({ initial: true });
     loadAdmin();
   } finally { b.disabled = false; b.textContent = 'Sincronizar novos do Drive'; }
@@ -1946,7 +2043,7 @@ if ($('#uploadHtmlInput')) $('#uploadHtmlInput').onchange = async ev => {
   const d = await r.json().catch(() => ({}));
   showAdminToast(r.ok ? `Boletim ${fmtISOBr(d.date)} importado com sucesso (${d.status}).` : (d.error || 'Erro no upload.'), r.ok);
   if (r.ok) {
-    LOADED_MACRO_FRAME_DATE = null; LOADED_CAL_FRAME_DATE = null; LOADED_OP_FRAME_DATE = null;
+    LOADED_MACRO_FRAME_DATE = null; LOADED_OP_FRAME_DATE = null;
     await fetchBulletins({ initial: true });
     loadAdmin();
   }
@@ -1956,8 +2053,8 @@ if ($('#btnRefreshMacro')) $('#btnRefreshMacro').onclick = async () => {
   try {
     const r = await apiFetch('/api/admin/refresh-macro', { method: 'POST' });
     const d = await r.json().catch(() => ({}));
-    showAdminToast(d.ok ? `MacroBrasil atualizado: ${d.sgsCount} séries SGS, ${d.diVertices} vértices DI1, ${d.calendarEvents} eventos.` : 'Falha parcial ao atualizar MacroBrasil.', !!d.ok);
-    await reloadMacro(true);
+    showAdminToast(d.ok ? `Macro Brasil atualizado: ${d.sgsCount} séries SGS, ${d.diVertices} vértices DI1, ${d.calendarEvents} eventos.` : 'Falha parcial ao atualizar Macro Brasil.', !!d.ok);
+    if (CAN_MACRO_BR) await reloadMacro(true);
     loadAdmin();
   } finally { b.disabled = false; b.textContent = 'Atualizar Macro Brasil'; }
 };
@@ -1989,7 +2086,7 @@ if ($('#btnRefreshMacroEua')) $('#btnRefreshMacroEua').onclick = async () => {
   } finally { b.disabled = false; b.textContent = 'Atualizar Macro EUA'; }
 };
 
-/* ============ MacroBrasil Engine ============ */
+/* ============ Macro Brasil Engine ============ */
 const DAILY_CODES = new Set([1, 11, 12, 432, 4389, 21619]);
 const CODE_TO_SNAP = {
   433: 'ipca', 13522: 'ipca12', 13521: 'meta', 7478: 'ipca15', 189: 'igpm',
@@ -3250,28 +3347,53 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 /* ============ Bootstrap ============ */
+function formatUserBadge(user, perms) {
+  if (IS_ADMIN) return '<span class="role-tag role-admin">Admin</span>';
+  const shorts = PERM_DEFS.filter(p => perms.includes(p.key)).map(p => p.short);
+  const tagCls = perms.includes('operacional') ? 'role-operacional' : 'role-macro';
+  return `<span class="role-tag ${tagCls}">${esc(shorts.join(' · ') || 'Personalizado')}</span>`;
+}
 async function startPortalWithUser(user) {
   CURRENT_USER = user;
-  CAN_OP = CURRENT_USER.role === 'operacional' || CURRENT_USER.role === 'admin';
-  IS_ADMIN = CURRENT_USER.role === 'admin';
+  IS_ADMIN = Boolean(user.isAdmin || user.role === 'admin');
+  const perms = IS_ADMIN
+    ? ['macro_br', 'macro_eua', 'boletim', 'operacional']
+    : (Array.isArray(user.permissions) && user.permissions.length
+        ? user.permissions
+        : (user.role === 'operacional' ? ['macro_br', 'macro_eua', 'boletim', 'operacional'] : ['macro_br', 'macro_eua', 'boletim']));
+  CURRENT_USER.permissions = perms;
+  CAN_MACRO_BR = IS_ADMIN || perms.includes('macro_br');
+  CAN_MACRO_EUA = IS_ADMIN || perms.includes('macro_eua');
+  CAN_BOLETIM = IS_ADMIN || perms.includes('boletim');
+  CAN_OP = IS_ADMIN || perms.includes('operacional');
 
   document.documentElement.classList.remove('static-boot');
   $('#staticLoginScreen').hidden = true;
   if (STATIC_MODE && $('#pwModalBtn')) $('#pwModalBtn').hidden = true;
 
-  $('#userPill').innerHTML = `<span>${esc(CURRENT_USER.displayName)}</span><span class="role-tag role-${esc(CURRENT_USER.role)}">${esc(ROLE_LABELS[CURRENT_USER.role] || CURRENT_USER.role)}</span>`;
+  $('#userPill').innerHTML = `<span>${esc(CURRENT_USER.displayName)}</span>${formatUserBadge(CURRENT_USER, perms)}`;
 
+  if (!CAN_MACRO_BR) {
+    if ($('#tabMacroBr')) $('#tabMacroBr').remove();
+    if ($('#view-macro')) $('#view-macro').remove();
+  }
+  if (!CAN_MACRO_EUA) {
+    if ($('#tabMacroEua')) $('#tabMacroEua').remove();
+    if ($('#view-eua')) $('#view-eua').remove();
+  }
+  if (!CAN_BOLETIM) {
+    if ($('#tabBoletim')) $('#tabBoletim').remove();
+    if ($('#view-boletim')) $('#view-boletim').remove();
+    if ($('#jumpToMacroBtn')) $('#jumpToMacroBtn').remove();
+  }
   if (CAN_OP) {
     if ($('#tabOperacional')) $('#tabOperacional').hidden = false;
     if ($('#jumpToOpBtn')) $('#jumpToOpBtn').hidden = false;
-    if ($('#jumpToOpFromCalBtn')) $('#jumpToOpFromCalBtn').hidden = false;
   } else {
     if ($('#tabOperacional')) $('#tabOperacional').remove();
     if ($('#view-operacional')) $('#view-operacional').remove();
     if ($('#jumpToOpBtn')) $('#jumpToOpBtn').remove();
-    if ($('#jumpToOpFromCalBtn')) $('#jumpToOpFromCalBtn').remove();
   }
-
   if (IS_ADMIN) {
     if ($('#tabAdmin')) $('#tabAdmin').hidden = false;
   } else {
@@ -3279,11 +3401,25 @@ async function startPortalWithUser(user) {
     if ($('#view-admin')) $('#view-admin').remove();
   }
 
-  await Promise.all([fetchBulletins({ initial: true }), reloadMacro(false), reloadMacroUS(false)]);
+  const firstView = firstAllowedView();
+  ACTIVE_VIEW = firstView;
+  document.querySelectorAll('.mod-tab').forEach(b => b.classList.toggle('active', b.dataset.view === firstView));
+  ['macro', 'eua', 'boletim', 'operacional', 'admin'].forEach(v => {
+    const el = $('#view-' + v);
+    if (el) el.hidden = (v !== firstView);
+  });
+
+  const tasks = [];
+  if (CAN_BOLETIM || CAN_OP) tasks.push(fetchBulletins({ initial: true }));
+  if (CAN_MACRO_BR) tasks.push(reloadMacro(false));
+  if (CAN_MACRO_EUA) tasks.push(reloadMacroUS(false));
+  await Promise.all(tasks);
+  switchView(firstView);
 }
 
 async function activateStaticSession(sess) {
-  STATIC_K_MACRO = await importAesGcm(hexToBytes(sess.kMacro));
+  STATIC_K_INDEX = sess.kIndex ? await importAesGcm(hexToBytes(sess.kIndex)) : null;
+  STATIC_K_BOLETIM = sess.kBoletim ? await importAesGcm(hexToBytes(sess.kBoletim)) : null;
   STATIC_K_OP = sess.kOp ? await importAesGcm(hexToBytes(sess.kOp)) : null;
   await startPortalWithUser(sess.user);
 }
