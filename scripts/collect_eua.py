@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Coletor oficial de dados macroeconômicos dos EUA (stdlib puro, zero API keys).
 
-Gera storage/macro_eua.json com:
-- BLS Public API v1: CPI, Core CPI, PPI, Taxa de Desemprego e Nonfarm Payrolls
-- BEA NIPA (via DBnomics): Core PCE, PCE Headline, Consumo Real (PCE), PIB Real t/t anualizado e PIB Nominal
-- NY Fed Markets API: EFFR (+ faixa meta do FOMC) e SOFR (com taxa diária ACT/360)
-- U.S. Department of the Treasury: Curva nominal diária (1M a 30Y), Curva real TIPS (5Y a 30Y) e Breakevens
-- U.S. Treasury Fiscal Data API: Dívida Pública Federal (debt_to_penny) e Resultado Fiscal 12m (MTS Table 1)
-- Yahoo Finance: Índice Dólar (DXY), VIX e S&P 500
-- TradingView Economic Calendar: agenda dos EUA (7 dias, horário de Brasília)
+Gera storage/macro_eua.json usando exclusivamente sites governamentais, TradingView e Investing.com:
+- U.S. BLS (api.bls.gov): CPI, Core CPI, PPI, Taxa de Desemprego, Nonfarm Payrolls, AHE e JOLTS
+- U.S. BEA (apps.bea.gov): Core PCE, PCE Headline, Consumo Real (PCE), PIB Real t/t anualizado e PIB Nominal
+- NY Fed (markets.newyorkfed.org): EFFR (+ faixa meta do FOMC) e SOFR (com taxa diária ACT/360)
+- Federal Reserve Board (www.federalreserve.gov): Livro Bege (Beige Book)
+- U.S. Department of the Treasury (home.treasury.gov & api.fiscaldata.treasury.gov): Curvas Nominal/TIPS, Breakevens, Dívida Pública e Resultado Fiscal 12m
+- Investing.com & TradingView: Índice Dólar (DXY), VIX, S&P 500, Séries Semanais (U.S. DOL Seguro-Desemprego / U.S. EIA Petróleo) e Calendário Econômico
 """
 
 from __future__ import annotations
@@ -33,11 +32,15 @@ if _SCRIPTS_DIR not in sys.path:
 STORAGE_DIR = _Path(__file__).resolve().parent.parent / "data"
 MACRO_EUA_JSON_PATH = STORAGE_DIR / "macro_eua.json"
 from collect_br import (
+    BROWSER_UA,
     BRT,
     NOISE_SUBSTRINGS,
     USER_AGENT,
     br_date,
+    collect_calendar_investing,
+    fetch_investing_historical,
     fetch_json,
+    fetch_tradingview_scan,
     format_cal_value,
     log_warn,
     map_impact,
@@ -64,12 +67,16 @@ BLS_SERIES = [
     "JTS000000000000000JOL",  # JOLTS Job Openings, Total Nonfarm SA (thousands)
 ]
 
-BEA_SERIES = {
-    "core_pce_idx": "https://api.db.nomics.world/v22/series/BEA/NIPA-T20804/DPCCRG-M?observations=1",
-    "pce_idx": "https://api.db.nomics.world/v22/series/BEA/NIPA-T20804/DPCERG-M?observations=1",
-    "pce_real_idx": "https://api.db.nomics.world/v22/series/BEA/NIPA-T20803/DPCERA-M?observations=1",
-    "gdp_qoq": "https://api.db.nomics.world/v22/series/BEA/NIPA-T10101/A191RL-Q?observations=1",
-    "gdp_nom": "https://api.db.nomics.world/v22/series/BEA/NIPA-T10105/A191RC-Q?observations=1",
+BEA_MONTHLY_URL = "https://apps.bea.gov/national/Release/TXT/NipaDataM.txt"
+BEA_QUARTERLY_URL = "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt"
+BEA_MONTHLY_CODES = {
+    "DPCCRG": "core_pce_idx",   # NIPA T20804: PCE Price Index ex Food & Energy
+    "DPCERG": "pce_idx",        # NIPA T20804: PCE Price Index Headline
+    "DPCERA": "pce_real_idx",   # NIPA T20803: Real PCE Quantity Index
+}
+BEA_QUARTERLY_CODES = {
+    "A191RL": "gdp_qoq",        # NIPA T10101: Real GDP % change SAAR
+    "A191RC": "gdp_nom",        # NIPA T10105: Nominal GDP (millions USD)
 }
 
 TSY_VERTICES = [
@@ -272,48 +279,73 @@ def collect_bls(today: date, prev_series: dict[str, Any]) -> tuple[dict[str, Any
     return out, (any_ok and ok_keys > 0)
 
 
-def _fetch_dbnomics_series(url: str, min_date: date) -> dict[date, float]:
-    payload = fetch_json(url, tries=2)
-    docs = (payload.get("series") or {}).get("docs") or []
-    if not docs:
-        raise ValueError("lista docs vazia no DBnomics")
-    doc = docs[0]
-    periods = doc.get("period") or []
-    values = doc.get("value") or []
-    res: dict[date, float] = {}
-    for p, v in zip(periods, values):
-        ps = str(p or "").strip()
-        val = _parse_float(v)
-        if val is None:
-            continue
-        dt: date | None = None
-        if len(ps) == 7 and ps[4] == "-":
-            if ps[5] == "Q":
-                q = int(ps[6])
-                dt = date(int(ps[:4]), q * 3, 1)
-            else:
-                dt = date(int(ps[:4]), int(ps[5:7]), 1)
-        if dt and dt >= min_date:
-            res[dt] = val
-    return res
+def _fetch_bea_flat_file(
+    url: str,
+    code_to_key: dict[str, str],
+    min_date: date,
+) -> dict[str, dict[date, float]]:
+    """Lê arquivos oficiais NIPA diretamente do site governamental apps.bea.gov em streaming."""
+    wanted = set(code_to_key.keys())
+    out: dict[str, dict[date, float]] = {k: {} for k in code_to_key.values()}
+    req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept": "text/plain,*/*"})
+    with urllib.request.urlopen(req, timeout=40) as resp:
+        wrapper = io.TextIOWrapper(resp, encoding="utf-8-sig", errors="replace")
+        for line in wrapper:
+            comma = line.find(",")
+            if comma <= 0:
+                continue
+            sc = line[:comma].strip()
+            if sc not in wanted:
+                continue
+            try:
+                parts = next(csv.reader([line]))
+            except Exception:
+                continue
+            if len(parts) < 3:
+                continue
+            ps = parts[1].strip().upper()
+            val = _parse_float(parts[2])
+            if val is None:
+                continue
+            dt: date | None = None
+            if len(ps) == 7 and ps[4] == "M":
+                try:
+                    dt = date(int(ps[:4]), int(ps[5:7]), 1)
+                except ValueError:
+                    dt = None
+            elif len(ps) == 6 and ps[4] == "Q":
+                try:
+                    dt = date(int(ps[:4]), int(ps[5]) * 3, 1)
+                except ValueError:
+                    dt = None
+            if dt and dt >= min_date:
+                out[code_to_key[sc]][dt] = val
+    return out
 
 
 def collect_bea(today: date, prev_series: dict[str, Any]) -> tuple[dict[str, Any], list[tuple[date, float]], bool]:
     min_12y = date(today.year - 12, 1, 1)
     min_10y = date(today.year - 10, 1, 1)
-    raw: dict[str, dict[date, float]] = {}
+    raw: dict[str, dict[date, float]] = {
+        "core_pce_idx": {},
+        "pce_idx": {},
+        "pce_real_idx": {},
+        "gdp_qoq": {},
+        "gdp_nom": {},
+    }
     ok_count = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-        fmap = {pool.submit(_fetch_dbnomics_series, url, min_12y): key for key, url in BEA_SERIES.items()}
-        for fut in concurrent.futures.as_completed(fmap):
-            key = fmap[fut]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        f_m = pool.submit(_fetch_bea_flat_file, BEA_MONTHLY_URL, BEA_MONTHLY_CODES, min_12y)
+        f_q = pool.submit(_fetch_bea_flat_file, BEA_QUARTERLY_URL, BEA_QUARTERLY_CODES, min_12y)
+        for label, fut in (("NipaDataM", f_m), ("NipaDataQ", f_q)):
             try:
-                raw[key] = fut.result()
-                if raw[key]:
-                    ok_count += 1
+                res = fut.result()
+                for k, smap in res.items():
+                    if smap:
+                        raw[k] = smap
+                        ok_count += 1
             except Exception as exc:
-                log_warn(f"BEA {key}: {exc}")
-                raw[key] = {}
+                log_warn(f"BEA {label} (apps.bea.gov): {exc}")
 
     gdp_nom_tri_map = {d: v / 1_000_000.0 for d, v in raw["gdp_nom"].items()}
     computed = {
@@ -726,48 +758,75 @@ def collect_fiscal(
     return out, ok_any
 
 
-def _fetch_yahoo_daily(symbol_encoded: str, min_date: date | None = None, decimals: int = 3) -> list[list[Any]]:
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol_encoded}?range=10y&interval=1d"
-    payload = fetch_json(url, tries=2)
-    res_list = (payload.get("chart") or {}).get("result") or []
-    if not res_list:
-        raise ValueError(f"resultado vazio do Yahoo para {symbol_encoded}")
-    res = res_list[0]
-    timestamps = res.get("timestamp") or []
-    closes = ((res.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
-    by_date: dict[date, float] = {}
-    for ts, cl in zip(timestamps, closes):
-        val = _parse_float(cl)
-        if ts is None or val is None:
-            continue
-        dt = datetime.fromtimestamp(int(ts), tz=NY_TZ).date()
-        by_date[dt] = val
-    return _to_pairs(by_date, min_date=min_date, decimals=decimals)
-
-
-def collect_yahoo(today: date, prev_series: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+def collect_market_investing_tv(today: date, prev_series: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    """Coleta histórico diário (Investing.com) + cotação spot intradiária (TradingView) para DXY, VIX e S&P 500."""
     min_10y = years_ago(today, 10)
     min_24m = months_ago(today, 24)
     specs = {
-        "dxy": ("DX-Y.NYB", min_10y, 3),
-        "vix": ("%5EVIX", min_24m, 2),
-        "sp500": ("%5EGSPC", min_10y, 2),
+        "dxy": (942611, "TVC:DXY", min_10y, 3),
+        "vix": (44336, "TVC:VIX", min_24m, 2),
+        "sp500": (166, "SP:SPX", min_10y, 2),
     }
-    out: dict[str, Any] = {}
+
+    hist_maps: dict[str, dict[date, float]] = {}
     ok_count = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        fmap = {pool.submit(_fetch_yahoo_daily, sym, mdt, dec): k for k, (sym, mdt, dec) in specs.items()}
-        for fut in concurrent.futures.as_completed(fmap):
-            k = fmap[fut]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        f_hist = {
+            pool.submit(fetch_investing_historical, pid, mdt, today): k
+            for k, (pid, _tv, mdt, _dec) in specs.items()
+        }
+        f_tv = pool.submit(fetch_tradingview_scan, [s[1] for s in specs.values()], ["close"])
+
+        for fut in concurrent.futures.as_completed(f_hist):
+            k = f_hist[fut]
             try:
-                pts = fut.result()
-                if pts:
-                    out[k] = pts
+                hmap = fut.result()
+                if hmap:
+                    hist_maps[k] = hmap
                     ok_count += 1
             except Exception as exc:
-                log_warn(f"Yahoo {k}: {exc}")
-                if k in prev_series:
-                    out[k] = prev_series[k]
+                log_warn(f"Investing.com {k}: {exc}")
+
+        tv_spots: dict[str, float] = {}
+        try:
+            tv_rows = f_tv.result()
+            sym_to_k = {s[1]: k for k, s in specs.items()}
+            for item in tv_rows:
+                sym = str(item.get("s") or "")
+                d = item.get("d")
+                if sym in sym_to_k and isinstance(d, list) and d and d[0] is not None:
+                    val = _parse_float(d[0])
+                    if val is not None:
+                        tv_spots[sym_to_k[sym]] = val
+        except Exception as exc:
+            log_warn(f"TradingView spot (DXY/VIX/SPX): {exc}")
+
+    out: dict[str, Any] = {}
+    for k, (_pid, _tv, mdt, dec) in specs.items():
+        hmap = hist_maps.get(k)
+        if not hmap and k in prev_series:
+            hmap = {}
+            for pair in prev_series.get(k) or []:
+                try:
+                    dt = parse_br_date(pair[0])
+                    if dt >= mdt:
+                        hmap[dt] = float(pair[1])
+                except Exception:
+                    continue
+        if hmap is None:
+            hmap = {}
+        # Em dias úteis, sincroniza a leitura mais recente de spot do TradingView caso ainda não esteja no histórico
+        if k in tv_spots and today.weekday() < 5:
+            if not hmap or max(hmap) <= today:
+                hmap[today] = tv_spots[k]
+                if k not in hist_maps:
+                    ok_count += 1
+        pts = _to_pairs(hmap, min_date=mdt, decimals=dec)
+        if pts:
+            out[k] = pts
+        elif k in prev_series:
+            out[k] = prev_series[k]
+
     return out, ok_count > 0
 
 
@@ -839,7 +898,18 @@ def collect_us_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str
             "events": events,
         }, True
     except Exception as exc:
-        log_warn(f"Calendário EUA TradingView: {exc}")
+        log_warn(f"Calendário EUA TradingView: {exc}; tentando fallback Investing.com...")
+        try:
+            inv_events = collect_calendar_investing(today, end_date, ("US",))
+            if inv_events:
+                return {
+                    "from": today.isoformat(),
+                    "to": end_date.isoformat(),
+                    "source": "Investing.com",
+                    "events": inv_events,
+                }, True
+        except Exception as inv_exc:
+            log_warn(f"Calendário EUA Investing.com: {inv_exc}")
         return prev_cal or {"from": today.isoformat(), "to": end_date.isoformat(), "source": "", "events": []}, False
 
 
@@ -1288,7 +1358,7 @@ def main() -> int:
             prev.get("treasury") or {},
             prev.get("expectations") or {},
         )
-        f_yah = pool.submit(collect_yahoo, today_brt, prev_series)
+        f_mkt = pool.submit(collect_market_investing_tv, today_brt, prev_series)
         f_cal = pool.submit(collect_us_calendar, today_brt, prev.get("calendar") or {})
         f_wk = pool.submit(collect_weekly_tv_series, today_brt, prev_series, prev.get("oil") or {})
         f_bb = pool.submit(collect_beige_book, today_brt, prev.get("beigeBook") or {})
@@ -1299,18 +1369,18 @@ def main() -> int:
         bls_s, bls_ok = f_bls.result()
         nyf_s, fomc, nyf_ok = f_nyf.result()
         tsy_s, tsy, exp, tsy_ok = f_tsy.result()
-        yah_s, yah_ok = f_yah.result()
+        mkt_s, mkt_ok = f_mkt.result()
         cal, cal_ok = f_cal.result()
         wk_s, oil_meta, wk_ok = f_wk.result()
         bb_data, bb_ok = f_bb.result()
         fisc_s, fisc_ok = f_fisc.result()
 
-    if not any([bls_ok, bea_ok, nyf_ok, tsy_ok, fisc_ok, yah_ok, cal_ok, wk_ok, bb_ok]) and not prev:
+    if not any([bls_ok, bea_ok, nyf_ok, tsy_ok, fisc_ok, mkt_ok, cal_ok, wk_ok, bb_ok]) and not prev:
         log_warn("Todas as fontes do Macro EUA falharam e não há snapshot anterior.")
         return 1
 
     series: dict[str, Any] = {}
-    for chunk in (bls_s, bea_s, nyf_s, tsy_s, fisc_s, yah_s, wk_s):
+    for chunk in (bls_s, bea_s, nyf_s, tsy_s, fisc_s, mkt_s, wk_s):
         series.update(chunk)
 
     payload = {
@@ -1330,7 +1400,7 @@ def main() -> int:
     )
     print(
         f"Snapshot Macro EUA atualizado em {MACRO_EUA_JSON_PATH}: "
-        f"series={len(series)} (bls={bls_ok}, bea={bea_ok}, nyfed={nyf_ok}, tsy={tsy_ok}, fiscal={fisc_ok}, yahoo={yah_ok}, weekly={wk_ok}, beige={bb_ok}), "
+        f"series={len(series)} (bls={bls_ok}, bea={bea_ok}, nyfed={nyf_ok}, tsy={tsy_ok}, fiscal={fisc_ok}, mkt={mkt_ok}, weekly={wk_ok}, beige={bb_ok}), "
         f"treasury={len(tsy.get('vertices') or [])} vértices, "
         f"expect={len(exp.get('rows') or [])} linhas, "
         f"cal={len(cal.get('events') or [])} eventos."

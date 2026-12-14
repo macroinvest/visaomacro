@@ -733,7 +733,7 @@
         <div class="row-between" style="align-items:flex-start;">
           <div>
             <h3 class="card-h3">Curva de juros — DI futuro <span id="di-badge" class="badge" style="margin-left:6px;">carregando…</span></h3>
-            <p id="di-sub" class="muted" style="margin:2px 0 0;font-size:13px;">Cotações por vencimento, taxas implícitas e variação frente ao ajuste anterior (B3).</p>
+            <p id="di-sub" class="muted" style="margin:2px 0 0;font-size:13px;">Cotações por vencimento, taxas implícitas e variação frente ao ajuste anterior (TradingView).</p>
           </div>
           <div class="row" style="gap:6px;">
             <button type="button" class="chip on" data-di="atual">Atual</button>
@@ -830,7 +830,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div>Visão Macro — Painel independente com dados do Banco Central (SGS/Focus), B3 (DI1 futuro), calendário automatizado e acervo editorial próprio.</div>
+      <div>Visão Macro — Fontes governamentais oficiais (Banco Central do Brasil · BCB SGS/Olinda e IBGE · SIDRA), TradingView e Investing.com.</div>
       <div id="updated"></div>
       <div>Informação de caráter educativo. Não constitui recomendação de investimento.</div>
     </div>
@@ -1082,7 +1082,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div>Visão Macro · Painel EUA — Fontes oficiais: BLS (CPI, PPI, Payroll, Desemprego), BEA/NIPA via DBnomics (PCE, Core PCE, PIB), NY Fed (EFFR, SOFR), U.S. Department of the Treasury (Curvas Nominal/TIPS e Fiscal Data), Yahoo Finance (DXY, VIX, S&amp;P 500) e agenda TradingView.</div>
+      <div>Visão Macro · Painel EUA — Fontes governamentais oficiais: U.S. BLS (CPI, PPI, Payroll, Desemprego, AHE, JOLTS), U.S. BEA (PCE, Core PCE, PIB), Federal Reserve &amp; NY Fed (Livro Bege, EFFR, SOFR), U.S. Department of the Treasury (Curvas Nominal/TIPS e Fiscal Data), U.S. DOL &amp; U.S. EIA, além de TradingView e Investing.com (DXY, VIX, S&amp;P 500 e Calendário Econômico).</div>
       <div id="us-updated"></div>
       <div>Informação de caráter educativo. Não constitui recomendação de investimento.</div>
     </div>
@@ -2349,7 +2349,7 @@ function buildCards() {
   if (ip12.length) { const d = deltaPP(ip12); cs.ip12 = { title: 'IPCA em 12 meses', value: nf(last(ip12).v), unit: '% em 12m', delta: d.delta, deltaText: d.text, pts: ip12, why: 'Permite comparar a inflação acumulada com a meta perseguida pelo Banco Central.', src: `IBGE · ${fmtMes(last(ip12).t)}` }; }
   if (meta.length) cs.meta = { title: 'Meta de inflação', value: nf(last(meta).v), unit: '% a.a.', deltaText: 'Tolerância de ±1,5 p.p.', pts: meta, why: 'Referência usada para avaliar se a inflação está dentro do objetivo.', src: `BCB-DEPEC · ${fmtMes(last(meta).t)}` };
   if (sel.length) { const l = last(sel); let ci = -1; for (let i = sel.length - 1; i >= 0; i--) if (sel[i].v !== l.v) { ci = i; break; } const ch = ci >= 0 ? sel[ci] : null; cs.sel = { title: 'Selic', value: nf(l.v), unit: '% a.a.', delta: ch ? l.v - ch.v : 0, deltaText: ch ? `${sgn(l.v - ch.v)} p.p. desde ${fmtDia(sel[ci + 1].t)}` : 'Sem mudança no período', pts: sel.filter((_, i, a) => i % 5 === 0 || i === a.length - 1), why: 'Referência da renda fixa e custo do crédito na economia.', src: `Copom · ${fmtDia(l.t)}` }; }
-  if (cdi.length) { const l = last(cdi); cs.cdi = { title: 'CDI', value: nf(l.v), unit: '% a.a.', deltaText: `Atualizado em ${fmtDia(l.t)}`, pts: cdi.filter((_, i, a) => i % 5 === 0 || i === a.length - 1), why: 'Referência para a maior parte dos investimentos pós-fixados.', src: `Cetip/B3 · ${fmtDia(l.t)}` }; }
+  if (cdi.length) { const l = last(cdi); cs.cdi = { title: 'CDI', value: nf(l.v), unit: '% a.a.', deltaText: `Atualizado em ${fmtDia(l.t)}`, pts: cdi.filter((_, i, a) => i % 5 === 0 || i === a.length - 1), why: 'Referência para a maior parte dos investimentos pós-fixados.', src: `BCB (SGS) · ${fmtDia(l.t)}` }; }
   if (var_.length) { const l = last(var_), p = previous(var_); cs.var = { title: 'Vendas no varejo', value: nf(l.v), unit: 'pontos', delta: p ? (l.v / p.v - 1) * 100 : 0, deltaText: p ? `${sgn((l.v / p.v - 1) * 100)}% vs. ${fmtMes(p.t)}` : '', pts: var_, why: 'Mede a força do consumo das famílias.', src: `IBGE · ${fmtMes(l.t)}` }; }
   if (pib.length) { const l = last(pib), p = previous(pib); cs.pib = { title: 'PIB mensal (corrente)', value: 'R$ ' + nf(l.v / 1e6, 2), unit: 'tri', delta: p ? (l.v / p.v - 1) * 100 : 0, deltaText: p ? `${sgn((l.v / p.v - 1) * 100)}% vs. ${fmtMes(p.t)}` : '', pts: pib, fmtRange: v => nf(v / 1e6, 2) + ' tri', why: 'Acompanha o ritmo nominal da economia entre os PIBs trimestrais.', src: `BCB-DEPEC · ${fmtMes(l.t)}` }; }
   if (ibc.length) { const l = last(ibc), p = previous(ibc); cs.ibc = { title: 'IBC-Br (dessazonalizado)', value: nf(l.v), unit: 'pontos', delta: p ? (l.v / p.v - 1) * 100 : 0, deltaText: p ? `${sgn((l.v / p.v - 1) * 100)}% vs. ${fmtMes(p.t)}` : '', pts: ibc, why: 'Prévia mensal da tendência de atividade econômica.', src: `BCB-DEPEC · ${fmtMes(l.t)}` }; }
@@ -2393,10 +2393,10 @@ function buildDI() {
   const rows = D.di || [];
   const badge = $('#di-badge'), sub = $('#di-sub');
   const asOfFmt = /^\d{4}-\d{2}-\d{2}/.test(D.diAsOf || '') ? `${fmtISOBr(D.diAsOf)}${D.diAsOf.length >= 16 ? ' ' + D.diAsOf.slice(11, 16) : ''}` : '';
-  if (D.diMode === 'live') { badge.textContent = 'ao vivo · B3'; badge.className = 'badge live'; }
-  else if (D.diMode === 'snapshot') { badge.textContent = 'B3 · coletado'; badge.className = 'badge live'; }
+  if (D.diMode === 'live') { badge.textContent = 'ao vivo · TradingView'; badge.className = 'badge live'; }
+  else if (D.diMode === 'snapshot') { badge.textContent = 'TradingView · DI1'; badge.className = 'badge live'; }
   else { badge.textContent = 'indisponível'; badge.className = 'badge'; }
-  sub.textContent = `Cotações por vencimento, taxas implícitas (base 252 DU ANBIMA) e variação frente ao ajuste anterior.${asOfFmt ? ' Referência B3: ' + asOfFmt + '.' : ''}`;
+  sub.textContent = `Cotações por vencimento, taxas implícitas (base 252 DU) e variação frente ao ajuste anterior.${asOfFmt ? ' Referência TradingView: ' + asOfFmt + '.' : ''}`;
   if (!rows.length) { $('#di-kpis').innerHTML = ''; $('#di-table').innerHTML = ''; lineChart($('#chart-di'), [{ name: 'DI', color: 'var(--chart-1)', pts: [] }]); return; }
   const sel = last(D.selic), cdi = last(D.cdi), ip = last(D.ipca12);
   const mn = rows.reduce((a, b) => b[2] < a[2] ? b : a);
@@ -2897,7 +2897,7 @@ function buildUSCards() {
   if (S.dxy.length) {
     const d3 = S.dxy.slice(-66), l = last(d3), p = previous(d3);
     const ch = p && p.v ? (l.v / p.v - 1) * 100 : 0;
-    cs.dxy = { title: 'Índice Dólar (DXY)', value: nf(l.v, 2), unit: 'pontos', delta: ch, deltaText: p ? `${sgn(ch, 2)}% vs. ${fmtDia(p.t)}` : '', pts: d3, fmtDate: fmtDiaMes, fmtRange: v => nf(v, 1), why: 'Mede o dólar contra cesta de moedas fortes (EUR, JPY, GBP, CAD, SEK, CHF).', src: `Mercado global · ${fmtDia(l.t)}` };
+    cs.dxy = { title: 'Índice Dólar (DXY)', value: nf(l.v, 2), unit: 'pontos', delta: ch, deltaText: p ? `${sgn(ch, 2)}% vs. ${fmtDia(p.t)}` : '', pts: d3, fmtDate: fmtDiaMes, fmtRange: v => nf(v, 1), why: 'Mede o dólar contra cesta de moedas fortes (EUR, JPY, GBP, CAD, SEK, CHF).', src: `Investing.com / TradingView · ${fmtDia(l.t)}` };
   }
   const errC = '<article class="card muted" style="font-size:13px;">Dados indisponíveis no momento.</article>';
   const put = (id, ks) => { $(id).innerHTML = ks.map(k => cs[k] ? cardHTML(cs[k]) : errC).join(''); };

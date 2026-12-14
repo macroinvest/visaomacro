@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Coletor de dados macroeconômicos do Brasil (stdlib puro).
 
-Gera data/macro.json e data/macro.js com:
-- Séries do Banco Central do Brasil (SGS)
-- Expectativas de mercado (Boletim Focus / Olinda)
-- Curva de juros DI1 futuro (B3)
-- Calendário econômico Brasil e EUA (TradingView, com fallback IBGE)
+Gera data/macro.json e data/macro.js usando exclusivamente:
+- Sites governamentais: Banco Central do Brasil (BCB SGS & Olinda PTAX/Focus) e IBGE (SIDRA & Calendário)
+- TradingView (https://www.tradingview.com/): Curva de juros DI1 futuro e Calendário Econômico
+- Investing.com (https://www.investing.com/): Fallback cambial (USD/BRL, EUR/BRL) e Calendário Econômico
 """
 
 from __future__ import annotations
 
 import concurrent.futures
+import html as html_lib
 import json
 import math
 import re
@@ -35,7 +35,8 @@ JS_PATH = STORAGE_DIR / "macro.js"
 BRT = timezone(timedelta(hours=-3))
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 DAILY_CODES = {1, 11, 12, 432, 4389, 21619}
-USER_AGENT = "Mozilla/5.0 (compatible; MacroBrasilBot/1.0)"
+USER_AGENT = "Mozilla/5.0 (compatible; VisaoMacroBot/1.0)"
+BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 TIMEOUT = 20
 
 NOISE_SUBSTRINGS = (
@@ -232,6 +233,185 @@ def fetch_json(url: str, headers: dict[str, str] | None = None, tries: int = 2) 
     raise last_err
 
 
+def fetch_investing_historical(pair_id: int, start_date: date, end_date: date) -> dict[date, float]:
+    """Busca série histórica diária diretamente da API pública do Investing.com."""
+    url = (
+        f"https://api.investing.com/api/financialdata/historical/{pair_id}"
+        f"?start-date={start_date.isoformat()}&end-date={end_date.isoformat()}"
+        "&time-frame=Daily&add-missing-rows=false"
+    )
+    headers = {
+        "User-Agent": BROWSER_UA,
+        "Accept": "application/json",
+        "domain-id": "www",
+        "Origin": "https://www.investing.com",
+        "Referer": "https://www.investing.com/",
+    }
+    payload = fetch_json(url, headers=headers, tries=2)
+    rows = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise ValueError(f"resposta vazia do Investing.com para pair_id={pair_id}")
+    by_date: dict[date, float] = {}
+    for row in rows:
+        ts_raw = str(row.get("rowDateTimestamp") or "")
+        dt: date | None = None
+        if len(ts_raw) >= 10:
+            try:
+                dt = date.fromisoformat(ts_raw[:10])
+            except ValueError:
+                dt = None
+        if dt is None:
+            rd = str(row.get("rowDate") or "").strip()
+            if rd:
+                try:
+                    dt = datetime.strptime(rd, "%b %d, %Y").date()
+                except ValueError:
+                    dt = None
+        raw_val = str(row.get("last_close") or "").replace(",", "").strip()
+        if dt is None or not raw_val:
+            continue
+        try:
+            val = float(raw_val)
+        except ValueError:
+            continue
+        if not (math.isnan(val) or math.isinf(val)):
+            by_date[dt] = val
+    return by_date
+
+
+def fetch_tradingview_scan(tickers: list[str], columns: list[str]) -> list[dict[str, Any]]:
+    """Consulta cotações oficiais via scanner.tradingview.com."""
+    body = json.dumps({"symbols": {"tickers": tickers}, "columns": columns}).encode("utf-8")
+    headers = {
+        "User-Agent": BROWSER_UA,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Origin": "https://www.tradingview.com",
+        "Referer": "https://www.tradingview.com/",
+    }
+    last_err: Exception | None = None
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(
+                "https://scanner.tradingview.com/global/scan",
+                data=body,
+                headers=headers,
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+                return payload.get("data") if isinstance(payload, dict) and isinstance(payload.get("data"), list) else []
+        except Exception as exc:
+            last_err = exc
+            if attempt == 0:
+                time.sleep(0.8)
+    assert last_err is not None
+    raise last_err
+
+
+def _fetch_ibge_sidra_inflation(today: date) -> dict[str, list[list[Any]]]:
+    """Fallback governamental direto do IBGE SIDRA (apisidra.ibge.gov.br) para IPCA e IPCA-15."""
+    out: dict[str, list[list[Any]]] = {}
+    m26 = months_ago(today, 26)
+    try:
+        rows = fetch_json("https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63,2265/p/last%20120?formato=json", tries=2)
+        ipca_m: dict[date, float] = {}
+        ipca_12: dict[date, float] = {}
+        for r in rows[1:] if isinstance(rows, list) else []:
+            var_c = str(r.get("D2C") or "")
+            per = str(r.get("D3C") or "")
+            val_s = str(r.get("V") or "").strip()
+            if len(per) != 6 or not val_s or val_s in ("...", "-", "X"):
+                continue
+            try:
+                dt = date(int(per[:4]), int(per[4:6]), 1)
+                val = float(val_s)
+            except ValueError:
+                continue
+            if var_c == "63":
+                ipca_m[dt] = val
+            elif var_c == "2265" and dt >= m26:
+                ipca_12[dt] = val
+        if ipca_m:
+            out["ipca"] = [[br_date(d), ipca_m[d]] for d in sorted(ipca_m)]
+        if ipca_12:
+            out["ipca12"] = [[br_date(d), ipca_12[d]] for d in sorted(ipca_12)]
+    except Exception as exc:
+        log_warn(f"IBGE SIDRA IPCA: {exc}")
+
+    try:
+        rows = fetch_json("https://apisidra.ibge.gov.br/values/t/3065/n1/all/v/355/p/last%20120?formato=json", tries=2)
+        ipca15_m: dict[date, float] = {}
+        for r in rows[1:] if isinstance(rows, list) else []:
+            per = str(r.get("D3C") or "")
+            val_s = str(r.get("V") or "").strip()
+            if len(per) != 6 or not val_s or val_s in ("...", "-", "X"):
+                continue
+            try:
+                dt = date(int(per[:4]), int(per[4:6]), 1)
+                ipca15_m[dt] = float(val_s)
+            except ValueError:
+                continue
+        if ipca15_m:
+            out["ipca15"] = [[br_date(d), ipca15_m[d]] for d in sorted(ipca15_m)]
+    except Exception as exc:
+        log_warn(f"IBGE SIDRA IPCA-15: {exc}")
+    return out
+
+
+def _fetch_bcb_olinda_ptax(today: date, currency: str, start: date, prev_pts: list[list[Any]] | None = None) -> list[list[Any]]:
+    """Fallback governamental oficial via BCB Olinda PTAX (olinda.bcb.gov.br), com backup Investing.com."""
+    by_date: dict[date, float] = {}
+    for pair in prev_pts or []:
+        try:
+            dt = parse_br_date(pair[0])
+            if dt >= start:
+                by_date[dt] = float(pair[1])
+        except Exception:
+            continue
+
+    eff_start = max(start, today - timedelta(days=90)) if len(by_date) >= 40 else start
+    d_ini = eff_start.strftime("%m-%d-%Y")
+    d_fim = today.strftime("%m-%d-%Y")
+    try:
+        if currency == "USD":
+            url = (
+                "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+                f"CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)"
+                f"?@dataInicial='{d_ini}'&@dataFinalCotacao='{d_fim}'&$top=10000&$format=json"
+            )
+        else:
+            url = (
+                "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+                f"CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)"
+                f"?@moeda='{currency}'&@dataInicial='{d_ini}'&@dataFinalCotacao='{d_fim}'"
+                "&$top=500&$filter=tipoBoletim%20eq%20'Fechamento'&$format=json"
+            )
+        payload = fetch_json(url, tries=2)
+        for item in payload.get("value") or []:
+            raw_dt = str(item.get("dataHoraCotacao") or "")[:10]
+            val = item.get("cotacaoVenda")
+            if not raw_dt or val is None:
+                continue
+            try:
+                dt = date.fromisoformat(raw_dt)
+                by_date[dt] = round(float(val), 4)
+            except ValueError:
+                continue
+    except Exception as exc:
+        log_warn(f"BCB Olinda PTAX {currency}: {exc}")
+        try:
+            pair_id = 2103 if currency == "USD" else 1617
+            inv_map = fetch_investing_historical(pair_id, eff_start, today)
+            for dt, val in inv_map.items():
+                if dt >= start:
+                    by_date[dt] = round(val, 4)
+        except Exception as inv_exc:
+            log_warn(f"Investing FX {currency}: {inv_exc}")
+
+    return [[br_date(dt), by_date[dt]] for dt in sorted(by_date) if dt >= start]
+
+
 def fetch_sgs_series(name: str, code: int, start: date, today: date, filter_future: bool = False) -> list[list[Any]]:
     is_daily = code in DAILY_CODES
     min_daily = years_ago(today, 10, extra_days=2)
@@ -305,6 +485,7 @@ def collect_sgs(today: date, prev_sgs: dict[str, Any]) -> tuple[dict[str, Any], 
     }
     result: dict[str, Any] = {}
     ok_count = 0
+    failed_names: set[str] = set()
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         future_map = {
             pool.submit(fetch_sgs_series, name, code, start, today, flt_future): name
@@ -317,8 +498,35 @@ def collect_sgs(today: date, prev_sgs: dict[str, Any]) -> tuple[dict[str, Any], 
                 ok_count += 1
             except Exception as exc:
                 log_warn(str(exc))
-                if name in prev_sgs:
-                    result[name] = prev_sgs[name]
+                failed_names.add(name)
+
+    # Fallbacks oficiais governamentais (IBGE SIDRA e BCB Olinda PTAX) + Investing.com FX
+    if failed_names & {"ipca", "ipca12", "ipca15"}:
+        ibge_map = _fetch_ibge_sidra_inflation(today)
+        for k in ("ipca", "ipca12", "ipca15"):
+            if k in failed_names and ibge_map.get(k):
+                result[k] = ibge_map[k]
+                failed_names.discard(k)
+                ok_count += 1
+
+    if "ptax" in failed_names:
+        pts = _fetch_bcb_olinda_ptax(today, "USD", min_daily, prev_sgs.get("ptax"))
+        if pts:
+            result["ptax"] = pts
+            failed_names.discard("ptax")
+            ok_count += 1
+
+    if "euro" in failed_names:
+        pts = _fetch_bcb_olinda_ptax(today, "EUR", months_ago(today, 3), prev_sgs.get("euro"))
+        if pts:
+            result["euro"] = pts
+            failed_names.discard("euro")
+            ok_count += 1
+
+    for name in failed_names:
+        if name in prev_sgs:
+            result[name] = prev_sgs[name]
+
     ordered = {name: result[name] for name in specs if name in result}
     return ordered, ok_count, len(specs)
 
@@ -399,51 +607,55 @@ def count_du(d0: date, d1: date, holidays: set[date]) -> int:
 
 
 def collect_di(today: date, prev_di: dict[str, Any]) -> tuple[dict[str, Any], bool]:
-    url = "https://cotacao.b3.com.br/mds/api/v1/DerivativeQuotation/DI1"
-    try:
-        payload = fetch_json(url, tries=2)
-        scty = payload.get("Scty") if isinstance(payload, dict) else None
-        if not isinstance(scty, list):
-            raise ValueError("lista Scty ausente na resposta da B3")
-        as_of = str(payload.get("Msg", {}).get("dtTm") or "")
-        ref_date = today
-        if len(as_of) >= 10:
-            try:
-                ref_date = date.fromisoformat(as_of[:10])
-            except ValueError:
-                ref_date = today
+    """Coleta curva de juros DI1 futuro diretamente do TradingView (BMFBOVESPA:DI1*)."""
+    all_months = ("F", "G", "H", "J", "K", "M", "N", "Q", "U", "V", "X", "Z")
+    qtr_months = ("F", "J", "N", "V")
+    tickers: list[str] = []
+    for yr in range(today.year, today.year + 15):
+        codes = all_months if yr < today.year + 4 else qtr_months
+        for mc in codes:
+            tickers.append(f"BMFBOVESPA:DI1{mc}{yr}")
 
-        holidays = anbima_holidays(ref_date.year, ref_date.year + 25)
+    try:
+        items = fetch_tradingview_scan(
+            tickers,
+            ["name", "close", "change", "change_abs", "volume", "expiration"],
+        )
+        if not items:
+            raise ValueError("lista vazia de contratos DI1 no TradingView")
+
+        holidays = anbima_holidays(today.year, today.year + 25)
         by_du: dict[int, list[Any]] = {}
-        for item in scty:
-            if item.get("mkt", {}).get("cd") != "FUT":
+        for item in items:
+            d = item.get("d")
+            if not isinstance(d, list) or len(d) < 6:
                 continue
-            summary = item.get("asset", {}).get("AsstSummry", {})
-            quote = item.get("SctyQtn", {})
-            mcode = summary.get("mtrtyCode")
-            if not mcode:
+            symb = str(d[0] or "")
+            rate_raw = d[1]
+            chg_abs = d[3]
+            vol_raw = d[4]
+            exp_raw = d[5]
+            if rate_raw is None or exp_raw is None:
                 continue
             try:
-                maturity = date.fromisoformat(str(mcode)[:10])
-            except ValueError:
+                rate = float(rate_raw)
+                exp_int = int(exp_raw)
+                maturity = date(exp_int // 10000, (exp_int // 100) % 100, exp_int % 100)
+            except (TypeError, ValueError):
                 continue
-            du = count_du(ref_date, maturity, holidays)
+            if rate <= 0:
+                continue
+            du = count_du(today, maturity, holidays)
             if du <= 0 or du in by_du:
                 continue
-            cur = quote.get("curPrc")
-            prv = quote.get("prvsDayAdjstmntPric")
-            rate = cur if cur is not None else prv
-            if rate is None or rate <= 0:
-                continue
-            chg_bps = round((cur - prv) * 100.0, 1) if (cur is not None and prv is not None) else 0.0
-            qty = int(summary.get("traddCtrctsQty") or 0)
+            chg_bps = round(float(chg_abs) * 100.0, 1) if chg_abs is not None else 0.0
+            qty = int(vol_raw or 0)
             label = f"{MESES[maturity.month - 1]}/{str(maturity.year)[2:]}"
-            symb = str(item.get("symb") or "")
-            by_du[du] = [label, du, round(float(rate), 3), 0.0, chg_bps, qty, symb, maturity.isoformat()]
+            by_du[du] = [label, du, round(rate, 3), 0.0, chg_bps, qty, symb, maturity.isoformat()]
 
         vertices = [by_du[du] for du in sorted(by_du)]
         if not vertices:
-            raise ValueError("nenhum vértice DI1 válido encontrado")
+            raise ValueError("nenhum vértice DI1 válido retornado pelo TradingView")
 
         for idx, row in enumerate(vertices):
             if idx == 0:
@@ -457,9 +669,10 @@ def collect_di(today: date, prev_di: dict[str, Any]) -> tuple[dict[str, Any], bo
                 fwd = ((f2 / f1) ** (252.0 / (du2 - du1)) - 1.0) * 100.0
                 row[3] = round(fwd, 3)
 
-        return {"asOf": as_of, "source": "B3", "vertices": vertices}, True
+        as_of = datetime.now(BRT).strftime("%Y-%m-%d %H:%M:%S")
+        return {"asOf": as_of, "source": "TradingView", "vertices": vertices}, True
     except Exception as exc:
-        log_warn(f"B3 DI1: {exc}")
+        log_warn(f"TradingView DI1: {exc}")
         return prev_di, False
 
 
@@ -573,6 +786,111 @@ def collect_calendar_ibge(today: date, end_date: date) -> dict[str, Any]:
     return {"from": today.isoformat(), "to": end_date.isoformat(), "source": "IBGE", "events": events}
 
 
+def _clean_cal_cell(fragment: str) -> str:
+    txt = html_lib.unescape(re.sub(r"<[^>]+>", " ", fragment or "")).replace("\xa0", " ").strip()
+    return " ".join(txt.split()) or "—"
+
+
+def collect_calendar_investing(
+    today: date,
+    end_date: date,
+    countries: tuple[str, ...] = ("BR", "US"),
+) -> list[dict[str, str]]:
+    """Coleta calendário econômico em horário de Brasília diretamente do Investing.com."""
+    cid_map = {"BR": "32", "US": "5"}
+    form_pairs: list[tuple[str, str]] = [("country[]", cid_map[c]) for c in countries if c in cid_map]
+    form_pairs.extend(
+        [
+            ("dateFrom", today.isoformat()),
+            ("dateTo", end_date.isoformat()),
+            ("timeZone", "12"),
+            ("timeFilter", "timeOnly"),
+            ("limit_from", "0"),
+        ]
+    )
+    body = urllib.parse.urlencode(form_pairs).encode("utf-8")
+    req = urllib.request.Request(
+        "https://www.investing.com/economic-calendar/Service/getCalendarFilteredData",
+        data=body,
+        headers={
+            "User-Agent": BROWSER_UA,
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-Requested-With": "XMLHttpRequest",
+            "Origin": "https://www.investing.com",
+            "Referer": "https://www.investing.com/economic-calendar/",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+    html_data = str(payload.get("data") or "")
+    if not html_data:
+        raise ValueError("resposta vazia do calendário Investing.com")
+
+    impact_rank = {"alto": 0, "medio": 1, "baixo": 2}
+    events: list[dict[str, str]] = []
+    seen: set[tuple[str, str, str, str]] = set()
+    for tr in re.findall(r'<tr\b[^>]*id="eventRowId_[^>]*>.*?</tr>', html_data, flags=re.S | re.I):
+        m_dt = re.search(r'data-event-datetime="(\d{4})/(\d{2})/(\d{2})\s+(\d{2}:\d{2})', tr)
+        if not m_dt:
+            continue
+        ev_date = f"{m_dt.group(1)}-{m_dt.group(2)}-{m_dt.group(3)}"
+        ev_time = m_dt.group(4)
+        if ev_date < today.isoformat() or ev_date > end_date.isoformat():
+            continue
+        if "ceFlags Brazil" in tr:
+            country_raw, country = "BR", "BRA"
+        elif "ceFlags United_States" in tr:
+            country_raw, country = "US", "EUA"
+        else:
+            continue
+        if country_raw not in countries:
+            continue
+
+        m_name = re.search(r'data-name\s*=\s*"([^"]+)"', tr)
+        if m_name:
+            raw_title = html_lib.unescape(m_name.group(1)).strip()
+        else:
+            m_ev = re.search(r'<td[^>]*class="[^"]*\bevent\b[^"]*"[^>]*>(.*?)</td>', tr, flags=re.S | re.I)
+            raw_title = _clean_cal_cell(m_ev.group(1)) if m_ev else ""
+        if not raw_title or raw_title == "—":
+            continue
+        if country_raw == "US" and any(noise in raw_title.lower() for noise in NOISE_SUBSTRINGS):
+            continue
+
+        if 'data-img_key="bull3"' in tr:
+            raw_imp = 1
+        elif 'data-img_key="bull2"' in tr:
+            raw_imp = 0
+        else:
+            raw_imp = -1
+
+        title = translate_title(raw_title, country_raw)
+        dedup_key = (ev_date, ev_time, country, title.lower())
+        if dedup_key in seen:
+            continue
+        seen.add(dedup_key)
+
+        m_act = re.search(r'id="eventActual_\d+"[^>]*>(.*?)</td>', tr, flags=re.S | re.I)
+        m_for = re.search(r'id="eventForecast_\d+"[^>]*>(.*?)</td>', tr, flags=re.S | re.I)
+        m_prv = re.search(r'id="eventPrevious_\d+"[^>]*>(.*?)</td>', tr, flags=re.S | re.I)
+        events.append(
+            {
+                "date": ev_date,
+                "time": ev_time,
+                "country": country,
+                "title": title,
+                "impact": map_impact(raw_imp, raw_title, title, country_raw),
+                "prev": _clean_cal_cell(m_prv.group(1)) if m_prv else "—",
+                "forecast": _clean_cal_cell(m_for.group(1)) if m_for else "—",
+                "actual": _clean_cal_cell(m_act.group(1)) if m_act else "—",
+            }
+        )
+
+    events.sort(key=lambda e: (e["date"], e["time"], impact_rank.get(e["impact"], 9), e["country"], e["title"]))
+    return events
+
+
 def collect_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str, Any], bool]:
     end_date = today + timedelta(days=7)
     url = (
@@ -645,12 +963,24 @@ def collect_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str, A
             "events": events,
         }, True
     except Exception as exc:
-        log_warn(f"Calendário TradingView: {exc}; tentando fallback IBGE...")
+        log_warn(f"Calendário TradingView: {exc}; tentando fallback Investing.com...")
         try:
-            return collect_calendar_ibge(today, end_date), True
-        except Exception as ibge_exc:
-            log_warn(f"Calendário IBGE: {ibge_exc}")
-            return prev_cal, False
+            inv_events = collect_calendar_investing(today, end_date, ("BR", "US"))
+            if inv_events:
+                return {
+                    "from": today.isoformat(),
+                    "to": end_date.isoformat(),
+                    "source": "Investing.com",
+                    "events": inv_events,
+                }, True
+            raise ValueError("nenhum evento retornado pelo Investing.com")
+        except Exception as inv_exc:
+            log_warn(f"Calendário Investing.com: {inv_exc}; tentando fallback IBGE...")
+            try:
+                return collect_calendar_ibge(today, end_date), True
+            except Exception as ibge_exc:
+                log_warn(f"Calendário IBGE: {ibge_exc}")
+                return prev_cal, False
 
 
 def load_existing() -> dict[str, Any]:
@@ -737,7 +1067,7 @@ def ensure_seed() -> None:
 
 
 def refresh_macro() -> dict:
-    """Executa coleta completa do MacroBrasil salvando em storage/macro.json."""
+    """Executa coleta completa do Macro Brasil salvando em storage/macro.json."""
     rc = main()
     data = load_existing()
     return {

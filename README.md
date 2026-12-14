@@ -4,8 +4,8 @@ Portal publicado diretamente no **GitHub Pages**:
 - **URL ao vivo**: https://renatonogueirabatera-png.github.io/macro-brasil/
 
 ## Módulos incluídos
-1. **Macro Brasil**: IPCA, IPCA-15, IGP-M, Selic/CDI, Boletim Focus, Curva DI1 futuro B3, Atividade, Fiscal, PTAX, Calendário e Explorar Base 100 (`SGS 11` / `SGS 12`).
-2. **Macro EUA**: Core PCE & PCE, CPI & Core CPI, PPI (`m/m` e `12m`), Fed Funds (EFFR + faixa FOMC), SOFR, Expectativas TIPS/Breakeven, Curva US Treasuries (`1M` a `30Y`), **JOLTS**, **Pedidos Iniciais por Seguro-Desemprego (semanal + média 4 semanas)**, **Payroll**, **Taxa de Desemprego**, **Ganho Médio por Hora (`m/m`, `12m` e `US$/h`)**, **Livro Bege do Federal Reserve**, **Estoque de Petróleo (EIA + Cushing + API)**, Fiscal EUA, DXY, VIX, Calendário EUA e Explorar Base 100 (`ACT/360`).
+1. **Macro Brasil**: IPCA, IPCA-15, IGP-M (BCB SGS e IBGE SIDRA), Selic/CDI, Boletim Focus (BCB Olinda), Curva DI1 futuro (TradingView), Atividade, Fiscal, PTAX (BCB SGS/Olinda com respaldo Investing.com), Calendário (TradingView / Investing.com / IBGE) e Explorar Base 100 (`SGS 11` / `SGS 12`).
+2. **Macro EUA**: Core PCE & PCE (U.S. BEA direto), CPI & Core CPI, PPI (`m/m` e `12m`), Fed Funds (EFFR + faixa FOMC) e SOFR (NY Fed), Expectativas TIPS/Breakeven e Curva US Treasuries `1M`–`30Y` (U.S. Treasury), **JOLTS**, **Pedidos Iniciais por Seguro-Desemprego (U.S. DOL)**, **Payroll**, **Taxa de Desemprego**, **Ganho Médio por Hora (`m/m`, `12m` e `US$/h` · U.S. BLS)**, **Livro Bege oficial do Federal Reserve**, **Estoque de Petróleo (U.S. EIA + Cushing + API)**, Fiscal EUA (U.S. Treasury Fiscal Data + BEA), DXY, VIX e S&P 500 (Investing.com + TradingView), Calendário EUA (TradingView + Investing.com) e Explorar Base 100 (`ACT/360`).
 3. **Boletim Macro**: edições diárias e acervo pesquisável (Cronologia + Análise Macro & Política por região).
 4. **Operacional WDOFUT**: módulo restrito unificado com **Painel de Abertura** (cotações + 5 pilares táticos), **Calendário Econômico** do boletim (`BRT`) e **Estudo Técnico & Mapa Gráfico WDOFUT**, protegido por chave independente (`K_op`).
 
