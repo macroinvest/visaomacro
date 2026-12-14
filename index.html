@@ -1514,6 +1514,7 @@ function switchView(view, editionDate = null) {
     });
   }
   window.scrollTo({ top: 0, behavior: 'auto' });
+  if (typeof syncSubnavActive === 'function') syncSubnavActive();
 }
 $('#brandHome').onclick = ev => { ev.preventDefault(); switchView(firstAllowedView()); };
 document.querySelectorAll('.mod-tab').forEach(b => {
@@ -3212,7 +3213,7 @@ const macroSecs = [...document.querySelectorAll('#view-macro main section[id]')]
 const macroLinks = [...document.querySelectorAll('#macroSubnav a')];
 const usSecs = [...document.querySelectorAll('#view-eua main section[id]')];
 const usLinks = [...document.querySelectorAll('#usSubnav a')];
-window.addEventListener('scroll', () => {
+function syncSubnavActive() {
   if (ACTIVE_VIEW === 'macro') {
     let cur = macroSecs[0] && macroSecs[0].id;
     macroSecs.forEach(s => { if (s.getBoundingClientRect().top < 145) cur = s.id; });
@@ -3222,7 +3223,8 @@ window.addEventListener('scroll', () => {
     usSecs.forEach(s => { if (s.getBoundingClientRect().top < 145) cur = s.id; });
     usLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
   }
-}, { passive: true });
+}
+window.addEventListener('scroll', syncSubnavActive, { passive: true });
 
 /* ============ Bootstrap ============ */
 function formatUserBadge(user, perms) {
