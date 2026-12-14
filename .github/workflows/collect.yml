@@ -1,6 +1,7 @@
 name: Atualizar dados Macro Brasil e EUA
 on:
   schedule:
+    - cron: '0 10,15 * * *'
     - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
