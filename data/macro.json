@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T01:21:44Z",
+  "updatedAt": "2026-12-14T03:59:51Z",
   "sgs": {
     "ipca": [
       [
@@ -39899,131 +39899,11 @@
         "Data": "2026-10-30",
         "DataReferencia": "2026",
         "Mediana": 5.3428
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-10-29",
-        "DataReferencia": "2030",
-        "Mediana": 10.0
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-10-29",
-        "DataReferencia": "2029",
-        "Mediana": 10.0
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-10-29",
-        "DataReferencia": "2028",
-        "Mediana": 10.25
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-10-29",
-        "DataReferencia": "2027",
-        "Mediana": 12.0
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-10-29",
-        "DataReferencia": "2026",
-        "Mediana": 13.25
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-10-29",
-        "DataReferencia": "2030",
-        "Mediana": 2.0
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-10-29",
-        "DataReferencia": "2029",
-        "Mediana": 2.0
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-10-29",
-        "DataReferencia": "2028",
-        "Mediana": 1.8
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-10-29",
-        "DataReferencia": "2027",
-        "Mediana": 1.2754
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-10-29",
-        "DataReferencia": "2026",
-        "Mediana": 1.79
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-10-29",
-        "DataReferencia": "2030",
-        "Mediana": 3.5
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-10-29",
-        "DataReferencia": "2029",
-        "Mediana": 3.5
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-10-29",
-        "DataReferencia": "2028",
-        "Mediana": 3.8
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-10-29",
-        "DataReferencia": "2027",
-        "Mediana": 4.438
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-10-29",
-        "DataReferencia": "2026",
-        "Mediana": 5.1974
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-10-29",
-        "DataReferencia": "2030",
-        "Mediana": 5.348
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-10-29",
-        "DataReferencia": "2029",
-        "Mediana": 5.3
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-10-29",
-        "DataReferencia": "2028",
-        "Mediana": 5.23
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-10-29",
-        "DataReferencia": "2027",
-        "Mediana": 5.2
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-10-29",
-        "DataReferencia": "2026",
-        "Mediana": 5.0651
       }
     ]
   },
   "di": {
-    "asOf": "2026-12-13 22:21:44",
+    "asOf": "2026-12-14 00:59:52",
     "source": "B3",
     "vertices": [
       [
@@ -40449,8 +40329,8 @@
     ]
   },
   "calendar": {
-    "from": "2026-12-13",
-    "to": "2026-12-20",
+    "from": "2026-12-14",
+    "to": "2026-12-21",
     "source": "TradingView",
     "events": [
       {
@@ -40520,7 +40400,7 @@
         "title": "IGP-10 (m/m)",
         "impact": "medio",
         "prev": "0,76%",
-        "forecast": "1,08%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40540,7 +40420,7 @@
         "title": "IPP (Preços ao Produtor) (m/m)",
         "impact": "alto",
         "prev": "0,30%",
-        "forecast": "-0,20%",
+        "forecast": "-0,10%",
         "actual": "—"
       },
       {
@@ -40570,7 +40450,7 @@
         "title": "Índice Industrial Empire State",
         "impact": "medio",
         "prev": "7,80",
-        "forecast": "9,50",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40590,7 +40470,7 @@
         "title": "IPP (Preços ao Produtor) (a/a)",
         "impact": "baixo",
         "prev": "6,50%",
-        "forecast": "5,90%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40620,7 +40500,7 @@
         "title": "Núcleo do IPP (a/a)",
         "impact": "baixo",
         "prev": "5,00%",
-        "forecast": "5,10%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40640,7 +40520,7 @@
         "title": "NOPA Soybean Oil Stocks",
         "impact": "medio",
         "prev": "1,17 bi",
-        "forecast": "1,21 bi",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40650,7 +40530,7 @@
         "title": "NOPA Crush Report",
         "impact": "baixo",
         "prev": "234,2 mi",
-        "forecast": "225,8 mi",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40830,7 +40710,7 @@
         "title": "Vendas no Varejo (m/m)",
         "impact": "alto",
         "prev": "0,20%",
-        "forecast": "0,00%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40840,7 +40720,7 @@
         "title": "Vendas no Varejo ex-autos (m/m)",
         "impact": "medio",
         "prev": "0,60%",
-        "forecast": "-0,10%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40860,7 +40740,7 @@
         "title": "Vendas no Varejo Control Group",
         "impact": "baixo",
         "prev": "0,60%",
-        "forecast": "0,40%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40880,7 +40760,7 @@
         "title": "Produção Industrial (m/m)",
         "impact": "medio",
         "prev": "-0,40%",
-        "forecast": "0,10%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40890,7 +40770,7 @@
         "title": "Capacity Utilization",
         "impact": "baixo",
         "prev": "76,40%",
-        "forecast": "76,70%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40900,7 +40780,7 @@
         "title": "Manufacturing Production (m/m)",
         "impact": "baixo",
         "prev": "0,30%",
-        "forecast": "0,10%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40930,7 +40810,7 @@
         "title": "S&P Global Manufacturing PMI Flash",
         "impact": "medio",
         "prev": "—",
-        "forecast": "54",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40940,7 +40820,7 @@
         "title": "S&P Global Services PMI Flash",
         "impact": "medio",
         "prev": "—",
-        "forecast": "54,50",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40950,7 +40830,7 @@
         "title": "Estoques das Empresas (m/m)",
         "impact": "medio",
         "prev": "0,50%",
-        "forecast": "0,70%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40960,7 +40840,7 @@
         "title": "Índice do Mercado Imobiliário NAHB",
         "impact": "medio",
         "prev": "25",
-        "forecast": "26",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -40972,26 +40852,6 @@
         "prev": "0,70%",
         "forecast": "—",
         "actual": "—"
-      },
-      {
-        "date": "2026-12-16",
-        "time": "12:30",
-        "country": "EUA",
-        "title": "EIA Ethanol Production",
-        "impact": "medio",
-        "prev": "1.170 mil",
-        "forecast": "—",
-        "actual": "1.170 mil"
-      },
-      {
-        "date": "2026-12-16",
-        "time": "12:30",
-        "country": "EUA",
-        "title": "EIA Ethanol Stocks",
-        "impact": "medio",
-        "prev": "23.992 mil",
-        "forecast": "—",
-        "actual": "23.992 mil"
       },
       {
         "date": "2026-12-16",
@@ -41140,7 +41000,7 @@
         "title": "Início de Construções",
         "impact": "alto",
         "prev": "1,31 mi",
-        "forecast": "1,25 mi",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41150,7 +41010,7 @@
         "title": "Permissões para Construção (prévia)",
         "impact": "alto",
         "prev": "1,29 mi",
-        "forecast": "1,31 mi",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41170,7 +41030,7 @@
         "title": "Pedidos Iniciais por Seguro-Desemprego",
         "impact": "medio",
         "prev": "193 mil",
-        "forecast": "194 mil",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41190,7 +41050,7 @@
         "title": "Preços de Exportação (m/m)",
         "impact": "medio",
         "prev": "1,10%",
-        "forecast": "-0,80%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41200,7 +41060,7 @@
         "title": "Preços de Importação (m/m)",
         "impact": "medio",
         "prev": "1,10%",
-        "forecast": "-0,40%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41240,7 +41100,7 @@
         "title": "Índice Industrial Fed Filadélfia",
         "impact": "medio",
         "prev": "6,30",
-        "forecast": "12",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41560,7 +41420,7 @@
         "title": "Vendas Pendentes de Moradias (m/m)",
         "impact": "medio",
         "prev": "-4,70%",
-        "forecast": "0,30%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41640,7 +41500,7 @@
         "title": "Investimento Direto no País",
         "impact": "medio",
         "prev": "US$ 9,09 bi",
-        "forecast": "US$ 8,75 bi",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41650,7 +41510,7 @@
         "title": "Transações Correntes",
         "impact": "medio",
         "prev": "US$ -3,97 bi",
-        "forecast": "US$ -4,30 bi",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41660,7 +41520,7 @@
         "title": "Transações Correntes",
         "impact": "medio",
         "prev": "US$ -246 bi",
-        "forecast": "US$ -325 bi",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41670,7 +41530,7 @@
         "title": "Confiança do Consumidor Michigan (final)",
         "impact": "medio",
         "prev": "51,50",
-        "forecast": "55,80",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41680,7 +41540,7 @@
         "title": "CB Leading Index (m/m)",
         "impact": "baixo",
         "prev": "-0,30%",
-        "forecast": "-0,10%",
+        "forecast": "—",
         "actual": "—"
       },
       {
@@ -41729,7 +41589,7 @@
         "country": "EUA",
         "title": "Sondas de Gás Baker Hughes",
         "impact": "medio",
-        "prev": "126",
+        "prev": "—",
         "forecast": "—",
         "actual": "—"
       },
@@ -41739,7 +41599,7 @@
         "country": "EUA",
         "title": "Sondas de Petróleo Baker Hughes",
         "impact": "baixo",
-        "prev": "472",
+        "prev": "—",
         "forecast": "—",
         "actual": "—"
       },
@@ -41770,6 +41630,66 @@
         "title": "Cattle on Feed",
         "impact": "baixo",
         "prev": "99",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-21",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Chicago Fed National Activity Index",
+        "impact": "medio",
+        "prev": "-0,06",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-21",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Corn Export Inspections",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-21",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Soybean Export Inspections",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-21",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Wheat Export Inspections",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-21",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "3-Month Bill Auction",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-21",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "6-Month Bill Auction",
+        "impact": "baixo",
+        "prev": "—",
         "forecast": "—",
         "actual": "—"
       }
