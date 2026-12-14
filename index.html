@@ -291,29 +291,7 @@
   .subnav a:hover { background: var(--card); color: var(--fg); }
   .subnav a.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
 
-  /* ===== Today Bridge Cards ===== */
-  .bridge-card {
-    border: 1px solid var(--card-border);
-    border-left: 4px solid var(--primary);
-    border-radius: 14px;
-    background: var(--card);
-    padding: 15px 17px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .bridge-card.op { border-left-color: #0f766e; }
-  .bridge-kicker {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--primary);
-  }
-  .bridge-card.op .bridge-kicker { color: #0f766e; }
-  [data-theme="dark"] .bridge-card.op .bridge-kicker { color: #2dd4bf; }
-  .bridge-text { margin: 4px 0 0; font-size: 13.5px; color: var(--fg); line-height: 1.42; }
+  /* ===== Operational Levels Pill ===== */
   .bridge-levels {
     font-size: 12px;
     color: var(--muted);
@@ -695,9 +673,6 @@
 
   <main class="container stack-lg">
     <div id="status" hidden></div>
-
-    <!-- Ponte para a edição mais recente do Boletim / Operacional -->
-    <section id="today-bridge" class="grid g-2" aria-label="Resumo da edição mais recente do boletim"></section>
 
     <section id="geral" class="stack-md">
       <div>
@@ -1335,7 +1310,12 @@ let FULL_API_KEY = '';
 let KEY_VISIBLE = false;
 window.MACRO_SNAPSHOT = null;
 window.MACRO_EUA_SNAPSHOT = null;
+let BR_LOADED = false;
+let BR_PROMISE = null;
 let US_LOADED = false;
+let US_PROMISE = null;
+let BULLETINS_LOADED = false;
+let BULLETINS_PROMISE = null;
 
 function hexToBytes(hex) {
   const out = new Uint8Array(hex.length / 2);
@@ -1476,10 +1456,14 @@ window.addEventListener('message', ev => {
     .map(sel => { const f = $(sel); return f ? f.contentWindow : null; })
     .filter(Boolean);
   if (!ev.data || !validWins.includes(ev.source)) return;
+  const map = { macro: '#frame-macro', operacional: '#frame-operacional' };
+  const fr = $(map[ev.data.kind] || '#frame-macro');
+  if (!fr) return;
   if (ev.data.type === 'portal-frame-height' && typeof ev.data.height === 'number') {
-    const map = { macro: '#frame-macro', operacional: '#frame-operacional' };
-    const fr = $(map[ev.data.kind] || '#frame-macro');
-    if (fr) fr.style.height = Math.max(620, Math.ceil(ev.data.height)) + 'px';
+    fr.style.height = Math.max(620, Math.ceil(ev.data.height)) + 'px';
+  } else if (ev.data.type === 'portal-frame-scroll' && typeof ev.data.offsetTop === 'number') {
+    const top = window.scrollY + fr.getBoundingClientRect().top + ev.data.offsetTop - 70;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
 });
 
@@ -1512,16 +1496,22 @@ function switchView(view, editionDate = null) {
     if (el) el.hidden = (v !== view);
   });
   if (editionDate) SELECTED_DATE = editionDate;
-  if (view === 'eua' && !US_LOADED) {
+  if (view === 'macro' && !BR_LOADED) {
+    reloadMacro(false);
+  } else if (view === 'eua' && !US_LOADED) {
     reloadMacroUS(false);
   } else if (view === 'boletim') {
-    renderBulletinList();
-    ensureBulletinFrame('macro');
+    ensureBulletinsLoaded().then(() => {
+      if (ACTIVE_VIEW === 'boletim') { renderBulletinList(); ensureBulletinFrame('macro'); }
+    });
   } else if (view === 'operacional') {
-    syncOpControls();
-    ensureBulletinFrame('operacional');
+    ensureBulletinsLoaded().then(() => {
+      if (ACTIVE_VIEW === 'operacional') { syncOpControls(); ensureBulletinFrame('operacional'); }
+    });
   } else if (view === 'admin') {
-    loadAdmin();
+    ensureBulletinsLoaded().then(() => {
+      if (ACTIVE_VIEW === 'admin') loadAdmin();
+    });
   }
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
@@ -1568,65 +1558,25 @@ $('#pwForm').onsubmit = async ev => {
 };
 
 /* ============ Bulletins Archive & Reader ============ */
-function renderTodayBridge() {
-  const wrap = $('#today-bridge');
-  if (!wrap) return;
-  if (!CAN_BOLETIM && !CAN_OP) {
-    wrap.hidden = true;
-    wrap.innerHTML = '';
-    return;
+function ensureBulletinsLoaded(force = false) {
+  if (!CAN_BOLETIM && !CAN_OP) return Promise.resolve();
+  if (force) {
+    BULLETINS_LOADED = false;
+    STATIC_INDEX = null;
   }
-  wrap.hidden = false;
-  const latest = ALL_BULLETINS[0];
-  if (!latest) {
-    wrap.className = 'grid';
-    wrap.innerHTML = '<div class="bridge-card"><div class="bridge-kicker">Boletim Macro &amp; Operacional</div><p class="bridge-text muted">Nenhuma edição importada ainda no acervo.</p></div>';
-    return;
+  if (BULLETINS_LOADED) return Promise.resolve();
+  if (!BULLETINS_PROMISE) {
+    BULLETINS_PROMISE = fetchBulletins({ initial: true })
+      .then(() => { BULLETINS_LOADED = true; })
+      .finally(() => { BULLETINS_PROMISE = null; });
   }
-  wrap.className = (CAN_BOLETIM && CAN_OP) ? 'grid g-2' : 'grid';
-  let html = '';
-  if (CAN_BOLETIM) {
-    html += `
-      <article class="bridge-card">
-        <div>
-          <div class="row-between">
-            <span class="bridge-kicker">Boletim Macro &amp; Político · ${esc(fmtISOBr(latest.date))}</span>
-            <span class="badge">${ALL_BULLETINS.length} edições no acervo</span>
-          </div>
-          <p class="bridge-text">${esc(latest.subtitle)}</p>
-        </div>
-        <div class="row" style="gap:8px;">
-          <button type="button" class="btn primary sm" onclick="switchView('boletim', '${esc(latest.date)}')">Ler boletim macro →</button>
-        </div>
-      </article>`;
-  }
-  if (CAN_OP) {
-    const vCls = ['up', 'dn', 'neu'].includes(latest.viesDir) ? latest.viesDir : 'neu';
-    html += `
-      <article class="bridge-card op">
-        <div>
-          <div class="row-between">
-            <span class="bridge-kicker">Operacional WDOFUT · ${esc(fmtISOBr(latest.date))}</span>
-            ${latest.hasChart ? '<span class="badge live">Painel · Agenda · Mapa</span>' : '<span class="badge">Restrito</span>'}
-          </div>
-          <div style="margin-top:6px;">
-            ${latest.viesText ? `<span class="badge ${vCls}">${esc(latest.viesText)}</span>` : '<span class="muted" style="font-size:13px;">Painel de abertura, calendário e estudo operacional prontos.</span>'}
-          </div>
-          ${latest.levelsText ? `<div class="bridge-levels num">${esc(latest.levelsText)}</div>` : ''}
-        </div>
-        <div>
-          <button type="button" class="btn teal sm" onclick="switchView('operacional', '${esc(latest.date)}')">Abrir operacional WDOFUT →</button>
-        </div>
-      </article>`;
-  }
-  wrap.innerHTML = html;
+  return BULLETINS_PROMISE;
 }
 
 async function fetchBulletins({ q = '', month = '', initial = false } = {}) {
   if (!CAN_BOLETIM && !CAN_OP) {
     ALL_BULLETINS = [];
     FILTERED_BULLETINS = [];
-    renderTodayBridge();
     return;
   }
   let data;
@@ -1634,7 +1584,6 @@ async function fetchBulletins({ q = '', month = '', initial = false } = {}) {
     if (!STATIC_K_INDEX) {
       ALL_BULLETINS = [];
       FILTERED_BULLETINS = [];
-      renderTodayBridge();
       return;
     }
     if (!STATIC_INDEX) {
@@ -1695,7 +1644,6 @@ async function fetchBulletins({ q = '', month = '', initial = false } = {}) {
       if (prevM) mSel.value = prevM;
     }
     if (!SELECTED_DATE && ALL_BULLETINS.length) SELECTED_DATE = ALL_BULLETINS[0].date;
-    renderTodayBridge();
   }
   renderBulletinList();
   syncOpControls();
@@ -2027,7 +1975,7 @@ if ($('#btnSyncDrive')) $('#btnSyncDrive').onclick = async () => {
     const d = await r.json();
     showAdminToast(`Sincronização concluída: ${d.imported} importado(s), ${d.unchanged} inalterado(s), ${d.totalInDb} no banco.`, r.ok);
     LOADED_MACRO_FRAME_DATE = null; LOADED_OP_FRAME_DATE = null;
-    await fetchBulletins({ initial: true });
+    await ensureBulletinsLoaded(true);
     loadAdmin();
   } finally { b.disabled = false; b.textContent = 'Sincronizar novos do Drive'; }
 };
@@ -2044,7 +1992,7 @@ if ($('#uploadHtmlInput')) $('#uploadHtmlInput').onchange = async ev => {
   showAdminToast(r.ok ? `Boletim ${fmtISOBr(d.date)} importado com sucesso (${d.status}).` : (d.error || 'Erro no upload.'), r.ok);
   if (r.ok) {
     LOADED_MACRO_FRAME_DATE = null; LOADED_OP_FRAME_DATE = null;
-    await fetchBulletins({ initial: true });
+    await ensureBulletinsLoaded(true);
     loadAdmin();
   }
 };
@@ -2054,7 +2002,7 @@ if ($('#btnRefreshMacro')) $('#btnRefreshMacro').onclick = async () => {
     const r = await apiFetch('/api/admin/refresh-macro', { method: 'POST' });
     const d = await r.json().catch(() => ({}));
     showAdminToast(d.ok ? `Macro Brasil atualizado: ${d.sgsCount} séries SGS, ${d.diVertices} vértices DI1, ${d.calendarEvents} eventos.` : 'Falha parcial ao atualizar Macro Brasil.', !!d.ok);
-    if (CAN_MACRO_BR) await reloadMacro(true);
+    if (CAN_MACRO_BR) await reloadMacro(true, false);
     loadAdmin();
   } finally { b.disabled = false; b.textContent = 'Atualizar Macro Brasil'; }
 };
@@ -2071,7 +2019,7 @@ if ($('#btnPublishGithub')) $('#btnPublishGithub').onclick = async () => {
     } else {
       showAdminToast(d.error || 'Erro ao publicar no GitHub Pages.', false);
     }
-    await fetchBulletins({ initial: true });
+    await ensureBulletinsLoaded(true);
     loadAdmin();
   } finally { b.disabled = false; b.textContent = 'Publicar no GitHub Pages'; }
 };
@@ -2081,82 +2029,32 @@ if ($('#btnRefreshMacroEua')) $('#btnRefreshMacroEua').onclick = async () => {
     const r = await apiFetch('/api/admin/refresh-macro-eua', { method: 'POST' });
     const d = await r.json().catch(() => ({}));
     showAdminToast(d.ok ? `Macro EUA atualizado: ${d.seriesCount} séries, ${d.treasuryVertices} vértices Treasury, ${d.calendarEvents} eventos.` : 'Falha parcial ao atualizar Macro EUA.', !!d.ok);
-    await reloadMacroUS(true);
+    if (CAN_MACRO_EUA) await reloadMacroUS(true, false);
     loadAdmin();
   } finally { b.disabled = false; b.textContent = 'Atualizar Macro EUA'; }
 };
 
-/* ============ Macro Brasil Engine ============ */
-const DAILY_CODES = new Set([1, 11, 12, 432, 4389, 21619]);
-const CODE_TO_SNAP = {
-  433: 'ipca', 13522: 'ipca12', 13521: 'meta', 7478: 'ipca15', 189: 'igpm',
-  11: 'selic_ad', 12: 'cdi_ad', 432: 'selic', 4389: 'cdi', 1: 'ptax', 21619: 'euro',
-  1455: 'varejo', 4380: 'pib', 24364: 'ibc', 4513: 'divida', 5793: 'primario'
-};
+/* ============ Macro Brasil Engine (Zero-CORS Snapshot-First) ============ */
 const IMP = { alto: ['Alto', 'var(--error)'], medio: ['Médio', 'var(--warning)'], baixo: ['Baixo', 'var(--muted)'] };
 const D = {};
-const cache = {};
-const failed = new Set();
-const TTL = 60 * 60 * 1000;
-const LS = 'macroportal:v1:';
-const store = {
-  get(k) { try { return JSON.parse(localStorage.getItem(LS + k)); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify({ at: Date.now(), v })); } catch {} },
-  clear() { try { Object.keys(localStorage).filter(k => k.startsWith(LS)).forEach(k => localStorage.removeItem(k)); } catch {} }
-};
+let BR_RAW_PTS = {};
 
-async function getJSON(url, key, { tries = 2, allowStale = true, headers = { Accept: 'application/json' } } = {}) {
-  const hit = store.get(key);
-  if (hit && Date.now() - hit.at < TTL) return { data: hit.v, stale: false };
-  for (let i = 0; i < tries; i++) {
-    try {
-      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 14000);
-      const r = await fetch(url, { signal: ctl.signal, headers }); clearTimeout(to);
-      if (!r.ok || r.status === 304) throw new Error(r.status);
-      const j = await r.json(); store.set(key, j);
-      return { data: j, stale: false };
-    } catch (e) { if (i < tries - 1) await sleep(500); }
-  }
-  if (hit && allowStale) return { data: hit.v, stale: true };
-  throw new Error('falha ' + key);
+function rebuildBRPointsCache() {
+  BR_RAW_PTS = {};
+  const sgsObj = (window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.sgs) || {};
+  Object.entries(sgsObj).forEach(([k, raw]) => {
+    if (!Array.isArray(raw) || !raw.length) { BR_RAW_PTS[k] = []; return; }
+    BR_RAW_PTS[k] = raw
+      .map(pair => ({ t: parseBR(pair[0]), v: Number(pair[1]) }))
+      .filter(p => !isNaN(p.v));
+  });
 }
 
-function snapshotSGS(code, effFrom) {
-  const snapKey = CODE_TO_SNAP[code];
-  const raw = snapKey && window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.sgs && window.MACRO_SNAPSHOT.sgs[snapKey];
-  if (!Array.isArray(raw) || !raw.length) return null;
-  const pts = raw.map(pair => ({ t: parseBR(pair[0]), v: Number(pair[1]) }))
-    .filter(p => !isNaN(p.v) && p.t >= effFrom && ((code !== 432 && code !== 11) || p.t <= today));
-  return pts.length ? pts : null;
-}
-
-async function sgs(code, from) {
-  const isDaily = DAILY_CODES.has(code);
-  const minDaily = minDailyDate();
-  const effFrom = isDaily && from < minDaily ? minDaily : from;
-  const key = code + '|' + brDate(effFrom);
-  if (cache[key]) return cache[key];
-  const urlFor = f => `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${code}/dados?formato=json&dataInicial=${brDate(f)}&dataFinal=${brDate(today)}`;
-  cache[key] = (async () => {
-    const nearLimit = isDaily && effFrom <= new Date(minDaily.getFullYear(), minDaily.getMonth(), minDaily.getDate() + 3);
-    const starts = nearLimit
-      ? [0, 1, 2, 3].map(o => new Date(effFrom.getFullYear(), effFrom.getMonth(), effFrom.getDate() + o))
-      : [0, 1, 2, 3].map(o => new Date(effFrom.getFullYear(), effFrom.getMonth(), effFrom.getDate() - o)).filter(d => !isDaily || d >= minDaily);
-    const parse = j => Array.isArray(j)
-      ? j.map(x => ({ t: parseBR(x.data), v: parseFloat(x.valor) })).filter(p => !isNaN(p.v) && p.t >= effFrom)
-      : null;
-    for (const s of starts) {
-      try {
-        const { data } = await getJSON(urlFor(s), 'sgs:' + code + '|' + brDate(s), { tries: 1, allowStale: false });
-        const pts = parse(data);
-        if (pts && pts.length) return pts;
-      } catch {}
-    }
-    const snap = snapshotSGS(code, effFrom);
-    if (snap) { D.fromSnapshot = true; return snap; }
-    failed.add(code); delete cache[key]; return [];
-  })();
-  return cache[key];
+function brPts(snapKey, fromDate = null, filterFuture = false) {
+  const base = BR_RAW_PTS[snapKey];
+  if (!Array.isArray(base) || !base.length) return [];
+  if (!fromDate && !filterFuture) return base;
+  return base.filter(p => (!fromDate || p.t >= fromDate) && (!filterFuture || p.t <= today));
 }
 
 const SPARK_REG = new Map();
@@ -2286,63 +2184,19 @@ function lineChart(el, series, opts = {}) {
     const onPtr = ev => { const rc = svg.getBoundingClientRect(); if (!rc.width) return; const px = (ev.clientX - rc.left) / rc.width * W; showAt(x0 + (px - m.l) / (W - m.l - m.r) * (x1 - x0)); };
     svg.onpointermove = onPtr; svg.onpointerdown = onPtr; svg.onpointerleave = hide; svg.onblur = hide;
   };
-  draw();
   if (el._ro) el._ro.disconnect();
-  el._ro = new ResizeObserver(() => { if (el.clientWidth > 0) draw(); });
+  if (el._raf) { cancelAnimationFrame(el._raf); el._raf = 0; }
+  let lastW = Math.round(el.clientWidth);
+  if (lastW > 0) draw();
+  el._ro = new ResizeObserver(() => {
+    const w = Math.round(el.clientWidth);
+    if (w > 0 && w !== lastW) {
+      lastW = w;
+      if (el._raf) cancelAnimationFrame(el._raf);
+      el._raf = requestAnimationFrame(() => { el._raf = 0; draw(); });
+    }
+  });
   el._ro.observe(el);
-}
-
-function easterSunday(year) {
-  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
-  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  return new Date(year, Math.floor((h + l - 7 * m + 114) / 31) - 1, (h + l - 7 * m + 114) % 31 + 1);
-}
-function anbimaHolidays(y0, y1) {
-  const set = new Set(), add = d => set.add(isoDate(d));
-  for (let y = y0; y <= y1; y++) {
-    [[1,1],[4,21],[5,1],[9,7],[10,12],[11,2],[11,15],[12,25]].forEach(([m,d]) => add(new Date(y, m - 1, d)));
-    if (y >= 2024) add(new Date(y, 10, 20));
-    const ea = easterSunday(y);
-    [-48, -47, -2, 60].forEach(dt => add(new Date(ea.getFullYear(), ea.getMonth(), ea.getDate() + dt)));
-  }
-  return set;
-}
-function countDU(d0, d1, hols) {
-  if (d1 <= d0) return 0;
-  let du = 0; const cur = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate());
-  while (cur < d1) { if (cur.getDay() !== 0 && cur.getDay() !== 6 && !hols.has(isoDate(cur))) du++; cur.setDate(cur.getDate() + 1); }
-  return du;
-}
-function parseB3DI(json) {
-  const list = json && Array.isArray(json.Scty) ? json.Scty : null;
-  if (!list) return null;
-  const asOf = String((json.Msg && json.Msg.dtTm) || '');
-  const ref = /^\d{4}-\d{2}-\d{2}/.test(asOf) ? parseISO(asOf) : today;
-  const hols = anbimaHolidays(ref.getFullYear(), ref.getFullYear() + 25);
-  const byDu = new Map();
-  list.forEach(item => {
-    if (!item.mkt || item.mkt.cd !== 'FUT') return;
-    const sum = item.asset && item.asset.AsstSummry, q = item.SctyQtn;
-    if (!sum || !q || !sum.mtrtyCode) return;
-    const mat = parseISO(sum.mtrtyCode), du = countDU(ref, mat, hols);
-    if (du <= 0 || byDu.has(du)) return;
-    const cur = q.curPrc, prv = q.prvsDayAdjstmntPric, rate = cur != null ? cur : prv;
-    if (rate == null || rate <= 0) return;
-    const chg = cur != null && prv != null ? Math.round((cur - prv) * 1000) / 10 : 0;
-    byDu.set(du, [fmtMes(mat), du, Math.round(rate * 1000) / 1000, 0, chg, Math.round(sum.traddCtrctsQty || 0), String(item.symb || ''), isoDate(mat)]);
-  });
-  const vertices = [...byDu.keys()].sort((a, b) => a - b).map(du => byDu.get(du));
-  if (!vertices.length) return null;
-  vertices.forEach((r, i) => {
-    if (i === 0) { r[3] = r[2]; return; }
-    const p = vertices[i - 1];
-    const f1 = Math.pow(1 + p[2] / 100, p[1] / 252), f2 = Math.pow(1 + r[2] / 100, r[1] / 252);
-    r[3] = Math.round((Math.pow(f2 / f1, 252 / (r[1] - p[1])) - 1) * 100000) / 1000;
-  });
-  return { asOf, vertices };
 }
 
 function _cardTipValFmt(o) {
@@ -2385,24 +2239,26 @@ function cardHTML(o) {
 
 const deltaPP = a => { const l = last(a), p = previous(a); return l && p ? { delta: l.v - p.v, text: `${sgn(l.v - p.v)} p.p. vs. ${fmtMes(p.t)}` } : {}; };
 
-async function loadMacroSeries() {
+function loadMacroSeries() {
   const m24 = monthsAgo(24);
-  const keys = {
-    ipca: [433, m24], ipca12: [13522, m24], meta: [13521, new Date(today.getFullYear() - 2, 0, 1)],
-    ipca15: [7478, m24], igpm: [189, m24], selic: [432, monthsAgo(19)], cdi: [4389, monthsAgo(19)],
-    ptax: [1, monthsAgo(3)], euro: [21619, monthsAgo(1)], varejo: [1455, m24],
-    pib: [4380, m24], ibc: [24364, m24], divida: [4513, m24], primario: [5793, m24]
-  };
-  await Promise.all(Object.entries(keys).map(async ([k, [c, f]]) => { D[k] = await sgs(c, f); }));
-  D.selic = D.selic.filter(p => p.t <= today);
+  const m19 = monthsAgo(19);
+  D.ipca = brPts('ipca', m24);
+  D.ipca12 = brPts('ipca12', m24);
+  D.meta = brPts('meta', new Date(today.getFullYear() - 2, 0, 1));
+  D.ipca15 = brPts('ipca15', m24);
+  D.igpm = brPts('igpm', m24);
+  D.selic = brPts('selic', m19, true);
+  D.cdi = brPts('cdi', m19);
+  D.ptax = brPts('ptax', monthsAgo(3));
+  D.euro = brPts('euro', monthsAgo(1));
+  D.varejo = brPts('varejo', m24);
+  D.pib = brPts('pib', m24);
+  D.ibc = brPts('ibc', m24);
+  D.divida = brPts('divida', m24);
+  D.primario = brPts('primario', m24);
 }
 
-async function loadDI() {
-  try {
-    const { data, stale } = await getJSON('https://cotacao.b3.com.br/mds/api/v1/DerivativeQuotation/DI1', 'b3:di1');
-    const parsed = parseB3DI(data);
-    if (parsed) { D.di = parsed.vertices; D.diAsOf = parsed.asOf; D.diMode = stale ? 'snapshot' : 'live'; return; }
-  } catch {}
+function loadDI() {
   const snap = window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.di;
   if (snap && Array.isArray(snap.vertices) && snap.vertices.length) {
     D.di = snap.vertices; D.diAsOf = snap.asOf || ''; D.diMode = 'snapshot'; return;
@@ -2410,23 +2266,12 @@ async function loadDI() {
   D.di = []; D.diAsOf = ''; D.diMode = 'empty';
 }
 
-async function buildFocus() {
+function buildFocus() {
   const inds = ['IPCA', 'Selic', 'PIB Total', 'Câmbio'];
-  const start = isoDate(new Date(today.getTime() - 45 * 864e5));
   const yr = today.getFullYear();
-  let rows = null;
-  try {
-    const flt = `(Indicador eq 'IPCA' or Indicador eq 'Selic' or Indicador eq 'PIB Total' or Indicador eq 'Câmbio') and Data ge '${start}' and baseCalculo eq 0`;
-    const url = `https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$top=2000&$format=json&$orderby=Data%20desc&$select=Indicador,Data,DataReferencia,Mediana&$filter=${encodeURIComponent(flt)}`;
-    const { data: j } = await getJSON(url, 'focus:all:' + start);
-    if (j && Array.isArray(j.value) && j.value.length) rows = j.value;
-  } catch {}
+  const sr = window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.focus && window.MACRO_SNAPSHOT.focus.rows;
+  const rows = Array.isArray(sr) && sr.length ? sr : null;
   if (!rows) {
-    const sr = window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.focus && window.MACRO_SNAPSHOT.focus.rows;
-    if (Array.isArray(sr) && sr.length) { rows = sr; D.fromSnapshot = true; }
-  }
-  if (!rows || !rows.length) {
-    failed.add('Focus');
     $('#focus').innerHTML = '<p class="muted" style="padding:12px;">Boletim Focus indisponível no momento.</p>';
     return;
   }
@@ -2631,16 +2476,15 @@ function buildCal() {
 }
 
 const EX = {
-  selic: { name: 'Selic', code: 11, kind: 'daily_rate' },
-  cdi: { name: 'CDI', code: 12, kind: 'daily_rate' },
-  ipca: { name: 'IPCA', code: 433, kind: 'monthly_rate' },
-  ipca15: { name: 'IPCA-15', code: 7478, kind: 'monthly_rate' },
-  igpm: { name: 'IGP-M', code: 189, kind: 'monthly_rate' },
-  ptax: { name: 'Dólar PTAX venda', code: 1, kind: 'daily_level' }
+  selic: { name: 'Selic', snap: 'selic_ad', kind: 'daily_rate' },
+  cdi: { name: 'CDI', snap: 'cdi_ad', kind: 'daily_rate' },
+  ipca: { name: 'IPCA', snap: 'ipca', kind: 'monthly_rate' },
+  ipca15: { name: 'IPCA-15', snap: 'ipca15', kind: 'monthly_rate' },
+  igpm: { name: 'IGP-M', snap: 'igpm', kind: 'monthly_rate' },
+  ptax: { name: 'Dólar PTAX venda', snap: 'ptax', kind: 'daily_level' }
 };
-const exSel = ['ipca', 'selic']; let exPeriod = 3; let exSeq = 0;
-async function buildExplore() {
-  const seq = ++exSeq;
+const exSel = ['ipca', 'selic']; let exPeriod = 3;
+function buildExplore() {
   $('#ex-series').innerHTML = Object.entries(EX).map(([k, s]) => `<button type="button" class="chip ${exSel.includes(k) ? 'on' : ''}" data-k="${k}">${s.name}</button>`).join('');
   $('#ex-series').querySelectorAll('button').forEach(b => b.onclick = () => {
     const k = b.dataset.k, i = exSel.indexOf(k);
@@ -2649,46 +2493,59 @@ async function buildExplore() {
   });
   document.querySelectorAll('#ex-period .chip').forEach(b => { b.classList.toggle('on', +b.dataset.p === exPeriod); b.onclick = () => { exPeriod = +b.dataset.p; buildExplore(); }; });
   const cols = ['var(--chart-1)', 'var(--chart-2)'];
-  const series = await Promise.all(exSel.map(async (k, i) => {
+  const series = exSel.map((k, i) => {
     const isDaily = EX[k].kind !== 'monthly_rate', isRate = EX[k].kind !== 'daily_level';
     const rawFrom = new Date(today.getFullYear() - exPeriod, today.getMonth(), 1);
     const from = isDaily && exPeriod >= 10 ? minDailyDate() : rawFrom;
-    let pts = (await sgs(EX[k].code, from)).filter(p => !isDaily || p.t <= today);
+    let pts = brPts(EX[k].snap, from, isDaily);
     if (isRate) { let acc = 100; pts = pts.map(p => ({ t: p.t, v: (acc *= 1 + p.v / 100) })); }
     else if (pts.length) { const bp = pts.find(p => p.v !== 0); const b = bp ? bp.v : 1; pts = pts.map(p => ({ t: p.t, v: p.v / b * 100 })); }
     if (pts.length > 700) { const step = Math.ceil(pts.length / 700); pts = pts.filter((_, j) => j % step === 0 || j === pts.length - 1); }
     return { name: EX[k].name + (isRate ? ' (acumulado)' : ''), color: cols[i], pts, dash: i === 1 };
-  }));
-  if (seq !== exSeq) return;
+  });
   $('#ex-legend').innerHTML = series.map(s => `<span><span style="color:${s.color}">●</span> ${s.name} · <b class="num">${s.pts.length ? sgn(last(s.pts).v - 100, 1) + '%' : '—'}</b> no período</span>`).join('');
   lineChart($('#chart-ex'), series, { fmt: v => nf(v, 0), tipfmt: v => nf(v, 1), tipx: t => fmtDia(new Date(t)) });
 }
 
-async function reloadMacro(clear = false) {
-  today = new Date();
-  if (clear) store.clear();
-  Object.keys(cache).forEach(k => delete cache[k]);
-  failed.clear(); D.stale = false; D.fromSnapshot = false; D.focusSelic = null;
-  $('#sixty').innerHTML = Array.from({ length: 5 }, () => '<div class="skeleton"></div>').join('');
-  const snapUrl = STATIC_MODE ? ('./data/macro.json' + (clear ? '?t=' + Date.now() : '')) : ('/api/macro' + (clear ? '?t=' + Date.now() : ''));
-  const rSnap = await apiFetch(snapUrl);
-  if (rSnap.ok) window.MACRO_SNAPSHOT = await rSnap.json();
-  buildCal();
-  await Promise.all([loadMacroSeries(), buildFocus(), loadDI()]);
-  buildTicker(); buildCards(); buildHero(); buildInflation(); buildJuros(); buildDI(); buildFX(); buildExplore();
-  const warn = [];
-  if (failed.size) warn.push(`Algumas séries não carregaram (${[...failed].join(', ')}).`);
-  if (D.fromSnapshot) warn.push('Parte das séries exibida a partir do snapshot do servidor.');
-  const st = $('#status');
-  if (warn.length) {
-    st.hidden = false;
-    st.innerHTML = `<div class="toast" style="border-color:var(--warning);display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>⚠ ${esc(warn.join(' '))}</span><button type="button" class="btn sm" onclick="reloadMacro(true)">Atualizar agora</button></div>`;
-  } else {
-    st.hidden = true;
-    st.innerHTML = '';
-  }
-  const snapAt = window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.updatedAt ? ` · Snapshot: ${new Date(window.MACRO_SNAPSHOT.updatedAt).toLocaleString('pt-BR')}` : '';
-  $('#updated').innerHTML = `Atualizado em ${new Date().toLocaleString('pt-BR')}${snapAt} · <button type="button" class="btn-link" onclick="reloadMacro(true)">Atualizar agora</button>`;
+function reloadMacro(forceRefresh = false, triggerServerRefresh = false) {
+  if (!CAN_MACRO_BR || !$('#sixty')) return Promise.resolve();
+  if (!forceRefresh && BR_PROMISE) return BR_PROMISE;
+  const run = (async () => {
+    today = new Date();
+    D.focusSelic = null;
+    if (!BR_LOADED || forceRefresh) {
+      $('#sixty').innerHTML = Array.from({ length: 5 }, () => '<div class="skeleton"></div>').join('');
+    }
+    const st = $('#status');
+    try {
+      if (forceRefresh && triggerServerRefresh && !STATIC_MODE && IS_ADMIN) {
+        await apiFetch('/api/admin/refresh-macro', { method: 'POST' });
+      }
+      const snapUrl = (STATIC_MODE ? './data/macro.json' : '/api/macro') + (forceRefresh ? '?t=' + Date.now() : '');
+      const rSnap = await apiFetch(snapUrl, forceRefresh ? { cache: 'no-store' } : {});
+      if (!rSnap.ok) throw new Error('HTTP ' + rSnap.status);
+      window.MACRO_SNAPSHOT = await rSnap.json();
+      rebuildBRPointsCache();
+      BR_LOADED = true;
+      buildCal();
+      loadMacroSeries();
+      buildFocus();
+      loadDI();
+      buildTicker(); buildCards(); buildHero(); buildInflation(); buildJuros(); buildDI(); buildFX(); buildExplore();
+      if (st) { st.hidden = true; st.innerHTML = ''; }
+      const snapAt = window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.updatedAt
+        ? new Date(window.MACRO_SNAPSHOT.updatedAt).toLocaleString('pt-BR')
+        : new Date().toLocaleString('pt-BR');
+      $('#updated').innerHTML = `Snapshot Macro Brasil: ${snapAt} · <button type="button" class="btn-link" onclick="reloadMacro(true, true)">Recarregar</button>`;
+    } catch {
+      if (st) {
+        st.hidden = false;
+        st.innerHTML = `<div class="toast err" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>Não foi possível carregar os dados do Macro Brasil.</span><button type="button" class="btn sm" onclick="reloadMacro(true, false)">Tentar novamente</button></div>`;
+      }
+    }
+  })();
+  BR_PROMISE = run.finally(() => { if (BR_PROMISE === run) BR_PROMISE = null; });
+  return BR_PROMISE;
 }
 
 /* ============ Macro EUA Engine ============ */
@@ -3311,26 +3168,47 @@ function buildUSExplore() {
   $('#us-ex-legend').innerHTML = series.map(s => `<span><span style="color:${s.color}">●</span> ${s.name} · <b class="num">${s.pts.length ? sgn(last(s.pts).v - 100, 1) + '%' : '—'}</b> no período</span>`).join('');
   lineChart($('#us-chart-ex'), series, { fmt: v => nf(v, 0), tipfmt: v => nf(v, 1), tipx: t => fmtDia(new Date(t)), retry: 'us' });
 }
-async function reloadMacroUS(clear = false) {
-  $('#us-sixty').innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton"></div>').join('');
-  const usUrl = STATIC_MODE ? ('./data/macro_eua.json' + (clear ? '?t=' + Date.now() : '')) : ('/api/macro-eua' + (clear ? '?t=' + Date.now() : ''));
-  const r = await apiFetch(usUrl);
-  if (r.ok) window.MACRO_EUA_SNAPSHOT = await r.json();
-  US_LOADED = true;
-  const m24 = monthsAgo(24);
-  ['core_pce_mom', 'core_pce_yoy', 'pce_mom', 'pce_yoy', 'cpi_mom', 'cpi_yoy', 'core_cpi_mom', 'core_cpi_yoy', 'ppi_mom', 'ppi_yoy', 'unrate', 'payroll', 'ahe_usd', 'ahe_mom', 'ahe_yoy', 'jolts', 'jolts_chg', 'initial_claims', 'initial_claims_ma4', 'eia_crude_chg', 'eia_crude_ma4', 'pce_real_idx', 'pce_real_mom', 'fed_meta', 'effr', 'sofr', 'us3m', 'us2y', 'us10y', 'us30y', 'tips10y', 'breakeven10y', 'debt_tri', 'debt_gdp', 'fiscal_bal_12m_tri', 'fiscal_bal_12m_gdp', 'vix'].forEach(k => {
-    US_SERIES[k] = usPts(k, m24);
-  });
-  US_SERIES.gdp_qoq = usPts('gdp_qoq', monthsAgo(48));
-  US_SERIES.dxy = usPts('dxy', monthsAgo(12));
-  buildUSTicker(); buildUSHero(); buildUSKeyMonitor(); buildUSCards(); buildUSInflation(); buildUSJuros(); buildUSExpectations(); buildUSTreasury(); buildUSClaims(); buildUSBeigeBook(); buildUSOil(); buildUSFX(); buildUSCal(); buildUSExplore();
-  const snapAt = window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.updatedAt
-    ? new Date(window.MACRO_EUA_SNAPSHOT.updatedAt).toLocaleString('pt-BR')
-    : new Date().toLocaleString('pt-BR');
-  $('#us-updated').innerHTML = `Snapshot Macro EUA: ${snapAt} · <button type="button" class="btn-link" onclick="reloadMacroUS(true)">Recarregar</button>`;
+function reloadMacroUS(forceRefresh = false, triggerServerRefresh = false) {
+  if (!CAN_MACRO_EUA || !$('#us-sixty')) return Promise.resolve();
+  if (!forceRefresh && US_PROMISE) return US_PROMISE;
+  const run = (async () => {
+    if (!US_LOADED || forceRefresh) {
+      $('#us-sixty').innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton"></div>').join('');
+    }
+    const st = $('#us-status');
+    try {
+      if (forceRefresh && triggerServerRefresh && !STATIC_MODE && IS_ADMIN) {
+        await apiFetch('/api/admin/refresh-macro-eua', { method: 'POST' });
+      }
+      const usUrl = (STATIC_MODE ? './data/macro_eua.json' : '/api/macro-eua') + (forceRefresh ? '?t=' + Date.now() : '');
+      const r = await apiFetch(usUrl, forceRefresh ? { cache: 'no-store' } : {});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      window.MACRO_EUA_SNAPSHOT = await r.json();
+      US_LOADED = true;
+      const m24 = monthsAgo(24);
+      ['core_pce_mom', 'core_pce_yoy', 'pce_mom', 'pce_yoy', 'cpi_mom', 'cpi_yoy', 'core_cpi_mom', 'core_cpi_yoy', 'ppi_mom', 'ppi_yoy', 'unrate', 'payroll', 'ahe_usd', 'ahe_mom', 'ahe_yoy', 'jolts', 'jolts_chg', 'initial_claims', 'initial_claims_ma4', 'eia_crude_chg', 'eia_crude_ma4', 'pce_real_idx', 'pce_real_mom', 'fed_meta', 'effr', 'sofr', 'us3m', 'us2y', 'us10y', 'us30y', 'tips10y', 'breakeven10y', 'debt_tri', 'debt_gdp', 'fiscal_bal_12m_tri', 'fiscal_bal_12m_gdp', 'vix'].forEach(k => {
+        US_SERIES[k] = usPts(k, m24);
+      });
+      US_SERIES.gdp_qoq = usPts('gdp_qoq', monthsAgo(48));
+      US_SERIES.dxy = usPts('dxy', monthsAgo(12));
+      buildUSTicker(); buildUSHero(); buildUSKeyMonitor(); buildUSCards(); buildUSInflation(); buildUSJuros(); buildUSExpectations(); buildUSTreasury(); buildUSClaims(); buildUSBeigeBook(); buildUSOil(); buildUSFX(); buildUSCal(); buildUSExplore();
+      if (st) { st.hidden = true; st.innerHTML = ''; }
+      const snapAt = window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.updatedAt
+        ? new Date(window.MACRO_EUA_SNAPSHOT.updatedAt).toLocaleString('pt-BR')
+        : new Date().toLocaleString('pt-BR');
+      $('#us-updated').innerHTML = `Snapshot Macro EUA: ${snapAt} · <button type="button" class="btn-link" onclick="reloadMacroUS(true, true)">Recarregar</button>`;
+    } catch {
+      if (st) {
+        st.hidden = false;
+        st.innerHTML = `<div class="toast err" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>Não foi possível carregar os dados do Macro EUA.</span><button type="button" class="btn sm" onclick="reloadMacroUS(true, false)">Tentar novamente</button></div>`;
+      }
+    }
+  })();
+  US_PROMISE = run.finally(() => { if (US_PROMISE === run) US_PROMISE = null; });
+  return US_PROMISE;
 }
 
-const macroSecs = [...document.querySelectorAll('#view-macro main section[id]')].filter(s => s.id !== 'today-bridge');
+const macroSecs = [...document.querySelectorAll('#view-macro main section[id]')];
 const macroLinks = [...document.querySelectorAll('#macroSubnav a')];
 const usSecs = [...document.querySelectorAll('#view-eua main section[id]')];
 const usLinks = [...document.querySelectorAll('#usSubnav a')];
@@ -3409,12 +3287,21 @@ async function startPortalWithUser(user) {
     if (el) el.hidden = (v !== firstView);
   });
 
-  const tasks = [];
-  if (CAN_BOLETIM || CAN_OP) tasks.push(fetchBulletins({ initial: true }));
-  if (CAN_MACRO_BR) tasks.push(reloadMacro(false));
-  if (CAN_MACRO_EUA) tasks.push(reloadMacroUS(false));
-  await Promise.all(tasks);
-  switchView(firstView);
+  if (firstView === 'macro') {
+    await reloadMacro(false);
+  } else if (firstView === 'eua') {
+    await reloadMacroUS(false);
+  } else if (firstView === 'boletim' || firstView === 'operacional' || firstView === 'admin') {
+    await ensureBulletinsLoaded();
+    switchView(firstView);
+  }
+
+  // Pré-carrega os demais módulos permitidos em segundo plano sem travar a abertura
+  setTimeout(() => {
+    if (CAN_MACRO_BR && !BR_LOADED) reloadMacro(false);
+    if (CAN_MACRO_EUA && !US_LOADED) reloadMacroUS(false);
+    if ((CAN_BOLETIM || CAN_OP) && !BULLETINS_LOADED) ensureBulletinsLoaded();
+  }, 120);
 }
 
 async function activateStaticSession(sess) {
