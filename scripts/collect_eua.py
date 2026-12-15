@@ -365,7 +365,7 @@ def collect_cme_6l_bars(prev_cme: dict[str, Any] | None = None) -> dict[str, Any
         "symbol": "CME:6L1!",
         "updatedAt": datetime.now(BRT).strftime("%Y-%m-%d %H:%M:%S"),
     }
-    for tf, cnt in (("5", 240), ("15", 220), ("60", 200), ("1D", 180)):
+    for tf, cnt in (("1", 240), ("5", 240), ("15", 220), ("60", 200), ("1D", 180)):
         try:
             b = fetch_tv_ohlc("CME:6L1!", tf, cnt)
             if b:

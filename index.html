@@ -1216,6 +1216,7 @@
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span id="monHdrA">CME:6L1! — Real Brasileiro Futuro (CME)</span>
             <div class="mon-controls" id="mon6lTfBar">
+              <button type="button" class="mon-btn" data-tf="1">1m</button>
               <button type="button" class="mon-btn active" data-tf="5">5m</button>
               <button type="button" class="mon-btn" data-tf="15">15m</button>
               <button type="button" class="mon-btn" data-tf="60">1h</button>
@@ -3584,7 +3585,7 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   const key = sym + '|' + tf;
   if (usSnap && usSnap.cme6l) {
     const srcMap = (sym === 'AMEX:EWZ') ? (usSnap.cme6l.ewz || {}) : usSnap.cme6l;
-    for (const k of ['5', '15', '60', '1D']) {
+    for (const k of ['1', '5', '15', '60', '1D']) {
       const incoming = srcMap[k];
       const cur = MON_BARS_CACHE[sym + '|' + k];
       if (Array.isArray(incoming) && incoming.length) {
@@ -3597,7 +3598,7 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   }
   const nowMs = Date.now();
   const lastF = MON_LAST_FETCH_BY_KEY[key] || 0;
-  if (!STATIC_MODE && (forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 14000)) {
+  if (!STATIC_MODE && (forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 7000)) {
     try {
       MON_LAST_FETCH_BY_KEY[key] = nowMs;
       const r = await fetch(`/api/6l-bars?sym=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}`, { credentials: 'same-origin' });
@@ -3613,14 +3614,18 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   return MON_BARS_CACHE[key] || [];
 }
 
+let MON_LAST_SCAN_6L = null;
+
 function _push6lTick(price) {
-  if (!(price > 0)) return;
+  if (!STATIC_MODE || !(price > 0)) return;
   const p = Number(price);
+  if (MON_LAST_SCAN_6L === p) return;
+  MON_LAST_SCAN_6L = p;
   const key = 'CME:6L1!|' + MON_6L_TF;
   const arr = MON_BARS_CACHE[key];
   if (!Array.isArray(arr) || !arr.length) return;
   const last = arr[arr.length - 1];
-  const bucketSec = (MON_6L_TF === '5') ? 300 : (MON_6L_TF === '15' ? 900 : (MON_6L_TF === '60' ? 3600 : 86400));
+  const bucketSec = (MON_6L_TF === '1') ? 60 : (MON_6L_TF === '5' ? 300 : (MON_6L_TF === '15' ? 900 : (MON_6L_TF === '60' ? 3600 : 86400)));
   if (MON_6L_TF !== '1D') {
     const delayedNow = Math.floor(Date.now() / 1000) - 600;
     const targetTs = Math.floor(delayedNow / bucketSec) * bucketSec;
@@ -4018,8 +4023,8 @@ async function _loadMonitorData() {
     const us = (rUs.status === 'fulfilled') ? rUs.value : null;
     const op = (rOp.status === 'fulfilled') ? rOp.value : null;
 
-    if (us && us.cme6l) {
-      _loadSymbolBars('CME:6L1!', MON_6L_TF, us, false).then(b => {
+    if (!STATIC_MODE || (us && us.cme6l)) {
+      _loadSymbolBars('CME:6L1!', MON_6L_TF, us, !STATIC_MODE).then(b => {
         if ((MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') && b.length) {
           _drawCandleChart('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5 });
         }
@@ -4061,7 +4066,7 @@ function initMonitorView() {
   MONITOR_CLOCK_TIMER = setInterval(_tickMonitorClock, 1000);
   MONITOR_DATA_TIMER = setInterval(() => {
     if (ACTIVE_VIEW === 'monitor') _loadMonitorData();
-  }, 15000);
+  }, STATIC_MODE ? 15000 : 8000);
 
   _update6lParity();
   const inp = document.getElementById('mon6lInput');
