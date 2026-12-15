@@ -591,41 +591,42 @@
   .static-login-btn:hover:not(:disabled) { background: var(--primary-hover); }
 
   /* ===== Monitor Operacional (Theme-Aware Desk) ===== */
-  #view-monitor.container-wide { max-width: 100%; padding: 8px 14px 28px; }
-  .mon-shell { background: var(--card); color: var(--fg); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px; }
-  .mon-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
-  .mon-clock { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 19px; font-weight: 700; color: var(--fg); letter-spacing: .5px; }
-  .mon-sig { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--success-soft); color: var(--success); }
+  #view-monitor.container-wide { max-width: 100%; padding: 10px 14px 28px; }
+  .mon-shell { background: var(--card); color: var(--fg); border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; }
+  .mon-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+  .mon-clock { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 21px; font-weight: 700; color: var(--fg); letter-spacing: .5px; }
+  .mon-sig { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--success-soft); color: var(--success); }
   .mon-sig.off { background: var(--warning-soft); color: var(--warning); }
-  .mon-readbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--card-soft); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; padding: 6px 10px; margin-bottom: 8px; font-size: 12px; }
-  .mon-tag-warn { background: var(--primary-soft); color: var(--primary); font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 11px; }
-  .mon-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-  .mon-btn { background: var(--card-soft); color: var(--fg); border: 1px solid var(--border); border-radius: 5px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+  .mon-readbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--card-soft); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; padding: 8px 12px; margin-bottom: 12px; font-size: 14px; }
+  .mon-tag-warn { background: var(--primary-soft); color: var(--primary); font-weight: 700; padding: 3px 8px; border-radius: 4px; font-size: 12.5px; }
+  .mon-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .mon-btn { background: var(--card-soft); color: var(--fg); border: 1px solid var(--border); border-radius: 5px; padding: 5px 10px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
   .mon-btn:hover { border-color: var(--primary); color: var(--primary); }
   .mon-btn.active { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
-  .mon-parity { display: flex; align-items: center; gap: 7px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 12px; }
-  .mon-parity input { width: 74px; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; font-family: monospace; font-size: 12px; }
-  .mon-charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .mon-parity { display: flex; align-items: center; gap: 8px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 6px; padding: 5px 11px; font-size: 14px; }
+  .mon-parity input { width: 82px; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 4px; padding: 3px 7px; font-family: monospace; font-size: 13.5px; }
+  .mon-desk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; margin-bottom: 14px; }
+  .mon-charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; margin-bottom: 0; }
   .mon-charts-grid.single { grid-template-columns: 1fr; }
   .mon-chart-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
-  .mon-chart-hdr { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; background: var(--card-soft); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--fg); gap: 8px; flex-wrap: wrap; }
-  .mon-chart-frame { height: 390px; width: 100%; position: relative; }
-  .mon-desk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; }
-  .mon-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .mon-chart-hdr { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--card-soft); border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--fg); gap: 8px; flex-wrap: wrap; }
+  .mon-pre-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 700; }
+  .mon-chart-frame { height: 400px; width: 100%; position: relative; }
+  .mon-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .mon-panel { background: var(--card-soft); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-  .mon-panel-h { background: var(--card); border-bottom: 1px solid var(--border); padding: 5px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
-  .mon-tbl { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
-  .mon-tbl th { color: var(--muted); font-weight: 600; text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); font-size: 10px; }
+  .mon-panel-h { background: var(--card); border-bottom: 1px solid var(--border); padding: 7px 10px; font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+  .mon-tbl { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .mon-tbl th { color: var(--muted); font-weight: 600; text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); font-size: 12px; }
   .mon-tbl th:not(:first-child), .mon-tbl td:not(:first-child) { text-align: right; }
-  .mon-tbl td { padding: 3.5px 6px; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
+  .mon-tbl td { padding: 5px 8px; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
   .mon-tbl tr:last-child td { border-bottom: none; }
-  .mon-tbl td:first-child { color: var(--fg); overflow: hidden; text-overflow: ellipsis; max-width: 165px; }
+  .mon-tbl td:first-child { color: var(--fg); overflow: hidden; text-overflow: ellipsis; max-width: 195px; }
   .mon-val { color: var(--fg); font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
   .mon-up { color: var(--success); font-weight: 700; }
   .mon-dn { color: var(--error); font-weight: 700; }
   .mon-neu { color: var(--muted); font-weight: 600; }
-  .mon-tm { color: var(--muted); font-size: 10px; font-family: ui-monospace, Consolas, monospace; }
-  @media (max-width: 1180px) { .mon-desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .mon-tm { color: var(--muted); font-size: 12px; font-family: ui-monospace, Consolas, monospace; }
+  @media (max-width: 1320px) { .mon-desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 960px) { .mon-charts-grid, .mon-desk-grid { grid-template-columns: 1fr; } }
 </style>
 <script>
@@ -1199,7 +1200,7 @@
           <span class="mon-neu">→</span>
           <input type="text" id="mon6lInput" value="0.1729" aria-label="Cotacao 6L1!">
           <strong id="mon6lParity" style="color:var(--primary);font-family:monospace;">R$ 5,7837</strong>
-          <span id="monPtaxRef" class="mon-neu" style="font-size:11px;"></span> <span id="monSpotRt" style="font-size:11px;font-family:monospace;font-weight:700;color:var(--success);"></span>
+          <span id="monPtaxRef" class="mon-neu" style="font-size:13px;"></span> <span id="monSpotRt" style="font-size:13px;font-family:monospace;font-weight:700;color:var(--success);"></span>
         </div>
         <a class="mon-btn" href="https://www.tradingview.com/chart/?symbol=CME%3A6L1%21" target="_blank" rel="noopener">Abrir 6L1! TV ↗</a>
       </div>
@@ -1208,6 +1209,13 @@
     <div class="mon-readbar" id="monReadBar">
       <span class="mon-tag-warn">MERCADO AO VIVO</span>
       <span id="monReadText">Carregando cotações ao vivo...</span>
+    </div>
+
+    <div class="mon-desk-grid">
+      <div class="mon-col" id="monCol1"></div>
+      <div class="mon-col" id="monCol2"></div>
+      <div class="mon-col" id="monCol3"></div>
+      <div class="mon-col" id="monCol4"></div>
     </div>
 
     <div class="mon-charts-grid" id="monChartsGrid">
@@ -1224,7 +1232,7 @@
               <button type="button" class="mon-btn" id="mon6lStyleBtn">Candles</button>
             </div>
           </div>
-          <span id="mon6lHdrPrice" style="font-size:11px;color:var(--primary);font-family:monospace;">CME:6L1! carregando...</span>
+          <span id="mon6lHdrPrice" style="font-size:13px;color:var(--primary);font-family:monospace;">CME:6L1! carregando...</span>
         </div>
         <div id="monChartA" class="mon-chart-frame"></div>
       </div>
@@ -1241,18 +1249,12 @@
               <button type="button" class="mon-btn" id="monEwzStyleBtn">Candles</button>
               <button type="button" class="mon-btn" id="monEwzToggleBtn">TV</button>
             </div>
+            <span id="monEwzPreMarket" class="mon-pre-badge">PRÉ-MARKET: <span class="mon-neu">--</span></span>
           </div>
-          <span id="monEwzHdrPrice" style="font-size:11px;color:var(--primary);font-family:monospace;">Proxy acionário Brasil em USD</span>
+          <span id="monEwzHdrPrice" style="font-size:13px;color:var(--primary);font-family:monospace;">Proxy acionário Brasil em USD</span>
         </div>
         <div id="monChartB" class="mon-chart-frame"></div>
       </div>
-    </div>
-
-    <div class="mon-desk-grid">
-      <div class="mon-col" id="monCol1"></div>
-      <div class="mon-col" id="monCol2"></div>
-      <div class="mon-col" id="monCol3"></div>
-      <div class="mon-col" id="monCol4"></div>
     </div>
   </div>
 </div>
@@ -3893,7 +3895,7 @@ async function _fetchDirectScanner() {
   const nowBrt = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
   const payload = JSON.stringify({
     symbols: { tickers: MON_SCAN_TICKERS },
-    columns: ['name', 'close', 'change', 'change_abs']
+    columns: ['name', 'close', 'change', 'change_abs', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change']
   });
   // text/plain evita CORS preflight OPTIONS que o scanner bloqueia no navegador
   const resp = await fetch('https://scanner.tradingview.com/global/scan', {
@@ -3908,12 +3910,17 @@ async function _fetchDirectScanner() {
     const sym = it?.s;
     const d = it?.d || [];
     if (sym && d.length >= 3 && d[1] !== null && d[1] !== undefined) {
-      quotes[sym] = {
+      const qitem = {
         price: Number(d[1]),
         chg: d[2] !== null && d[2] !== undefined ? Number(d[2]) : 0,
         abs: d.length >= 4 && d[3] !== null ? Number(d[3]) : 0,
         time: nowBrt
       };
+      if (d.length >= 5 && d[4] !== null && d[4] !== undefined) qitem.pre = Number(d[4]);
+      if (d.length >= 6 && d[5] !== null && d[5] !== undefined) qitem.preChg = Number(d[5]);
+      if (d.length >= 7 && d[6] !== null && d[6] !== undefined) qitem.post = Number(d[6]);
+      if (d.length >= 8 && d[7] !== null && d[7] !== undefined) qitem.postChg = Number(d[7]);
+      quotes[sym] = qitem;
     }
   }
   return { updatedAt: nowBrt, quotes, b3: {} };
@@ -4036,17 +4043,42 @@ function _renderMonitorTables(op, br, us) {
   }
 }
 
+let MON_LOAD_BUSY = false;
+let MON_BR_SNAP = null;
+let MON_US_SNAP = null;
+let MON_LAST_MACRO_TS = 0;
+
+function _renderSpotEl(px, chg) {
+  const el = document.getElementById('monSpotRt');
+  if (el && px > 0) {
+    const inv = 1 / Number(px);
+    const [cTxt, cCls] = _fmtChg(chg);
+    el.innerHTML = `| Spot 0-Delay: <span class="${cCls}">R$ ${Number(px).toFixed(4).replace('.', ',')} (${cTxt})</span> · 1/USD=${inv.toFixed(5)}`;
+  }
+}
+
 async function _loadMonitorData() {
+  if (MON_LOAD_BUSY) return;
+  MON_LOAD_BUSY = true;
   try {
     const bust = Date.now();
+    const fetchOpts = STATIC_MODE ? { cache: 'no-store' } : { credentials: 'same-origin' };
+    const needMacro = !MON_BR_SNAP || !MON_US_SNAP || (bust - MON_LAST_MACRO_TS) >= 60000;
     const brUrl = STATIC_MODE ? `./data/macro.json?t=${Math.floor(bust / 60000)}` : '/api/macro';
     const usUrl = STATIC_MODE ? `./data/macro_eua.json?t=${Math.floor(bust / 60000)}` : '/api/macro-eua';
-    const fetchOpts = STATIC_MODE ? { cache: 'no-store' } : { credentials: 'same-origin' };
+
     const opPromise = STATIC_MODE
       ? _fetchDirectScanner().catch(() => null)
-      : fetch('/api/operational', { credentials: 'same-origin' })
+      : fetch('/api/operational', { credentials: 'same-origin', cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .catch(() => _fetchDirectScanner().catch(() => null));
+
+    const brPromise = needMacro
+      ? fetch(brUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
+      : Promise.resolve(MON_BR_SNAP);
+    const usPromise = needMacro
+      ? fetch(usUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
+      : Promise.resolve(MON_US_SNAP);
 
     const chartsPromise = (STATIC_MODE && (bust - MON_LAST_STATIC_CHARTS_TS) >= 28000)
       ? fetch(`./data/charts.json?t=${bust}`, { cache: 'no-store' }).then(r => {
@@ -4056,31 +4088,59 @@ async function _loadMonitorData() {
       : Promise.resolve(null);
 
     const [rBr, rUs, rOp, rCh] = await Promise.allSettled([
-      fetch(brUrl, fetchOpts).then(r => r.ok ? r.json() : null),
-      fetch(usUrl, fetchOpts).then(r => r.ok ? r.json() : null),
+      brPromise,
+      usPromise,
       opPromise,
       chartsPromise,
     ]);
-    const br = (rBr.status === 'fulfilled') ? rBr.value : null;
-    const us = (rUs.status === 'fulfilled') ? rUs.value : null;
+    const br = (rBr.status === 'fulfilled' && rBr.value) ? rBr.value : MON_BR_SNAP;
+    const us = (rUs.status === 'fulfilled' && rUs.value) ? rUs.value : MON_US_SNAP;
+    if (needMacro && (br || us)) {
+      if (br) MON_BR_SNAP = br;
+      if (us) MON_US_SNAP = us;
+      MON_LAST_MACRO_TS = bust;
+    }
     const op = (rOp.status === 'fulfilled') ? rOp.value : null;
     const ch = (rCh.status === 'fulfilled') ? rCh.value : null;
     const chartSnap = ch ? { cme6l: ch } : us;
     if (chartSnap && chartSnap.cme6l) _ingestBarsSnap(chartSnap);
 
-    if (!STATIC_MODE || (chartSnap && chartSnap.cme6l)) {
-      _loadSymbolBars('CME:6L1!', MON_6L_TF, chartSnap, true).then(b => {
-        if ((MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') && b.length) {
-          _drawCandleChart('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
-        }
-      });
-      _loadSymbolBars('AMEX:EWZ', MON_EWZ_TF, chartSnap, true).then(b => {
-        if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas' && b.length) {
-          _drawCandleChart('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_EWZ_TF, dec: 2, style: MON_EWZ_STYLE });
-        }
-      });
-    }
+    _loadSymbolBars('CME:6L1!', MON_6L_TF, chartSnap, true).then(b => {
+      if ((MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') && b.length) {
+        _drawCandleChart('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
+      }
+    });
+    _loadSymbolBars('AMEX:EWZ', MON_EWZ_TF, chartSnap, true).then(b => {
+      if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas' && b.length) {
+        _drawCandleChart('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_EWZ_TF, dec: 2, style: MON_EWZ_STYLE });
+      }
+    });
+
     _renderMonitorTables(op, br, us);
+
+    const qLive = op?.quotes || {};
+    if (qLive['FX_IDC:USDBRL']?.price > 0) {
+      _renderSpotEl(qLive['FX_IDC:USDBRL'].price, qLive['FX_IDC:USDBRL'].chg);
+    }
+
+    const ewzQ = qLive['AMEX:EWZ'];
+    const ewzPreEl = document.getElementById('monEwzPreMarket');
+    if (ewzPreEl) {
+      if (ewzQ && ewzQ.pre > 0) {
+        const [pTxt, pCls] = _fmtChg(ewzQ.preChg);
+        let html = `PRÉ-MARKET: <span class="${pCls}">US$ ${_fmtPx(ewzQ.pre, 2)} (${pTxt})</span>`;
+        if (ewzQ.post > 0 && ewzQ.postChg !== undefined && ewzQ.postChg !== null && Math.abs(ewzQ.postChg) > 0.001) {
+          const [aTxt, aCls] = _fmtChg(ewzQ.postChg);
+          html += ` <span class="mon-neu">· PÓS:</span> <span class="${aCls}">US$ ${_fmtPx(ewzQ.post, 2)} (${aTxt})</span>`;
+        }
+        ewzPreEl.innerHTML = html;
+      } else if (ewzQ && ewzQ.post > 0) {
+        const [aTxt, aCls] = _fmtChg(ewzQ.postChg);
+        ewzPreEl.innerHTML = `PÓS-MARKET: <span class="${aCls}">US$ ${_fmtPx(ewzQ.post, 2)} (${aTxt})</span>`;
+      } else {
+        ewzPreEl.innerHTML = `PRÉ-MARKET: <span class="mon-neu">--</span>`;
+      }
+    }
 
     const ptaxPts = br?.sgs?.ptax || [];
     const lastPtax = ptaxPts.length ? ptaxPts[ptaxPts.length - 1] : null;
@@ -4090,17 +4150,23 @@ async function _loadMonitorData() {
 
     const readEl = document.getElementById('monReadText');
     if (readEl) {
-      const q = op?.quotes || {};
+      const q = qLive;
       const parts = [];
       const rq6 = _getReal6lQuote(q['CME:6L1!']);
       if (rq6) parts.push(`CME 6L1! ${_fmtPx(rq6.price, 5)} (${_fmtChg(rq6.chg)[0]})`);
-      if (q['AMEX:EWZ']) parts.push(`EWZ $${_fmtPx(q['AMEX:EWZ'].price, 2)} (${_fmtChg(q['AMEX:EWZ'].chg)[0]})`);
+      if (q['AMEX:EWZ']) {
+        let ewzStr = `EWZ $${_fmtPx(q['AMEX:EWZ'].price, 2)} (${_fmtChg(q['AMEX:EWZ'].chg)[0]})`;
+        if (q['AMEX:EWZ'].pre > 0) ewzStr += ` [Pré $${_fmtPx(q['AMEX:EWZ'].pre, 2)} ${_fmtChg(q['AMEX:EWZ'].preChg)[0]}]`;
+        parts.push(ewzStr);
+      }
       if (q['TVC:DXY']) parts.push(`DXY ${_fmtPx(q['TVC:DXY'].price, 2)} (${_fmtChg(q['TVC:DXY'].chg)[0]})`);
       if (q['CME_MINI:ES1!']) parts.push(`S&P Fut ${_fmtPx(q['CME_MINI:ES1!'].price, 2)} (${_fmtChg(q['CME_MINI:ES1!'].chg)[0]})`);
       if (lastPtax) parts.push(`PTAX R$ ${Number(lastPtax[1]).toFixed(4)}`);
       readEl.textContent = parts.length ? parts.join('  ·  ') : 'Sem sinal no momento.';
     }
-  } catch {}
+  } catch {} finally {
+    MON_LOAD_BUSY = false;
+  }
 }
 
 let MON_SPOT_TIMER = null;
@@ -4116,12 +4182,7 @@ async function _fetchSpotRealtime() {
     const row = (d?.data || []).find(x => x.s === 'FX_IDC:USDBRL');
     const px = row?.d?.[1];
     const chg = row?.d?.[2];
-    const el = document.getElementById('monSpotRt');
-    if (el && px > 0) {
-      const inv = 1 / Number(px);
-      const [cTxt, cCls] = _fmtChg(chg);
-      el.innerHTML = `| Spot 0-Delay: <span class="${cCls}">R$ ${Number(px).toFixed(4).replace('.', ',')} (${cTxt})</span> · 1/USD=${inv.toFixed(5)}`;
-    }
+    if (px > 0) _renderSpotEl(px, chg);
   } catch {}
 }
 
@@ -4133,10 +4194,10 @@ function initMonitorView() {
   _tickMonitorClock();
   MONITOR_CLOCK_TIMER = setInterval(_tickMonitorClock, 1000);
   _fetchSpotRealtime();
-  MON_SPOT_TIMER = setInterval(() => { if (ACTIVE_VIEW === 'monitor') _fetchSpotRealtime(); }, 4000);
+  MON_SPOT_TIMER = setInterval(() => { if (ACTIVE_VIEW === 'monitor') _fetchSpotRealtime(); }, 2500);
   MONITOR_DATA_TIMER = setInterval(() => {
     if (ACTIVE_VIEW === 'monitor') _loadMonitorData();
-  }, 8000);
+  }, 2500);
 
   _update6lParity();
   const inp = document.getElementById('mon6lInput');
