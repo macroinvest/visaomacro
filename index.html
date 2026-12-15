@@ -1134,7 +1134,6 @@
 <div id="view-boletim" class="container-wide" hidden>
   <div class="reader-toolbar">
     <div class="row">
-      <button type="button" class="btn sm" id="toggleSidebarBtn">☰ Acervo</button>
       <input type="search" class="input" id="bolSearch" placeholder="Buscar no acervo (ex.: Copom, NTN-B, Payroll)…" style="width:280px;max-width:72vw;">
       <select class="select" id="bolMonth" aria-label="Filtrar por mês"></select>
     </div>
@@ -1536,13 +1535,86 @@ async function apiFetch(url, opts = {}) {
 function currentTheme() {
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
+const FRAME_THEME_OVERRIDE_CSS = `html, body {
+  overflow-x: hidden !important;
+  background: var(--bg-page, var(--bg, #f1f5f9)) !important;
+  color: var(--text-main, var(--ink, #0f172a));
+}
+.portal-subbar {
+  background: var(--bg-card, var(--surface, var(--card, #ffffff))) !important;
+  border-color: var(--border-color, var(--border, #cbd5e1)) !important;
+  color: var(--text-main, var(--ink, #0f172a)) !important;
+}
+.portal-subbar a, .portal-subbar button {
+  background: transparent !important;
+  border-color: var(--border-color, var(--border, #cbd5e1)) !important;
+  color: var(--text-main, var(--ink, #0f172a)) !important;
+}
+html[data-theme="dark"], html[data-theme="dark"] body {
+  --bg-page: #090d16;
+  --bg-card: #111827;
+  --bg-subtle: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --bg: #090d16;
+  --surface: #111827;
+  --card: #111827;
+  --ink: #f1f5f9;
+  --text: #f1f5f9;
+  --border: #334155;
+  background: #090d16 !important;
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .portal-subbar {
+  background: #111827 !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .portal-subbar a,
+html[data-theme="dark"] .portal-subbar button {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .portal-subbar a:hover,
+html[data-theme="dark"] .portal-subbar button:hover {
+  border-color: #60a5fa !important;
+  color: #60a5fa !important;
+}`;
+function _applyFrameThemeCss(fr) {
+  if (!fr) return;
+  const theme = currentTheme();
+  try {
+    const doc = fr.contentDocument || (fr.contentWindow && fr.contentWindow.document);
+    if (!doc || !doc.documentElement) return;
+    doc.documentElement.setAttribute('data-theme', theme);
+    if (doc.head) {
+      let st = doc.getElementById('portal-frame-theme-fix');
+      if (!st) {
+        st = doc.createElement('style');
+        st.id = 'portal-frame-theme-fix';
+        st.textContent = FRAME_THEME_OVERRIDE_CSS;
+        doc.head.appendChild(st);
+      }
+    }
+  } catch {}
+}
+function _injectHtmlThemeCss(rawHtml, theme) {
+  let out = rawHtml.replace(/<html\b([^>]*)>/i, (_, attrs) => `<html${attrs.replace(/\sdata-theme="[^"]*"/i, '')} data-theme="${theme}">`);
+  const tag = `<style id="portal-frame-theme-fix">${FRAME_THEME_OVERRIDE_CSS}</style>`;
+  if (/<\/head>/i.test(out)) return out.replace(/<\/head>/i, tag + '</head>');
+  return tag + out;
+}
 function broadcastTheme() {
   const theme = currentTheme();
   $('#themeBtn').textContent = theme === 'dark' ? '☀ Claro' : '☾ Escuro';
   const msgTarget = STATIC_MODE ? '*' : window.location.origin;
   ['#frame-macro', '#frame-operacional'].forEach(sel => {
     const fr = $(sel);
-    if (fr && fr.contentWindow) {
+    if (!fr) return;
+    _applyFrameThemeCss(fr);
+    if (fr.contentWindow) {
       try { fr.contentWindow.postMessage({ type: 'portal-theme', theme }, msgTarget); } catch {}
     }
   });
