@@ -1336,6 +1336,7 @@
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="macro_eua" checked> Macro EUA</label>
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="boletim" checked> Boletim Macro</label>
           <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="operacional"> Operacional WDOFUT</label>
+          <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="monitor"> Monitor Operacional</label>
           <label class="perm-chk adm"><input type="checkbox" id="nuIsAdmin"> Administrador (acesso total + gestão)</label>
         </div>
       </div>
@@ -1413,13 +1414,15 @@ const PERM_DEFS = [
   { key: 'macro_br', label: 'Macro Brasil', short: 'BR', view: 'macro' },
   { key: 'macro_eua', label: 'Macro EUA', short: 'EUA', view: 'eua' },
   { key: 'boletim', label: 'Boletim Macro', short: 'Boletim', view: 'boletim' },
-  { key: 'operacional', label: 'Operacional WDOFUT', short: 'WDOFUT', view: 'operacional', isOp: true }
+  { key: 'operacional', label: 'Operacional WDOFUT', short: 'WDOFUT', view: 'operacional', isOp: true },
+  { key: 'monitor', label: 'Monitor Operacional', short: 'Monitor', view: 'monitor', isOp: true }
 ];
 let CURRENT_USER = null;
 let CAN_MACRO_BR = false;
 let CAN_MACRO_EUA = false;
 let CAN_BOLETIM = false;
 let CAN_OP = false;
+let CAN_MONITOR = false;
 let IS_ADMIN = false;
 let ACTIVE_VIEW = 'macro';
 let ALL_BULLETINS = [];
@@ -1596,7 +1599,7 @@ function firstAllowedView() {
     ['eua', CAN_MACRO_EUA],
     ['boletim', CAN_BOLETIM],
     ['operacional', CAN_OP],
-    ['monitor', CAN_OP],
+    ['monitor', CAN_MONITOR],
     ['admin', IS_ADMIN]
   ];
   const hit = order.find(([, ok]) => ok);
@@ -1607,7 +1610,7 @@ function isViewAllowed(view) {
   if (view === 'eua') return CAN_MACRO_EUA;
   if (view === 'boletim') return CAN_BOLETIM;
   if (view === 'operacional') return CAN_OP;
-  if (view === 'monitor') return CAN_OP;
+  if (view === 'monitor') return CAN_MONITOR;
   if (view === 'admin') return IS_ADMIN;
   return false;
 }
@@ -2002,7 +2005,7 @@ async function loadAdmin() {
       const uid = cb.dataset.adminUid;
       const nextAdmin = cb.checked;
       const payload = nextAdmin
-        ? { isAdmin: true, permissions: ['macro_br', 'macro_eua', 'boletim', 'operacional'] }
+        ? { isAdmin: true, permissions: ['macro_br', 'macro_eua', 'boletim', 'operacional', 'monitor'] }
         : { isAdmin: false, permissions: ['macro_br', 'macro_eua', 'boletim'] };
       const r = await apiFetch('/api/admin/users/' + uid, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
@@ -2068,7 +2071,7 @@ if ($('#createUserForm')) $('#createUserForm').onsubmit = async ev => {
   ev.preventDefault();
   const isAdmin = Boolean($('#nuIsAdmin') && $('#nuIsAdmin').checked);
   const permissions = isAdmin
-    ? ['macro_br', 'macro_eua', 'boletim', 'operacional']
+    ? ['macro_br', 'macro_eua', 'boletim', 'operacional', 'monitor']
     : [...document.querySelectorAll('input[name="nuPerm"]:checked')].map(el => el.value);
   if (!isAdmin && !permissions.length) {
     showAdminToast('Selecione pelo menos uma aba para liberar o acesso.', false);
@@ -4206,15 +4209,16 @@ async function startPortalWithUser(user) {
   CURRENT_USER = user;
   IS_ADMIN = Boolean(user.isAdmin || user.role === 'admin');
   const perms = IS_ADMIN
-    ? ['macro_br', 'macro_eua', 'boletim', 'operacional']
+    ? ['macro_br', 'macro_eua', 'boletim', 'operacional', 'monitor']
     : (Array.isArray(user.permissions) && user.permissions.length
         ? user.permissions
-        : (user.role === 'operacional' ? ['macro_br', 'macro_eua', 'boletim', 'operacional'] : ['macro_br', 'macro_eua', 'boletim']));
+        : (user.role === 'operacional' ? ['macro_br', 'macro_eua', 'boletim', 'operacional', 'monitor'] : ['macro_br', 'macro_eua', 'boletim']));
   CURRENT_USER.permissions = perms;
   CAN_MACRO_BR = IS_ADMIN || perms.includes('macro_br');
   CAN_MACRO_EUA = IS_ADMIN || perms.includes('macro_eua');
   CAN_BOLETIM = IS_ADMIN || perms.includes('boletim');
   CAN_OP = IS_ADMIN || perms.includes('operacional');
+  CAN_MONITOR = IS_ADMIN || perms.includes('monitor');
 
   document.documentElement.classList.remove('static-boot');
   $('#staticLoginScreen').hidden = true;
@@ -4237,14 +4241,17 @@ async function startPortalWithUser(user) {
   }
   if (CAN_OP) {
     if ($('#tabOperacional')) $('#tabOperacional').hidden = false;
-    if ($('#tabMonitor')) $('#tabMonitor').hidden = false;
     if ($('#jumpToOpBtn')) $('#jumpToOpBtn').hidden = false;
   } else {
     if ($('#tabOperacional')) $('#tabOperacional').remove();
     if ($('#view-operacional')) $('#view-operacional').remove();
+    if ($('#jumpToOpBtn')) $('#jumpToOpBtn').remove();
+  }
+  if (CAN_MONITOR) {
+    if ($('#tabMonitor')) $('#tabMonitor').hidden = false;
+  } else {
     if ($('#tabMonitor')) $('#tabMonitor').remove();
     if ($('#view-monitor')) $('#view-monitor').remove();
-    if ($('#jumpToOpBtn')) $('#jumpToOpBtn').remove();
   }
   if (IS_ADMIN) {
     if ($('#tabAdmin')) $('#tabAdmin').hidden = false;
@@ -4265,6 +4272,8 @@ async function startPortalWithUser(user) {
     await reloadMacro(false);
   } else if (firstView === 'eua') {
     await reloadMacroUS(false);
+  } else if (firstView === 'monitor') {
+    switchView('monitor');
   } else if (firstView === 'boletim' || firstView === 'operacional' || firstView === 'admin') {
     await ensureBulletinsLoaded();
     switchView(firstView);
