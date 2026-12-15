@@ -591,39 +591,46 @@
   .static-login-btn:hover:not(:disabled) { background: var(--primary-hover); }
 
   /* ===== Monitor Operacional (Dark Desk) ===== */
-  .mon-shell { background: #0a0f17; color: #e5ecf4; border: 1px solid #1b2636; border-radius: 12px; padding: 12px; }
-  .mon-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #1b2636; margin-bottom: 10px; }
+  #view-monitor.container-wide { max-width: 100%; padding: 8px 14px 28px; }
+  .mon-shell { background: #080d14; color: #e5ecf4; border: 1px solid #1b2636; border-radius: 10px; padding: 10px; }
+  .mon-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid #1b2636; margin-bottom: 8px; }
   .mon-clock { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 20px; font-weight: 700; color: #f8fafc; letter-spacing: .5px; }
-  .mon-readbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #101824; border: 1px solid #1f2d40; border-left: 3px solid #f59e0b; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; font-size: 12px; }
+  .mon-readbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #0f1723; border: 1px solid #1f2d40; border-left: 3px solid #f59e0b; border-radius: 6px; padding: 6px 10px; margin-bottom: 8px; font-size: 12px; }
   .mon-tag-warn { background: rgba(245,158,11,.15); color: #fbbf24; font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 11px; }
-  .mon-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .mon-btn { background: #152030; color: #cbd5e1; border: 1px solid #26364d; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .mon-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .mon-btn { background: #131e2e; color: #cbd5e1; border: 1px solid #26364d; border-radius: 5px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
   .mon-btn:hover { background: #1c2b40; color: #fff; }
   .mon-btn.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
   .mon-parity { display: flex; align-items: center; gap: 8px; background: #111a27; border: 1px solid #223247; border-radius: 6px; padding: 4px 10px; font-size: 12px; }
-  .mon-parity input { width: 78px; background: #0a0f17; color: #f8fafc; border: 1px solid #2d4059; border-radius: 4px; padding: 3px 6px; font-family: monospace; font-size: 12px; }
-  .mon-charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .mon-parity input { width: 76px; background: #080d14; color: #f8fafc; border: 1px solid #2d4059; border-radius: 4px; padding: 2px 6px; font-family: monospace; font-size: 12px; }
+  .mon-charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
   .mon-charts-grid.single { grid-template-columns: 1fr; }
-  .mon-chart-box { background: #0e1520; border: 1px solid #1b2636; border-radius: 8px; overflow: hidden; }
-  .mon-chart-hdr { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; background: #121c2b; border-bottom: 1px solid #1b2636; font-size: 12px; font-weight: 700; color: #e2e8f0; }
-  .mon-chart-frame { height: 430px; width: 100%; }
-  .mon-desk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: start; }
-  .mon-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .mon-panel { background: #0e1520; border: 1px solid #1b2636; border-radius: 8px; overflow: hidden; }
-  .mon-panel-h { background: #131d2c; border-bottom: 1px solid #1b2636; padding: 6px 9px; font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #93c5fd; display: flex; justify-content: space-between; align-items: center; }
-  .mon-panel-b { padding: 6px 8px; font-size: 11.5px; }
-  .mon-kv { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.04); gap: 6px; }
-  .mon-kv:last-child { border-bottom: none; }
+  .mon-chart-box { background: #0d141f; border: 1px solid #1b2636; border-radius: 7px; overflow: hidden; }
+  .mon-chart-hdr { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; background: #111b2a; border-bottom: 1px solid #1b2636; font-size: 12px; font-weight: 700; color: #e2e8f0; gap: 8px; flex-wrap: wrap; }
+  .mon-chart-frame { height: 390px; width: 100%; }
+  .mon-desk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: start; }
+  .mon-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .mon-panel { background: #0d141f; border: 1px solid #1b2636; border-radius: 6px; overflow: hidden; }
+  .mon-panel-h { background: #131e2e; border-bottom: 1px solid #1b2636; padding: 5px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #60a5fa; display: flex; justify-content: space-between; align-items: center; }
+  .mon-tbl { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .mon-tbl th { color: #7c8ea6; font-weight: 600; text-align: left; padding: 4px 6px; border-bottom: 1px solid #192434; font-size: 10px; }
+  .mon-tbl th:not(:first-child), .mon-tbl td:not(:first-child) { text-align: right; }
+  .mon-tbl td { padding: 3.5px 6px; border-bottom: 1px solid rgba(255,255,255,.04); white-space: nowrap; }
+  .mon-tbl tr:last-child td { border-bottom: none; }
+  .mon-tbl td:first-child { color: #cbd5e1; overflow: hidden; text-overflow: ellipsis; max-width: 115px; }
+  .mon-val { color: #f8fafc; font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
   .mon-up { color: #22c55e; font-weight: 700; }
   .mon-dn { color: #ef4444; font-weight: 700; }
   .mon-neu { color: #94a3b8; font-weight: 600; }
-  .mon-cal-list { max-height: 280px; overflow-y: auto; }
-  .mon-cal-row { display: grid; grid-template-columns: 44px 34px 1fr auto; gap: 5px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 11px; align-items: center; }
+  .mon-tm { color: #64748b; font-size: 10px; font-family: ui-monospace, Consolas, monospace; }
+  .mon-ctx-bar { height: 5px; border-radius: 3px; background: #1b2636; overflow: hidden; margin: 5px 0 8px; display: flex; }
+  .mon-ctx-row { display: flex; justify-content: space-between; padding: 3.5px 0; border-bottom: 1px solid rgba(255,255,255,.04); font-size: 11px; }
+  .mon-cal-list { max-height: 250px; overflow-y: auto; padding: 4px 7px; }
+  .mon-cal-row { display: grid; grid-template-columns: 38px 30px 1fr auto; gap: 5px; padding: 3.5px 0; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 10.5px; align-items: center; }
   .mon-cal-row:last-child { border-bottom: none; }
-  .mon-tech-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px; border-bottom: 1px solid #1b2636; background: #101824; }
-  @media (max-width: 1320px) { .mon-desk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .mon-tech-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px 7px; border-bottom: 1px solid #1b2636; background: #0f1723; }
+  @media (max-width: 1380px) { .mon-desk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 960px) { .mon-charts-grid, .mon-desk-grid { grid-template-columns: 1fr; } }
-
 </style>
 <script>
 (function() {
@@ -1177,97 +1184,66 @@
 <div id="view-monitor" class="container-wide" hidden>
   <div class="mon-shell">
     <div class="mon-topbar">
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
         <span class="mon-clock" id="monClock">--:--:-- BRT</span>
         <div class="mon-controls" id="monChartModeBar">
-          <button type="button" class="mon-btn active" data-mode="split">6L1! + EWZ (Lado a Lado)</button>
-          <button type="button" class="mon-btn" data-mode="CME:6L1!">Só CME:6L1!</button>
+          <button type="button" class="mon-btn active" data-mode="split">BRL/USD (6L1!) + EWZ</button>
+          <button type="button" class="mon-btn" data-mode="FX_IDC:BRLUSD">Só BRL/USD (6L1!)</button>
+          <button type="button" class="mon-btn" data-mode="BMFBOVESPA:WDO1!">WDO1! (B3)</button>
           <button type="button" class="mon-btn" data-mode="AMEX:EWZ">Só AMEX:EWZ</button>
           <button type="button" class="mon-btn" data-mode="FX_IDC:USDBRL">USD/BRL</button>
           <button type="button" class="mon-btn" data-mode="BMFBOVESPA:IBOV">IBOV</button>
           <button type="button" class="mon-btn" data-mode="TVC:DXY">DXY</button>
-          <button type="button" class="mon-btn" data-mode="CME_MINI:ES1!">S&amp;P Fut</button>
         </div>
       </div>
-      <div class="mon-parity">
-        <span style="color:#94a3b8;">Paridade 6L1! → R$:</span>
-        <input type="text" id="mon6lInput" value="0.17285" aria-label="Cotacao 6L1!">
-        <strong id="mon6lParity" style="color:#38bdf8;font-family:monospace;">R$ 5,7854</strong>
-        <span id="monPtaxRef" style="color:#94a3b8;font-size:11px;"></span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="mon-parity">
+          <span style="color:#94a3b8;">CME 6L1! ao vivo:</span>
+          <strong id="mon6lLiveBadge" style="color:#fbbf24;font-family:monospace;">--</strong>
+          <span style="color:#94a3b8;">→</span>
+          <input type="text" id="mon6lInput" value="0.1729" aria-label="Cotacao 6L1!">
+          <strong id="mon6lParity" style="color:#38bdf8;font-family:monospace;">R$ 5,7837</strong>
+          <span id="monPtaxRef" style="color:#94a3b8;font-size:11px;"></span>
+        </div>
+        <a class="mon-btn" href="https://www.tradingview.com/chart/?symbol=CME%3A6L1%21" target="_blank" rel="noopener">Abrir 6L1! TV ↗</a>
       </div>
     </div>
 
     <div class="mon-readbar" id="monReadBar">
       <span class="mon-tag-warn">LEITURA DO MERCADO</span>
-      <span id="monReadText">Carregando referências macro (PTAX, DI1, Treasuries e DXY)...</span>
+      <span id="monReadText">Carregando cotações ao vivo e referências macro...</span>
     </div>
 
     <div class="mon-charts-grid" id="monChartsGrid">
       <div class="mon-chart-box" id="monBoxA">
         <div class="mon-chart-hdr">
-          <span id="monHdrA">CME:6L1! — Real Brasileiro Futuro (CME)</span>
-          <span style="font-size:11px;color:#94a3b8;">1 / 6L1! = paridade USD/BRL (delay padrão CME no widget)</span>
+          <span id="monHdrA">FX_IDC:BRLUSD — Espelho 6L1! (BRL/USD ao vivo)</span>
+          <span id="mon6lHdrPrice" style="font-size:11px;color:#38bdf8;font-family:monospace;">CME:6L1! carregando...</span>
         </div>
         <div id="monChartA" class="mon-chart-frame"></div>
       </div>
       <div class="mon-chart-box" id="monBoxB">
         <div class="mon-chart-hdr">
           <span id="monHdrB">AMEX:EWZ — iShares MSCI Brazil ETF</span>
-          <span style="font-size:11px;color:#94a3b8;">Proxy acionário Brasil em USD</span>
+          <span id="monEwzHdrPrice" style="font-size:11px;color:#94a3b8;">Proxy acionário Brasil em USD</span>
         </div>
         <div id="monChartB" class="mon-chart-frame"></div>
       </div>
     </div>
 
     <div class="mon-desk-grid">
+      <div class="mon-col" id="monCol1"></div>
+      <div class="mon-col" id="monCol2"></div>
+      <div class="mon-col" id="monCol3"></div>
+      <div class="mon-col" id="monCol4"></div>
       <div class="mon-col">
         <div class="mon-panel">
-          <div class="mon-panel-h"><span>Américas</span><span>AO VIVO</span></div>
-          <div id="monWqAmericas" style="height:310px;"></div>
+          <div class="mon-panel-h"><span>Contexto</span><span id="monCtxStatus">AO VIVO</span></div>
+          <div id="monContextBox" style="padding:7px 9px;"></div>
         </div>
-        <div class="mon-panel">
-          <div class="mon-panel-h"><span>Europa &amp; Ásia</span><span>AO VIVO</span></div>
-          <div id="monWqGlobal" style="height:330px;"></div>
-        </div>
-      </div>
-
-      <div class="mon-col">
-        <div class="mon-panel">
-          <div class="mon-panel-h"><span>Futuros &amp; CME-6L! / B3</span><span>AO VIVO</span></div>
-          <div id="monWqFutures" style="height:310px;"></div>
-        </div>
-        <div class="mon-panel">
-          <div class="mon-panel-h"><span>Commodities, Treasuries &amp; ADRs</span><span>AO VIVO</span></div>
-          <div id="monWqCommod" style="height:330px;"></div>
-        </div>
-      </div>
-
-      <div class="mon-col">
-        <div class="mon-panel">
-          <div class="mon-panel-h"><span>Moedas / Cesta DX &amp; Emergentes</span><span>AO VIVO</span></div>
-          <div id="monWqFx" style="height:310px;"></div>
-        </div>
-        <div class="mon-panel">
-          <div class="mon-panel-h"><span>Índices Setoriais B3</span><span>AO VIVO</span></div>
-          <div id="monWqB3" style="height:330px;"></div>
-        </div>
-      </div>
-
-      <div class="mon-col">
-        <div class="mon-panel">
-          <div class="mon-panel-h"><span>Dólar x Mundo &amp; Cripto</span><span>AO VIVO</span></div>
-          <div id="monWqWorld" style="height:310px;"></div>
-        </div>
-        <div class="mon-panel">
-          <div class="mon-panel-h"><span>Referências Oficiais (Snapshots)</span><span>BCB / TSY</span></div>
-          <div class="mon-panel-b" id="monMacroRef"><span class="mon-neu">Carregando...</span></div>
-        </div>
-      </div>
-
-      <div class="mon-col">
         <div class="mon-panel">
           <div class="mon-panel-h"><span>Agenda do Dia (BRT)</span><span id="monCalDate">--/--</span></div>
-          <div class="mon-panel-b mon-cal-list" id="monCalToday"><span class="mon-neu">Carregando agenda...</span></div>
+          <div class="mon-cal-list" id="monCalToday"><span class="mon-neu">Carregando agenda...</span></div>
         </div>
         <div class="mon-panel">
           <div class="mon-panel-h"><span>Análise Técnica</span><span id="monTechSymLbl">CME:6L1!</span></div>
@@ -1277,9 +1253,9 @@
             <button type="button" class="mon-btn" data-sym="TVC:DXY">DXY</button>
             <button type="button" class="mon-btn" data-sym="FX_IDC:USDBRL">USD/BRL</button>
             <button type="button" class="mon-btn" data-sym="BMFBOVESPA:IBOV">IBOV</button>
-            <button type="button" class="mon-btn" data-sym="CME_MINI:ES1!">S&amp;P Fut</button>
+            <button type="button" class="mon-btn" data-sym="BMFBOVESPA:WDO1!">WDO</button>
           </div>
-          <div id="monTechWidget" style="height:300px;"></div>
+          <div id="monTechWidget" style="height:285px;"></div>
         </div>
       </div>
     </div>
@@ -3382,6 +3358,8 @@ window.addEventListener('scroll', syncSubnavActive, { passive: true });
 /* ============ Monitor Operacional Engine ============ */
 let MONITOR_INITED = false;
 let MONITOR_CLOCK_TIMER = null;
+let MONITOR_DATA_TIMER = null;
+let MON_AUTO_6L = true;
 
 function _tvEmbed(containerEl, scriptUrl, configObj) {
   if (!containerEl) return;
@@ -3419,18 +3397,6 @@ function _tvChart(containerId, symbol) {
   });
 }
 
-function _tvQuotes(containerId, groups, heightPx) {
-  _tvEmbed(document.getElementById(containerId), 'https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js', {
-    width: '100%',
-    height: heightPx,
-    symbolsGroups: groups,
-    showSymbolLogo: false,
-    isTransparent: true,
-    colorTheme: 'dark',
-    locale: 'br'
-  });
-}
-
 function _tvTech(sym) {
   const lbl = document.getElementById('monTechSymLbl');
   if (lbl) lbl.textContent = sym;
@@ -3438,7 +3404,7 @@ function _tvTech(sym) {
     interval: '5m',
     width: '100%',
     isTransparent: true,
-    height: 295,
+    height: 280,
     symbol: sym,
     showIntervalTabs: true,
     displayMode: 'single',
@@ -3455,8 +3421,8 @@ function setMonitorChartMode(mode) {
   if (mode === 'split') {
     if (grid) grid.classList.remove('single');
     if (boxB) boxB.style.display = '';
-    if (hdrA) hdrA.textContent = 'CME:6L1! — Real Brasileiro Futuro (CME)';
-    _tvChart('monChartA', 'CME:6L1!');
+    if (hdrA) hdrA.textContent = 'FX_IDC:BRLUSD — Espelho 6L1! (BRL/USD ao vivo)';
+    _tvChart('monChartA', 'FX_IDC:BRLUSD');
     _tvChart('monChartB', 'AMEX:EWZ');
   } else {
     if (grid) grid.classList.add('single');
@@ -3483,67 +3449,250 @@ function _tickMonitorClock() {
   } catch {}
 }
 
-async function _loadMonitorSnapshots() {
+function _fmtPx(v, dec) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return '--';
+  const n = Number(v);
+  const d = (dec !== undefined) ? dec : (Math.abs(n) < 2 ? 4 : (Math.abs(n) >= 1000 ? 0 : 2));
+  return n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+function _fmtChg(c) {
+  if (c === null || c === undefined || Number.isNaN(Number(c))) return ['--', 'mon-neu'];
+  const n = Number(c);
+  const sign = n > 0 ? '+' : '';
+  const cls = n > 0.005 ? 'mon-up' : (n < -0.005 ? 'mon-dn' : 'mon-neu');
+  return [sign + n.toFixed(2).replace('.', ',') + '%', cls];
+}
+
+function _renderQuotePanel(title, rows, quotes, b3) {
+  const trs = rows.map(r => {
+    let q = quotes[r.sym] || null;
+    if (r.b3 && b3 && b3[r.b3]) q = b3[r.b3];
+    const px = q ? _fmtPx(q.price, r.dec) : '--';
+    const [chgTxt, cls] = q ? _fmtChg(q.chg) : ['--', 'mon-neu'];
+    const tm = q ? (q.time || '') : '';
+    const lbl = (r.b3 && b3 && b3[r.b3]) ? `${r.name} (${b3[r.b3].symb})` : r.name;
+    return `<tr><td title="${esc(lbl)}">${esc(lbl)}</td><td class="mon-val">${px}</td><td class="${cls}">${chgTxt}</td><td class="mon-tm">${esc(tm)}</td></tr>`;
+  }).join('');
+  return `<div class="mon-panel"><div class="mon-panel-h"><span>${esc(title)}</span></div><table class="mon-tbl"><thead><tr><th>Nome</th><th>Último</th><th>Var.%</th><th>Hora</th></tr></thead><tbody>${trs}</tbody></table></div>`;
+}
+
+function _renderMonitorTables(op, br, us) {
+  const q = op?.quotes || {};
+  const b3 = op?.b3 || {};
+
+  const c1 = document.getElementById('monCol1');
+  const c2 = document.getElementById('monCol2');
+  const c3 = document.getElementById('monCol3');
+  const c4 = document.getElementById('monCol4');
+
+  if (c1) c1.innerHTML = [
+    _renderQuotePanel('Américas', [
+      { sym: 'BMFBOVESPA:IBOV', name: 'Ibovespa', dec: 0 },
+      { sym: 'BMFBOVESPA:IBRX50', name: 'IBRX50', dec: 0 },
+      { sym: 'AMEX:EWZ', name: 'EWZ', dec: 2 },
+      { sym: 'DJ:DJI', name: 'Dow Jones', dec: 2 },
+      { sym: 'SP:SPX', name: 'S&P 500', dec: 2 },
+      { sym: 'NASDAQ:NDX', name: 'Nasdaq', dec: 2 },
+      { sym: 'RUSSELL:RUT', name: 'Russell 2000', dec: 2 },
+      { sym: 'TVC:VIX', name: 'S&P 500 VIX', dec: 2 },
+      { sym: 'BCBA:IMV', name: 'Argentina', dec: 0 },
+      { sym: 'BMV:ME', name: 'México', dec: 0 },
+    ], q, b3),
+    _renderQuotePanel('Europa', [
+      { sym: 'EUREX:FESX1!', name: 'Euro Stoxx 50', dec: 0 },
+      { sym: 'FTSE:UKX', name: 'Inglaterra', dec: 2 },
+      { sym: 'TVC:CAC40', name: 'França', dec: 2 },
+      { sym: 'XETR:DAX', name: 'Alemanha', dec: 2 },
+      { sym: 'TVC:FTMIB', name: 'Itália', dec: 0 },
+    ], q, b3),
+    _renderQuotePanel('Ásia e Oceania', [
+      { sym: 'TVC:NI225', name: 'Japão', dec: 0 },
+      { sym: 'KRX:KOSPI', name: 'Coreia do Sul', dec: 2 },
+      { sym: 'HSI:HSI', name: 'Hong Kong', dec: 2 },
+      { sym: 'TWSE:TAIEX', name: 'Taiwan', dec: 0 },
+      { sym: 'SSE:000001', name: 'China', dec: 2 },
+      { sym: 'ASX:XJO', name: 'Austrália', dec: 2 },
+    ], q, b3),
+  ].join('');
+
+  if (c2) c2.innerHTML = [
+    _renderQuotePanel('Futuros', [
+      { sym: 'CME_MINI:YM1!', name: 'Dow Jones Fut', dec: 1 },
+      { sym: 'CME_MINI:ES1!', name: 'S&P 500 Fut', dec: 2 },
+      { sym: 'CME_MINI:NQ1!', name: 'Nasdaq Fut', dec: 2 },
+      { sym: 'EUREX:FESX1!', name: 'E. Stoxx 50 Fut', dec: 0 },
+      { sym: 'BMFBOVESPA:WIN1!', name: 'Ibovespa Fut', dec: 0, b3: 'WIN' },
+      { sym: 'BMFBOVESPA:WDO1!', name: 'Dólar Fut', dec: 2, b3: 'DOL' },
+    ], q, b3),
+    _renderQuotePanel('Dol / Ind. Futuro (CME / B3)', [
+      { sym: 'CME:6L1!', name: 'CME-6L!', dec: 4 },
+      { sym: 'BMFBOVESPA:WDO1!', name: 'Mini Dólar', dec: 2, b3: 'WDO' },
+      { sym: 'BMFBOVESPA:WIN1!', name: 'Índice Futuro', dec: 0, b3: 'WIN' },
+    ], q, b3),
+    _renderQuotePanel('Commodities', [
+      { sym: 'NYMEX:CL1!', name: 'Petróleo WTI', dec: 2 },
+      { sym: 'ICEEUR:BRN1!', name: 'Petróleo Brent', dec: 2 },
+      { sym: 'COMEX:GC1!', name: 'Ouro', dec: 2 },
+      { sym: 'COMEX:HG1!', name: 'Cobre', dec: 4 },
+      { sym: 'COMEX:SI1!', name: 'Prata', dec: 3 },
+      { sym: 'NYMEX:NG1!', name: 'Gás Natural', dec: 3 },
+      { sym: 'CBOT:ZC1!', name: 'Milho', dec: 2 },
+      { sym: 'CBOT:ZS1!', name: 'Soja', dec: 2 },
+    ], q, b3),
+    _renderQuotePanel('Treasuries & ADRs', [
+      { sym: 'TVC:US10Y', name: 'U.S. 10 Treasury', dec: 3 },
+      { sym: 'TVC:US30Y', name: 'U.S. 30 Treasury', dec: 3 },
+      { sym: 'TVC:DE10Y', name: 'Germany 10 Bond', dec: 3 },
+      { sym: 'NYSE:VALE', name: 'Vale ADR', dec: 2 },
+      { sym: 'NYSE:PBR', name: 'Petrobras ADR', dec: 2 },
+      { sym: 'NYSE:ITUB', name: 'Itaú ADR', dec: 2 },
+      { sym: 'NYSE:BBD', name: 'Bradesco ADR', dec: 2 },
+      { sym: 'NYSE:ABEV', name: 'Ambev ADR', dec: 2 },
+    ], q, b3),
+  ].join('');
+
+  if (c3) c3.innerHTML = [
+    _renderQuotePanel('Moedas / Cesta DX', [
+      { sym: 'TVC:DXY', name: 'Índice Dólar DXY', dec: 2 },
+      { sym: 'FX:EURUSD', name: 'Euro', dec: 4 },
+      { sym: 'FX:USDJPY', name: 'USD/JPY', dec: 2 },
+      { sym: 'FX:GBPUSD', name: 'GBP/USD', dec: 4 },
+      { sym: 'FX:USDCAD', name: 'USD/CAD', dec: 4 },
+      { sym: 'FX:USDSEK', name: 'USD/SEK', dec: 4 },
+      { sym: 'FX:USDCHF', name: 'USD/CHF', dec: 4 },
+    ], q, b3),
+    _renderQuotePanel('Dólar x Emergentes', [
+      { sym: 'FX_IDC:USDBRL', name: 'USD/BRL', dec: 4 },
+      { sym: 'FX_IDC:USDARS', name: 'USD/ARS', dec: 2 },
+      { sym: 'FX_IDC:USDMXN', name: 'USD/MXN', dec: 4 },
+      { sym: 'FX_IDC:USDZAR', name: 'USD/ZAR', dec: 4 },
+      { sym: 'FX_IDC:USDTRY', name: 'USD/TRY', dec: 4 },
+      { sym: 'FX_IDC:USDCNY', name: 'USD/CNY', dec: 4 },
+      { sym: 'FX_IDC:USDINR', name: 'USD/INR', dec: 3 },
+    ], q, b3),
+    _renderQuotePanel('Índices B3', [
+      { sym: 'BMFBOVESPA:IMAT', name: 'IMAT', dec: 2 },
+      { sym: 'BMFBOVESPA:SMLL', name: 'SMLL', dec: 2 },
+      { sym: 'BMFBOVESPA:IMOB', name: 'IMOB', dec: 2 },
+      { sym: 'BMFBOVESPA:INDX', name: 'INDX', dec: 2 },
+      { sym: 'BMFBOVESPA:IFNC', name: 'IFNC', dec: 2 },
+      { sym: 'BMFBOVESPA:ICON', name: 'ICON', dec: 2 },
+      { sym: 'BMFBOVESPA:IEE', name: 'IEE', dec: 2 },
+      { sym: 'BMFBOVESPA:IFIX', name: 'FIIs (IFIX)', dec: 2 },
+      { sym: 'BMFBOVESPA:UTIL', name: 'UTIL', dec: 2 },
+    ], q, b3),
+  ].join('');
+
+  const ptaxPts = br?.sgs?.ptax || [];
+  const lastPtax = ptaxPts.length ? ptaxPts[ptaxPts.length - 1] : null;
+  const selicPts = br?.sgs?.selic || [];
+  const lastSelic = selicPts.length ? selicPts[selicPts.length - 1] : null;
+  const diVerts = br?.di?.vertices || [];
+  const di1y = diVerts.find(v => (v[1] || 0) >= 220) || diVerts[0];
+  const di5y = diVerts.find(v => (v[1] || 0) >= 1100) || diVerts[diVerts.length - 1];
+  const us10Pts = us?.series?.us10y || [];
+  const lastUs10 = us10Pts.length ? us10Pts[us10Pts.length - 1] : null;
+
+  if (c4) {
+    const refRows = [
+      ['PTAX (BCB)', lastPtax ? `R$ ${Number(lastPtax[1]).toFixed(4)} (${lastPtax[0]})` : '--'],
+      ['Selic Meta', lastSelic ? `${lastSelic[1]}%` : '--'],
+      ['DI1 ~1A', di1y ? `${di1y[0]}: ${Number(di1y[2]).toFixed(2)}%` : '--'],
+      ['DI1 ~5A', di5y ? `${di5y[0]}: ${Number(di5y[2]).toFixed(2)}%` : '--'],
+      ['US 10Y TSY', lastUs10 ? `${lastUs10[1]}% (${lastUs10[0]})` : '--'],
+    ].map(([k, v]) => `<tr><td>${esc(k)}</td><td class="mon-val" colspan="3">${esc(v)}</td></tr>`).join('');
+
+    c4.innerHTML = [
+      _renderQuotePanel('Dólar x Américas & Mundo', [
+        { sym: 'FX_IDC:USDBRL', name: 'USD/BRL', dec: 4 },
+        { sym: 'FX_IDC:USDCLP', name: 'USD/CLP', dec: 2 },
+        { sym: 'FX_IDC:USDCOP', name: 'USD/COP', dec: 2 },
+        { sym: 'FX_IDC:USDPEN', name: 'USD/PEN', dec: 4 },
+        { sym: 'FX:AUDUSD', name: 'AUD/USD', dec: 4 },
+        { sym: 'FX_IDC:USDSGD', name: 'USD/SGD', dec: 4 },
+        { sym: 'FX:NZDUSD', name: 'NZD/USD', dec: 4 },
+      ], q, b3),
+      _renderQuotePanel('Criptomoedas', [
+        { sym: 'BMFBOVESPA:HASH11', name: 'HASH11 BRL', dec: 2 },
+        { sym: 'BINANCE:BTCUSDT', name: 'Bitcoin', dec: 2 },
+        { sym: 'BINANCE:ETHUSDT', name: 'Ethereum', dec: 2 },
+        { sym: 'BINANCE:SOLUSDT', name: 'Solana', dec: 2 },
+      ], q, b3),
+      `<div class="mon-panel"><div class="mon-panel-h"><span>Oficial BCB / DI1 / TSY</span></div><table class="mon-tbl"><tbody>${refRows}</tbody></table></div>`,
+    ].join('');
+  }
+
+  // Atualiza CME:6L1!, EWZ e Contexto
+  const q6l = q['CME:6L1!'];
+  const qEwz = q['AMEX:EWZ'];
+  if (q6l) {
+    const [cTxt, cCls] = _fmtChg(q6l.chg);
+    const b = document.getElementById('mon6lLiveBadge');
+    if (b) b.innerHTML = `${_fmtPx(q6l.price, 4)} <span class="${cCls}">(${cTxt})</span>`;
+    const h = document.getElementById('mon6lHdrPrice');
+    if (h) h.innerHTML = `CME:6L1! ao vivo: ${_fmtPx(q6l.price, 4)} (<span class="${cCls}">${cTxt}</span>) · R$ ${(1 / q6l.price).toFixed(4).replace('.', ',')}`;
+    if (MON_AUTO_6L && document.getElementById('mon6lInput')) {
+      document.getElementById('mon6lInput').value = q6l.price.toFixed(4);
+      _update6lParity();
+    }
+  }
+  if (qEwz) {
+    const [eTxt, eCls] = _fmtChg(qEwz.chg);
+    const eh = document.getElementById('monEwzHdrPrice');
+    if (eh) eh.innerHTML = `US$ ${_fmtPx(qEwz.price, 2)} (<span class="${eCls}">${eTxt}</span>)`;
+  }
+
+  const ctxEl = document.getElementById('monContextBox');
+  if (ctxEl) {
+    const idxList = ['SP:SPX', 'NASDAQ:NDX', 'EUREX:FESX1!', 'BMFBOVESPA:IBOV', 'TVC:NI225'].map(s => q[s]).filter(Boolean);
+    const upCnt = idxList.filter(x => x.chg > 0).length;
+    const pctUp = idxList.length ? Math.round((upCnt / idxList.length) * 100) : 50;
+    const ctxItems = [
+      ['Índices mundiais', q['SP:SPX'] ? (pctUp >= 50 ? `ALTA ${pctUp}%` : `BAIXA ${100 - pctUp}%`) : '--', pctUp >= 50 ? 'mon-up' : 'mon-dn'],
+      ['USD/BRL', q['FX_IDC:USDBRL'] ? _fmtChg(q['FX_IDC:USDBRL'].chg)[0] : '--', q['FX_IDC:USDBRL'] ? _fmtChg(q['FX_IDC:USDBRL'].chg)[1] : 'mon-neu'],
+      ['DXY', q['TVC:DXY'] ? _fmtChg(q['TVC:DXY'].chg)[0] : '--', q['TVC:DXY'] ? _fmtChg(q['TVC:DXY'].chg)[1] : 'mon-neu'],
+      ['Petróleo WTI', q['NYMEX:CL1!'] ? _fmtChg(q['NYMEX:CL1!'].chg)[0] : '--', q['NYMEX:CL1!'] ? _fmtChg(q['NYMEX:CL1!'].chg)[1] : 'mon-neu'],
+      ['S&P 500 Fut', q['CME_MINI:ES1!'] ? _fmtChg(q['CME_MINI:ES1!'].chg)[0] : '--', q['CME_MINI:ES1!'] ? _fmtChg(q['CME_MINI:ES1!'].chg)[1] : 'mon-neu'],
+      ['CME 6L1!', q6l ? _fmtChg(q6l.chg)[0] : '--', q6l ? _fmtChg(q6l.chg)[1] : 'mon-neu'],
+    ];
+    ctxEl.innerHTML = `<div class="mon-ctx-bar"><div style="width:${pctUp}%;background:#22c55e;"></div><div style="width:${100 - pctUp}%;background:#ef4444;"></div></div>` +
+      ctxItems.map(([k, v, cls]) => `<div class="mon-ctx-row"><span class="mon-neu">${esc(k)}</span><span class="${cls}">${esc(v)}</span></div>`).join('');
+  }
+}
+
+async function _loadMonitorData() {
   try {
     const brUrl = STATIC_MODE ? './data/macro.json' : '/api/macro';
     const usUrl = STATIC_MODE ? './data/macro_eua.json' : '/api/macro-eua';
-    const [rBr, rUs] = await Promise.allSettled([
+    const reqs = [
       fetch(brUrl, { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null),
       fetch(usUrl, { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null),
-    ]);
+      STATIC_MODE ? Promise.resolve(null) : fetch('/api/operational', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null),
+    ];
+    const [rBr, rUs, rOp] = await Promise.allSettled(reqs);
     const br = (rBr.status === 'fulfilled') ? rBr.value : null;
     const us = (rUs.status === 'fulfilled') ? rUs.value : null;
+    const op = (rOp.status === 'fulfilled') ? rOp.value : null;
+
+    _renderMonitorTables(op, br, us);
 
     const ptaxPts = br?.sgs?.ptax || [];
     const lastPtax = ptaxPts.length ? ptaxPts[ptaxPts.length - 1] : null;
-    const selicPts = br?.sgs?.selic || [];
-    const lastSelic = selicPts.length ? selicPts[selicPts.length - 1] : null;
-    const diVerts = br?.di?.vertices || [];
-    const di1y = diVerts.find(v => (v.du || 0) >= 220) || diVerts[0];
-    const di5y = diVerts.find(v => (v.du || 0) >= 1100) || diVerts[diVerts.length - 1];
-
-    const dxyPts = us?.series?.dxy || [];
-    const lastDxy = dxyPts.length ? dxyPts[dxyPts.length - 1] : null;
-    const us10Pts = us?.series?.us10y || [];
-    const lastUs10 = us10Pts.length ? us10Pts[us10Pts.length - 1] : null;
-    const vixPts = us?.series?.vix || [];
-    const lastVix = vixPts.length ? vixPts[vixPts.length - 1] : null;
-    const spPts = us?.series?.sp500 || [];
-    const lastSp = spPts.length ? spPts[spPts.length - 1] : null;
-
     if (lastPtax && document.getElementById('monPtaxRef')) {
       document.getElementById('monPtaxRef').textContent = `| PTAX BCB: R$ ${Number(lastPtax[1]).toFixed(4).replace('.', ',')} (${lastPtax[0]})`;
-      const inp = document.getElementById('mon6lInput');
-      if (inp && Number(lastPtax[1]) > 0 && inp.value === '0.17285') {
-        inp.value = (1 / Number(lastPtax[1])).toFixed(5);
-        _update6lParity();
-      }
-    }
-
-    const refEl = document.getElementById('monMacroRef');
-    if (refEl) {
-      const rows = [
-        ['PTAX (BCB)', lastPtax ? `R$ ${Number(lastPtax[1]).toFixed(4)} (${lastPtax[0]})` : '--'],
-        ['Selic Meta', lastSelic ? `${lastSelic[1]}%` : '--'],
-        ['DI1 ~1A', di1y ? `${di1y[0] || ''}: ${Number(di1y[2]).toFixed(2)}%` : '--'],
-        ['DI1 ~5A', di5y ? `${di5y[0] || ''}: ${Number(di5y[2]).toFixed(2)}%` : '--'],
-        ['DXY (Snapshot)', lastDxy ? `${lastDxy[1]} (${lastDxy[0]})` : '--'],
-        ['US 10Y (Treasury)', lastUs10 ? `${lastUs10[1]}% (${lastUs10[0]})` : '--'],
-        ['VIX', lastVix ? `${lastVix[1]} (${lastVix[0]})` : '--'],
-        ['S&P 500', lastSp ? `${lastSp[1]} (${lastSp[0]})` : '--'],
-      ];
-      refEl.innerHTML = rows.map(([k, v]) => `<div class="mon-kv"><span class="mon-neu">${esc(k)}</span><strong>${esc(String(v))}</strong></div>`).join('');
     }
 
     const readEl = document.getElementById('monReadText');
     if (readEl) {
+      const q = op?.quotes || {};
       const parts = [];
+      if (q['CME:6L1!']) parts.push(`CME 6L1! ${_fmtPx(q['CME:6L1!'].price, 4)} (${_fmtChg(q['CME:6L1!'].chg)[0]})`);
+      if (q['AMEX:EWZ']) parts.push(`EWZ $${_fmtPx(q['AMEX:EWZ'].price, 2)} (${_fmtChg(q['AMEX:EWZ'].chg)[0]})`);
+      if (q['TVC:DXY']) parts.push(`DXY ${_fmtPx(q['TVC:DXY'].price, 2)}`);
+      if (q['CME_MINI:ES1!']) parts.push(`S&P Fut ${_fmtPx(q['CME_MINI:ES1!'].price, 2)} (${_fmtChg(q['CME_MINI:ES1!'].chg)[0]})`);
       if (lastPtax) parts.push(`PTAX R$ ${Number(lastPtax[1]).toFixed(4)}`);
-      if (lastDxy) parts.push(`DXY ${lastDxy[1]}`);
-      if (lastUs10) parts.push(`US10Y ${lastUs10[1]}%`);
-      if (lastVix) parts.push(`VIX ${lastVix[1]}`);
-      if (di1y) parts.push(`DI1(${di1y[0] || 'curto'}) ${Number(di1y[2]).toFixed(2)}%`);
-      readEl.textContent = parts.length ? parts.join('  ·  ') : 'Acompanhe as cotações ao vivo nos quadros abaixo.';
+      readEl.textContent = parts.length ? parts.join('  ·  ') : 'Use o servidor local (localhost:8780) para cotações ao vivo das 5 colunas.';
     }
 
     const calBox = document.getElementById('monCalToday');
@@ -3562,15 +3711,19 @@ async function _loadMonitorSnapshots() {
 }
 
 function initMonitorView() {
-  _loadMonitorSnapshots();
+  _loadMonitorData();
   if (MONITOR_INITED) return;
   MONITOR_INITED = true;
 
   _tickMonitorClock();
   MONITOR_CLOCK_TIMER = setInterval(_tickMonitorClock, 1000);
+  MONITOR_DATA_TIMER = setInterval(() => {
+    if (ACTIVE_VIEW === 'monitor') _loadMonitorData();
+  }, 15000);
+
   _update6lParity();
   const inp = document.getElementById('mon6lInput');
-  if (inp) inp.addEventListener('input', _update6lParity);
+  if (inp) inp.addEventListener('input', () => { MON_AUTO_6L = false; _update6lParity(); });
 
   document.querySelectorAll('#monChartModeBar .mon-btn').forEach(b => {
     b.onclick = () => setMonitorChartMode(b.dataset.mode);
@@ -3584,99 +3737,7 @@ function initMonitorView() {
 
   setMonitorChartMode('split');
   _tvTech('CME:6L1!');
-
-  _tvQuotes('monWqAmericas', [{
-    name: 'Américas',
-    symbols: [
-      { name: 'BMFBOVESPA:IBOV', displayName: 'Ibovespa' },
-      { name: 'AMEX:EWZ', displayName: 'EWZ (ETF Brasil)' },
-      { name: 'DJ:DJI', displayName: 'Dow Jones' },
-      { name: 'SP:SPX', displayName: 'S&P 500' },
-      { name: 'NASDAQ:NDX', displayName: 'Nasdaq 100' },
-      { name: 'RUSSELL:RUT', displayName: 'Russell 2000' },
-      { name: 'TVC:VIX', displayName: 'VIX' }
-    ]
-  }], 305);
-
-  _tvQuotes('monWqGlobal', [{
-    name: 'Europa & Ásia',
-    symbols: [
-      { name: 'EUREX:FESX1!', displayName: 'Euro Stoxx 50' },
-      { name: 'FTSE:UKX', displayName: 'Reino Unido' },
-      { name: 'XETR:DAX', displayName: 'Alemanha DAX' },
-      { name: 'TVC:CAC40', displayName: 'França CAC40' },
-      { name: 'TVC:NI225', displayName: 'Japão Nikkei' },
-      { name: 'HSI:HSI', displayName: 'Hong Kong HSI' },
-      { name: 'SSE:000001', displayName: 'China Shangai' }
-    ]
-  }], 325);
-
-  _tvQuotes('monWqFutures', [{
-    name: 'Futuros & CME-6L!',
-    symbols: [
-      { name: 'CME:6L1!', displayName: 'CME-6L! (BRL Fut)' },
-      { name: 'BMFBOVESPA:WDO1!', displayName: 'Mini Dólar (WDO)' },
-      { name: 'BMFBOVESPA:WIN1!', displayName: 'Mini Índice (WIN)' },
-      { name: 'CME_MINI:ES1!', displayName: 'S&P 500 Fut' },
-      { name: 'CME_MINI:NQ1!', displayName: 'Nasdaq Fut' },
-      { name: 'CME_MINI:YM1!', displayName: 'Dow Jones Fut' }
-    ]
-  }], 305);
-
-  _tvQuotes('monWqCommod', [{
-    name: 'Commodities & ADRs',
-    symbols: [
-      { name: 'NYMEX:CL1!', displayName: 'Petróleo WTI' },
-      { name: 'ICEEUR:BRN1!', displayName: 'Petróleo Brent' },
-      { name: 'COMEX:GC1!', displayName: 'Ouro' },
-      { name: 'COMEX:HG1!', displayName: 'Cobre' },
-      { name: 'TVC:US10Y', displayName: 'US 10Y Yield' },
-      { name: 'NYSE:VALE', displayName: 'Vale ADR' },
-      { name: 'NYSE:PBR', displayName: 'Petrobras ADR' },
-      { name: 'NYSE:ITUB', displayName: 'Itaú ADR' }
-    ]
-  }], 325);
-
-  _tvQuotes('monWqFx', [{
-    name: 'Moedas & Emergentes',
-    symbols: [
-      { name: 'TVC:DXY', displayName: 'Índice Dólar DXY' },
-      { name: 'FX_IDC:USDBRL', displayName: 'USD/BRL' },
-      { name: 'FX:EURUSD', displayName: 'EUR/USD' },
-      { name: 'FX:USDJPY', displayName: 'USD/JPY' },
-      { name: 'FX:GBPUSD', displayName: 'GBP/USD' },
-      { name: 'FX_IDC:USDMXN', displayName: 'USD/MXN' },
-      { name: 'FX_IDC:USDZAR', displayName: 'USD/ZAR' }
-    ]
-  }], 305);
-
-  _tvQuotes('monWqB3', [{
-    name: 'Setoriais B3',
-    symbols: [
-      { name: 'BMFBOVESPA:IMAT', displayName: 'IMAT' },
-      { name: 'BMFBOVESPA:SMLL', displayName: 'SMLL' },
-      { name: 'BMFBOVESPA:IMOB', displayName: 'IMOB' },
-      { name: 'BMFBOVESPA:IFNC', displayName: 'IFNC' },
-      { name: 'BMFBOVESPA:ICON', displayName: 'ICON' },
-      { name: 'BMFBOVESPA:IEE', displayName: 'IEE' },
-      { name: 'BMFBOVESPA:UTIL', displayName: 'UTIL' }
-    ]
-  }], 325);
-
-  _tvQuotes('monWqWorld', [{
-    name: 'Américas FX & Cripto',
-    symbols: [
-      { name: 'FX_IDC:USDARS', displayName: 'USD/ARS' },
-      { name: 'FX_IDC:USDCLP', displayName: 'USD/CLP' },
-      { name: 'FX_IDC:USDCOP', displayName: 'USD/COP' },
-      { name: 'FX:AUDUSD', displayName: 'AUD/USD' },
-      { name: 'BINANCE:BTCUSDT', displayName: 'Bitcoin' },
-      { name: 'BINANCE:ETHUSDT', displayName: 'Ethereum' },
-      { name: 'BMFBOVESPA:HASH11', displayName: 'HASH11 B3' }
-    ]
-  }], 305);
 }
-
 /* ============ Bootstrap ============ */
 function formatUserBadge(user, perms) {
   if (IS_ADMIN) return '<span class="role-tag role-admin">Admin</span>';

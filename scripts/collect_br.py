@@ -606,8 +606,88 @@ def count_du(d0: date, d1: date, holidays: set[date]) -> int:
     return du
 
 
+def _finalize_di_vertices(by_du: dict[int, list[Any]]) -> list[list[Any]]:
+    vertices = [by_du[du] for du in sorted(by_du)]
+    for idx, row in enumerate(vertices):
+        if idx == 0:
+            row[3] = row[2]
+        else:
+            prev = vertices[idx - 1]
+            du1, r1 = prev[1], prev[2] / 100.0
+            du2, r2 = row[1], row[2] / 100.0
+            if du2 <= du1:
+                row[3] = row[2]
+                continue
+            f1 = (1.0 + r1) ** (du1 / 252.0)
+            f2 = (1.0 + r2) ** (du2 / 252.0)
+            fwd = ((f2 / f1) ** (252.0 / (du2 - du1)) - 1.0) * 100.0
+            row[3] = round(fwd, 3)
+    return vertices
+
+
+def _collect_di_b3(today: date, holidays: set[date]) -> tuple[dict[str, Any], bool]:
+    url = "https://cotacao.b3.com.br/mds/api/v1/DerivativeQuotation/DI1"
+    data = fetch_json(url, headers={"User-Agent": BROWSER_UA, "Accept": "application/json"}, tries=2)
+    scty = data.get("Scty") if isinstance(data, dict) else None
+    if not isinstance(scty, list) or not scty:
+        raise ValueError("lista vazia de contratos DI1 na B3")
+
+    by_du: dict[int, list[Any]] = {}
+    for item in scty:
+        if not isinstance(item, dict):
+            continue
+        symb = str(item.get("symb") or "")
+        qtn = item.get("SctyQtn") or {}
+        summ = (item.get("asset") or {}).get("AsstSummry") or {}
+        mtrty = str(summ.get("mtrtyCode") or "")[:10]
+        if not mtrty:
+            continue
+        try:
+            maturity = date.fromisoformat(mtrty)
+        except ValueError:
+            continue
+        rate_raw = qtn.get("curPrc")
+        prev_raw = qtn.get("prvsDayAdjstmntPric")
+        if rate_raw is None:
+            rate_raw = prev_raw
+        if rate_raw is None:
+            continue
+        try:
+            rate = float(rate_raw)
+        except (TypeError, ValueError):
+            continue
+        if rate <= 0:
+            continue
+        du = count_du(today, maturity, holidays)
+        if du <= 0:
+            continue
+        qty = int(summ.get("traddCtrctsQty") or 0)
+        if du in by_du and qty <= by_du[du][5]:
+            continue
+        chg_bps = 0.0
+        if prev_raw is not None:
+            try:
+                chg_bps = round((rate - float(prev_raw)) * 100.0, 1)
+            except (TypeError, ValueError):
+                chg_bps = 0.0
+        label = f"{MESES[maturity.month - 1]}/{str(maturity.year)[2:]}"
+        by_du[du] = [label, du, round(rate, 3), 0.0, chg_bps, qty, symb, maturity.isoformat()]
+
+    vertices = _finalize_di_vertices(by_du)
+    if not vertices:
+        raise ValueError("nenhum vertice DI1 valido retornado pela B3")
+    as_of = datetime.now(BRT).strftime("%Y-%m-%d %H:%M:%S")
+    return {"asOf": as_of, "source": "B3 (cotacao.b3.com.br)", "vertices": vertices}, True
+
+
 def collect_di(today: date, prev_di: dict[str, Any]) -> tuple[dict[str, Any], bool]:
-    """Coleta curva de juros DI1 futuro diretamente do TradingView (BMFBOVESPA:DI1*)."""
+    """Coleta curva de juros DI1 futuro via B3 oficial (primaria) com fallback TradingView."""
+    holidays = anbima_holidays(today.year, today.year + 25)
+    try:
+        return _collect_di_b3(today, holidays)
+    except Exception as exc:
+        log_warn(f"B3 DI1: {exc}")
+
     all_months = ("F", "G", "H", "J", "K", "M", "N", "Q", "U", "V", "X", "Z")
     qtr_months = ("F", "J", "N", "V")
     tickers: list[str] = []
@@ -624,7 +704,6 @@ def collect_di(today: date, prev_di: dict[str, Any]) -> tuple[dict[str, Any], bo
         if not items:
             raise ValueError("lista vazia de contratos DI1 no TradingView")
 
-        holidays = anbima_holidays(today.year, today.year + 25)
         by_du: dict[int, list[Any]] = {}
         for item in items:
             d = item.get("d")
@@ -653,28 +732,15 @@ def collect_di(today: date, prev_di: dict[str, Any]) -> tuple[dict[str, Any], bo
             label = f"{MESES[maturity.month - 1]}/{str(maturity.year)[2:]}"
             by_du[du] = [label, du, round(rate, 3), 0.0, chg_bps, qty, symb, maturity.isoformat()]
 
-        vertices = [by_du[du] for du in sorted(by_du)]
+        vertices = _finalize_di_vertices(by_du)
         if not vertices:
-            raise ValueError("nenhum vértice DI1 válido retornado pelo TradingView")
-
-        for idx, row in enumerate(vertices):
-            if idx == 0:
-                row[3] = row[2]
-            else:
-                prev = vertices[idx - 1]
-                du1, r1 = prev[1], prev[2] / 100.0
-                du2, r2 = row[1], row[2] / 100.0
-                f1 = (1.0 + r1) ** (du1 / 252.0)
-                f2 = (1.0 + r2) ** (du2 / 252.0)
-                fwd = ((f2 / f1) ** (252.0 / (du2 - du1)) - 1.0) * 100.0
-                row[3] = round(fwd, 3)
+            raise ValueError("nenhum vertice DI1 valido retornado pelo TradingView")
 
         as_of = datetime.now(BRT).strftime("%Y-%m-%d %H:%M:%S")
         return {"asOf": as_of, "source": "TradingView", "vertices": vertices}, True
     except Exception as exc:
         log_warn(f"TradingView DI1: {exc}")
         return prev_di, False
-
 
 def translate_title(raw_title: str, country_code: str) -> str:
     clean = " ".join(raw_title.strip().split())
