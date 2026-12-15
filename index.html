@@ -1184,14 +1184,6 @@
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span class="mon-clock" id="monClock">--:--:-- BRT</span>
         <span class="mon-sig off" id="monSigBadge">Conectando...</span>
-        <div class="mon-controls" id="monChartModeBar">
-          <button type="button" class="mon-btn active" data-mode="split">CME:6L1! + EWZ</button>
-          <button type="button" class="mon-btn" data-mode="6L1_ONLY">Só CME:6L1!</button>
-          <button type="button" class="mon-btn" data-mode="AMEX:EWZ">Só AMEX:EWZ</button>
-          <button type="button" class="mon-btn" data-mode="BMFBOVESPA:WDO1!">WDO1! (B3)</button>
-          <button type="button" class="mon-btn" data-mode="BMFBOVESPA:IBOV">IBOV</button>
-          <button type="button" class="mon-btn" data-mode="TVC:DXY">DXY</button>
-        </div>
       </div>
     </div>
 
@@ -4029,7 +4021,7 @@ function _renderMonitorTables(op, br, us) {
     const b = document.getElementById('mon6lLiveBadge');
     if (b) b.innerHTML = `${_fmtPx(q6l.price, 5)} <span class="${cCls}">(${cTxt})</span>`;
     const h = document.getElementById('mon6lHdrPrice');
-    if (h) h.innerHTML = `CME:6L1! ao vivo: ${_fmtPx(q6l.price, 5)} (<span class="${cCls}">${cTxt}</span>) · R$ ${(1 / q6l.price).toFixed(4).replace('.', ',')}`;
+    if (h) h.innerHTML = `R$ ${_fmtPx(1000 / q6l.price, 2)} (<span class="${cCls}">${cTxt}</span>)`;
     if (MON_AUTO_6L && document.getElementById('mon6lInput')) {
       document.getElementById('mon6lInput').value = q6l.price.toFixed(5);
       _update6lParity();
