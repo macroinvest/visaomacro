@@ -3421,7 +3421,7 @@ let MON_AUTO_6L = true;
 let MON_CURRENT_CHART_MODE = 'split';
 let MON_LWC_PROMISE = null;
 const MON_SCAN_TICKERS = [
-  'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'TVC:RUT', 'TVC:VIX', 'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME_MINI:RTY1!', 'EUREX:FESXZ2026', 'EUREX:FESXH2027', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'RUS:IRUS', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'NYMEX:CL1!', 'ICEEUR:BRN1!', 'COMEX:GC1!', 'COMEX:SI1!', 'COMEX:HG1!', 'SGX:FEF1!', 'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!', 'ICEUS:KC1!', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX_IDC:USDGBP', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX_IDC:USDAUD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
+  'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'TVC:RUT', 'TVC:VIX', 'PEPPERSTONE:US30', 'PEPPERSTONE:US500', 'PEPPERSTONE:NAS100', 'PEPPERSTONE:US2000', 'PEPPERSTONE:EUSTX50', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'RUS:IRUS', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'CAPITALCOM:OIL_CRUDE', 'TVC:UKOIL', 'TVC:GOLD', 'TVC:SILVER', 'CAPITALCOM:COPPER', 'SGX:FEF1!', 'PEPPERSTONE:NATGAS', 'CAPITALCOM:CORN', 'CAPITALCOM:SOYBEAN', 'CAPITALCOM:COFFEE', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX_IDC:USDGBP', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX_IDC:USDAUD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
 ];
 function _monTheme() {
   if (typeof currentTheme === 'function') return currentTheme();
@@ -4066,11 +4066,11 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'TVC:VIX', name: 'S&P 500 VIX', dec: 2 },
     ], q, b3),
     _renderQuotePanel('Futuros', [
-      { sym: 'CBOT_MINI:YM1!', name: 'Dow Jones Fut', dec: 1 },
-      { sym: 'CME_MINI:ES1!', name: 'S&P 500 Fut', dec: 2 },
-      { sym: 'CME_MINI:NQ1!', name: 'Nasdaq Fut', dec: 2 },
-      { sym: 'CME_MINI:RTY1!', name: 'Russell 2000 Fut', dec: 1 },
-      { sym: fesxSym, name: 'E. Stoxx 50 Fut', dec: 0 },
+      { sym: 'PEPPERSTONE:US30', name: 'Dow Jones Fut', dec: 1 },
+      { sym: 'PEPPERSTONE:US500', name: 'S&P 500 Fut', dec: 2 },
+      { sym: 'PEPPERSTONE:NAS100', name: 'Nasdaq Fut', dec: 2 },
+      { sym: 'PEPPERSTONE:US2000', name: 'Russell 2000 Fut', dec: 1 },
+      { sym: 'PEPPERSTONE:EUSTX50', name: 'E. Stoxx 50 Fut', dec: 1 },
     ], q, b3),
   ].join('');
 
@@ -4096,16 +4096,16 @@ function _renderMonitorTables(op, br, us) {
 
   if (c3) c3.innerHTML = [
     _renderQuotePanel('Commodities', [
-      { sym: 'NYMEX:CL1!', name: 'Petróleo WTI', dec: 2 },
-      { sym: 'ICEEUR:BRN1!', name: 'Petróleo Brent', dec: 2 },
-      { sym: 'COMEX:GC1!', name: 'Ouro', dec: 2 },
-      { sym: 'COMEX:SI1!', name: 'Prata', dec: 3 },
-      { sym: 'COMEX:HG1!', name: 'Cobre', dec: 4 },
+      { sym: 'CAPITALCOM:OIL_CRUDE', name: 'Petróleo WTI', dec: 2 },
+      { sym: 'TVC:UKOIL', name: 'Petróleo Brent', dec: 2 },
+      { sym: 'TVC:GOLD', name: 'Ouro', dec: 2 },
+      { sym: 'TVC:SILVER', name: 'Prata', dec: 3 },
+      { sym: 'CAPITALCOM:COPPER', name: 'Cobre', dec: 4 },
       { sym: 'SGX:FEF1!', name: 'Minério Ferro', dec: 2 },
-      { sym: 'NYMEX:NG1!', name: 'Gás Natural', dec: 3 },
-      { sym: 'CBOT:ZC1!', name: 'Milho', dec: 2 },
-      { sym: 'CBOT:ZS1!', name: 'Soja', dec: 2 },
-      { sym: 'ICEUS:KC1!', name: 'Café', dec: 2 },
+      { sym: 'PEPPERSTONE:NATGAS', name: 'Gás Natural', dec: 3 },
+      { sym: 'CAPITALCOM:CORN', name: 'Milho', dec: 2 },
+      { sym: 'CAPITALCOM:SOYBEAN', name: 'Soja', dec: 2 },
+      { sym: 'CAPITALCOM:COFFEE', name: 'Café', dec: 4 },
     ], q, b3),
     _renderQuotePanel('Treasuries', [
       { sym: 'TVC:US10Y', name: 'U.S. 10 Treasury', dec: 3 },
@@ -4326,7 +4326,7 @@ function initMonitorView() {
   }, 1000);
   MONITOR_DATA_TIMER = setInterval(() => {
     if (ACTIVE_VIEW === 'monitor' && !document.hidden) _loadMonitorData();
-  }, 2500);
+  }, 1000);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && ACTIVE_VIEW === 'monitor') {
       _tickMonitorClock();
