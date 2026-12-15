@@ -609,7 +609,7 @@
   .mon-charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; margin-bottom: 0; }
   .mon-charts-grid.single { grid-template-columns: 1fr; }
   .mon-chart-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
-  .mon-chart-hdr { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--card-soft); border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--fg); gap: 8px; flex-wrap: wrap; }
+  .mon-chart-hdr { display: flex; flex-direction: column; align-items: stretch; justify-content: center; padding: 8px 12px; background: var(--card-soft); border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--fg); gap: 6px; }
   .mon-pre-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 700; }
   .mon-chart-frame { height: 400px; width: 100%; position: relative; }
   .mon-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -1193,22 +1193,6 @@
           <button type="button" class="mon-btn" data-mode="TVC:DXY">DXY</button>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div class="mon-parity">
-          <span class="mon-neu">CME 6L1!:</span>
-          <strong id="mon6lLiveBadge" style="font-family:monospace;">--</strong>
-          <span class="mon-neu">→</span>
-          <input type="text" id="mon6lInput" value="0.1729" aria-label="Cotacao 6L1!">
-          <strong id="mon6lParity" style="color:var(--primary);font-family:monospace;">R$ 5,7837</strong>
-          <span id="monPtaxRef" class="mon-neu" style="font-size:13px;"></span> <span id="monSpotRt" style="font-size:13px;font-family:monospace;font-weight:700;color:var(--success);"></span>
-        </div>
-        <a class="mon-btn" href="https://www.tradingview.com/chart/?symbol=CME%3A6L1%21" target="_blank" rel="noopener">Abrir 6L1! TV ↗</a>
-      </div>
-    </div>
-
-    <div class="mon-readbar" id="monReadBar">
-      <span class="mon-tag-warn">MERCADO AO VIVO</span>
-      <span id="monReadText">Carregando cotações ao vivo...</span>
     </div>
 
     <div class="mon-desk-grid">
@@ -1232,7 +1216,9 @@
               <button type="button" class="mon-btn" id="mon6lStyleBtn">Candles</button>
             </div>
           </div>
-          <span id="mon6lHdrPrice" style="font-size:13px;color:var(--primary);font-family:monospace;">CME:6L1! carregando...</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="mon6lHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:monospace;">CME:6L1! carregando...</span>
+          </div>
         </div>
         <div id="monChartA" class="mon-chart-frame"></div>
       </div>
@@ -1249,9 +1235,11 @@
               <button type="button" class="mon-btn" id="monEwzStyleBtn">Candles</button>
               <button type="button" class="mon-btn" id="monEwzToggleBtn">TV</button>
             </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="monEwzHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:monospace;">Proxy acionário Brasil em USD</span>
             <span id="monEwzPreMarket" class="mon-pre-badge">PRÉ-MARKET: <span class="mon-neu">--</span></span>
           </div>
-          <span id="monEwzHdrPrice" style="font-size:13px;color:var(--primary);font-family:monospace;">Proxy acionário Brasil em USD</span>
         </div>
         <div id="monChartB" class="mon-chart-frame"></div>
       </div>
@@ -4143,10 +4131,12 @@ async function _loadMonitorData() {
     _renderMonitorTables(op, br, us);
 
     const qLive = op?.quotes || {};
-    if (qLive['FX_IDC:USDBRL']?.price > 0) {
-      _renderSpotEl(qLive['FX_IDC:USDBRL'].price, qLive['FX_IDC:USDBRL'].chg);
-    } else {
-      _fetchSpotRealtime();
+    if (document.getElementById('monSpotRt')) {
+      if (qLive['FX_IDC:USDBRL']?.price > 0) {
+        _renderSpotEl(qLive['FX_IDC:USDBRL'].price, qLive['FX_IDC:USDBRL'].chg);
+      } else {
+        _fetchSpotRealtime();
+      }
     }
 
     const ewzQ = qLive['AMEX:EWZ'];
