@@ -3353,12 +3353,28 @@ let MON_6L_TF = '5';
 let MON_BARS_CACHE = {};
 let MON_EWZ_MODE = 'tv';
 let MON_EWZ_FALLBACK_TMR = null;
-let MON_CANVAS_STATE = {};
+let MON_CANVAS_RO = {};
+let MON_LAST_BARS_FETCH = 0;
+
+function _saveBarsCache() {
+  try { localStorage.setItem('mon:bars_cache_v1', JSON.stringify(MON_BARS_CACHE)); } catch {}
+}
+function _loadBarsCache() {
+  try {
+    const raw = localStorage.getItem('mon:bars_cache_v1');
+    const obj = raw ? JSON.parse(raw) : null;
+    if (obj && typeof obj === 'object') MON_BARS_CACHE = Object.assign({}, obj, MON_BARS_CACHE);
+  } catch {}
+}
 
 function _drawCandleChart(containerId, rawBars, opts) {
   const el = document.getElementById(containerId);
   if (!el) return;
-  const bars = (Array.isArray(rawBars) ? rawBars : []).filter(b => Array.isArray(b) && b.length >= 5 && b[1] > 0);
+  if (MON_CANVAS_RO[containerId]) {
+    try { MON_CANVAS_RO[containerId].disconnect(); } catch {}
+    delete MON_CANVAS_RO[containerId];
+  }
+  const bars = (Array.isArray(rawBars) ? rawBars : []).filter(b => Array.isArray(b) && b.length >= 5 && Number(b[1]) > 0);
   if (!bars.length) {
     el.innerHTML = '<div style="padding:14px;font-size:12px;color:var(--muted);">Aguardando candles de ' + esc(opts.symbol || '') + '...</div>';
     return;
@@ -3368,11 +3384,9 @@ function _drawCandleChart(containerId, rawBars, opts) {
   el.innerHTML = '';
   el.style.position = 'relative';
   const canvas = document.createElement('canvas');
-  canvas.style.width = '100%';
-  canvas.style.height = '100%';
-  canvas.style.display = 'block';
+  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;';
   const tip = document.createElement('div');
-  tip.style.cssText = 'position:absolute;top:6px;left:8px;font:11px ui-monospace,Consolas,monospace;pointer-events:none;padding:2px 7px;border-radius:4px;background:var(--card);border:1px solid var(--border);color:var(--fg);opacity:.94;';
+  tip.style.cssText = 'position:absolute;top:6px;left:8px;font:11px ui-monospace,Consolas,monospace;pointer-events:none;padding:2px 7px;border-radius:4px;background:var(--card);border:1px solid var(--border);color:var(--fg);opacity:.94;z-index:2;';
   el.appendChild(canvas);
   el.appendChild(tip);
 
@@ -3388,12 +3402,16 @@ function _drawCandleChart(containerId, rawBars, opts) {
     timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
   });
 
+  let lastW = 0;
   const render = (hoverIdx) => {
-    const w = el.clientWidth || 620;
-    const h = el.clientHeight || 390;
+    const w = Math.max(200, el.clientWidth || 620);
+    const h = Math.max(200, el.clientHeight || 390);
+    lastW = w;
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+    }
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -3407,7 +3425,7 @@ function _drawCandleChart(containerId, rawBars, opts) {
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    const pad = { top: 28, right: 64, bottom: 24, left: 8 };
+    const pad = { top: 28, right: 66, bottom: 24, left: 8 };
     const pw = Math.max(80, w - pad.left - pad.right);
     const ph = Math.max(80, h - pad.top - pad.bottom);
     const priceH = ph * 0.80;
@@ -3426,7 +3444,6 @@ function _drawCandleChart(containerId, rawBars, opts) {
     maxP += span * 0.06;
     const p2y = p => pad.top + ((maxP - p) / (maxP - minP)) * priceH;
 
-    // Grid horizontal + escala de preco
     ctx.font = '10px ui-monospace, Consolas, monospace';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
@@ -3440,10 +3457,9 @@ function _drawCandleChart(containerId, rawBars, opts) {
       ctx.lineTo(pad.left + pw, y);
       ctx.stroke();
       ctx.fillStyle = txtCol;
-      ctx.fillText(p.toFixed(dec), pad.left + pw + 5, y);
+      ctx.fillText(Number(p).toFixed(dec), pad.left + pw + 5, y);
     }
 
-    // Grid vertical + horario BRT
     const stepW = pw / vis.length;
     const barW = Math.max(2, Math.min(9, stepW * 0.68));
     const labelEvery = Math.max(1, Math.floor(vis.length / 7));
@@ -3460,7 +3476,6 @@ function _drawCandleChart(containerId, rawBars, opts) {
       ctx.fillText(fmtT(vis[i][0]), x, pad.top + ph + 5);
     }
 
-    // Candles + Volume
     for (let i = 0; i < vis.length; i++) {
       const [, o, hi, lo, c, vol] = vis[i];
       const cx = pad.left + (i + 0.5) * stepW;
@@ -3485,7 +3500,6 @@ function _drawCandleChart(containerId, rawBars, opts) {
       }
     }
 
-    // Linha do ultimo preco
     const lastB = vis[vis.length - 1];
     const lastY = p2y(lastB[4]);
     ctx.save();
@@ -3498,13 +3512,12 @@ function _drawCandleChart(containerId, rawBars, opts) {
     ctx.restore();
 
     ctx.fillStyle = lastB[4] >= lastB[1] ? upCol : dnCol;
-    ctx.fillRect(pad.left + pw + 2, lastY - 8, 60, 16);
+    ctx.fillRect(pad.left + pw + 2, lastY - 8, 62, 16);
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(Number(lastB[4]).toFixed(dec), pad.left + pw + 5, lastY);
 
-    // Crosshair no hover
     const idx = (hoverIdx >= 0 && hoverIdx < vis.length) ? hoverIdx : (vis.length - 1);
     const hb = vis[idx];
     if (hoverIdx >= 0 && hoverIdx < vis.length) {
@@ -3519,40 +3532,33 @@ function _drawCandleChart(containerId, rawBars, opts) {
       ctx.stroke();
       ctx.restore();
     }
-    tip.textContent = `${opts.symbol} (${opts.tf}) · ${fmtFull(hb[0])} BRT · A:${hb[1].toFixed(dec)} M:${hb[2].toFixed(dec)} m:${hb[3].toFixed(dec)} F:${hb[4].toFixed(dec)} Vol:${Math.round(hb[5] || 0)}`;
+    tip.textContent = `${opts.symbol} (${opts.tf}) · ${fmtFull(hb[0])} BRT · A:${Number(hb[1]).toFixed(dec)} M:${Number(hb[2]).toFixed(dec)} m:${Number(hb[3]).toFixed(dec)} F:${Number(hb[4]).toFixed(dec)} Vol:${Math.round(hb[5] || 0)}`;
   };
 
-  MON_CANVAS_STATE[containerId] = { vis, opts, render };
   render(-1);
 
   canvas.onmousemove = (ev) => {
     const rect = canvas.getBoundingClientRect();
     const x = ev.clientX - rect.left;
-    const pw = Math.max(80, (el.clientWidth || 620) - 72);
+    const pw = Math.max(80, (el.clientWidth || 620) - 74);
     const idx = Math.floor(((x - 8) / pw) * vis.length);
     render(Math.max(0, Math.min(vis.length - 1, idx)));
   };
   canvas.onmouseleave = () => render(-1);
+
   if (window.ResizeObserver) {
-    const ro = new ResizeObserver(() => render(-1));
+    const ro = new ResizeObserver(() => {
+      const nw = el.clientWidth || 0;
+      if (nw > 50 && Math.abs(nw - lastW) > 2) render(-1);
+    });
     ro.observe(el);
+    MON_CANVAS_RO[containerId] = ro;
   }
 }
 
-async function _loadSymbolBars(sym, tf, usSnap) {
+async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
+  _loadBarsCache();
   const key = sym + '|' + tf;
-  if (!STATIC_MODE) {
-    try {
-      const r = await fetch(`/api/6l-bars?sym=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}`, { credentials: 'same-origin' });
-      if (r.ok) {
-        const d = await r.json();
-        if (Array.isArray(d?.bars) && d.bars.length) {
-          MON_BARS_CACHE[key] = d.bars;
-          return d.bars;
-        }
-      }
-    } catch {}
-  }
   if (usSnap && usSnap.cme6l) {
     const srcMap = (sym === 'AMEX:EWZ') ? (usSnap.cme6l.ewz || {}) : usSnap.cme6l;
     for (const k of ['5', '15', '60', '1D']) {
@@ -3560,6 +3566,21 @@ async function _loadSymbolBars(sym, tf, usSnap) {
         MON_BARS_CACHE[sym + '|' + k] = srcMap[k];
       }
     }
+    _saveBarsCache();
+  }
+  const nowMs = Date.now();
+  if (!STATIC_MODE && (forceApi || !MON_BARS_CACHE[key] || (nowMs - MON_LAST_BARS_FETCH) > 60000)) {
+    try {
+      MON_LAST_BARS_FETCH = nowMs;
+      const r = await fetch(`/api/6l-bars?sym=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}`, { credentials: 'same-origin' });
+      if (r.ok) {
+        const d = await r.json();
+        if (Array.isArray(d?.bars) && d.bars.length) {
+          MON_BARS_CACHE[key] = d.bars;
+          _saveBarsCache();
+        }
+      }
+    } catch {}
   }
   return MON_BARS_CACHE[key] || [];
 }
@@ -3578,11 +3599,11 @@ function _push6lTick(price) {
   }
 }
 
-async function _render6lNativeChart() {
+async function _render6lNativeChart(forceApi) {
   const tfBar = document.getElementById('mon6lTfBar');
   if (tfBar) tfBar.style.display = 'flex';
   document.querySelectorAll('#mon6lTfBar .mon-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === MON_6L_TF));
-  const bars = await _loadSymbolBars('CME:6L1!', MON_6L_TF, null);
+  const bars = await _loadSymbolBars('CME:6L1!', MON_6L_TF, null, Boolean(forceApi));
   _drawCandleChart('monChartA', bars, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5 });
 }
 
@@ -3591,12 +3612,11 @@ async function _renderEwzChart() {
   if (btn) btn.textContent = (MON_EWZ_MODE === 'canvas') ? 'TradingView' : 'Candles';
   if (MON_EWZ_FALLBACK_TMR) { clearTimeout(MON_EWZ_FALLBACK_TMR); MON_EWZ_FALLBACK_TMR = null; }
   if (MON_EWZ_MODE === 'canvas') {
-    const bars = await _loadSymbolBars('AMEX:EWZ', MON_6L_TF, null);
+    const bars = await _loadSymbolBars('AMEX:EWZ', MON_6L_TF, null, true);
     _drawCandleChart('monChartB', bars, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2 });
     return;
   }
-  _renderEwzChart();
-  // Fallback automatico para Candles nativos caso o widget TradingView seja bloqueado no navegador
+  _tvChart('monChartB', 'AMEX:EWZ');
   MON_EWZ_FALLBACK_TMR = setTimeout(async () => {
     const box = document.getElementById('monChartB');
     if (!box) return;
@@ -3604,10 +3624,10 @@ async function _renderEwzChart() {
     if (!ifr || ifr.clientHeight < 60) {
       MON_EWZ_MODE = 'canvas';
       if (btn) btn.textContent = 'TradingView';
-      const bars = await _loadSymbolBars('AMEX:EWZ', MON_6L_TF, null);
+      const bars = await _loadSymbolBars('AMEX:EWZ', MON_6L_TF, null, true);
       if (bars.length) _drawCandleChart('monChartB', bars, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2 });
     }
-  }, 3500);
+  }, 3000);
 }
 function _tvEmbed(containerEl, scriptUrl, configObj) {
   if (!containerEl) return;
@@ -3662,13 +3682,13 @@ function setMonitorChartMode(mode) {
     if (grid) grid.classList.remove('single');
     if (boxB) boxB.style.display = '';
     if (hdrA) hdrA.textContent = 'CME:6L1! — Real Brasileiro Futuro (CME ao vivo)';
-    _render6lNativeChart();
+    _render6lNativeChart(true);
     _tvChart('monChartB', 'AMEX:EWZ');
   } else if (mode === '6L1_ONLY') {
     if (grid) grid.classList.add('single');
     if (boxB) boxB.style.display = 'none';
     if (hdrA) hdrA.textContent = 'CME:6L1! — Real Brasileiro Futuro (CME ao vivo)';
-    _render6lNativeChart();
+    _render6lNativeChart(true);
   } else {
     if (grid) grid.classList.add('single');
     if (boxB) boxB.style.display = 'none';
@@ -3955,12 +3975,12 @@ async function _loadMonitorData() {
     const op = (rOp.status === 'fulfilled') ? rOp.value : null;
 
     if (us && us.cme6l) {
-      _loadSymbolBars('CME:6L1!', MON_6L_TF, us).then(b => {
+      _loadSymbolBars('CME:6L1!', MON_6L_TF, us, false).then(b => {
         if ((MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') && b.length) {
           _drawCandleChart('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5 });
         }
       });
-      _loadSymbolBars('AMEX:EWZ', MON_6L_TF, us).then(b => {
+      _loadSymbolBars('AMEX:EWZ', MON_6L_TF, us, false).then(b => {
         if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas' && b.length) {
           _drawCandleChart('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2 });
         }
@@ -4009,7 +4029,7 @@ function initMonitorView() {
   document.querySelectorAll('#mon6lTfBar .mon-btn').forEach(b => {
     b.onclick = () => {
       MON_6L_TF = b.dataset.tf;
-      _render6lNativeChart();
+      _render6lNativeChart(true);
       if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas') _renderEwzChart();
     };
   });
