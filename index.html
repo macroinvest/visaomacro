@@ -3362,7 +3362,7 @@ let MON_AUTO_6L = true;
 let MON_CURRENT_CHART_MODE = 'split';
 let MON_LWC_PROMISE = null;
 const MON_SCAN_TICKERS = [
-  'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'TVC:RUT', 'TVC:VIX', 'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME_MINI:RTY1!', 'EUREX:FESX1!', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'NYMEX:CL1!', 'ICEEUR:BRN1!', 'COMEX:GC1!', 'COMEX:SI1!', 'COMEX:HG1!', 'SGX:FEF1!', 'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!', 'ICEUS:KC1!', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX:GBPUSD', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDARS', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX_IDC:USDTRY', 'FX_IDC:USDCNY', 'FX_IDC:USDINR', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
+  'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'TVC:RUT', 'TVC:VIX', 'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME_MINI:RTY1!', 'EUREX:FESX1!', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'NYMEX:CL1!', 'ICEEUR:BRN1!', 'COMEX:GC1!', 'COMEX:SI1!', 'COMEX:HG1!', 'SGX:FEF1!', 'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!', 'ICEUS:KC1!', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX_IDC:USDGBP', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX_IDC:USDAUD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
 ];
 function _monTheme() {
   if (typeof currentTheme === 'function') return currentTheme();
@@ -3952,11 +3952,6 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'CME_MINI:RTY1!', name: 'Russell 2000 Fut', dec: 1 },
       { sym: 'EUREX:FESX1!', name: 'E. Stoxx 50 Fut', dec: 0 },
     ], q, b3),
-    _renderQuotePanel('Dol / Ind. Futuro (CME / B3)', [
-      { sym: 'CME:6L1!', name: 'CME-6L!', dec: 5 },
-      { sym: 'BMFBOVESPA:WDO1!', name: 'Mini Dólar', dec: 2, b3: 'WDO' },
-      { sym: 'BMFBOVESPA:WIN1!', name: 'Índice Futuro', dec: 0, b3: 'WIN' },
-    ], q, b3),
   ].join('');
 
   if (c2) c2.innerHTML = [
@@ -4002,19 +3997,15 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'TVC:DXY', name: 'Índice Dólar DXY', dec: 2 },
       { sym: 'FX:EURUSD', name: 'Euro (57,6%)', dec: 4 },
       { sym: 'FX:USDJPY', name: 'USD/JPY (13,6%)', dec: 2 },
-      { sym: 'FX:GBPUSD', name: 'GBP/USD (11,9%)', dec: 4 },
+      { sym: 'FX_IDC:USDGBP', name: 'USD/GBP (11,9%)', dec: 4 },
       { sym: 'FX:USDCAD', name: 'USD/CAD (9,1%)', dec: 4 },
       { sym: 'FX:USDSEK', name: 'USD/SEK (4,2%)', dec: 4 },
       { sym: 'FX:USDCHF', name: 'USD/CHF (3,6%)', dec: 4 },
     ], q, b3),
     _renderQuotePanel('Dólar x Emergentes', [
-      { sym: 'FX_IDC:USDBRL', name: 'USD/BRL', dec: 4 },
-      { sym: 'FX_IDC:USDARS', name: 'USD/ARS', dec: 2 },
       { sym: 'FX_IDC:USDMXN', name: 'USD/MXN', dec: 4 },
       { sym: 'FX_IDC:USDZAR', name: 'USD/ZAR', dec: 4 },
-      { sym: 'FX_IDC:USDTRY', name: 'USD/TRY', dec: 4 },
-      { sym: 'FX_IDC:USDCNY', name: 'USD/CNY', dec: 4 },
-      { sym: 'FX_IDC:USDINR', name: 'USD/INR', dec: 3 },
+      { sym: 'FX_IDC:USDAUD', name: 'USD/AUD', dec: 4 },
     ], q, b3),
     _renderQuotePanel('Criptomoedas', [
       { sym: 'BINANCE:BTCUSDT', name: 'Bitcoin', dec: 2 },
