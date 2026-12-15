@@ -3935,14 +3935,14 @@ function _renderMonitorTables(op, br, us) {
   const c4 = document.getElementById('monCol4');
 
   if (c1) c1.innerHTML = [
-    _renderQuotePanel('1 · Américas', [
+    _renderQuotePanel('Américas', [
       { sym: 'DJ:DJI', name: 'Dow Jones', dec: 2 },
       { sym: 'SP:SPX', name: 'S&P 500', dec: 2 },
       { sym: 'NASDAQ:NDX', name: 'Nasdaq', dec: 2 },
       { sym: 'TVC:RUT', name: 'Russell 2000', dec: 2 },
       { sym: 'TVC:VIX', name: 'S&P 500 VIX', dec: 2 },
     ], q, b3),
-    _renderQuotePanel('2 · Futuros', [
+    _renderQuotePanel('Futuros', [
       { sym: 'CBOT_MINI:YM1!', name: 'Dow Jones Fut', dec: 1 },
       { sym: 'CME_MINI:ES1!', name: 'S&P 500 Fut', dec: 2 },
       { sym: 'CME_MINI:NQ1!', name: 'Nasdaq Fut', dec: 2 },
@@ -3952,7 +3952,7 @@ function _renderMonitorTables(op, br, us) {
   ].join('');
 
   if (c2) c2.innerHTML = [
-    _renderQuotePanel('3 · Europa', [
+    _renderQuotePanel('Europa', [
       { sym: 'TVC:SX5E', name: 'Euro Stoxx 50', dec: 2 },
       { sym: 'FTSE:UKX', name: 'Inglaterra', dec: 2 },
       { sym: 'TVC:CAC40', name: 'França', dec: 2 },
@@ -3962,7 +3962,7 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'OMXSTO:OMXS30', name: 'Suécia', dec: 2 },
       { sym: 'RUS:IRUS', name: 'Rússia', dec: 2 },
     ], q, b3),
-    _renderQuotePanel('4 · Ásia e Oceania', [
+    _renderQuotePanel('Ásia e Oceania', [
       { sym: 'TVC:NI225', name: 'Japão', dec: 0 },
       { sym: 'KRX:KOSPI', name: 'Coreia do Sul', dec: 2 },
       { sym: 'HSI:HSI', name: 'Hong Kong', dec: 2 },
@@ -3972,7 +3972,7 @@ function _renderMonitorTables(op, br, us) {
   ].join('');
 
   if (c3) c3.innerHTML = [
-    _renderQuotePanel('5 · Commodities', [
+    _renderQuotePanel('Commodities', [
       { sym: 'NYMEX:CL1!', name: 'Petróleo WTI', dec: 2 },
       { sym: 'ICEEUR:BRN1!', name: 'Petróleo Brent', dec: 2 },
       { sym: 'COMEX:GC1!', name: 'Ouro', dec: 2 },
