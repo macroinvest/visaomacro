@@ -3399,11 +3399,11 @@ let MON_LAST_SCAN_BY_KEY = {};
 let MON_LAST_STATIC_CHARTS_TS = 0;
 
 function _saveBarsCache() {
-  try { localStorage.setItem('mon:bars_cache_v1', JSON.stringify(MON_BARS_CACHE)); } catch {}
+  try { localStorage.setItem('mon:bars_cache_v2', JSON.stringify(MON_BARS_CACHE)); } catch {}
 }
 function _loadBarsCache() {
   try {
-    const raw = localStorage.getItem('mon:bars_cache_v1');
+    const raw = localStorage.getItem('mon:bars_cache_v2');
     const obj = raw ? JSON.parse(raw) : null;
     if (obj && typeof obj === 'object') MON_BARS_CACHE = Object.assign({}, obj, MON_BARS_CACHE);
   } catch {}
@@ -3710,11 +3710,52 @@ function _advanceBarSeries(sym, tf, delaySec, price) {
   return arr;
 }
 
-function _push6lTick(price) {
-  const arr = _advanceBarSeries('CME:6L1!', MON_6L_TF, 600, price);
-  if (arr && (MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY')) {
-    _drawCandleChart('monChartA', arr, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
+function _ingestBarsSnap(snap) {
+  if (!snap || !snap.cme6l) return;
+  _loadBarsCache();
+  for (const sym of ['CME:6L1!', 'AMEX:EWZ']) {
+    const srcMap = (sym === 'AMEX:EWZ') ? (snap.cme6l.ewz || {}) : snap.cme6l;
+    for (const k of ['1', '5', '15', '60', '1D']) {
+      const incoming = srcMap[k];
+      const ck = sym + '|' + k;
+      const cur = MON_BARS_CACHE[ck];
+      if (Array.isArray(incoming) && incoming.length) {
+        if (sym === 'CME:6L1!') {
+          MON_BARS_CACHE[ck] = incoming.slice(-260);
+        } else {
+          const incLast = Number(incoming[incoming.length - 1][0]);
+          const extra = Array.isArray(cur)
+            ? cur.filter(b => Array.isArray(b) && Number(b[0]) > incLast && (Number(b[0]) - incLast) <= 7200)
+            : [];
+          MON_BARS_CACHE[ck] = [...incoming, ...extra].slice(-260);
+        }
+      }
+    }
   }
+  _saveBarsCache();
+}
+
+function _getReal6lQuote(fallbackQ) {
+  _loadBarsCache();
+  const bInt = MON_BARS_CACHE['CME:6L1!|1'] || MON_BARS_CACHE['CME:6L1!|' + MON_6L_TF] || MON_BARS_CACHE['CME:6L1!|5'];
+  const b1d = MON_BARS_CACHE['CME:6L1!|1D'];
+  if (Array.isArray(bInt) && bInt.length) {
+    const lastBar = bInt[bInt.length - 1];
+    const px = Number(lastBar[4]);
+    const prevC = (Array.isArray(b1d) && b1d.length >= 2 && Number(b1d[b1d.length - 2][4]) > 0)
+      ? Number(b1d[b1d.length - 2][4])
+      : 0;
+    const chg = prevC > 0 ? (((px / prevC) - 1) * 100) : (fallbackQ ? fallbackQ.chg : 0);
+    const tm = new Date(Number(lastBar[0]) * 1000).toLocaleTimeString('pt-BR', {
+      timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+    });
+    return { price: px, chg: chg, abs: prevC > 0 ? (px - prevC) : 0, time: tm };
+  }
+  return fallbackQ || null;
+}
+
+function _push6lTick(price) {
+  // Desativado para CME:6L1! porque o scanner devolve 0.1729 congelado; usa apenas candles reais
 }
 async function _render6lNativeChart(forceApi) {
   const tfBar = document.getElementById('mon6lTfBar');
@@ -3902,7 +3943,9 @@ async function _fetchDirectScanner() {
 }
 
 function _renderMonitorTables(op, br, us) {
-  const q = op?.quotes || {};
+  const q = Object.assign({}, op?.quotes || {});
+  const real6l = _getReal6lQuote(q['CME:6L1!']);
+  if (real6l) q['CME:6L1!'] = real6l;
   const b3 = op?.b3 || {};
 
   const sig = document.getElementById('monSigBadge');
@@ -4092,7 +4135,7 @@ async function _loadMonitorData() {
           .then(r => r.ok ? r.json() : null)
           .catch(() => _fetchDirectScanner().catch(() => null));
 
-    const chartsPromise = (STATIC_MODE && (bust - MON_LAST_STATIC_CHARTS_TS) >= 45000)
+    const chartsPromise = (STATIC_MODE && (bust - MON_LAST_STATIC_CHARTS_TS) >= 28000)
       ? fetch(`./data/charts.json?t=${bust}`, { cache: 'no-store' }).then(r => {
           if (r.ok) { MON_LAST_STATIC_CHARTS_TS = bust; return r.json(); }
           return null;
@@ -4110,6 +4153,7 @@ async function _loadMonitorData() {
     const op = (rOp.status === 'fulfilled') ? rOp.value : null;
     const ch = (rCh.status === 'fulfilled') ? rCh.value : null;
     const chartSnap = ch ? { cme6l: ch } : us;
+    if (chartSnap && chartSnap.cme6l) _ingestBarsSnap(chartSnap);
 
     if (!STATIC_MODE || (chartSnap && chartSnap.cme6l)) {
       _loadSymbolBars('CME:6L1!', MON_6L_TF, chartSnap, !STATIC_MODE).then(b => {
@@ -4135,7 +4179,8 @@ async function _loadMonitorData() {
     if (readEl) {
       const q = op?.quotes || {};
       const parts = [];
-      if (q['CME:6L1!']) parts.push(`CME 6L1! ${_fmtPx(q['CME:6L1!'].price, 4)} (${_fmtChg(q['CME:6L1!'].chg)[0]})`);
+      const rq6 = _getReal6lQuote(q['CME:6L1!']);
+      if (rq6) parts.push(`CME 6L1! ${_fmtPx(rq6.price, 5)} (${_fmtChg(rq6.chg)[0]})`);
       if (q['AMEX:EWZ']) parts.push(`EWZ $${_fmtPx(q['AMEX:EWZ'].price, 2)} (${_fmtChg(q['AMEX:EWZ'].chg)[0]})`);
       if (q['TVC:DXY']) parts.push(`DXY ${_fmtPx(q['TVC:DXY'].price, 2)} (${_fmtChg(q['TVC:DXY'].chg)[0]})`);
       if (q['CME_MINI:ES1!']) parts.push(`S&P Fut ${_fmtPx(q['CME_MINI:ES1!'].price, 2)} (${_fmtChg(q['CME_MINI:ES1!'].chg)[0]})`);
