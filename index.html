@@ -3950,35 +3950,78 @@ function _renderQuotePanel(title, rows, quotes, b3) {
   return `<div class="mon-panel"><div class="mon-panel-h"><span>${esc(title)}</span></div><table class="mon-tbl"><thead><tr><th>Nome</th><th>Último</th><th>Var.%</th><th>Hora</th></tr></thead><tbody>${trs}</tbody></table></div>`;
 }
 
+function _fmtUnixBrt(sec) {
+  if (!sec) return '';
+  try {
+    return new Date(Number(sec) * 1000).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
+  } catch { return ''; }
+}
+
+async function _fetchLocalPublicOp() {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const tmr = ctrl ? setTimeout(() => ctrl.abort(), 1300) : null;
+  try {
+    const r = await fetch('http://127.0.0.1:8780/api/public-op', {
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined,
+    });
+    if (tmr) clearTimeout(tmr);
+    if (!r.ok) return null;
+    const d = await r.json();
+    return (d && d.quotes && Object.keys(d.quotes).length) ? d : null;
+  } catch {
+    if (tmr) clearTimeout(tmr);
+    return null;
+  }
+}
+
 async function _fetchDirectScanner() {
   const nowBrt = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
   const payload = JSON.stringify({
     symbols: { tickers: MON_SCAN_TICKERS },
-    columns: ['name', 'close', 'change', 'change_abs', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change']
+    columns: ['name', 'close', 'change', 'change_abs', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change', 'time']
   });
-  const resp = await fetch('https://scanner.tradingview.com/global/scan', {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-    body: payload
-  });
-  if (!resp.ok) throw new Error('scanner http ' + resp.status);
-  const data = await resp.json();
+  const [tvRes, binRes] = await Promise.allSettled([
+    fetch('https://scanner.tradingview.com/global/scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: payload
+    }).then(r => r.ok ? r.json() : null),
+    fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=' + encodeURIComponent('["BTCUSDT","ETHUSDT","SOLUSDT"]'), {
+      cache: 'no-store'
+    }).then(r => r.ok ? r.json() : null).catch(() => null)
+  ]);
+
+  const data = (tvRes.status === 'fulfilled') ? tvRes.value : null;
+  if (!data) throw new Error('scanner indisponivel');
   const quotes = {};
   for (const it of (data?.data || [])) {
     const sym = it?.s;
     const d = it?.d || [];
     if (sym && d.length >= 3 && d[1] !== null && d[1] !== undefined) {
+      const tsReal = (d.length >= 9 && d[8]) ? _fmtUnixBrt(d[8]) : '';
       const qitem = {
         price: Number(d[1]),
         chg: d[2] !== null && d[2] !== undefined ? Number(d[2]) : 0,
         abs: d.length >= 4 && d[3] !== null ? Number(d[3]) : 0,
-        time: nowBrt
+        time: tsReal || nowBrt
       };
       if (d.length >= 5 && d[4] !== null && d[4] !== undefined) qitem.pre = Number(d[4]);
       if (d.length >= 6 && d[5] !== null && d[5] !== undefined) qitem.preChg = Number(d[5]);
       if (d.length >= 7 && d[6] !== null && d[6] !== undefined) qitem.post = Number(d[6]);
       if (d.length >= 8 && d[7] !== null && d[7] !== undefined) qitem.postChg = Number(d[7]);
       quotes[sym] = qitem;
+    }
+  }
+  const binRows = (binRes.status === 'fulfilled' && Array.isArray(binRes.value)) ? binRes.value : [];
+  for (const b of binRows) {
+    if (b && b.symbol && Number(b.lastPrice) > 0) {
+      quotes['BINANCE:' + b.symbol] = {
+        price: Number(b.lastPrice),
+        chg: Number(b.priceChangePercent || 0),
+        abs: Number(b.priceChange || 0),
+        time: nowBrt
+      };
     }
   }
   return { updatedAt: nowBrt, quotes, b3: {} };
@@ -4153,7 +4196,7 @@ async function _loadMonitorData() {
     const usUrl = STATIC_MODE ? `./data/macro_eua.json?t=${Math.floor(bust / 60000)}` : '/api/macro-eua';
 
     const opPromise = STATIC_MODE
-      ? _fetchDirectScanner().catch(() => null)
+      ? _fetchLocalPublicOp().then(d => d || _fetchDirectScanner()).catch(() => _fetchDirectScanner().catch(() => null))
       : fetch('/api/operational', { credentials: 'same-origin', cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .catch(() => _fetchDirectScanner().catch(() => null));
