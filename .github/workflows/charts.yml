@@ -1,0 +1,33 @@
+name: Atualizar graficos 6L1 e EWZ
+on:
+  schedule:
+    - cron: '*/10 10-23 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: charts
+  cancel-in-progress: false
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Atualizar graficos CME 6L1 e EWZ
+        run: python scripts/collect_charts.py
+      - name: Commit se houve mudanca
+        run: |
+          git config user.name "macro-brasil-bot"
+          git config user.email "macro-brasil-bot@users.noreply.github.com"
+          git add data/charts.json
+          if git diff --cached --quiet; then
+            echo "sem mudancas"
+          else
+            git commit -m "chore: atualiza graficos 6L1 e EWZ $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase --autostash origin main
+            git push
+          fi

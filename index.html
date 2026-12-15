@@ -3395,7 +3395,8 @@ let MON_LAST_SCAN_EWZ = null;
 let MON_EWZ_FALLBACK_TMR = null;
 let MON_CANVAS_RO = {};
 let MON_LAST_FETCH_BY_KEY = {};
-let MON_LAST_SCAN_6L = null;
+let MON_LAST_SCAN_BY_KEY = {};
+let MON_LAST_STATIC_CHARTS_TS = 0;
 
 function _saveBarsCache() {
   try { localStorage.setItem('mon:bars_cache_v1', JSON.stringify(MON_BARS_CACHE)); } catch {}
@@ -3647,11 +3648,14 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
     const srcMap = (sym === 'AMEX:EWZ') ? (usSnap.cme6l.ewz || {}) : usSnap.cme6l;
     for (const k of ['1', '5', '15', '60', '1D']) {
       const incoming = srcMap[k];
-      const cur = MON_BARS_CACHE[sym + '|' + k];
+      const ck = sym + '|' + k;
+      const cur = MON_BARS_CACHE[ck];
       if (Array.isArray(incoming) && incoming.length) {
-        if (!Array.isArray(cur) || !cur.length || Number(incoming[incoming.length - 1][0]) >= Number(cur[cur.length - 1][0])) {
-          MON_BARS_CACHE[sym + '|' + k] = incoming;
-        }
+        const incLast = Number(incoming[incoming.length - 1][0]);
+        const extra = Array.isArray(cur)
+          ? cur.filter(b => Array.isArray(b) && Number(b[0]) > incLast && (Number(b[0]) - incLast) <= 7200)
+          : [];
+        MON_BARS_CACHE[ck] = [...incoming, ...extra].slice(-260);
       }
     }
     _saveBarsCache();
@@ -3674,19 +3678,19 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   return MON_BARS_CACHE[key] || [];
 }
 
-function _push6lTick(price) {
-  if (!STATIC_MODE || !(price > 0)) return;
+function _advanceBarSeries(sym, tf, delaySec, price) {
+  if (!STATIC_MODE || !(price > 0)) return null;
   const p = Number(price);
-  if (MON_LAST_SCAN_6L === p) return;
-  MON_LAST_SCAN_6L = p;
-  const key = 'CME:6L1!|' + MON_6L_TF;
+  const key = sym + '|' + tf;
   const arr = MON_BARS_CACHE[key];
-  if (!Array.isArray(arr) || !arr.length) return;
+  if (!Array.isArray(arr) || !arr.length) return null;
   const last = arr[arr.length - 1];
-  const bucketSec = (MON_6L_TF === '1') ? 60 : (MON_6L_TF === '5' ? 300 : (MON_6L_TF === '15' ? 900 : (MON_6L_TF === '60' ? 3600 : 86400)));
-  if (MON_6L_TF !== '1D') {
-    const delayedNow = Math.floor(Date.now() / 1000) - 600;
+  const bucketSec = (tf === '1') ? 60 : (tf === '5' ? 300 : (tf === '15' ? 900 : (tf === '60' ? 3600 : 86400)));
+  if (tf !== '1D') {
+    const delayedNow = Math.floor(Date.now() / 1000) - delaySec;
     const targetTs = Math.floor(delayedNow / bucketSec) * bucketSec;
+    if (targetTs <= Number(last[0]) && MON_LAST_SCAN_BY_KEY[key] === p) return null;
+    MON_LAST_SCAN_BY_KEY[key] = p;
     if (targetTs > Number(last[0])) {
       arr.push([targetTs, p, p, p, p, 0]);
       if (arr.length > 260) arr.shift();
@@ -3696,16 +3700,22 @@ function _push6lTick(price) {
       last[4] = p;
     }
   } else {
+    if (MON_LAST_SCAN_BY_KEY[key] === p) return null;
+    MON_LAST_SCAN_BY_KEY[key] = p;
     last[2] = Math.max(Number(last[2]), p);
     last[3] = Math.min(Number(last[3]), p);
     last[4] = p;
   }
   _saveBarsCache();
-  if (MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') {
+  return arr;
+}
+
+function _push6lTick(price) {
+  const arr = _advanceBarSeries('CME:6L1!', MON_6L_TF, 600, price);
+  if (arr && (MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY')) {
     _drawCandleChart('monChartA', arr, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
   }
 }
-
 async function _render6lNativeChart(forceApi) {
   const tfBar = document.getElementById('mon6lTfBar');
   if (tfBar) tfBar.style.display = 'flex';
@@ -3717,37 +3727,12 @@ async function _render6lNativeChart(forceApi) {
 }
 
 function _pushEwzTick(price) {
-  if (!STATIC_MODE || !(price > 0) || MON_EWZ_MODE !== 'canvas') return;
-  const p = Number(price);
-  if (MON_LAST_SCAN_EWZ === p) return;
-  MON_LAST_SCAN_EWZ = p;
-  const key = 'AMEX:EWZ|' + MON_EWZ_TF;
-  const arr = MON_BARS_CACHE[key];
-  if (!Array.isArray(arr) || !arr.length) return;
-  const last = arr[arr.length - 1];
-  const bucketSec = (MON_EWZ_TF === '1') ? 60 : (MON_EWZ_TF === '5' ? 300 : (MON_EWZ_TF === '15' ? 900 : (MON_EWZ_TF === '60' ? 3600 : 86400)));
-  if (MON_EWZ_TF !== '1D') {
-    const delayedNow = Math.floor(Date.now() / 1000) - 900;
-    const targetTs = Math.floor(delayedNow / bucketSec) * bucketSec;
-    if (targetTs > Number(last[0])) {
-      arr.push([targetTs, p, p, p, p, 0]);
-      if (arr.length > 260) arr.shift();
-    } else {
-      last[2] = Math.max(Number(last[2]), p);
-      last[3] = Math.min(Number(last[3]), p);
-      last[4] = p;
-    }
-  } else {
-    last[2] = Math.max(Number(last[2]), p);
-    last[3] = Math.min(Number(last[3]), p);
-    last[4] = p;
-  }
-  _saveBarsCache();
-  if (MON_CURRENT_CHART_MODE === 'split') {
+  if (MON_EWZ_MODE !== 'canvas') return;
+  const arr = _advanceBarSeries('AMEX:EWZ', MON_EWZ_TF, 900, price);
+  if (arr && MON_CURRENT_CHART_MODE === 'split') {
     _drawCandleChart('monChartB', arr, { symbol: 'AMEX:EWZ', tf: MON_EWZ_TF, dec: 2, style: MON_EWZ_STYLE });
   }
 }
-
 async function _renderEwzChart(forceApi) {
   const btn = document.getElementById('monEwzToggleBtn');
   if (btn) btn.textContent = (MON_EWZ_MODE === 'canvas') ? 'TV' : 'Área';
@@ -4097,31 +4082,42 @@ function _renderMonitorTables(op, br, us) {
 
 async function _loadMonitorData() {
   try {
-    const bust = Math.floor(Date.now() / 60000);
-    const brUrl = STATIC_MODE ? `./data/macro.json?v=${bust}` : '/api/macro';
-    const usUrl = STATIC_MODE ? `./data/macro_eua.json?v=${bust}` : '/api/macro-eua';
+    const bust = Date.now();
+    const brUrl = STATIC_MODE ? `./data/macro.json?t=${Math.floor(bust / 60000)}` : '/api/macro';
+    const usUrl = STATIC_MODE ? `./data/macro_eua.json?t=${Math.floor(bust / 60000)}` : '/api/macro-eua';
+    const fetchOpts = STATIC_MODE ? { cache: 'no-store' } : { credentials: 'same-origin' };
     const opPromise = STATIC_MODE
       ? _fetchDirectScanner().catch(() => null)
       : fetch('/api/operational', { credentials: 'same-origin' })
           .then(r => r.ok ? r.json() : null)
           .catch(() => _fetchDirectScanner().catch(() => null));
 
-    const [rBr, rUs, rOp] = await Promise.allSettled([
-      fetch(brUrl, { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null),
-      fetch(usUrl, { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null),
+    const chartsPromise = (STATIC_MODE && (bust - MON_LAST_STATIC_CHARTS_TS) >= 45000)
+      ? fetch(`./data/charts.json?t=${bust}`, { cache: 'no-store' }).then(r => {
+          if (r.ok) { MON_LAST_STATIC_CHARTS_TS = bust; return r.json(); }
+          return null;
+        }).catch(() => null)
+      : Promise.resolve(null);
+
+    const [rBr, rUs, rOp, rCh] = await Promise.allSettled([
+      fetch(brUrl, fetchOpts).then(r => r.ok ? r.json() : null),
+      fetch(usUrl, fetchOpts).then(r => r.ok ? r.json() : null),
       opPromise,
+      chartsPromise,
     ]);
     const br = (rBr.status === 'fulfilled') ? rBr.value : null;
     const us = (rUs.status === 'fulfilled') ? rUs.value : null;
     const op = (rOp.status === 'fulfilled') ? rOp.value : null;
+    const ch = (rCh.status === 'fulfilled') ? rCh.value : null;
+    const chartSnap = ch ? { cme6l: ch } : us;
 
-    if (!STATIC_MODE || (us && us.cme6l)) {
-      _loadSymbolBars('CME:6L1!', MON_6L_TF, us, !STATIC_MODE).then(b => {
+    if (!STATIC_MODE || (chartSnap && chartSnap.cme6l)) {
+      _loadSymbolBars('CME:6L1!', MON_6L_TF, chartSnap, !STATIC_MODE).then(b => {
         if ((MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') && b.length) {
           _drawCandleChart('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
         }
       });
-      _loadSymbolBars('AMEX:EWZ', MON_EWZ_TF, us, !STATIC_MODE).then(b => {
+      _loadSymbolBars('AMEX:EWZ', MON_EWZ_TF, chartSnap, !STATIC_MODE).then(b => {
         if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas' && b.length) {
           _drawCandleChart('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_EWZ_TF, dec: 2, style: MON_EWZ_STYLE });
         }
