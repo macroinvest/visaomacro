@@ -1232,9 +1232,17 @@
         <div class="mon-chart-hdr">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span id="monHdrB">AMEX:EWZ — iShares MSCI Brazil ETF</span>
-            <button type="button" class="mon-btn" id="monEwzToggleBtn">Candles</button>
+            <div class="mon-controls" id="monEwzTfBar">
+              <button type="button" class="mon-btn" data-tf="1">1m</button>
+              <button type="button" class="mon-btn active" data-tf="5">5m</button>
+              <button type="button" class="mon-btn" data-tf="15">15m</button>
+              <button type="button" class="mon-btn" data-tf="60">1h</button>
+              <button type="button" class="mon-btn" data-tf="1D">1D</button>
+              <button type="button" class="mon-btn" id="monEwzStyleBtn">Candles</button>
+              <button type="button" class="mon-btn" id="monEwzToggleBtn">TV</button>
+            </div>
           </div>
-          <span id="monEwzHdrPrice" class="mon-neu" style="font-size:11px;">Proxy acionário Brasil em USD</span>
+          <span id="monEwzHdrPrice" style="font-size:11px;color:var(--primary);font-family:monospace;">Proxy acionário Brasil em USD</span>
         </div>
         <div id="monChartB" class="mon-chart-frame"></div>
       </div>
@@ -3377,7 +3385,10 @@ function _monTheme() {
 let MON_6L_TF = '5';
 let MON_6L_STYLE = 'area';
 let MON_BARS_CACHE = {};
-let MON_EWZ_MODE = 'tv';
+let MON_EWZ_MODE = 'canvas';
+let MON_EWZ_TF = '5';
+let MON_EWZ_STYLE = 'area';
+let MON_LAST_SCAN_EWZ = null;
 let MON_EWZ_FALLBACK_TMR = null;
 let MON_CANVAS_RO = {};
 let MON_LAST_FETCH_BY_KEY = {};
@@ -3702,27 +3713,57 @@ async function _render6lNativeChart(forceApi) {
   _drawCandleChart('monChartA', bars, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
 }
 
-async function _renderEwzChart() {
+function _pushEwzTick(price) {
+  if (!STATIC_MODE || !(price > 0) || MON_EWZ_MODE !== 'canvas') return;
+  const p = Number(price);
+  if (MON_LAST_SCAN_EWZ === p) return;
+  MON_LAST_SCAN_EWZ = p;
+  const key = 'AMEX:EWZ|' + MON_EWZ_TF;
+  const arr = MON_BARS_CACHE[key];
+  if (!Array.isArray(arr) || !arr.length) return;
+  const last = arr[arr.length - 1];
+  const bucketSec = (MON_EWZ_TF === '1') ? 60 : (MON_EWZ_TF === '5' ? 300 : (MON_EWZ_TF === '15' ? 900 : (MON_EWZ_TF === '60' ? 3600 : 86400)));
+  if (MON_EWZ_TF !== '1D') {
+    const delayedNow = Math.floor(Date.now() / 1000) - 900;
+    const targetTs = Math.floor(delayedNow / bucketSec) * bucketSec;
+    if (targetTs > Number(last[0])) {
+      arr.push([targetTs, p, p, p, p, 0]);
+      if (arr.length > 260) arr.shift();
+    } else {
+      last[2] = Math.max(Number(last[2]), p);
+      last[3] = Math.min(Number(last[3]), p);
+      last[4] = p;
+    }
+  } else {
+    last[2] = Math.max(Number(last[2]), p);
+    last[3] = Math.min(Number(last[3]), p);
+    last[4] = p;
+  }
+  _saveBarsCache();
+  if (MON_CURRENT_CHART_MODE === 'split') {
+    _drawCandleChart('monChartB', arr, { symbol: 'AMEX:EWZ', tf: MON_EWZ_TF, dec: 2, style: MON_EWZ_STYLE });
+  }
+}
+
+async function _renderEwzChart(forceApi) {
   const btn = document.getElementById('monEwzToggleBtn');
-  if (btn) btn.textContent = (MON_EWZ_MODE === 'canvas') ? 'TradingView' : 'Candles';
+  if (btn) btn.textContent = (MON_EWZ_MODE === 'canvas') ? 'TV' : 'Área';
+  const stBtn = document.getElementById('monEwzStyleBtn');
+  if (stBtn) {
+    stBtn.style.display = (MON_EWZ_MODE === 'canvas') ? '' : 'none';
+    stBtn.textContent = (MON_EWZ_STYLE === 'area') ? 'Candles' : 'Área';
+  }
+  document.querySelectorAll('#monEwzTfBar .mon-btn[data-tf]').forEach(b => {
+    b.style.display = (MON_EWZ_MODE === 'canvas') ? '' : 'none';
+    b.classList.toggle('active', b.dataset.tf === MON_EWZ_TF);
+  });
   if (MON_EWZ_FALLBACK_TMR) { clearTimeout(MON_EWZ_FALLBACK_TMR); MON_EWZ_FALLBACK_TMR = null; }
   if (MON_EWZ_MODE === 'canvas') {
-    const bars = await _loadSymbolBars('AMEX:EWZ', MON_6L_TF, null, true);
-    _drawCandleChart('monChartB', bars, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2, style: 'candles' });
+    const bars = await _loadSymbolBars('AMEX:EWZ', MON_EWZ_TF, null, Boolean(forceApi));
+    _drawCandleChart('monChartB', bars, { symbol: 'AMEX:EWZ', tf: MON_EWZ_TF, dec: 2, style: MON_EWZ_STYLE });
     return;
   }
   _tvChart('monChartB', 'AMEX:EWZ');
-  MON_EWZ_FALLBACK_TMR = setTimeout(async () => {
-    const box = document.getElementById('monChartB');
-    if (!box) return;
-    const ifr = box.querySelector('iframe');
-    if (!ifr || ifr.clientHeight < 60) {
-      MON_EWZ_MODE = 'canvas';
-      if (btn) btn.textContent = 'TradingView';
-      const bars = await _loadSymbolBars('AMEX:EWZ', MON_6L_TF, null, true);
-      if (bars.length) _drawCandleChart('monChartB', bars, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2, style: 'candles' });
-    }
-  }, 3000);
 }
 function _tvEmbed(containerEl, scriptUrl, configObj) {
   if (!containerEl) return;
@@ -4044,6 +4085,7 @@ function _renderMonitorTables(op, br, us) {
     }
   }
   if (qEwz) {
+    _pushEwzTick(qEwz.price);
     const [eTxt, eCls] = _fmtChg(qEwz.chg);
     const eh = document.getElementById('monEwzHdrPrice');
     if (eh) eh.innerHTML = `US$ ${_fmtPx(qEwz.price, 2)} (<span class="${eCls}">${eTxt}</span>)`;
@@ -4076,9 +4118,9 @@ async function _loadMonitorData() {
           _drawCandleChart('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
         }
       });
-      _loadSymbolBars('AMEX:EWZ', MON_6L_TF, us, false).then(b => {
+      _loadSymbolBars('AMEX:EWZ', MON_EWZ_TF, us, !STATIC_MODE).then(b => {
         if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas' && b.length) {
-          _drawCandleChart('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2, style: 'candles' });
+          _drawCandleChart('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_EWZ_TF, dec: 2, style: MON_EWZ_STYLE });
         }
       });
     }
@@ -4126,7 +4168,7 @@ function initMonitorView() {
     b.onclick = () => {
       MON_6L_TF = b.dataset.tf;
       _render6lNativeChart(true);
-      if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas') _renderEwzChart();
+      if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas') _renderEwzChart(true);
     };
   });
   const stBtn = document.getElementById('mon6lStyleBtn');
@@ -4134,10 +4176,21 @@ function initMonitorView() {
     MON_6L_STYLE = (MON_6L_STYLE === 'area') ? 'candles' : 'area';
     _render6lNativeChart(false);
   };
+  document.querySelectorAll('#monEwzTfBar .mon-btn[data-tf]').forEach(b => {
+    b.onclick = () => {
+      MON_EWZ_TF = b.dataset.tf;
+      _renderEwzChart(true);
+    };
+  });
+  const ewzStBtn = document.getElementById('monEwzStyleBtn');
+  if (ewzStBtn) ewzStBtn.onclick = () => {
+    MON_EWZ_STYLE = (MON_EWZ_STYLE === 'area') ? 'candles' : 'area';
+    _renderEwzChart(false);
+  };
   const ewzBtn = document.getElementById('monEwzToggleBtn');
   if (ewzBtn) ewzBtn.onclick = () => {
     MON_EWZ_MODE = (MON_EWZ_MODE === 'canvas') ? 'tv' : 'canvas';
-    _renderEwzChart();
+    _renderEwzChart(true);
   };
 
   setMonitorChartMode('split');

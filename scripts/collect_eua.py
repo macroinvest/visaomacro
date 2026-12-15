@@ -378,7 +378,7 @@ def collect_cme_6l_bars(prev_cme: dict[str, Any] | None = None) -> dict[str, Any
                 out[tf] = prev_map[tf]
     ewz_prev = prev_map.get("ewz") if isinstance(prev_map.get("ewz"), dict) else {}
     ewz_out: dict[str, Any] = {}
-    for tf, cnt in (("5", 160), ("15", 160), ("60", 140), ("1D", 140)):
+    for tf, cnt in (("1", 160), ("5", 160), ("15", 160), ("60", 140), ("1D", 140)):
         try:
             b = fetch_tv_ohlc("AMEX:EWZ", tf, cnt)
             if b:
