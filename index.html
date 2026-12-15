@@ -4143,15 +4143,7 @@ function _renderMonitorTables(op, br, us) {
     const b = document.getElementById('mon6lLiveBadge');
     if (b) b.innerHTML = `${_fmtPx(q6l.price, 5)} <span class="${cCls}">(${cTxt})</span>`;
     const h = document.getElementById('mon6lHdrPrice');
-    if (h) {
-      let s6 = `R$ ${_fmtPx(1000 / q6l.price, 2)} (<span class="${cCls}">${cTxt}</span>)`;
-      const spotQ = q['FX_IDC:USDBRL'];
-      if (spotQ && spotQ.price > 0) {
-        const [spTxt, spCls] = _fmtChg(spotQ.chg);
-        s6 += ` <span class="mon-neu">· SPOT 0-DELAY:</span> R$ ${_fmtPx(spotQ.price, 4)} (<span class="${spCls}">${spTxt}</span>)`;
-      }
-      h.innerHTML = s6;
-    }
+    if (h) h.innerHTML = `R$ ${_fmtPx(1000 / q6l.price, 2)} (<span class="${cCls}">${cTxt}</span>)`;
     if (MON_AUTO_6L && document.getElementById('mon6lInput')) {
       document.getElementById('mon6lInput').value = q6l.price.toFixed(5);
       _update6lParity();
