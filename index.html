@@ -424,7 +424,7 @@
   .input:focus, .select:focus { border-color: var(--primary); }
   .reader-layout {
     display: grid;
-    grid-template-columns: 285px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     align-items: start;
   }
@@ -1134,7 +1134,6 @@
 <div id="view-boletim" class="container-wide" hidden>
   <div class="reader-toolbar">
     <div class="row">
-      <input type="search" class="input" id="bolSearch" placeholder="Buscar no acervo (ex.: Copom, NTN-B, Payroll)…" style="width:280px;max-width:72vw;">
       <select class="select" id="bolMonth" aria-label="Filtrar por mês"></select>
     </div>
     <div class="row">
@@ -1146,10 +1145,6 @@
   </div>
 
   <div class="reader-layout" id="bolLayout">
-    <aside class="archive-sidebar" aria-label="Lista de edições do boletim">
-      <div class="archive-count" id="bolCount"></div>
-      <div id="bolList"></div>
-    </aside>
     <div class="frame-shell">
       <iframe id="frame-macro" class="doc-frame" title="Boletim Macro e Político"></iframe>
     </div>
@@ -1832,13 +1827,13 @@ async function fetchBulletins({ q = '', month = '', initial = false } = {}) {
 }
 
 function renderBulletinList() {
-  if (!CAN_BOLETIM || !$('#bolList')) return;
+  if (!CAN_BOLETIM || !($('#bolList') || document.createElement('div'))) return;
   const list = FILTERED_BULLETINS;
-  $('#bolCount').textContent = `${list.length} ${list.length === 1 ? 'edição encontrada' : 'edições encontradas'}`;
+  ($('#bolCount') || document.createElement('div')).textContent = `${list.length} ${list.length === 1 ? 'edição encontrada' : 'edições encontradas'}`;
   const sel = $('#bolSelect');
   sel.innerHTML = list.map(b => `<option value="${esc(b.date)}">${esc(fmtISOBr(b.date))}</option>`).join('');
   if (SELECTED_DATE) sel.value = SELECTED_DATE;
-  $('#bolList').innerHTML = list.length
+  ($('#bolList') || document.createElement('div')).innerHTML = list.length
     ? list.map(b => `
         <button type="button" class="ed-btn ${b.date === SELECTED_DATE ? 'active' : ''}" data-ed="${esc(b.date)}">
           <div class="ed-date"><span class="num">${esc(fmtISOBr(b.date))}</span>${CAN_OP && b.hasChart ? '<span class="badge" style="font-size:10px;padding:0 5px;">Gráfico</span>' : ''}</div>
@@ -1846,7 +1841,7 @@ function renderBulletinList() {
         </button>`).join('')
     : '<p class="muted" style="font-size:12.5px;padding:12px 6px;">Nenhuma edição corresponde ao filtro.</p>';
 
-  $('#bolList').querySelectorAll('.ed-btn').forEach(btn => {
+  ($('#bolList') || document.createElement('div')).querySelectorAll('.ed-btn').forEach(btn => {
     btn.onclick = () => {
       SELECTED_DATE = btn.dataset.ed;
       renderBulletinList();
@@ -1924,13 +1919,12 @@ async function ensureBulletinFrame(kind, force = false) {
   else LOADED_MACRO_FRAME_DATE = targetDate;
 }
 
-if ($('#toggleSidebarBtn')) $('#toggleSidebarBtn').onclick = () => $('#bolLayout').classList.toggle('no-sidebar');
 let searchTimer = null;
 if ($('#bolSearch')) $('#bolSearch').oninput = () => {
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => fetchBulletins({ q: $('#bolSearch').value.trim(), month: $('#bolMonth').value }), 240);
+  searchTimer = setTimeout(() => fetchBulletins({ q: '', month: $('#bolMonth').value }), 240);
 };
-if ($('#bolMonth')) $('#bolMonth').onchange = () => fetchBulletins({ q: $('#bolSearch').value.trim(), month: $('#bolMonth').value });
+if ($('#bolMonth')) $('#bolMonth').onchange = () => fetchBulletins({ q: '', month: $('#bolMonth').value });
 if ($('#bolSelect')) $('#bolSelect').onchange = () => { SELECTED_DATE = $('#bolSelect').value; renderBulletinList(); ensureBulletinFrame('macro', true); };
 if ($('#bolPrev')) $('#bolPrev').onclick = () => {
   const i = ALL_BULLETINS.findIndex(b => b.date === SELECTED_DATE);
