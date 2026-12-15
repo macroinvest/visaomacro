@@ -3421,7 +3421,7 @@ let MON_AUTO_6L = true;
 let MON_CURRENT_CHART_MODE = 'split';
 let MON_LWC_PROMISE = null;
 const MON_SCAN_TICKERS = [
-  'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'TVC:RUT', 'TVC:VIX', 'PEPPERSTONE:US30', 'PEPPERSTONE:US500', 'PEPPERSTONE:NAS100', 'PEPPERSTONE:US2000', 'PEPPERSTONE:EUSTX50', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'RUS:IRUS', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'CAPITALCOM:OIL_CRUDE', 'TVC:UKOIL', 'TVC:GOLD', 'TVC:SILVER', 'CAPITALCOM:COPPER', 'SGX:FEF1!', 'PEPPERSTONE:NATGAS', 'CAPITALCOM:CORN', 'CAPITALCOM:SOYBEAN', 'CAPITALCOM:COFFEE', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX_IDC:USDGBP', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX_IDC:USDAUD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
+  'TVC:DJI', 'TVC:SPX', 'TVC:NDX', 'TVC:RUT', 'TVC:VIX', 'PEPPERSTONE:US30', 'PEPPERSTONE:US500', 'PEPPERSTONE:NAS100', 'PEPPERSTONE:US2000', 'PEPPERSTONE:EUSTX50', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'PEPPERSTONE:UK100', 'TVC:CAC40', 'PEPPERSTONE:GER40', 'TVC:FTMIB', 'PEPPERSTONE:SWI20', 'OMXSTO:OMXS30', 'RUS:IRUS', 'PEPPERSTONE:JPN225', 'KRX:KOSPI', 'PEPPERSTONE:HK50', 'TWSE:IX0001', 'PEPPERSTONE:CN50', 'CAPITALCOM:OIL_CRUDE', 'TVC:UKOIL', 'TVC:GOLD', 'TVC:SILVER', 'CAPITALCOM:COPPER', 'SGX:FEF1!', 'PEPPERSTONE:NATGAS', 'CAPITALCOM:CORN', 'CAPITALCOM:SOYBEAN', 'CAPITALCOM:COFFEE', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX_IDC:USDGBP', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX_IDC:USDAUD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
 ];
 function _monTheme() {
   if (typeof currentTheme === 'function') return currentTheme();
@@ -3691,7 +3691,7 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   }
   const nowMs = Date.now();
   const lastF = MON_LAST_FETCH_BY_KEY[key] || 0;
-  const wantRemote = forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 7000;
+  const wantRemote = forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 2000;
   if (wantRemote) {
     const apiBase = STATIC_MODE ? 'http://127.0.0.1:8780/api/public-bars' : '/api/6l-bars';
     try {
@@ -4059,9 +4059,9 @@ function _renderMonitorTables(op, br, us) {
 
   if (c1) c1.innerHTML = [
     _renderQuotePanel('Américas', [
-      { sym: 'DJ:DJI', name: 'Dow Jones', dec: 2 },
-      { sym: 'SP:SPX', name: 'S&P 500', dec: 2 },
-      { sym: 'NASDAQ:NDX', name: 'Nasdaq', dec: 2 },
+      { sym: 'TVC:DJI', name: 'Dow Jones', dec: 2 },
+      { sym: 'TVC:SPX', name: 'S&P 500', dec: 2 },
+      { sym: 'TVC:NDX', name: 'Nasdaq', dec: 2 },
       { sym: 'TVC:RUT', name: 'Russell 2000', dec: 2 },
       { sym: 'TVC:VIX', name: 'S&P 500 VIX', dec: 2 },
     ], q, b3),
@@ -4077,20 +4077,20 @@ function _renderMonitorTables(op, br, us) {
   if (c2) c2.innerHTML = [
     _renderQuotePanel('Europa', [
       { sym: 'TVC:SX5E', name: 'Euro Stoxx 50', dec: 2 },
-      { sym: 'FTSE:UKX', name: 'Inglaterra', dec: 2 },
+      { sym: 'PEPPERSTONE:UK100', name: 'Inglaterra', dec: 2 },
       { sym: 'TVC:CAC40', name: 'França', dec: 2 },
-      { sym: 'XETR:DAX', name: 'Alemanha', dec: 2 },
+      { sym: 'PEPPERSTONE:GER40', name: 'Alemanha', dec: 2 },
       { sym: 'TVC:FTMIB', name: 'Itália', dec: 0 },
-      { sym: 'SIX:SMI', name: 'Suíça', dec: 2 },
+      { sym: 'PEPPERSTONE:SWI20', name: 'Suíça', dec: 2 },
       { sym: 'OMXSTO:OMXS30', name: 'Suécia', dec: 2 },
       { sym: 'RUS:IRUS', name: 'Rússia', dec: 2 },
     ], q, b3),
     _renderQuotePanel('Ásia e Oceania', [
-      { sym: 'TVC:NI225', name: 'Japão', dec: 0 },
+      { sym: 'PEPPERSTONE:JPN225', name: 'Japão', dec: 1 },
       { sym: 'KRX:KOSPI', name: 'Coreia do Sul', dec: 2 },
-      { sym: 'HSI:HSI', name: 'Hong Kong', dec: 2 },
+      { sym: 'PEPPERSTONE:HK50', name: 'Hong Kong', dec: 1 },
       { sym: 'TWSE:IX0001', name: 'Taiwan', dec: 0 },
-      { sym: 'SSE:000001', name: 'China', dec: 2 },
+      { sym: 'PEPPERSTONE:CN50', name: 'China A50', dec: 1 },
     ], q, b3),
   ].join('');
 
@@ -4143,7 +4143,15 @@ function _renderMonitorTables(op, br, us) {
     const b = document.getElementById('mon6lLiveBadge');
     if (b) b.innerHTML = `${_fmtPx(q6l.price, 5)} <span class="${cCls}">(${cTxt})</span>`;
     const h = document.getElementById('mon6lHdrPrice');
-    if (h) h.innerHTML = `R$ ${_fmtPx(1000 / q6l.price, 2)} (<span class="${cCls}">${cTxt}</span>)`;
+    if (h) {
+      let s6 = `R$ ${_fmtPx(1000 / q6l.price, 2)} (<span class="${cCls}">${cTxt}</span>)`;
+      const spotQ = q['FX_IDC:USDBRL'];
+      if (spotQ && spotQ.price > 0) {
+        const [spTxt, spCls] = _fmtChg(spotQ.chg);
+        s6 += ` <span class="mon-neu">· SPOT 0-DELAY:</span> R$ ${_fmtPx(spotQ.price, 4)} (<span class="${spCls}">${spTxt}</span>)`;
+      }
+      h.innerHTML = s6;
+    }
     if (MON_AUTO_6L && document.getElementById('mon6lInput')) {
       document.getElementById('mon6lInput').value = q6l.price.toFixed(5);
       _update6lParity();
