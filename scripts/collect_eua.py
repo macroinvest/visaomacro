@@ -376,8 +376,21 @@ def collect_cme_6l_bars(prev_cme: dict[str, Any] | None = None) -> dict[str, Any
             log_warn(f"CME 6L1! tf={tf}: {exc}")
             if isinstance(prev_map.get(tf), list):
                 out[tf] = prev_map[tf]
+    ewz_prev = prev_map.get("ewz") if isinstance(prev_map.get("ewz"), dict) else {}
+    ewz_out: dict[str, Any] = {}
+    for tf, cnt in (("5", 160), ("15", 160), ("60", 140), ("1D", 140)):
+        try:
+            b = fetch_tv_ohlc("AMEX:EWZ", tf, cnt)
+            if b:
+                ewz_out[tf] = b
+            elif isinstance(ewz_prev.get(tf), list):
+                ewz_out[tf] = ewz_prev[tf]
+        except Exception as exc:
+            log_warn(f"AMEX EWZ tf={tf}: {exc}")
+            if isinstance(ewz_prev.get(tf), list):
+                ewz_out[tf] = ewz_prev[tf]
+    out["ewz"] = ewz_out
     return out
-
 
 def _parse_br_dt(s: str) -> date:
     return datetime.strptime(s, "%d/%m/%Y").date()
