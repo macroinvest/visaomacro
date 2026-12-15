@@ -77,7 +77,7 @@
   .up { color: var(--success); }
   .down { color: var(--error); }
   .muted { color: var(--muted); }
-  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+  .mono { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12px; }
 
   /* ===== Top Portal Navigation ===== */
   .portal-bar {
@@ -594,7 +594,7 @@
   #view-monitor.container-wide { max-width: 100%; padding: 10px 14px 28px; }
   .mon-shell { background: var(--card); color: var(--fg); border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; }
   .mon-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
-  .mon-clock { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 21px; font-weight: 700; color: var(--fg); letter-spacing: .5px; }
+  .mon-clock { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 21px; font-weight: 700; color: var(--fg); letter-spacing: .5px; }
   .mon-sig { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--success-soft); color: var(--success); }
   .mon-sig.off { background: var(--warning-soft); color: var(--warning); }
   .mon-readbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--card-soft); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; padding: 8px 12px; margin-bottom: 12px; font-size: 14px; }
@@ -604,13 +604,13 @@
   .mon-btn:hover { border-color: var(--primary); color: var(--primary); }
   .mon-btn.active { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
   .mon-parity { display: flex; align-items: center; gap: 8px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 6px; padding: 5px 11px; font-size: 14px; }
-  .mon-parity input { width: 82px; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 4px; padding: 3px 7px; font-family: monospace; font-size: 13.5px; }
+  .mon-parity input { width: 82px; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 4px; padding: 3px 7px; font-family:inherit;font-variant-numeric:tabular-nums; font-size: 13.5px; }
   .mon-desk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; margin-bottom: 14px; }
   .mon-charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; margin-bottom: 0; }
   .mon-charts-grid.single { grid-template-columns: 1fr; }
   .mon-chart-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
   .mon-chart-hdr { display: flex; flex-direction: column; align-items: stretch; justify-content: center; padding: 8px 12px; background: var(--card-soft); border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--fg); gap: 6px; }
-  .mon-pre-badge { display: inline; padding: 0; border: none; background: transparent; font-family: monospace; font-size: 13.5px; font-weight: 700; color: var(--primary); }
+  .mon-pre-badge { display: inline; padding: 0; border: none; background: transparent; font-family:inherit;font-variant-numeric:tabular-nums; font-size: 13.5px; font-weight: 700; color: var(--primary); }
   .mon-chart-frame { height: 400px; width: 100%; position: relative; }
   .mon-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .mon-panel { background: var(--card-soft); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
@@ -621,11 +621,11 @@
   .mon-tbl td { padding: 5px 8px; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
   .mon-tbl tr:last-child td { border-bottom: none; }
   .mon-tbl td:first-child { color: var(--fg); overflow: hidden; text-overflow: ellipsis; max-width: 195px; }
-  .mon-val { color: var(--fg); font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
+  .mon-val { color: var(--fg); font-weight: 700; font-family: inherit; font-variant-numeric: tabular-nums; }
   .mon-up { color: var(--success); font-weight: 700; }
   .mon-dn { color: var(--error); font-weight: 700; }
   .mon-neu { color: var(--muted); font-weight: 600; }
-  .mon-tm { color: var(--muted); font-size: 12px; font-family: ui-monospace, Consolas, monospace; }
+  .mon-tm { color: var(--muted); font-size: 12px; font-family: inherit; font-variant-numeric: tabular-nums; }
   @media (max-width: 1320px) { .mon-desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 960px) { .mon-charts-grid, .mon-desk-grid { grid-template-columns: 1fr; } }
 </style>
@@ -1203,7 +1203,7 @@
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span id="mon6lHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:monospace;">CME:6L1! carregando...</span>
+            <span id="mon6lHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:inherit;font-variant-numeric:tabular-nums;">CME:6L1! carregando...</span>
           </div>
         </div>
         <div id="monChartA" class="mon-chart-frame"></div>
@@ -1222,7 +1222,7 @@
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span id="monEwzHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:monospace;">Proxy acionário Brasil em USD</span>
+            <span id="monEwzHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:inherit;font-variant-numeric:tabular-nums;">Proxy acionário Brasil em USD</span>
             <span id="monEwzPreMarket" class="mon-pre-badge">PRÉ-MARKET: <span class="mon-neu">--</span></span>
           </div>
         </div>
@@ -1531,6 +1531,17 @@ function currentTheme() {
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 const FRAME_THEME_OVERRIDE_CSS = `html, body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+body, button, input, select, textarea, table, th, td, h1, h2, h3, h4, p, li, a, code, pre,
+.hdr-title, .hdr-sub, .part-hdr, .sec-hdr-dark, .portal-subbar, .wdo-pill, .hero-metric, .legend-bar {
+  font-family: inherit !important;
+}
+.num, table, th, td, .hero-metric, .wdo-pill, .bridge-levels {
+  font-variant-numeric: tabular-nums;
+}
+html, body {
   overflow-x: hidden !important;
   background: var(--bg-page, var(--bg, #f1f5f9)) !important;
   color: var(--text-main, var(--ink, #0f172a));
@@ -3459,7 +3470,7 @@ function _drawCandleChart(containerId, rawBars, opts) {
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;';
   const tip = document.createElement('div');
-  tip.style.cssText = 'position:absolute;top:6px;left:8px;font:11px ui-monospace,Consolas,monospace;pointer-events:none;padding:2px 7px;border-radius:4px;background:var(--card);border:1px solid var(--border);color:var(--fg);opacity:.94;z-index:2;';
+  tip.style.cssText = 'position:absolute;top:6px;left:8px;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none;padding:2px 7px;border-radius:4px;background:var(--card);border:1px solid var(--border);color:var(--fg);opacity:.94;z-index:2;';
   el.appendChild(canvas);
   el.appendChild(tip);
 
@@ -3522,7 +3533,7 @@ function _drawCandleChart(containerId, rawBars, opts) {
     maxP += span * 0.08;
     const p2y = p => pad.top + ((maxP - p) / (maxP - minP)) * priceH;
 
-    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.font = '10px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     const steps = 6;
