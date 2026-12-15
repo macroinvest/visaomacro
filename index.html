@@ -3897,7 +3897,6 @@ async function _fetchDirectScanner() {
     symbols: { tickers: MON_SCAN_TICKERS },
     columns: ['name', 'close', 'change', 'change_abs', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change']
   });
-  // text/plain evita CORS preflight OPTIONS que o scanner bloqueia no navegador
   const resp = await fetch('https://scanner.tradingview.com/global/scan', {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -3939,11 +3938,6 @@ function _renderMonitorTables(op, br, us) {
     sig.classList.toggle('off', !hasLive);
   }
 
-  const c1 = document.getElementById('monCol1');
-  const c2 = document.getElementById('monCol2');
-  const c3 = document.getElementById('monCol3');
-  const c4 = document.getElementById('monCol4');
-
   const fesxSym = (function() {
     const now = new Date();
     const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
@@ -3955,6 +3949,11 @@ function _renderMonitorTables(op, br, us) {
     }
     return q['EUREX:FESXH' + (y + 1)] ? ('EUREX:FESXH' + (y + 1)) : (q['EUREX:FESXH2027'] ? 'EUREX:FESXH2027' : 'EUREX:FESXZ2026');
   })();
+
+  const c1 = document.getElementById('monCol1');
+  const c2 = document.getElementById('monCol2');
+  const c3 = document.getElementById('monCol3');
+  const c4 = document.getElementById('monCol4');
 
   if (c1) c1.innerHTML = [
     _renderQuotePanel('1 · Américas', [
@@ -3980,9 +3979,9 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'TVC:CAC40', name: 'França', dec: 2 },
       { sym: 'XETR:DAX', name: 'Alemanha', dec: 2 },
       { sym: 'TVC:FTMIB', name: 'Itália', dec: 0 },
-      { sym: 'SIX:SMI', name: 'Suíça (SMI)', dec: 2 },
-      { sym: 'OMXSTO:OMXS30', name: 'Suécia (OMXS30)', dec: 2 },
-      { sym: 'RUS:IRUS', name: 'Rússia (MOEX)', dec: 2 },
+      { sym: 'SIX:SMI', name: 'Suíça', dec: 2 },
+      { sym: 'OMXSTO:OMXS30', name: 'Suécia', dec: 2 },
+      { sym: 'RUS:IRUS', name: 'Rússia', dec: 2 },
     ], q, b3),
     _renderQuotePanel('4 · Ásia e Oceania', [
       { sym: 'TVC:NI225', name: 'Japão', dec: 0 },
@@ -4060,6 +4059,7 @@ let MON_LOAD_BUSY = false;
 let MON_BR_SNAP = null;
 let MON_US_SNAP = null;
 let MON_LAST_MACRO_TS = 0;
+const MON_LAST_CHART_SIG = {};
 
 function _renderSpotEl(px, chg) {
   const el = document.getElementById('monSpotRt');
@@ -4068,6 +4068,17 @@ function _renderSpotEl(px, chg) {
     const [cTxt, cCls] = _fmtChg(chg);
     el.innerHTML = `| Spot 0-Delay: <span class="${cCls}">R$ ${Number(px).toFixed(4).replace('.', ',')} (${cTxt})</span> · 1/USD=${inv.toFixed(5)}`;
   }
+}
+
+function _drawIfChanged(canvasId, bars, opts) {
+  if (!Array.isArray(bars) || !bars.length) return;
+  const cw = document.getElementById(canvasId)?.clientWidth || 0;
+  if (!cw) return;
+  const last = bars[bars.length - 1];
+  const sig = [opts.symbol, opts.tf, opts.style, MON_CURRENT_CHART_MODE, cw, bars.length, last.join(',')].join('|');
+  if (MON_LAST_CHART_SIG[canvasId] === sig) return;
+  MON_LAST_CHART_SIG[canvasId] = sig;
+  _drawCandleChart(canvasId, bars, opts);
 }
 
 async function _loadMonitorData() {
@@ -4119,13 +4130,13 @@ async function _loadMonitorData() {
     if (chartSnap && chartSnap.cme6l) _ingestBarsSnap(chartSnap);
 
     _loadSymbolBars('CME:6L1!', MON_6L_TF, chartSnap, true).then(b => {
-      if ((MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') && b.length) {
-        _drawCandleChart('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
+      if (MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') {
+        _drawIfChanged('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
       }
     });
     _loadSymbolBars('AMEX:EWZ', MON_EWZ_TF, chartSnap, true).then(b => {
-      if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas' && b.length) {
-        _drawCandleChart('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_EWZ_TF, dec: 2, style: MON_EWZ_STYLE });
+      if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas') {
+        _drawIfChanged('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_EWZ_TF, dec: 2, style: MON_EWZ_STYLE });
       }
     });
 
@@ -4134,6 +4145,8 @@ async function _loadMonitorData() {
     const qLive = op?.quotes || {};
     if (qLive['FX_IDC:USDBRL']?.price > 0) {
       _renderSpotEl(qLive['FX_IDC:USDBRL'].price, qLive['FX_IDC:USDBRL'].chg);
+    } else {
+      _fetchSpotRealtime();
     }
 
     const ewzQ = qLive['AMEX:EWZ'];
@@ -4182,13 +4195,12 @@ async function _loadMonitorData() {
   }
 }
 
-let MON_SPOT_TIMER = null;
 async function _fetchSpotRealtime() {
   try {
     const r = await fetch('https://scanner.tradingview.com/global/scan', {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: '{"symbols":{"tickers":["FX_IDC:USDBRL","TVC:DXY"]},"columns":["name","close","change"]}'
+      body: '{"symbols":{"tickers":["FX_IDC:USDBRL"]},"columns":["name","close","change"]}'
     });
     if (!r.ok) return;
     const d = await r.json();
@@ -4205,12 +4217,18 @@ function initMonitorView() {
   MONITOR_INITED = true;
 
   _tickMonitorClock();
-  MONITOR_CLOCK_TIMER = setInterval(_tickMonitorClock, 1000);
-  _fetchSpotRealtime();
-  MON_SPOT_TIMER = setInterval(() => { if (ACTIVE_VIEW === 'monitor') _fetchSpotRealtime(); }, 2500);
+  MONITOR_CLOCK_TIMER = setInterval(() => {
+    if (!document.hidden) _tickMonitorClock();
+  }, 1000);
   MONITOR_DATA_TIMER = setInterval(() => {
-    if (ACTIVE_VIEW === 'monitor') _loadMonitorData();
+    if (ACTIVE_VIEW === 'monitor' && !document.hidden) _loadMonitorData();
   }, 2500);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && ACTIVE_VIEW === 'monitor') {
+      _tickMonitorClock();
+      _loadMonitorData();
+    }
+  });
 
   _update6lParity();
   const inp = document.getElementById('mon6lInput');
