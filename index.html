@@ -3645,20 +3645,7 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   _loadBarsCache();
   const key = sym + '|' + tf;
   if (usSnap && usSnap.cme6l) {
-    const srcMap = (sym === 'AMEX:EWZ') ? (usSnap.cme6l.ewz || {}) : usSnap.cme6l;
-    for (const k of ['1', '5', '15', '60', '1D']) {
-      const incoming = srcMap[k];
-      const ck = sym + '|' + k;
-      const cur = MON_BARS_CACHE[ck];
-      if (Array.isArray(incoming) && incoming.length) {
-        const incLast = Number(incoming[incoming.length - 1][0]);
-        const extra = Array.isArray(cur)
-          ? cur.filter(b => Array.isArray(b) && Number(b[0]) > incLast && (Number(b[0]) - incLast) <= 7200)
-          : [];
-        MON_BARS_CACHE[ck] = [...incoming, ...extra].slice(-260);
-      }
-    }
-    _saveBarsCache();
+    _ingestBarsSnap(usSnap);
   }
   const nowMs = Date.now();
   const lastF = MON_LAST_FETCH_BY_KEY[key] || 0;
@@ -3669,15 +3656,13 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
       MON_LAST_FETCH_BY_KEY[key] = nowMs;
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const tmr = ctrl ? setTimeout(() => ctrl.abort(), STATIC_MODE ? 1500 : 8000) : null;
-      const r = await fetch(
+      const respBars = await fetch(
         `${apiBase}?sym=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}`,
         STATIC_MODE ? { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined } : { credentials: 'same-origin' }
       );
       if (tmr) clearTimeout(tmr);
-    try {
-      MON_LAST_FETCH_BY_KEY[key] = nowMs;
-      if (r.ok) {
-        const d = await r.json();
+      if (respBars.ok) {
+        const d = await respBars.json();
         if (Array.isArray(d?.bars) && d.bars.length) {
           MON_BARS_CACHE[key] = d.bars;
           _saveBarsCache();
@@ -3687,7 +3672,6 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   }
   return MON_BARS_CACHE[key] || [];
 }
-
 function _advanceBarSeries(sym, tf, delaySec, price) {
   if (!STATIC_MODE || !(price > 0)) return null;
   const p = Number(price);
