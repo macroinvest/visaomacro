@@ -17,8 +17,12 @@ import csv
 import html as html_lib
 import io
 import json
+import base64
 import math
 import os
+import socket
+import ssl
+import struct
 import re
 import sys
 import time
@@ -223,6 +227,156 @@ def _parse_float(raw: Any) -> float | None:
         return None if (math.isnan(val) or math.isinf(val)) else val
     except ValueError:
         return None
+
+
+def _tv_ws_pack(m: str, p: list[Any]) -> bytes:
+    s = json.dumps({"m": m, "p": p}, separators=(",", ":"))
+    return f"~m~{len(s)}~m~{s}".encode("utf-8")
+
+
+def _tv_ws_send(sock: ssl.SSLSocket, payload: bytes) -> None:
+    mask = os.urandom(4)
+    n = len(payload)
+    hdr = bytearray([0x81])
+    if n < 126:
+        hdr.append(0x80 | n)
+    elif n < 65536:
+        hdr.append(0x80 | 126)
+        hdr.extend(struct.pack("!H", n))
+    else:
+        hdr.append(0x80 | 127)
+        hdr.extend(struct.pack("!Q", n))
+    hdr.extend(mask)
+    sock.sendall(bytes(hdr) + bytes(b ^ mask[i % 4] for i, b in enumerate(payload)))
+
+
+def _tv_ws_recv(sock: ssl.SSLSocket) -> str | None:
+    def exact(k: int) -> bytes:
+        buf = bytearray()
+        while len(buf) < k:
+            chunk = sock.recv(k - len(buf))
+            if not chunk:
+                raise EOFError("ws eof")
+            buf.extend(chunk)
+        return bytes(buf)
+
+    b1, b2 = exact(2)
+    ln = b2 & 0x7F
+    if ln == 126:
+        ln = struct.unpack("!H", exact(2))[0]
+    elif ln == 127:
+        ln = struct.unpack("!Q", exact(8))[0]
+    if b2 & 0x80:
+        exact(4)
+    data = exact(ln)
+    op = b1 & 0x0F
+    if op == 0x8:
+        raise EOFError("ws close")
+    if op == 0x9:
+        return None
+    return data.decode("utf-8", errors="replace")
+
+
+def fetch_tv_ohlc(symbol: str = "CME:6L1!", interval: str = "5", count: int = 240) -> list[list[float]]:
+    """Coleta candles OHLCV reais do websocket publico do TradingView (delayed para CME)."""
+    ctx = ssl.create_default_context()
+    raw_sock = socket.create_connection(("data.tradingview.com", 443), timeout=12)
+    sock = ctx.wrap_socket(raw_sock, server_hostname="data.tradingview.com")
+    try:
+        key = base64.b64encode(os.urandom(16)).decode("ascii")
+        req = (
+            "GET /socket.io/websocket HTTP/1.1\r\n"
+            "Host: data.tradingview.com\r\n"
+            "Upgrade: websocket\r\n"
+            "Connection: Upgrade\r\n"
+            f"Sec-WebSocket-Key: {key}\r\n"
+            "Sec-WebSocket-Version: 13\r\n"
+            "Origin: https://www.tradingview.com\r\n"
+            "User-Agent: Mozilla/5.0\r\n\r\n"
+        )
+        sock.sendall(req.encode("ascii"))
+        resp = b""
+        while b"\r\n\r\n" not in resp:
+            chunk = sock.recv(4096)
+            if not chunk:
+                raise EOFError("ws handshake eof")
+            resp += chunk
+        _tv_ws_recv(sock)  # welcome packet
+
+        cs = f"cs_{os.urandom(4).hex()}"
+        _tv_ws_send(sock, _tv_ws_pack("set_auth_token", ["unauthorized_user_token"]))
+        _tv_ws_send(sock, _tv_ws_pack("chart_create_session", [cs, ""]))
+        _tv_ws_send(
+            sock,
+            _tv_ws_pack(
+                "resolve_symbol",
+                [cs, "sds_sym_1", "=" + json.dumps({"symbol": symbol, "adjustment": "splits", "session": "regular"})],
+            ),
+        )
+        _tv_ws_send(sock, _tv_ws_pack("create_series", [cs, "sds_1", "s1", "sds_sym_1", str(interval), int(count), ""]))
+
+        bars: list[list[float]] = []
+        for _ in range(18):
+            try:
+                txt = _tv_ws_recv(sock)
+            except Exception:
+                break
+            if not txt:
+                continue
+            for part in re.split(r"~m~\d+~m~", txt):
+                if not part:
+                    continue
+                if part.startswith("~h~"):
+                    _tv_ws_send(sock, f"~m~{len(part)}~m~{part}".encode("utf-8"))
+                    continue
+                try:
+                    obj = json.loads(part)
+                except Exception:
+                    continue
+                if obj.get("m") in ("timescale_update", "du"):
+                    p = obj.get("p") or []
+                    if len(p) >= 2 and isinstance(p[1], dict):
+                        s1 = p[1].get("sds_1") or {}
+                        for row in s1.get("s") or []:
+                            v = row.get("v")
+                            if isinstance(v, list) and len(v) >= 5:
+                                bars.append([
+                                    int(float(v[0])),
+                                    round(float(v[1]), 6),
+                                    round(float(v[2]), 6),
+                                    round(float(v[3]), 6),
+                                    round(float(v[4]), 6),
+                                    round(float(v[5]), 2) if len(v) >= 6 else 0.0,
+                                ])
+            if bars and "series_completed" in txt:
+                break
+        by_ts = {b[0]: b for b in bars}
+        return [by_ts[t] for t in sorted(by_ts)]
+    finally:
+        try:
+            sock.close()
+        except Exception:
+            pass
+
+
+def collect_cme_6l_bars(prev_cme: dict[str, Any] | None = None) -> dict[str, Any]:
+    prev_map = prev_cme if isinstance(prev_cme, dict) else {}
+    out: dict[str, Any] = {
+        "symbol": "CME:6L1!",
+        "updatedAt": datetime.now(BRT).strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    for tf, cnt in (("5", 240), ("15", 220), ("60", 200), ("1D", 180)):
+        try:
+            b = fetch_tv_ohlc("CME:6L1!", tf, cnt)
+            if b:
+                out[tf] = b
+            elif isinstance(prev_map.get(tf), list):
+                out[tf] = prev_map[tf]
+        except Exception as exc:
+            log_warn(f"CME 6L1! tf={tf}: {exc}")
+            if isinstance(prev_map.get(tf), list):
+                out[tf] = prev_map[tf]
+    return out
 
 
 def _parse_br_dt(s: str) -> date:
@@ -1445,6 +1599,7 @@ def main() -> int:
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
         f_bls = pool.submit(collect_bls, today_brt, prev_series)
+        f_6l = pool.submit(collect_cme_6l_bars, prev.get("cme6l") if isinstance(prev.get("cme6l"), dict) else {})
         f_bea = pool.submit(collect_bea, today_brt, prev_series)
         f_nyf = pool.submit(collect_nyfed, today_brt, prev_series, prev.get("fomc") or {})
         f_tsy = pool.submit(
@@ -1470,6 +1625,7 @@ def main() -> int:
         wk_s, oil_meta, wk_ok = f_wk.result()
         bb_data, bb_ok = f_bb.result()
         fisc_s, fisc_ok = f_fisc.result()
+        cme6l_data = f_6l.result()
 
     if not any([bls_ok, bea_ok, nyf_ok, tsy_ok, fisc_ok, mkt_ok, cal_ok, wk_ok, bb_ok]) and not prev:
         log_warn("Todas as fontes do Macro EUA falharam e não há snapshot anterior.")
@@ -1483,6 +1639,7 @@ def main() -> int:
         "updatedAt": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fomc": fomc,
         "series": series,
+        "cme6l": cme6l_data,
         "treasury": tsy,
         "expectations": exp,
         "oil": oil_meta,

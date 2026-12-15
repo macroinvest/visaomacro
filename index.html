@@ -1213,7 +1213,15 @@
     <div class="mon-charts-grid" id="monChartsGrid">
       <div class="mon-chart-box" id="monBoxA">
         <div class="mon-chart-hdr">
-          <span id="monHdrA">CME:6L1! — Real Brasileiro Futuro (CME)</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span id="monHdrA">CME:6L1! — Real Brasileiro Futuro (CME)</span>
+            <div class="mon-controls" id="mon6lTfBar">
+              <button type="button" class="mon-btn active" data-tf="5">5m</button>
+              <button type="button" class="mon-btn" data-tf="15">15m</button>
+              <button type="button" class="mon-btn" data-tf="60">1h</button>
+              <button type="button" class="mon-btn" data-tf="1D">1D</button>
+            </div>
+          </div>
           <span id="mon6lHdrPrice" style="font-size:11px;color:var(--primary);font-family:monospace;">CME:6L1! carregando...</span>
         </div>
         <div id="monChartA" class="mon-chart-frame"></div>
@@ -3340,32 +3348,10 @@ let MON_CURRENT_CHART_MODE = 'split';
 let MON_LWC_PROMISE = null;
 let MON_6L_CHART = null;
 let MON_6L_SERIES = null;
-let MON_6L_HISTORY = [];
-const MON_6L_STORAGE_KEY = 'mon:6l1_ticks_v1';
-
-const MON_SCAN_TICKERS = [
-  'BMFBOVESPA:IBOV', 'BMFBOVESPA:IBRX50', 'AMEX:EWZ', 'DJ:DJI', 'SP:SPX',
-  'NASDAQ:NDX', 'RUSSELL:RUT', 'TVC:VIX', 'BCBA:IMV', 'BMV:ME',
-  'EUREX:FESX1!', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB',
-  'TVC:NI225', 'HSI:HSI', 'KRX:KOSPI', 'TWSE:TAIEX', 'SSE:000001', 'ASX:XJO',
-  'CME_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME:6L1!',
-  'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!',
-  'NYMEX:CL1!', 'ICEEUR:BRN1!', 'COMEX:GC1!', 'COMEX:SI1!', 'COMEX:HG1!',
-  'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!',
-  'TVC:US10Y', 'TVC:US30Y', 'TVC:DE10Y',
-  'NYSE:VALE', 'NYSE:PBR', 'NYSE:ITUB', 'NYSE:BBD', 'NYSE:ABEV',
-  'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX:GBPUSD', 'FX:USDCAD', 'FX:USDCHF', 'FX:USDSEK',
-  'FX_IDC:USDBRL', 'FX_IDC:USDARS', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR',
-  'FX_IDC:USDTRY', 'FX_IDC:USDCNY', 'FX_IDC:USDINR', 'FX_IDC:USDCLP', 'FX_IDC:USDCOP',
-  'FX_IDC:USDPEN', 'FX:AUDUSD', 'FX_IDC:USDSGD', 'FX:NZDUSD',
-  'BMFBOVESPA:IMAT', 'BMFBOVESPA:SMLL', 'BMFBOVESPA:IMOB', 'BMFBOVESPA:INDX',
-  'BMFBOVESPA:IFNC', 'BMFBOVESPA:ICON', 'BMFBOVESPA:IEE', 'BMFBOVESPA:IFIX', 'BMFBOVESPA:UTIL',
-  'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BMFBOVESPA:HASH11', 'BINANCE:SOLUSDT'
-];
-
-function _monTheme() {
-  return (typeof currentTheme === 'function') ? currentTheme() : 'light';
-}
+let MON_6L_VOL = null;
+let MON_6L_TF = '5';
+let MON_6L_CACHE = {};
+let MON_6L_RO = null;
 
 function _ensureLwcLoaded() {
   if (window.LightweightCharts) return Promise.resolve(window.LightweightCharts);
@@ -3381,45 +3367,106 @@ function _ensureLwcLoaded() {
   return MON_LWC_PROMISE;
 }
 
-function _loadStored6lTicks() {
-  try {
-    const raw = localStorage.getItem(MON_6L_STORAGE_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    if (Array.isArray(arr)) {
-      const cutoff = Math.floor(Date.now() / 1000) - 86400 * 3;
-      return arr.filter(p => p && typeof p.time === 'number' && typeof p.value === 'number' && p.time >= cutoff);
-    }
-  } catch {}
-  return [];
+function _barsToCandles(rawBars) {
+  if (!Array.isArray(rawBars)) return { candles: [], vols: [] };
+  const candles = [];
+  const vols = [];
+  for (const b of rawBars) {
+    if (!Array.isArray(b) || b.length < 5) continue;
+    const t = Number(b[0]);
+    const o = Number(b[1]), h = Number(b[2]), l = Number(b[3]), c = Number(b[4]);
+    const v = b.length >= 6 ? Number(b[5] || 0) : 0;
+    if (!(t > 0 && o > 0 && h > 0 && l > 0 && c > 0)) continue;
+    candles.push({ time: t, open: o, high: h, low: l, close: c });
+    vols.push({
+      time: t,
+      value: v,
+      color: c >= o ? 'rgba(34, 197, 94, 0.35)' : 'rgba(239, 68, 68, 0.35)',
+    });
+  }
+  return { candles, vols };
+}
+
+function _apply6lBarsToChart(rawBars) {
+  if (!MON_6L_SERIES) return;
+  const { candles, vols } = _barsToCandles(rawBars);
+  if (!candles.length) return;
+  MON_6L_SERIES.setData(candles);
+  if (MON_6L_VOL) MON_6L_VOL.setData(vols);
+  if (MON_6L_CHART) MON_6L_CHART.timeScale().fitContent();
+  const last = candles[candles.length - 1];
+  const ohlcEl = document.getElementById('mon6lHdrPrice');
+  if (ohlcEl && !ohlcEl.dataset.liveLocked) {
+    ohlcEl.textContent = `A ${last.open.toFixed(4)} · M ${last.high.toFixed(4)} · m ${last.low.toFixed(4)} · F ${last.close.toFixed(4)}`;
+  }
 }
 
 function _push6lTick(price) {
-  if (!(price > 0)) return;
-  const nowSec = Math.floor(Date.now() / 1000);
-  if (!MON_6L_HISTORY.length) MON_6L_HISTORY = _loadStored6lTicks();
-  const last = MON_6L_HISTORY[MON_6L_HISTORY.length - 1];
-  const t = (last && nowSec <= last.time) ? (last.time + 1) : nowSec;
-  MON_6L_HISTORY.push({ time: t, value: Number(price) });
-  if (MON_6L_HISTORY.length > 1500) MON_6L_HISTORY = MON_6L_HISTORY.slice(-1500);
-  try { localStorage.setItem(MON_6L_STORAGE_KEY, JSON.stringify(MON_6L_HISTORY)); } catch {}
-  if (MON_6L_SERIES) {
-    try { MON_6L_SERIES.setData(MON_6L_HISTORY); } catch {}
+  if (!(price > 0) || !MON_6L_SERIES) return;
+  const arr = MON_6L_CACHE[MON_6L_TF];
+  if (!Array.isArray(arr) || !arr.length) return;
+  const last = arr[arr.length - 1];
+  const updated = {
+    time: Number(last[0]),
+    open: Number(last[1]),
+    high: Math.max(Number(last[2]), Number(price)),
+    low: Math.min(Number(last[3]), Number(price)),
+    close: Number(price),
+  };
+  last[2] = updated.high;
+  last[3] = updated.low;
+  last[4] = updated.close;
+  try { MON_6L_SERIES.update(updated); } catch {}
+}
+
+async function _load6lBars(tf, usSnap) {
+  MON_6L_TF = tf || MON_6L_TF || '5';
+  document.querySelectorAll('#mon6lTfBar .mon-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === MON_6L_TF));
+
+  if (!STATIC_MODE) {
+    try {
+      const r = await fetch(`/api/6l-bars?tf=${encodeURIComponent(MON_6L_TF)}`, { credentials: 'same-origin' });
+      if (r.ok) {
+        const d = await r.json();
+        if (Array.isArray(d?.bars) && d.bars.length) {
+          MON_6L_CACHE[MON_6L_TF] = d.bars;
+          _apply6lBarsToChart(d.bars);
+          return;
+        }
+      }
+    } catch {}
+  }
+
+  if (usSnap && usSnap.cme6l) {
+    for (const k of ['5', '15', '60', '1D']) {
+      if (Array.isArray(usSnap.cme6l[k]) && usSnap.cme6l[k].length) {
+        MON_6L_CACHE[k] = usSnap.cme6l[k];
+      }
+    }
+  }
+  if (Array.isArray(MON_6L_CACHE[MON_6L_TF]) && MON_6L_CACHE[MON_6L_TF].length) {
+    _apply6lBarsToChart(MON_6L_CACHE[MON_6L_TF]);
   }
 }
 
 async function _render6lNativeChart() {
   const el = document.getElementById('monChartA');
   if (!el) return;
+  if (MON_6L_RO) { try { MON_6L_RO.disconnect(); } catch {} MON_6L_RO = null; }
   if (MON_6L_CHART) {
     try { MON_6L_CHART.remove(); } catch {}
     MON_6L_CHART = null;
     MON_6L_SERIES = null;
+    MON_6L_VOL = null;
   }
-  el.innerHTML = '<div style="padding:14px;font-size:12px;color:var(--muted);">Carregando gráfico CME:6L1!...</div>';
+  const tfBar = document.getElementById('mon6lTfBar');
+  if (tfBar) tfBar.style.display = 'flex';
+  el.innerHTML = '<div style="padding:14px;font-size:12px;color:var(--muted);">Carregando candles CME:6L1!...</div>';
   try {
     const LWC = await _ensureLwcLoaded();
     el.innerHTML = '';
     const isDark = (_monTheme() === 'dark');
+    const isDaily = (MON_6L_TF === '1D');
     const chart = LWC.createChart(el, {
       width: el.clientWidth || 600,
       height: el.clientHeight || 390,
@@ -3431,38 +3478,60 @@ async function _render6lNativeChart() {
         vertLines: { color: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)' },
         horzLines: { color: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)' },
       },
-      timeScale: { timeVisible: true, secondsVisible: true },
+      crosshair: { mode: LWC.CrosshairMode.Normal },
+      rightPriceScale: { borderColor: isDark ? '#1e293b' : '#cbd5e1' },
+      timeScale: {
+        borderColor: isDark ? '#1e293b' : '#cbd5e1',
+        timeVisible: !isDaily,
+        secondsVisible: false,
+        tickMarkFormatter: (ts) => {
+          const dt = new Date(Number(ts) * 1000);
+          return isDaily
+            ? dt.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit' })
+            : dt.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false });
+        },
+      },
       localization: {
-        priceFormatter: p => p.toFixed(5),
+        priceFormatter: p => Number(p).toFixed(5),
+        timeFormatter: (ts) => new Date(Number(ts) * 1000).toLocaleString('pt-BR', {
+          timeZone: 'America/Sao_Paulo',
+          day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+        }),
       },
     });
-    const series = chart.addAreaSeries({
-      lineColor: '#2563eb',
-      topColor: 'rgba(37, 99, 235, 0.35)',
-      bottomColor: 'rgba(37, 99, 235, 0.02)',
-      lineWidth: 2,
+
+    const candles = chart.addCandlestickSeries({
+      upColor: '#16a34a',
+      downColor: '#dc2626',
+      borderVisible: false,
+      wickUpColor: '#16a34a',
+      wickDownColor: '#dc2626',
       priceFormat: { type: 'price', precision: 5, minMove: 0.00005 },
     });
-    if (!MON_6L_HISTORY.length) MON_6L_HISTORY = _loadStored6lTicks();
-    if (MON_6L_HISTORY.length) series.setData(MON_6L_HISTORY);
-    chart.timeScale().fitContent();
+    const vol = chart.addHistogramSeries({
+      priceFormat: { type: 'volume' },
+      priceScaleId: '',
+    });
+    vol.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
 
     MON_6L_CHART = chart;
-    MON_6L_SERIES = series;
+    MON_6L_SERIES = candles;
+    MON_6L_VOL = vol;
+
+    await _load6lBars(MON_6L_TF, null);
 
     if (window.ResizeObserver) {
-      const ro = new ResizeObserver(() => {
+      MON_6L_RO = new ResizeObserver(() => {
         if (MON_6L_CHART && el.clientWidth > 0) {
           MON_6L_CHART.applyOptions({ width: el.clientWidth, height: el.clientHeight || 390 });
         }
       });
-      ro.observe(el);
+      MON_6L_RO.observe(el);
     }
-  } catch (err) {
-    el.innerHTML = '<div style="padding:14px;font-size:12px;color:var(--error);">Erro ao carregar gráfico 6L1!.</div>';
+  } catch {
+    el.innerHTML = '<div style="padding:14px;font-size:12px;color:var(--error);">Erro ao carregar gráfico CME:6L1!.</div>';
   }
 }
-
 function _tvEmbed(containerEl, scriptUrl, configObj) {
   if (!containerEl) return;
   containerEl.innerHTML = '';
@@ -3485,6 +3554,10 @@ function _tvEmbed(containerEl, scriptUrl, configObj) {
 }
 
 function _tvChart(containerId, symbol) {
+  if (containerId === 'monChartA') {
+    const tfBar = document.getElementById('mon6lTfBar');
+    if (tfBar) tfBar.style.display = 'none';
+  }
   if (containerId === 'monChartA' && MON_6L_CHART) {
     try { MON_6L_CHART.remove(); } catch {}
     MON_6L_CHART = null;
@@ -3808,6 +3881,7 @@ async function _loadMonitorData() {
     const us = (rUs.status === 'fulfilled') ? rUs.value : null;
     const op = (rOp.status === 'fulfilled') ? rOp.value : null;
 
+    if (us && us.cme6l) _load6lBars(MON_6L_TF, us);
     _renderMonitorTables(op, br, us);
 
     const ptaxPts = br?.sgs?.ptax || [];
@@ -3847,6 +3921,12 @@ function initMonitorView() {
 
   document.querySelectorAll('#monChartModeBar .mon-btn').forEach(b => {
     b.onclick = () => setMonitorChartMode(b.dataset.mode);
+  });
+  document.querySelectorAll('#mon6lTfBar .mon-btn').forEach(b => {
+    b.onclick = () => {
+      MON_6L_TF = b.dataset.tf;
+      _render6lNativeChart();
+    };
   });
 
   setMonitorChartMode('split');
