@@ -1199,7 +1199,7 @@
           <span class="mon-neu">→</span>
           <input type="text" id="mon6lInput" value="0.1729" aria-label="Cotacao 6L1!">
           <strong id="mon6lParity" style="color:var(--primary);font-family:monospace;">R$ 5,7837</strong>
-          <span id="monPtaxRef" class="mon-neu" style="font-size:11px;"></span>
+          <span id="monPtaxRef" class="mon-neu" style="font-size:11px;"></span> <span id="monSpotRt" style="font-size:11px;font-family:monospace;font-weight:700;color:var(--success);"></span>
         </div>
         <a class="mon-btn" href="https://www.tradingview.com/chart/?symbol=CME%3A6L1%21" target="_blank" rel="noopener">Abrir 6L1! TV ↗</a>
       </div>
@@ -3662,10 +3662,20 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   }
   const nowMs = Date.now();
   const lastF = MON_LAST_FETCH_BY_KEY[key] || 0;
-  if (!STATIC_MODE && (forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 7000)) {
+  const wantRemote = forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 7000;
+  if (wantRemote) {
+    const apiBase = STATIC_MODE ? 'http://127.0.0.1:8780/api/public-bars' : '/api/6l-bars';
     try {
       MON_LAST_FETCH_BY_KEY[key] = nowMs;
-      const r = await fetch(`/api/6l-bars?sym=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}`, { credentials: 'same-origin' });
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const tmr = ctrl ? setTimeout(() => ctrl.abort(), STATIC_MODE ? 1500 : 8000) : null;
+      const r = await fetch(
+        `${apiBase}?sym=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}`,
+        STATIC_MODE ? { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined } : { credentials: 'same-origin' }
+      );
+      if (tmr) clearTimeout(tmr);
+    try {
+      MON_LAST_FETCH_BY_KEY[key] = nowMs;
       if (r.ok) {
         const d = await r.json();
         if (Array.isArray(d?.bars) && d.bars.length) {
@@ -4156,12 +4166,12 @@ async function _loadMonitorData() {
     if (chartSnap && chartSnap.cme6l) _ingestBarsSnap(chartSnap);
 
     if (!STATIC_MODE || (chartSnap && chartSnap.cme6l)) {
-      _loadSymbolBars('CME:6L1!', MON_6L_TF, chartSnap, !STATIC_MODE).then(b => {
+      _loadSymbolBars('CME:6L1!', MON_6L_TF, chartSnap, true).then(b => {
         if ((MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') && b.length) {
           _drawCandleChart('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
         }
       });
-      _loadSymbolBars('AMEX:EWZ', MON_EWZ_TF, chartSnap, !STATIC_MODE).then(b => {
+      _loadSymbolBars('AMEX:EWZ', MON_EWZ_TF, chartSnap, true).then(b => {
         if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas' && b.length) {
           _drawCandleChart('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_EWZ_TF, dec: 2, style: MON_EWZ_STYLE });
         }
@@ -4190,6 +4200,28 @@ async function _loadMonitorData() {
   } catch {}
 }
 
+let MON_SPOT_TIMER = null;
+async function _fetchSpotRealtime() {
+  try {
+    const r = await fetch('https://scanner.tradingview.com/global/scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: '{"symbols":{"tickers":["FX_IDC:USDBRL","TVC:DXY"]},"columns":["name","close","change"]}'
+    });
+    if (!r.ok) return;
+    const d = await r.json();
+    const row = (d?.data || []).find(x => x.s === 'FX_IDC:USDBRL');
+    const px = row?.d?.[1];
+    const chg = row?.d?.[2];
+    const el = document.getElementById('monSpotRt');
+    if (el && px > 0) {
+      const inv = 1 / Number(px);
+      const [cTxt, cCls] = _fmtChg(chg);
+      el.innerHTML = `| Spot 0-Delay: <span class="${cCls}">R$ ${Number(px).toFixed(4).replace('.', ',')} (${cTxt})</span> · 1/USD=${inv.toFixed(5)}`;
+    }
+  } catch {}
+}
+
 function initMonitorView() {
   _loadMonitorData();
   if (MONITOR_INITED) return;
@@ -4197,9 +4229,11 @@ function initMonitorView() {
 
   _tickMonitorClock();
   MONITOR_CLOCK_TIMER = setInterval(_tickMonitorClock, 1000);
+  _fetchSpotRealtime();
+  MON_SPOT_TIMER = setInterval(() => { if (ACTIVE_VIEW === 'monitor') _fetchSpotRealtime(); }, 4000);
   MONITOR_DATA_TIMER = setInterval(() => {
     if (ACTIVE_VIEW === 'monitor') _loadMonitorData();
-  }, STATIC_MODE ? 15000 : 8000);
+  }, 8000);
 
   _update6lParity();
   const inp = document.getElementById('mon6lInput');
