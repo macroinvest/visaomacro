@@ -3733,6 +3733,7 @@ function _pushEwzTick(price) {
   }
 }
 async function _renderEwzChart(forceApi) {
+  MON_EWZ_MODE = 'canvas';
   const btn = document.getElementById('monEwzToggleBtn');
   if (btn) btn.textContent = (MON_EWZ_MODE === 'canvas') ? 'TV' : 'Área';
   const stBtn = document.getElementById('monEwzStyleBtn');
@@ -3806,7 +3807,8 @@ function setMonitorChartMode(mode) {
     if (boxB) boxB.style.display = '';
     if (hdrA) hdrA.textContent = 'CME:6L1! — Real Brasileiro Futuro';
     _render6lNativeChart(true);
-    _tvChart('monChartB', 'AMEX:EWZ');
+    MON_EWZ_MODE = 'canvas';
+    _renderEwzChart(true);
   } else if (mode === '6L1_ONLY') {
     if (grid) grid.classList.add('single');
     if (boxB) boxB.style.display = 'none';
@@ -4051,11 +4053,13 @@ function _renderSpotEl(px, chg) {
 
 function _drawIfChanged(canvasId, bars, opts) {
   if (!Array.isArray(bars) || !bars.length) return;
-  const cw = document.getElementById(canvasId)?.clientWidth || 0;
+  const box = document.getElementById(canvasId);
+  const cw = box?.clientWidth || 0;
   if (!cw) return;
+  const hasCanvas = Boolean(box.querySelector('canvas'));
   const last = bars[bars.length - 1];
-  const sig = [opts.symbol, opts.tf, opts.style, MON_CURRENT_CHART_MODE, cw, bars.length, last.join(',')].join('|');
-  if (MON_LAST_CHART_SIG[canvasId] === sig) return;
+  const sig = [opts.symbol, opts.tf, opts.style, MON_CURRENT_CHART_MODE, _monTheme(), cw, hasCanvas, bars.length, last.join(',')].join('|');
+  if (hasCanvas && MON_LAST_CHART_SIG[canvasId] === sig) return;
   MON_LAST_CHART_SIG[canvasId] = sig;
   _drawCandleChart(canvasId, bars, opts);
 }
