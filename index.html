@@ -3804,13 +3804,13 @@ function setMonitorChartMode(mode) {
   if (mode === 'split') {
     if (grid) grid.classList.remove('single');
     if (boxB) boxB.style.display = '';
-    if (hdrA) hdrA.textContent = 'CME:6L1! — Real Brasileiro Futuro (CME ao vivo)';
+    if (hdrA) hdrA.textContent = 'CME:6L1! — Real Brasileiro Futuro';
     _render6lNativeChart(true);
     _tvChart('monChartB', 'AMEX:EWZ');
   } else if (mode === '6L1_ONLY') {
     if (grid) grid.classList.add('single');
     if (boxB) boxB.style.display = 'none';
-    if (hdrA) hdrA.textContent = 'CME:6L1! — Real Brasileiro Futuro (CME ao vivo)';
+    if (hdrA) hdrA.textContent = 'CME:6L1! — Real Brasileiro Futuro';
     _render6lNativeChart(true);
   } else {
     if (grid) grid.classList.add('single');
