@@ -18,6 +18,7 @@ import html as html_lib
 import io
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -54,6 +55,19 @@ NY_TZ = timezone(timedelta(hours=-5))
 TIMEOUT = 25
 
 BLS_URL = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+BLS_URL_V2 = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+FRED_OBS_URL = "https://api.stlouisfed.org/fred/series/observations"
+BLS_TO_FRED = {
+    "CUSR0000SA0": "CPIAUCSL",
+    "CUUR0000SA0": "CPIAUCNS",
+    "CUSR0000SA0L1E": "CPILFESL",
+    "CUUR0000SA0L1E": "CPILFENS",
+    "WPSFD4": "PPIFIS",
+    "LNS14000000": "UNRATE",
+    "CES0000000001": "PAYEMS",
+    "CES0500000003": "CES0500000003",
+    "JTS000000000000000JOL": "JTSJOL",
+}
 BLS_SERIES = [
     "CUSR0000SA0",            # CPI Headline SA
     "CUUR0000SA0",            # CPI Headline NSA
@@ -211,21 +225,86 @@ def _parse_float(raw: Any) -> float | None:
         return None
 
 
+def _parse_br_dt(s: str) -> date:
+    return datetime.strptime(s, "%d/%m/%Y").date()
+
+
+def _merge_keep_newest(
+    new_pts: list[list[Any]],
+    prev_pts: Any,
+    min_date: date,
+) -> list[list[Any]]:
+    merged: dict[date, Any] = {}
+    if isinstance(prev_pts, list):
+        for item in prev_pts:
+            if isinstance(item, list) and len(item) >= 2:
+                try:
+                    dt = _parse_br_dt(str(item[0]))
+                    if dt >= min_date:
+                        merged[dt] = item[1]
+                except Exception:
+                    pass
+    for item in new_pts or []:
+        if isinstance(item, list) and len(item) >= 2:
+            try:
+                dt = _parse_br_dt(str(item[0]))
+                if dt >= min_date:
+                    merged[dt] = item[1]
+            except Exception:
+                pass
+    return [[br_date(dt), merged[dt]] for dt in sorted(merged)]
+
+
+def _fetch_fred_series_monthly(series_id: str, start_date: date, api_key: str) -> dict[date, float]:
+    url = (
+        f"{FRED_OBS_URL}?series_id={series_id}"
+        f"&observation_start={start_date.isoformat()}"
+        f"&api_key={api_key}&file_type=json"
+    )
+    data = fetch_json(url, tries=2)
+    out: dict[date, float] = {}
+    for obs in data.get("observations") or []:
+        val = _parse_float(obs.get("value"))
+        if val is None:
+            continue
+        try:
+            dt = date.fromisoformat(str(obs.get("date"))[:10])
+            out[date(dt.year, dt.month, 1)] = val
+        except Exception:
+            continue
+    return out
+
+
 def collect_bls(today: date, prev_series: dict[str, Any]) -> tuple[dict[str, Any], bool]:
     min_10y = date(today.year - 10, 1, 1)
-    windows = [
-        (str(today.year - 11), str(today.year - 6)),
-        (str(today.year - 5), str(today.year)),
-    ]
+    bls_key = os.environ.get("BLS_API_KEY", "").strip()
+    fred_key = os.environ.get("FRED_API_KEY", "").strip()
+
+    if bls_key:
+        windows = [(str(today.year - 11), str(today.year))]
+    else:
+        # Janela mais recente primeiro para nunca truncar em 2020 se a cota acabar na 2a chamada
+        windows = [
+            (str(today.year - 5), str(today.year)),
+            (str(today.year - 11), str(today.year - 6)),
+        ]
+
     raw_map: dict[str, dict[date, float]] = {sid: {} for sid in BLS_SERIES}
     any_ok = False
-    for start_y, end_y in windows:
+    for idx, (start_y, end_y) in enumerate(windows):
+        if idx > 0:
+            time.sleep(0.6)
         try:
-            payload = _post_json(
-                BLS_URL,
-                {"seriesid": BLS_SERIES, "startyear": start_y, "endyear": end_y},
-                tries=2,
-            )
+            req_body: dict[str, Any] = {
+                "seriesid": BLS_SERIES,
+                "startyear": start_y,
+                "endyear": end_y,
+            }
+            url = BLS_URL
+            if bls_key:
+                req_body["registrationkey"] = bls_key
+                url = BLS_URL_V2
+            payload = _post_json(url, req_body, tries=2)
             status = payload.get("status")
             if status != "REQUEST_SUCCEEDED":
                 msgs = payload.get("message") or []
@@ -252,13 +331,31 @@ def collect_bls(today: date, prev_series: dict[str, Any]) -> tuple[dict[str, Any
         except Exception as exc:
             log_warn(f"BLS ({start_y}-{end_y}): {exc}")
 
+    # Fallback oficial via FRED para qualquer serie BLS sem dados recentes
+    if fred_key:
+        cutoff_recent = date(today.year - 1, 1, 1)
+        fred_start = date(today.year - 11, 1, 1)
+        for bls_sid, fred_sid in BLS_TO_FRED.items():
+            pts_map = raw_map.get(bls_sid) or {}
+            if pts_map and max(pts_map) >= cutoff_recent:
+                continue
+            try:
+                f_pts = _fetch_fred_series_monthly(fred_sid, fred_start, fred_key)
+                if f_pts:
+                    pts_map.update(f_pts)
+                    raw_map[bls_sid] = pts_map
+                    any_ok = True
+            except Exception as exc:
+                log_warn(f"FRED fallback ({fred_sid}): {exc}")
+
+    ppi_yoy_src = raw_map["WPUFD4"] if raw_map["WPUFD4"] else raw_map["WPSFD4"]
     computed = {
         "cpi_mom": _compute_mom(raw_map["CUSR0000SA0"], min_10y),
         "cpi_yoy": _compute_yoy(raw_map["CUUR0000SA0"], min_10y),
         "core_cpi_mom": _compute_mom(raw_map["CUSR0000SA0L1E"], min_10y),
         "core_cpi_yoy": _compute_yoy(raw_map["CUUR0000SA0L1E"], min_10y),
         "ppi_mom": _compute_mom(raw_map["WPSFD4"], min_10y),
-        "ppi_yoy": _compute_yoy(raw_map["WPUFD4"], min_10y),
+        "ppi_yoy": _compute_yoy(ppi_yoy_src, min_10y),
         "unrate": _to_pairs(raw_map["LNS14000000"], min_date=min_10y, decimals=2),
         "payroll": _compute_diff_month(raw_map["CES0000000001"], min_10y),
         "payroll_total": _to_pairs({d: v / 1000.0 for d, v in raw_map["CES0000000001"].items()}, min_date=min_10y, decimals=3),
@@ -268,16 +365,15 @@ def collect_bls(today: date, prev_series: dict[str, Any]) -> tuple[dict[str, Any
         "jolts": _to_pairs({d: v / 1000.0 for d, v in raw_map["JTS000000000000000JOL"].items()}, min_date=min_10y, decimals=3),
         "jolts_chg": _compute_diff_month(raw_map["JTS000000000000000JOL"], min_10y),
     }
+
     out: dict[str, Any] = {}
     ok_keys = 0
     for k, pts in computed.items():
-        if pts:
-            out[k] = pts
+        merged_pts = _merge_keep_newest(pts, prev_series.get(k), min_10y)
+        if merged_pts:
+            out[k] = merged_pts
             ok_keys += 1
-        elif k in prev_series:
-            out[k] = prev_series[k]
     return out, (any_ok and ok_keys > 0)
-
 
 def _fetch_bea_flat_file(
     url: str,
