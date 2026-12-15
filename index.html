@@ -610,7 +610,7 @@
   .mon-charts-grid.single { grid-template-columns: 1fr; }
   .mon-chart-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
   .mon-chart-hdr { display: flex; flex-direction: column; align-items: stretch; justify-content: center; padding: 8px 12px; background: var(--card-soft); border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--fg); gap: 6px; }
-  .mon-pre-badge { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: none; background: transparent; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .mon-pre-badge { display: inline; padding: 0; border: none; background: transparent; font-family: monospace; font-size: 13.5px; font-weight: 700; color: var(--primary); }
   .mon-chart-frame { height: 400px; width: 100%; position: relative; }
   .mon-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .mon-panel { background: var(--card-soft); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
@@ -1227,7 +1227,7 @@
               <button type="button" class="mon-btn" id="monEwzStyleBtn">Candles</button>
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span id="monEwzHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:monospace;">Proxy acionário Brasil em USD</span>
             <span id="monEwzPreMarket" class="mon-pre-badge">PRÉ-MARKET: <span class="mon-neu">--</span></span>
           </div>
@@ -4133,20 +4133,18 @@ async function _loadMonitorData() {
     const ewzQ = qLive['AMEX:EWZ'];
     const ewzPreEl = document.getElementById('monEwzPreMarket');
     if (ewzPreEl) {
+      const chunks = [];
       if (ewzQ && ewzQ.pre > 0) {
         const [pTxt, pCls] = _fmtChg(ewzQ.preChg);
-        let html = `PRÉ-MARKET: <span class="${pCls}">US$ ${_fmtPx(ewzQ.pre, 2)} (${pTxt})</span>`;
-        if (ewzQ.post > 0 && ewzQ.postChg !== undefined && ewzQ.postChg !== null && Math.abs(ewzQ.postChg) > 0.001) {
-          const [aTxt, aCls] = _fmtChg(ewzQ.postChg);
-          html += ` <span class="mon-neu">· PÓS:</span> <span class="${aCls}">US$ ${_fmtPx(ewzQ.post, 2)} (${aTxt})</span>`;
-        }
-        ewzPreEl.innerHTML = html;
-      } else if (ewzQ && ewzQ.post > 0) {
-        const [aTxt, aCls] = _fmtChg(ewzQ.postChg);
-        ewzPreEl.innerHTML = `PÓS-MARKET: <span class="${aCls}">US$ ${_fmtPx(ewzQ.post, 2)} (${aTxt})</span>`;
-      } else {
-        ewzPreEl.innerHTML = `PRÉ-MARKET: <span class="mon-neu">--</span>`;
+        chunks.push(`<span class="mon-neu">PRÉ-MARKET:</span> US$ ${_fmtPx(ewzQ.pre, 2)} (<span class="${pCls}">${pTxt}</span>)`);
       }
+      if (ewzQ && ewzQ.post > 0) {
+        const [aTxt, aCls] = _fmtChg(ewzQ.postChg);
+        chunks.push(`<span class="mon-neu">PÓS:</span> US$ ${_fmtPx(ewzQ.post, 2)} (<span class="${aCls}">${aTxt}</span>)`);
+      }
+      ewzPreEl.innerHTML = chunks.length
+        ? `<span class="mon-neu">·</span> ` + chunks.join(` <span class="mon-neu">·</span> `)
+        : `<span class="mon-neu">· PRÉ-MARKET: --</span>`;
     }
 
     const ptaxPts = br?.sgs?.ptax || [];
