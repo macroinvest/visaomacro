@@ -310,7 +310,7 @@ def fetch_tv_ohlc(symbol: str = "CME:6L1!", interval: str = "5", count: int = 24
             sock,
             _tv_ws_pack(
                 "resolve_symbol",
-                [cs, "sds_sym_1", "=" + json.dumps({"symbol": symbol, "adjustment": "splits", "session": "regular"})],
+                [cs, "sds_sym_1", "=" + json.dumps({"symbol": symbol, "adjustment": "splits", "session": "extended"})],
             ),
         )
         _tv_ws_send(sock, _tv_ws_pack("create_series", [cs, "sds_1", "s1", "sds_sym_1", str(interval), int(count), ""]))

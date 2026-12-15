@@ -3377,7 +3377,7 @@ let MON_BARS_CACHE = {};
 let MON_EWZ_MODE = 'tv';
 let MON_EWZ_FALLBACK_TMR = null;
 let MON_CANVAS_RO = {};
-let MON_LAST_BARS_FETCH = 0;
+let MON_LAST_FETCH_BY_KEY = {};
 
 function _saveBarsCache() {
   try { localStorage.setItem('mon:bars_cache_v1', JSON.stringify(MON_BARS_CACHE)); } catch {}
@@ -3585,16 +3585,21 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   if (usSnap && usSnap.cme6l) {
     const srcMap = (sym === 'AMEX:EWZ') ? (usSnap.cme6l.ewz || {}) : usSnap.cme6l;
     for (const k of ['5', '15', '60', '1D']) {
-      if (Array.isArray(srcMap[k]) && srcMap[k].length) {
-        MON_BARS_CACHE[sym + '|' + k] = srcMap[k];
+      const incoming = srcMap[k];
+      const cur = MON_BARS_CACHE[sym + '|' + k];
+      if (Array.isArray(incoming) && incoming.length) {
+        if (!Array.isArray(cur) || !cur.length || Number(incoming[incoming.length - 1][0]) >= Number(cur[cur.length - 1][0])) {
+          MON_BARS_CACHE[sym + '|' + k] = incoming;
+        }
       }
     }
     _saveBarsCache();
   }
   const nowMs = Date.now();
-  if (!STATIC_MODE && (forceApi || !MON_BARS_CACHE[key] || (nowMs - MON_LAST_BARS_FETCH) > 60000)) {
+  const lastF = MON_LAST_FETCH_BY_KEY[key] || 0;
+  if (!STATIC_MODE && (forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 14000)) {
     try {
-      MON_LAST_BARS_FETCH = nowMs;
+      MON_LAST_FETCH_BY_KEY[key] = nowMs;
       const r = await fetch(`/api/6l-bars?sym=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}`, { credentials: 'same-origin' });
       if (r.ok) {
         const d = await r.json();
@@ -3610,18 +3615,33 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
 
 function _push6lTick(price) {
   if (!(price > 0)) return;
+  const p = Number(price);
   const key = 'CME:6L1!|' + MON_6L_TF;
   const arr = MON_BARS_CACHE[key];
   if (!Array.isArray(arr) || !arr.length) return;
   const last = arr[arr.length - 1];
-  last[2] = Math.max(Number(last[2]), Number(price));
-  last[3] = Math.min(Number(last[3]), Number(price));
-  last[4] = Number(price);
+  const bucketSec = (MON_6L_TF === '5') ? 300 : (MON_6L_TF === '15' ? 900 : (MON_6L_TF === '60' ? 3600 : 86400));
+  if (MON_6L_TF !== '1D') {
+    const delayedNow = Math.floor(Date.now() / 1000) - 600;
+    const targetTs = Math.floor(delayedNow / bucketSec) * bucketSec;
+    if (targetTs > Number(last[0])) {
+      arr.push([targetTs, p, p, p, p, 0]);
+      if (arr.length > 260) arr.shift();
+    } else {
+      last[2] = Math.max(Number(last[2]), p);
+      last[3] = Math.min(Number(last[3]), p);
+      last[4] = p;
+    }
+  } else {
+    last[2] = Math.max(Number(last[2]), p);
+    last[3] = Math.min(Number(last[3]), p);
+    last[4] = p;
+  }
+  _saveBarsCache();
   if (MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') {
     _drawCandleChart('monChartA', arr, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5 });
   }
 }
-
 async function _render6lNativeChart(forceApi) {
   const tfBar = document.getElementById('mon6lTfBar');
   if (tfBar) tfBar.style.display = 'flex';
@@ -3857,7 +3877,7 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'BMFBOVESPA:WDO1!', name: 'Dólar Fut', dec: 2, b3: 'DOL' },
     ], q, b3),
     _renderQuotePanel('Dol / Ind. Futuro (CME / B3)', [
-      { sym: 'CME:6L1!', name: 'CME-6L!', dec: 4 },
+      { sym: 'CME:6L1!', name: 'CME-6L!', dec: 5 },
       { sym: 'BMFBOVESPA:WDO1!', name: 'Mini Dólar', dec: 2, b3: 'WDO' },
       { sym: 'BMFBOVESPA:WIN1!', name: 'Índice Futuro', dec: 0, b3: 'WIN' },
     ], q, b3),
@@ -3963,11 +3983,11 @@ function _renderMonitorTables(op, br, us) {
     _push6lTick(q6l.price);
     const [cTxt, cCls] = _fmtChg(q6l.chg);
     const b = document.getElementById('mon6lLiveBadge');
-    if (b) b.innerHTML = `${_fmtPx(q6l.price, 4)} <span class="${cCls}">(${cTxt})</span>`;
+    if (b) b.innerHTML = `${_fmtPx(q6l.price, 5)} <span class="${cCls}">(${cTxt})</span>`;
     const h = document.getElementById('mon6lHdrPrice');
-    if (h) h.innerHTML = `CME:6L1! ao vivo: ${_fmtPx(q6l.price, 4)} (<span class="${cCls}">${cTxt}</span>) · R$ ${(1 / q6l.price).toFixed(4).replace('.', ',')}`;
+    if (h) h.innerHTML = `CME:6L1! ao vivo: ${_fmtPx(q6l.price, 5)} (<span class="${cCls}">${cTxt}</span>) · R$ ${(1 / q6l.price).toFixed(4).replace('.', ',')}`;
     if (MON_AUTO_6L && document.getElementById('mon6lInput')) {
-      document.getElementById('mon6lInput').value = q6l.price.toFixed(4);
+      document.getElementById('mon6lInput').value = q6l.price.toFixed(5);
       _update6lParity();
     }
   }
@@ -3980,8 +4000,9 @@ function _renderMonitorTables(op, br, us) {
 
 async function _loadMonitorData() {
   try {
-    const brUrl = STATIC_MODE ? './data/macro.json' : '/api/macro';
-    const usUrl = STATIC_MODE ? './data/macro_eua.json' : '/api/macro-eua';
+    const bust = Math.floor(Date.now() / 60000);
+    const brUrl = STATIC_MODE ? `./data/macro.json?v=${bust}` : '/api/macro';
+    const usUrl = STATIC_MODE ? `./data/macro_eua.json?v=${bust}` : '/api/macro-eua';
     const opPromise = STATIC_MODE
       ? _fetchDirectScanner().catch(() => null)
       : fetch('/api/operational', { credentials: 'same-origin' })
