@@ -3364,7 +3364,7 @@ let MON_AUTO_6L = true;
 let MON_CURRENT_CHART_MODE = 'split';
 let MON_LWC_PROMISE = null;
 const MON_SCAN_TICKERS = [
-  'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'TVC:RUT', 'TVC:VIX', 'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME_MINI:RTY1!', 'EUREX:FESX1!', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'NYMEX:CL1!', 'ICEEUR:BRN1!', 'COMEX:GC1!', 'COMEX:SI1!', 'COMEX:HG1!', 'SGX:FEF1!', 'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!', 'ICEUS:KC1!', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX_IDC:USDGBP', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX_IDC:USDAUD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
+  'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'TVC:RUT', 'TVC:VIX', 'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME_MINI:RTY1!', 'EUREX:FESXZ2026', 'EUREX:FESXH2027', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'RUS:IRUS', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'NYMEX:CL1!', 'ICEEUR:BRN1!', 'COMEX:GC1!', 'COMEX:SI1!', 'COMEX:HG1!', 'SGX:FEF1!', 'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!', 'ICEUS:KC1!', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX_IDC:USDGBP', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX_IDC:USDAUD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
 ];
 function _monTheme() {
   if (typeof currentTheme === 'function') return currentTheme();
@@ -3944,6 +3944,18 @@ function _renderMonitorTables(op, br, us) {
   const c3 = document.getElementById('monCol3');
   const c4 = document.getElementById('monCol4');
 
+  const fesxSym = (function() {
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    for (const [qm, code] of [[3, 'H'], [6, 'M'], [9, 'U'], [12, 'Z']]) {
+      if (m < qm || (m === qm && d <= 17)) {
+        const cand = 'EUREX:FESX' + code + y;
+        if (q[cand]) return cand;
+      }
+    }
+    return q['EUREX:FESXH' + (y + 1)] ? ('EUREX:FESXH' + (y + 1)) : (q['EUREX:FESXH2027'] ? 'EUREX:FESXH2027' : 'EUREX:FESXZ2026');
+  })();
+
   if (c1) c1.innerHTML = [
     _renderQuotePanel('1 · Américas', [
       { sym: 'DJ:DJI', name: 'Dow Jones', dec: 2 },
@@ -3957,19 +3969,20 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'CME_MINI:ES1!', name: 'S&P 500 Fut', dec: 2 },
       { sym: 'CME_MINI:NQ1!', name: 'Nasdaq Fut', dec: 2 },
       { sym: 'CME_MINI:RTY1!', name: 'Russell 2000 Fut', dec: 1 },
-      { sym: 'EUREX:FESX1!', name: 'E. Stoxx 50 Fut', dec: 0 },
+      { sym: fesxSym, name: 'E. Stoxx 50 Fut', dec: 0 },
     ], q, b3),
   ].join('');
 
   if (c2) c2.innerHTML = [
     _renderQuotePanel('3 · Europa', [
-      { sym: 'EUREX:FESX1!', name: 'Euro Stoxx 50', dec: 0 },
+      { sym: 'TVC:SX5E', name: 'Euro Stoxx 50', dec: 2 },
       { sym: 'FTSE:UKX', name: 'Inglaterra', dec: 2 },
       { sym: 'TVC:CAC40', name: 'França', dec: 2 },
       { sym: 'XETR:DAX', name: 'Alemanha', dec: 2 },
       { sym: 'TVC:FTMIB', name: 'Itália', dec: 0 },
       { sym: 'SIX:SMI', name: 'Suíça (SMI)', dec: 2 },
       { sym: 'OMXSTO:OMXS30', name: 'Suécia (OMXS30)', dec: 2 },
+      { sym: 'RUS:IRUS', name: 'Rússia (MOEX)', dec: 2 },
     ], q, b3),
     _renderQuotePanel('4 · Ásia e Oceania', [
       { sym: 'TVC:NI225', name: 'Japão', dec: 0 },
