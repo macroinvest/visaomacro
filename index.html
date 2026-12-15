@@ -1911,12 +1911,13 @@ async function ensureBulletinFrame(kind, force = false) {
         STATIC_FRAME_CACHE[cacheKey] = rawHtml;
       }
       if (SELECTED_DATE !== targetDate) return;
-      const themed = rawHtml.replace(/<html\b([^>]*)>/i, (_, attrs) => `<html${attrs.replace(/\sdata-theme="[^"]*"/i, '')} data-theme="${currentTheme()}">`);
-      frame.srcdoc = themed;
+      frame.onload = () => _applyFrameThemeCss(frame);
+      frame.srcdoc = _injectHtmlThemeCss(rawHtml, currentTheme());
     } catch (e) {
       frame.srcdoc = `<!DOCTYPE html><html lang="pt-BR"><body style="font-family:system-ui;padding:24px;color:#b91c1c;">Erro ao descriptografar documento (${esc(e.message || e)}).</body></html>`;
     }
   } else {
+    frame.onload = () => _applyFrameThemeCss(frame);
     frame.src = `/api/boletins/${encodeURIComponent(targetDate)}/${kind}?theme=${currentTheme()}`;
   }
   if (kind === 'operacional') LOADED_OP_FRAME_DATE = targetDate;
