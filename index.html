@@ -610,7 +610,7 @@
   .mon-chart-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
   .mon-chart-hdr { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; background: var(--card-soft); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--fg); gap: 8px; flex-wrap: wrap; }
   .mon-chart-frame { height: 390px; width: 100%; position: relative; }
-  .mon-desk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: start; }
+  .mon-desk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; }
   .mon-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .mon-panel { background: var(--card-soft); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
   .mon-panel-h { background: var(--card); border-bottom: 1px solid var(--border); padding: 5px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
@@ -619,13 +619,13 @@
   .mon-tbl th:not(:first-child), .mon-tbl td:not(:first-child) { text-align: right; }
   .mon-tbl td { padding: 3.5px 6px; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
   .mon-tbl tr:last-child td { border-bottom: none; }
-  .mon-tbl td:first-child { color: var(--fg); overflow: hidden; text-overflow: ellipsis; max-width: 125px; }
+  .mon-tbl td:first-child { color: var(--fg); overflow: hidden; text-overflow: ellipsis; max-width: 165px; }
   .mon-val { color: var(--fg); font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
   .mon-up { color: var(--success); font-weight: 700; }
   .mon-dn { color: var(--error); font-weight: 700; }
   .mon-neu { color: var(--muted); font-weight: 600; }
   .mon-tm { color: var(--muted); font-size: 10px; font-family: ui-monospace, Consolas, monospace; }
-  @media (max-width: 1380px) { .mon-desk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1180px) { .mon-desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 960px) { .mon-charts-grid, .mon-desk-grid { grid-template-columns: 1fr; } }
 </style>
 <script>
@@ -1253,7 +1253,6 @@
       <div class="mon-col" id="monCol2"></div>
       <div class="mon-col" id="monCol3"></div>
       <div class="mon-col" id="monCol4"></div>
-      <div class="mon-col" id="monCol5"></div>
     </div>
   </div>
 </div>
@@ -3363,23 +3362,7 @@ let MON_AUTO_6L = true;
 let MON_CURRENT_CHART_MODE = 'split';
 let MON_LWC_PROMISE = null;
 const MON_SCAN_TICKERS = [
-  'BMFBOVESPA:IBOV', 'BMFBOVESPA:IBRX50', 'AMEX:EWZ', 'DJ:DJI', 'SP:SPX',
-  'NASDAQ:NDX', 'TVC:RUT', 'TVC:VIX', 'BCBA:IMV', 'BMV:ME',
-  'EUREX:FESX1!', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB',
-  'TVC:NI225', 'HSI:HSI', 'KRX:KOSPI', 'TWSE:IX0001', 'SSE:000001', 'ASX:XJO',
-  'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME:6L1!',
-  'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!',
-  'NYMEX:CL1!', 'ICEEUR:BRN1!', 'COMEX:GC1!', 'COMEX:SI1!', 'COMEX:HG1!',
-  'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!',
-  'TVC:US10Y', 'TVC:US30Y', 'TVC:DE10Y',
-  'NYSE:VALE', 'NYSE:PBR', 'NYSE:ITUB', 'NYSE:BBD', 'NYSE:ABEV',
-  'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX:GBPUSD', 'FX:USDCAD', 'FX:USDCHF', 'FX:USDSEK',
-  'FX_IDC:USDBRL', 'FX_IDC:USDARS', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR',
-  'FX_IDC:USDTRY', 'FX_IDC:USDCNY', 'FX_IDC:USDINR', 'FX_IDC:USDCLP', 'FX_IDC:USDCOP',
-  'FX_IDC:USDPEN', 'FX:AUDUSD', 'FX_IDC:USDSGD', 'FX:NZDUSD',
-  'BMFBOVESPA:IMAT', 'BMFBOVESPA:SMLL', 'BMFBOVESPA:IMOB', 'BMFBOVESPA:INDX',
-  'BMFBOVESPA:IFNC', 'BMFBOVESPA:ICON', 'BMFBOVESPA:IEEX', 'BMFBOVESPA:IFIX', 'BMFBOVESPA:UTIL',
-  'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BMFBOVESPA:HASH11', 'BINANCE:SOLUSDT'
+  'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'TVC:RUT', 'TVC:VIX', 'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME_MINI:RTY1!', 'EUREX:FESX1!', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'NYMEX:CL1!', 'ICEEUR:BRN1!', 'COMEX:GC1!', 'COMEX:SI1!', 'COMEX:HG1!', 'SGX:FEF1!', 'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!', 'ICEUS:KC1!', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX:GBPUSD', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDARS', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX_IDC:USDTRY', 'FX_IDC:USDCNY', 'FX_IDC:USDINR', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
 ];
 function _monTheme() {
   if (typeof currentTheme === 'function') return currentTheme();
@@ -3953,46 +3936,21 @@ function _renderMonitorTables(op, br, us) {
   const c2 = document.getElementById('monCol2');
   const c3 = document.getElementById('monCol3');
   const c4 = document.getElementById('monCol4');
-  const c5 = document.getElementById('monCol5');
 
   if (c1) c1.innerHTML = [
-    _renderQuotePanel('Américas', [
-      { sym: 'BMFBOVESPA:IBOV', name: 'Ibovespa', dec: 0 },
-      { sym: 'BMFBOVESPA:IBRX50', name: 'IBRX50', dec: 0 },
-      { sym: 'AMEX:EWZ', name: 'EWZ', dec: 2 },
+    _renderQuotePanel('1 · Américas', [
       { sym: 'DJ:DJI', name: 'Dow Jones', dec: 2 },
       { sym: 'SP:SPX', name: 'S&P 500', dec: 2 },
       { sym: 'NASDAQ:NDX', name: 'Nasdaq', dec: 2 },
       { sym: 'TVC:RUT', name: 'Russell 2000', dec: 2 },
       { sym: 'TVC:VIX', name: 'S&P 500 VIX', dec: 2 },
-      { sym: 'BCBA:IMV', name: 'Argentina', dec: 0 },
-      { sym: 'BMV:ME', name: 'México', dec: 0 },
     ], q, b3),
-    _renderQuotePanel('Europa', [
-      { sym: 'EUREX:FESX1!', name: 'Euro Stoxx 50', dec: 0 },
-      { sym: 'FTSE:UKX', name: 'Inglaterra', dec: 2 },
-      { sym: 'TVC:CAC40', name: 'França', dec: 2 },
-      { sym: 'XETR:DAX', name: 'Alemanha', dec: 2 },
-      { sym: 'TVC:FTMIB', name: 'Itália', dec: 0 },
-    ], q, b3),
-  ].join('');
-
-  if (c2) c2.innerHTML = [
-    _renderQuotePanel('Ásia e Oceania', [
-      { sym: 'TVC:NI225', name: 'Japão', dec: 0 },
-      { sym: 'KRX:KOSPI', name: 'Coreia do Sul', dec: 2 },
-      { sym: 'HSI:HSI', name: 'Hong Kong', dec: 2 },
-      { sym: 'TWSE:IX0001', name: 'Taiwan', dec: 0 },
-      { sym: 'SSE:000001', name: 'China', dec: 2 },
-      { sym: 'ASX:XJO', name: 'Austrália', dec: 2 },
-    ], q, b3),
-    _renderQuotePanel('Futuros', [
+    _renderQuotePanel('2 · Futuros', [
       { sym: 'CBOT_MINI:YM1!', name: 'Dow Jones Fut', dec: 1 },
       { sym: 'CME_MINI:ES1!', name: 'S&P 500 Fut', dec: 2 },
       { sym: 'CME_MINI:NQ1!', name: 'Nasdaq Fut', dec: 2 },
+      { sym: 'CME_MINI:RTY1!', name: 'Russell 2000 Fut', dec: 1 },
       { sym: 'EUREX:FESX1!', name: 'E. Stoxx 50 Fut', dec: 0 },
-      { sym: 'BMFBOVESPA:WIN1!', name: 'Ibovespa Fut', dec: 0, b3: 'WIN' },
-      { sym: 'BMFBOVESPA:WDO1!', name: 'Dólar Fut', dec: 2, b3: 'DOL' },
     ], q, b3),
     _renderQuotePanel('Dol / Ind. Futuro (CME / B3)', [
       { sym: 'CME:6L1!', name: 'CME-6L!', dec: 5 },
@@ -4001,38 +3959,53 @@ function _renderMonitorTables(op, br, us) {
     ], q, b3),
   ].join('');
 
+  if (c2) c2.innerHTML = [
+    _renderQuotePanel('3 · Europa', [
+      { sym: 'EUREX:FESX1!', name: 'Euro Stoxx 50', dec: 0 },
+      { sym: 'FTSE:UKX', name: 'Inglaterra', dec: 2 },
+      { sym: 'TVC:CAC40', name: 'França', dec: 2 },
+      { sym: 'XETR:DAX', name: 'Alemanha', dec: 2 },
+      { sym: 'TVC:FTMIB', name: 'Itália', dec: 0 },
+      { sym: 'SIX:SMI', name: 'Suíça (SMI)', dec: 2 },
+      { sym: 'OMXSTO:OMXS30', name: 'Suécia (OMXS30)', dec: 2 },
+    ], q, b3),
+    _renderQuotePanel('4 · Ásia e Oceania', [
+      { sym: 'TVC:NI225', name: 'Japão', dec: 0 },
+      { sym: 'KRX:KOSPI', name: 'Coreia do Sul', dec: 2 },
+      { sym: 'HSI:HSI', name: 'Hong Kong', dec: 2 },
+      { sym: 'TWSE:IX0001', name: 'Taiwan', dec: 0 },
+      { sym: 'SSE:000001', name: 'China', dec: 2 },
+    ], q, b3),
+  ].join('');
+
   if (c3) c3.innerHTML = [
-    _renderQuotePanel('Commodities', [
+    _renderQuotePanel('5 · Commodities', [
       { sym: 'NYMEX:CL1!', name: 'Petróleo WTI', dec: 2 },
       { sym: 'ICEEUR:BRN1!', name: 'Petróleo Brent', dec: 2 },
       { sym: 'COMEX:GC1!', name: 'Ouro', dec: 2 },
-      { sym: 'COMEX:HG1!', name: 'Cobre', dec: 4 },
       { sym: 'COMEX:SI1!', name: 'Prata', dec: 3 },
+      { sym: 'COMEX:HG1!', name: 'Cobre', dec: 4 },
+      { sym: 'SGX:FEF1!', name: 'Minério Ferro', dec: 2 },
       { sym: 'NYMEX:NG1!', name: 'Gás Natural', dec: 3 },
       { sym: 'CBOT:ZC1!', name: 'Milho', dec: 2 },
       { sym: 'CBOT:ZS1!', name: 'Soja', dec: 2 },
+      { sym: 'ICEUS:KC1!', name: 'Café', dec: 2 },
     ], q, b3),
-    _renderQuotePanel('Treasuries & ADRs', [
+    _renderQuotePanel('Treasuries', [
       { sym: 'TVC:US10Y', name: 'U.S. 10 Treasury', dec: 3 },
       { sym: 'TVC:US30Y', name: 'U.S. 30 Treasury', dec: 3 },
-      { sym: 'TVC:DE10Y', name: 'Germany 10 Bond', dec: 3 },
-      { sym: 'NYSE:VALE', name: 'Vale ADR', dec: 2 },
-      { sym: 'NYSE:PBR', name: 'Petrobras ADR', dec: 2 },
-      { sym: 'NYSE:ITUB', name: 'Itaú ADR', dec: 2 },
-      { sym: 'NYSE:BBD', name: 'Bradesco ADR', dec: 2 },
-      { sym: 'NYSE:ABEV', name: 'Ambev ADR', dec: 2 },
     ], q, b3),
   ].join('');
 
   if (c4) c4.innerHTML = [
-    _renderQuotePanel('Moedas / Cesta DX', [
+    _renderQuotePanel('Moedas / Cesta DXY', [
       { sym: 'TVC:DXY', name: 'Índice Dólar DXY', dec: 2 },
-      { sym: 'FX:EURUSD', name: 'Euro', dec: 4 },
-      { sym: 'FX:USDJPY', name: 'USD/JPY', dec: 2 },
-      { sym: 'FX:GBPUSD', name: 'GBP/USD', dec: 4 },
-      { sym: 'FX:USDCAD', name: 'USD/CAD', dec: 4 },
-      { sym: 'FX:USDSEK', name: 'USD/SEK', dec: 4 },
-      { sym: 'FX:USDCHF', name: 'USD/CHF', dec: 4 },
+      { sym: 'FX:EURUSD', name: 'Euro (57,6%)', dec: 4 },
+      { sym: 'FX:USDJPY', name: 'USD/JPY (13,6%)', dec: 2 },
+      { sym: 'FX:GBPUSD', name: 'GBP/USD (11,9%)', dec: 4 },
+      { sym: 'FX:USDCAD', name: 'USD/CAD (9,1%)', dec: 4 },
+      { sym: 'FX:USDSEK', name: 'USD/SEK (4,2%)', dec: 4 },
+      { sym: 'FX:USDCHF', name: 'USD/CHF (3,6%)', dec: 4 },
     ], q, b3),
     _renderQuotePanel('Dólar x Emergentes', [
       { sym: 'FX_IDC:USDBRL', name: 'USD/BRL', dec: 4 },
@@ -4044,56 +4017,11 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'FX_IDC:USDINR', name: 'USD/INR', dec: 3 },
     ], q, b3),
     _renderQuotePanel('Criptomoedas', [
-      { sym: 'BMFBOVESPA:HASH11', name: 'HASH11 BRL', dec: 2 },
       { sym: 'BINANCE:BTCUSDT', name: 'Bitcoin', dec: 2 },
       { sym: 'BINANCE:ETHUSDT', name: 'Ethereum', dec: 2 },
       { sym: 'BINANCE:SOLUSDT', name: 'Solana', dec: 2 },
     ], q, b3),
   ].join('');
-
-  const ptaxPts = br?.sgs?.ptax || [];
-  const lastPtax = ptaxPts.length ? ptaxPts[ptaxPts.length - 1] : null;
-  const selicPts = br?.sgs?.selic || [];
-  const lastSelic = selicPts.length ? selicPts[selicPts.length - 1] : null;
-  const diVerts = br?.di?.vertices || [];
-  const di1y = diVerts.find(v => (v[1] || 0) >= 220) || diVerts[0];
-  const di5y = diVerts.find(v => (v[1] || 0) >= 1100) || diVerts[diVerts.length - 1];
-  const us10Pts = us?.series?.us10y || [];
-  const lastUs10 = us10Pts.length ? us10Pts[us10Pts.length - 1] : null;
-
-  if (c5) {
-    const refRows = [
-      ['PTAX (BCB)', lastPtax ? `R$ ${Number(lastPtax[1]).toFixed(4)} (${lastPtax[0]})` : '--'],
-      ['Selic Meta', lastSelic ? `${lastSelic[1]}%` : '--'],
-      ['DI1 ~1A', di1y ? `${di1y[0]}: ${Number(di1y[2]).toFixed(2)}%` : '--'],
-      ['DI1 ~5A', di5y ? `${di5y[0]}: ${Number(di5y[2]).toFixed(2)}%` : '--'],
-      ['US 10Y TSY', lastUs10 ? `${lastUs10[1]}% (${lastUs10[0]})` : '--'],
-    ].map(([k, v]) => `<tr><td>${esc(k)}</td><td class="mon-val" colspan="3">${esc(v)}</td></tr>`).join('');
-
-    c5.innerHTML = [
-      _renderQuotePanel('Índices B3', [
-        { sym: 'BMFBOVESPA:IMAT', name: 'IMAT', dec: 2 },
-        { sym: 'BMFBOVESPA:SMLL', name: 'SMLL', dec: 2 },
-        { sym: 'BMFBOVESPA:IMOB', name: 'IMOB', dec: 2 },
-        { sym: 'BMFBOVESPA:INDX', name: 'INDX', dec: 2 },
-        { sym: 'BMFBOVESPA:IFNC', name: 'IFNC', dec: 2 },
-        { sym: 'BMFBOVESPA:ICON', name: 'ICON', dec: 2 },
-        { sym: 'BMFBOVESPA:IEEX', name: 'IEE', dec: 2 },
-        { sym: 'BMFBOVESPA:IFIX', name: 'FIIs (IFIX)', dec: 2 },
-        { sym: 'BMFBOVESPA:UTIL', name: 'UTIL', dec: 2 },
-      ], q, b3),
-      _renderQuotePanel('Dólar x Américas & Mundo', [
-        { sym: 'FX_IDC:USDBRL', name: 'USD/BRL', dec: 4 },
-        { sym: 'FX_IDC:USDCLP', name: 'USD/CLP', dec: 2 },
-        { sym: 'FX_IDC:USDCOP', name: 'USD/COP', dec: 2 },
-        { sym: 'FX_IDC:USDPEN', name: 'USD/PEN', dec: 4 },
-        { sym: 'FX:AUDUSD', name: 'AUD/USD', dec: 4 },
-        { sym: 'FX_IDC:USDSGD', name: 'USD/SGD', dec: 4 },
-        { sym: 'FX:NZDUSD', name: 'NZD/USD', dec: 4 },
-      ], q, b3),
-      `<div class="mon-panel"><div class="mon-panel-h"><span>Oficial BCB / DI1 / TSY</span></div><table class="mon-tbl"><tbody>${refRows}</tbody></table></div>`,
-    ].join('');
-  }
 
   const q6l = q['CME:6L1!'];
   const qEwz = q['AMEX:EWZ'];
