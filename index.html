@@ -1221,6 +1221,7 @@
               <button type="button" class="mon-btn" data-tf="15">15m</button>
               <button type="button" class="mon-btn" data-tf="60">1h</button>
               <button type="button" class="mon-btn" data-tf="1D">1D</button>
+              <button type="button" class="mon-btn" id="mon6lStyleBtn">Candles</button>
             </div>
           </div>
           <span id="mon6lHdrPrice" style="font-size:11px;color:var(--primary);font-family:monospace;">CME:6L1! carregando...</span>
@@ -3374,11 +3375,13 @@ function _monTheme() {
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 let MON_6L_TF = '5';
+let MON_6L_STYLE = 'area';
 let MON_BARS_CACHE = {};
 let MON_EWZ_MODE = 'tv';
 let MON_EWZ_FALLBACK_TMR = null;
 let MON_CANVAS_RO = {};
 let MON_LAST_FETCH_BY_KEY = {};
+let MON_LAST_SCAN_6L = null;
 
 function _saveBarsCache() {
   try { localStorage.setItem('mon:bars_cache_v1', JSON.stringify(MON_BARS_CACHE)); } catch {}
@@ -3400,7 +3403,7 @@ function _drawCandleChart(containerId, rawBars, opts) {
   }
   const bars = (Array.isArray(rawBars) ? rawBars : []).filter(b => Array.isArray(b) && b.length >= 5 && Number(b[1]) > 0);
   if (!bars.length) {
-    el.innerHTML = '<div style="padding:14px;font-size:12px;color:var(--muted);">Aguardando candles de ' + esc(opts.symbol || '') + '...</div>';
+    el.innerHTML = '<div style="padding:14px;font-size:12px;color:var(--muted);">Aguardando dados de ' + esc(opts.symbol || '') + '...</div>';
     return;
   }
 
@@ -3415,6 +3418,8 @@ function _drawCandleChart(containerId, rawBars, opts) {
   el.appendChild(tip);
 
   const dec = opts.dec || 5;
+  const style = opts.style || 'area';
+  const isArea = (style === 'area');
   const isDaily = (opts.tf === '1D');
   const fmtT = ts => {
     const dt = new Date(Number(ts) * 1000);
@@ -3445,6 +3450,7 @@ function _drawCandleChart(containerId, rawBars, opts) {
     const txtCol = isDark ? '#94a3b8' : '#475569';
     const upCol = '#16a34a';
     const dnCol = '#dc2626';
+    const areaCol = '#2563eb';
 
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
@@ -3452,26 +3458,28 @@ function _drawCandleChart(containerId, rawBars, opts) {
     const pad = { top: 28, right: 66, bottom: 24, left: 8 };
     const pw = Math.max(80, w - pad.left - pad.right);
     const ph = Math.max(80, h - pad.top - pad.bottom);
-    const priceH = ph * 0.80;
+    const priceH = isArea ? ph * 0.88 : ph * 0.80;
     const volTop = pad.top + priceH + 6;
     const volH = ph - priceH - 6;
 
     let minP = Infinity, maxP = -Infinity, maxV = 0;
     for (const b of vis) {
-      if (b[3] < minP) minP = b[3];
-      if (b[2] > maxP) maxP = b[2];
+      const loVal = isArea ? b[4] : b[3];
+      const hiVal = isArea ? b[4] : b[2];
+      if (loVal < minP) minP = loVal;
+      if (hiVal > maxP) maxP = hiVal;
       const v = b[5] || 0;
       if (v > maxV) maxV = v;
     }
     const span = (maxP - minP) || (maxP * 0.002) || 0.0005;
-    minP -= span * 0.06;
-    maxP += span * 0.06;
+    minP -= span * 0.08;
+    maxP += span * 0.08;
     const p2y = p => pad.top + ((maxP - p) / (maxP - minP)) * priceH;
 
     ctx.font = '10px ui-monospace, Consolas, monospace';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    const steps = 5;
+    const steps = 6;
     for (let i = 0; i <= steps; i++) {
       const p = minP + ((maxP - minP) * i) / steps;
       const y = Math.round(p2y(p)) + 0.5;
@@ -3500,42 +3508,80 @@ function _drawCandleChart(containerId, rawBars, opts) {
       ctx.fillText(fmtT(vis[i][0]), x, pad.top + ph + 5);
     }
 
-    for (let i = 0; i < vis.length; i++) {
-      const [, o, hi, lo, c, vol] = vis[i];
-      const cx = pad.left + (i + 0.5) * stepW;
-      const col = c >= o ? upCol : dnCol;
-      ctx.strokeStyle = col;
-      ctx.lineWidth = 1;
+    if (isArea) {
+      const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + priceH);
+      grad.addColorStop(0, isDark ? 'rgba(37, 99, 235, 0.36)' : 'rgba(37, 99, 235, 0.24)');
+      grad.addColorStop(1, 'rgba(37, 99, 235, 0.01)');
+
       ctx.beginPath();
-      ctx.moveTo(Math.round(cx) + 0.5, p2y(hi));
-      ctx.lineTo(Math.round(cx) + 0.5, p2y(lo));
+      for (let i = 0; i < vis.length; i++) {
+        const cx = pad.left + (i + 0.5) * stepW;
+        const cy = p2y(vis[i][4]);
+        if (i === 0) ctx.moveTo(cx, cy);
+        else ctx.lineTo(cx, cy);
+      }
+      ctx.lineTo(pad.left + (vis.length - 0.5) * stepW, pad.top + priceH);
+      ctx.lineTo(pad.left + 0.5 * stepW, pad.top + priceH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      for (let i = 0; i < vis.length; i++) {
+        const cx = pad.left + (i + 0.5) * stepW;
+        const cy = p2y(vis[i][4]);
+        if (i === 0) ctx.moveTo(cx, cy);
+        else ctx.lineTo(cx, cy);
+      }
+      ctx.strokeStyle = areaCol;
+      ctx.lineWidth = 2;
       ctx.stroke();
 
-      const yO = p2y(o), yC = p2y(c);
-      const yTop = Math.min(yO, yC);
-      const bH = Math.max(1.5, Math.abs(yC - yO));
-      ctx.fillStyle = col;
-      ctx.fillRect(cx - barW / 2, yTop, barW, bH);
+      const lx = pad.left + (vis.length - 0.5) * stepW;
+      const ly = p2y(vis[vis.length - 1][4]);
+      ctx.beginPath();
+      ctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = areaCol;
+      ctx.fill();
+    } else {
+      for (let i = 0; i < vis.length; i++) {
+        const [, o, hi, lo, c, vol] = vis[i];
+        const cx = pad.left + (i + 0.5) * stepW;
+        const col = c >= o ? upCol : dnCol;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(Math.round(cx) + 0.5, p2y(hi));
+        ctx.lineTo(Math.round(cx) + 0.5, p2y(lo));
+        ctx.stroke();
 
-      if (maxV > 0 && vol > 0) {
-        const vh = (vol / maxV) * volH;
-        ctx.fillStyle = c >= o ? 'rgba(22,163,74,0.35)' : 'rgba(220,38,38,0.35)';
-        ctx.fillRect(cx - barW / 2, volTop + (volH - vh), barW, vh);
+        const yO = p2y(o), yC = p2y(c);
+        const yTop = Math.min(yO, yC);
+        const bH = Math.max(1.5, Math.abs(yC - yO));
+        ctx.fillStyle = col;
+        ctx.fillRect(cx - barW / 2, yTop, barW, bH);
+
+        if (maxV > 0 && vol > 0) {
+          const vh = (vol / maxV) * volH;
+          ctx.fillStyle = c >= o ? 'rgba(22,163,74,0.35)' : 'rgba(220,38,38,0.35)';
+          ctx.fillRect(cx - barW / 2, volTop + (volH - vh), barW, vh);
+        }
       }
     }
 
     const lastB = vis[vis.length - 1];
     const lastY = p2y(lastB[4]);
+    const badgeCol = isArea ? areaCol : (lastB[4] >= lastB[1] ? upCol : dnCol);
     ctx.save();
     ctx.setLineDash([4, 3]);
-    ctx.strokeStyle = lastB[4] >= lastB[1] ? upCol : dnCol;
+    ctx.strokeStyle = badgeCol;
     ctx.beginPath();
     ctx.moveTo(pad.left, lastY);
     ctx.lineTo(pad.left + pw, lastY);
     ctx.stroke();
     ctx.restore();
 
-    ctx.fillStyle = lastB[4] >= lastB[1] ? upCol : dnCol;
+    ctx.fillStyle = badgeCol;
     ctx.fillRect(pad.left + pw + 2, lastY - 8, 62, 16);
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
@@ -3556,7 +3602,7 @@ function _drawCandleChart(containerId, rawBars, opts) {
       ctx.stroke();
       ctx.restore();
     }
-    tip.textContent = `${opts.symbol} (${opts.tf}) · ${fmtFull(hb[0])} BRT · A:${Number(hb[1]).toFixed(dec)} M:${Number(hb[2]).toFixed(dec)} m:${Number(hb[3]).toFixed(dec)} F:${Number(hb[4]).toFixed(dec)} Vol:${Math.round(hb[5] || 0)}`;
+    tip.textContent = `${opts.symbol} (${opts.tf}) · ${fmtFull(hb[0])} BRT · A:${Number(hb[1]).toFixed(dec)} M:${Number(hb[2]).toFixed(dec)} m:${Number(hb[3]).toFixed(dec)} F:${Number(hb[4]).toFixed(dec)}`;
   };
 
   render(-1);
@@ -3614,8 +3660,6 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   return MON_BARS_CACHE[key] || [];
 }
 
-let MON_LAST_SCAN_6L = null;
-
 function _push6lTick(price) {
   if (!STATIC_MODE || !(price > 0)) return;
   const p = Number(price);
@@ -3644,15 +3688,18 @@ function _push6lTick(price) {
   }
   _saveBarsCache();
   if (MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') {
-    _drawCandleChart('monChartA', arr, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5 });
+    _drawCandleChart('monChartA', arr, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
   }
 }
+
 async function _render6lNativeChart(forceApi) {
   const tfBar = document.getElementById('mon6lTfBar');
   if (tfBar) tfBar.style.display = 'flex';
-  document.querySelectorAll('#mon6lTfBar .mon-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === MON_6L_TF));
+  document.querySelectorAll('#mon6lTfBar .mon-btn[data-tf]').forEach(b => b.classList.toggle('active', b.dataset.tf === MON_6L_TF));
+  const stBtn = document.getElementById('mon6lStyleBtn');
+  if (stBtn) stBtn.textContent = (MON_6L_STYLE === 'area') ? 'Candles' : 'Área';
   const bars = await _loadSymbolBars('CME:6L1!', MON_6L_TF, null, Boolean(forceApi));
-  _drawCandleChart('monChartA', bars, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5 });
+  _drawCandleChart('monChartA', bars, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
 }
 
 async function _renderEwzChart() {
@@ -3661,7 +3708,7 @@ async function _renderEwzChart() {
   if (MON_EWZ_FALLBACK_TMR) { clearTimeout(MON_EWZ_FALLBACK_TMR); MON_EWZ_FALLBACK_TMR = null; }
   if (MON_EWZ_MODE === 'canvas') {
     const bars = await _loadSymbolBars('AMEX:EWZ', MON_6L_TF, null, true);
-    _drawCandleChart('monChartB', bars, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2 });
+    _drawCandleChart('monChartB', bars, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2, style: 'candles' });
     return;
   }
   _tvChart('monChartB', 'AMEX:EWZ');
@@ -3673,7 +3720,7 @@ async function _renderEwzChart() {
       MON_EWZ_MODE = 'canvas';
       if (btn) btn.textContent = 'TradingView';
       const bars = await _loadSymbolBars('AMEX:EWZ', MON_6L_TF, null, true);
-      if (bars.length) _drawCandleChart('monChartB', bars, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2 });
+      if (bars.length) _drawCandleChart('monChartB', bars, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2, style: 'candles' });
     }
   }, 3000);
 }
@@ -4026,12 +4073,12 @@ async function _loadMonitorData() {
     if (!STATIC_MODE || (us && us.cme6l)) {
       _loadSymbolBars('CME:6L1!', MON_6L_TF, us, !STATIC_MODE).then(b => {
         if ((MON_CURRENT_CHART_MODE === 'split' || MON_CURRENT_CHART_MODE === '6L1_ONLY') && b.length) {
-          _drawCandleChart('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5 });
+          _drawCandleChart('monChartA', b, { symbol: 'CME:6L1!', tf: MON_6L_TF, dec: 5, style: MON_6L_STYLE });
         }
       });
       _loadSymbolBars('AMEX:EWZ', MON_6L_TF, us, false).then(b => {
         if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas' && b.length) {
-          _drawCandleChart('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2 });
+          _drawCandleChart('monChartB', b, { symbol: 'AMEX:EWZ', tf: MON_6L_TF, dec: 2, style: 'candles' });
         }
       });
     }
@@ -4075,13 +4122,18 @@ function initMonitorView() {
   document.querySelectorAll('#monChartModeBar .mon-btn').forEach(b => {
     b.onclick = () => setMonitorChartMode(b.dataset.mode);
   });
-  document.querySelectorAll('#mon6lTfBar .mon-btn').forEach(b => {
+  document.querySelectorAll('#mon6lTfBar .mon-btn[data-tf]').forEach(b => {
     b.onclick = () => {
       MON_6L_TF = b.dataset.tf;
       _render6lNativeChart(true);
       if (MON_CURRENT_CHART_MODE === 'split' && MON_EWZ_MODE === 'canvas') _renderEwzChart();
     };
   });
+  const stBtn = document.getElementById('mon6lStyleBtn');
+  if (stBtn) stBtn.onclick = () => {
+    MON_6L_STYLE = (MON_6L_STYLE === 'area') ? 'candles' : 'area';
+    _render6lNativeChart(false);
+  };
   const ewzBtn = document.getElementById('monEwzToggleBtn');
   if (ewzBtn) ewzBtn.onclick = () => {
     MON_EWZ_MODE = (MON_EWZ_MODE === 'canvas') ? 'tv' : 'canvas';
