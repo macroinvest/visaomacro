@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T07:23:31Z",
+  "updatedAt": "2026-12-16T10:11:22Z",
   "sgs": {
     "ipca": [
       [
@@ -40419,7 +40419,7 @@
     ]
   },
   "di": {
-    "asOf": "2026-12-16 04:23:31",
+    "asOf": "2026-12-16 07:11:23",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
@@ -40976,7 +40976,7 @@
         "title": "Capacity Utilization",
         "impact": "baixo",
         "prev": "76,40%",
-        "forecast": "76,70%",
+        "forecast": "76,80%",
         "actual": "—"
       },
       {
@@ -40986,7 +40986,7 @@
         "title": "Manufacturing Production (m/m)",
         "impact": "baixo",
         "prev": "0,30%",
-        "forecast": "0,10%",
+        "forecast": "0,20%",
         "actual": "—"
       },
       {
@@ -41026,7 +41026,7 @@
         "title": "S&P Global Services PMI Flash",
         "impact": "medio",
         "prev": "—",
-        "forecast": "54,50",
+        "forecast": "54,40",
         "actual": "—"
       },
       {
@@ -41046,7 +41046,7 @@
         "title": "Índice do Mercado Imobiliário NAHB",
         "impact": "medio",
         "prev": "25",
-        "forecast": "26",
+        "forecast": "25",
         "actual": "—"
       },
       {
@@ -41086,7 +41086,7 @@
         "title": "Estoques de Gasolina (EIA)",
         "impact": "medio",
         "prev": "4,42 mi",
-        "forecast": "—",
+        "forecast": "2,00 mi",
         "actual": "—"
       },
       {
@@ -41096,7 +41096,7 @@
         "title": "Estoques de Petróleo (EIA)",
         "impact": "medio",
         "prev": "2,36 mi",
-        "forecast": "—",
+        "forecast": "0,80 mi",
         "actual": "—"
       },
       {
@@ -41146,7 +41146,7 @@
         "title": "EIA Distillate Stocks Change",
         "impact": "baixo",
         "prev": "5,89 mi",
-        "forecast": "—",
+        "forecast": "1,40 mi",
         "actual": "—"
       },
       {
@@ -41196,7 +41196,7 @@
         "title": "EIA Refinery Utilization Change",
         "impact": "baixo",
         "prev": "-0,10%",
-        "forecast": "—",
+        "forecast": "-0,20%",
         "actual": "—"
       },
       {
@@ -41256,7 +41256,7 @@
         "title": "Pedidos Iniciais por Seguro-Desemprego",
         "impact": "medio",
         "prev": "193 mil",
-        "forecast": "194 mil",
+        "forecast": "195 mil",
         "actual": "—"
       },
       {
@@ -41346,7 +41346,7 @@
         "title": "Pedidos Contínuos por Seguro-Desemprego",
         "impact": "baixo",
         "prev": "1.661 mil",
-        "forecast": "—",
+        "forecast": "1.690 mil",
         "actual": "—"
       },
       {
@@ -41646,7 +41646,7 @@
         "title": "Vendas Pendentes de Moradias (m/m)",
         "impact": "medio",
         "prev": "-4,70%",
-        "forecast": "0,30%",
+        "forecast": "-0,10%",
         "actual": "—"
       },
       {
@@ -41726,7 +41726,7 @@
         "title": "Investimento Direto no País",
         "impact": "medio",
         "prev": "US$ 9,09 bi",
-        "forecast": "US$ 8,75 bi",
+        "forecast": "US$ 8,30 bi",
         "actual": "—"
       },
       {
@@ -41746,7 +41746,7 @@
         "title": "Transações Correntes",
         "impact": "medio",
         "prev": "US$ -246 bi",
-        "forecast": "US$ -325 bi",
+        "forecast": "US$ -320 bi",
         "actual": "—"
       },
       {
@@ -41756,7 +41756,7 @@
         "title": "Confiança do Consumidor Michigan (final)",
         "impact": "medio",
         "prev": "51,50",
-        "forecast": "55,80",
+        "forecast": "55,70",
         "actual": "—"
       },
       {
@@ -41786,7 +41786,7 @@
         "title": "Michigan Consumer Expectations (final)",
         "impact": "baixo",
         "prev": "52,90",
-        "forecast": "—",
+        "forecast": "58,20",
         "actual": "—"
       },
       {
@@ -41796,7 +41796,7 @@
         "title": "Michigan Current Conditions (final)",
         "impact": "baixo",
         "prev": "49,40",
-        "forecast": "—",
+        "forecast": "51,40",
         "actual": "—"
       },
       {
@@ -41956,7 +41956,7 @@
         "title": "CB Confiança do Consumidor",
         "impact": "medio",
         "prev": "103,30",
-        "forecast": "—",
+        "forecast": "98,20",
         "actual": "—"
       },
       {
@@ -42216,7 +42216,7 @@
         "title": "Durable Goods Orders (m/m)",
         "impact": "alto",
         "prev": "0,20%",
-        "forecast": "—",
+        "forecast": "-0,30%",
         "actual": "—"
       },
       {
@@ -42236,7 +42236,7 @@
         "title": "PIB (t/t) (final)",
         "impact": "alto",
         "prev": "2,20%",
-        "forecast": "—",
+        "forecast": "4,30%",
         "actual": "—"
       },
       {
@@ -42266,7 +42266,7 @@
         "title": "Durable Goods Orders Ex Transp (m/m)",
         "impact": "medio",
         "prev": "0,50%",
-        "forecast": "—",
+        "forecast": "0,50%",
         "actual": "—"
       },
       {
@@ -42336,7 +42336,7 @@
         "title": "Índice de Preços PCE (m/m)",
         "impact": "medio",
         "prev": "0,30%",
-        "forecast": "0,00%",
+        "forecast": "0,10%",
         "actual": "—"
       },
       {
