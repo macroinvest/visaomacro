@@ -3967,9 +3967,12 @@ function _fmtUnixBrt(sec) {
   } catch { return ''; }
 }
 
+let MON_LAST_CLOUD_OP = null;
+let MON_LAST_CLOUD_TS = 0;
+
 async function _fetchLocalPublicOp() {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const tmr = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
+  const tmr = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
   try {
     const r = await fetch('https://visaomacro-api.onrender.com/api/public-op', {
       cache: 'no-store',
@@ -3978,7 +3981,12 @@ async function _fetchLocalPublicOp() {
     if (tmr) clearTimeout(tmr);
     if (!r.ok) return null;
     const d = await r.json();
-    return (d && d.quotes && Object.keys(d.quotes).length) ? d : null;
+    if (d && d.quotes && Object.keys(d.quotes).length) {
+      MON_LAST_CLOUD_OP = d;
+      MON_LAST_CLOUD_TS = Date.now();
+      return d;
+    }
+    return null;
   } catch {
     if (tmr) clearTimeout(tmr);
     return null;
@@ -4262,7 +4270,11 @@ async function _loadMonitorData() {
     const usUrl = STATIC_MODE ? `./data/macro_eua.json?t=${Math.floor(bust / 60000)}` : '/api/macro-eua';
 
     const opPromise = STATIC_MODE
-      ? _fetchLocalPublicOp().then(d => d || _fetchDirectScanner()).catch(() => _fetchDirectScanner().catch(() => null))
+      ? _fetchLocalPublicOp().then(d => {
+          if (d) return d;
+          if (MON_LAST_CLOUD_OP && (Date.now() - MON_LAST_CLOUD_TS) < 25000) return MON_LAST_CLOUD_OP;
+          return _fetchDirectScanner();
+        }).catch(() => (MON_LAST_CLOUD_OP && (Date.now() - MON_LAST_CLOUD_TS) < 25000) ? MON_LAST_CLOUD_OP : _fetchDirectScanner().catch(() => null))
       : fetch(IS_GUEST ? '/api/public-op' : '/api/operational', { credentials: 'same-origin', cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .catch(() => _fetchDirectScanner().catch(() => null));
@@ -4479,13 +4491,13 @@ async function startPortalWithUser(user) {
   if ($('#pwModalBtn')) $('#pwModalBtn').hidden = (STATIC_MODE || IS_GUEST);
 
   if (IS_GUEST) {
-    $('#userPill').innerHTML = '<span class="role-tag role-operacional">Acesso livre</span>';
+    if ($('#userPill')) $('#userPill').hidden = true;
     if ($('#logoutBtn')) {
       $('#logoutBtn').textContent = 'Entrar';
       $('#logoutBtn').className = 'btn sm primary';
     }
   } else {
-    $('#userPill').innerHTML = `<span>${esc(CURRENT_USER.displayName)}</span>${formatUserBadge(CURRENT_USER, perms)}`;
+    if ($('#userPill')) { $('#userPill').hidden = false; $('#userPill').innerHTML = `<span>${esc(CURRENT_USER.displayName)}</span>${formatUserBadge(CURRENT_USER, perms)}`; }
     if ($('#logoutBtn')) {
       $('#logoutBtn').textContent = 'Sair';
       $('#logoutBtn').className = 'btn sm';

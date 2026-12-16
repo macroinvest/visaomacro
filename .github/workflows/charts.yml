@@ -31,6 +31,3 @@ jobs:
             git pull --rebase --autostash origin main
             git push
           fi
-
-      - name: Keep-alive Render API
-        run: curl -fsS --max-time 25 https://visaomacro-api.onrender.com/api/health || true
