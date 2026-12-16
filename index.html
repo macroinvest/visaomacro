@@ -3431,7 +3431,7 @@ let MON_AUTO_6L = true;
 let MON_CURRENT_CHART_MODE = 'split';
 let MON_LWC_PROMISE = null;
 const MON_SCAN_TICKERS = [
-  'TVC:DJI', 'TVC:SPX', 'TVC:NDX', 'TVC:RUT', 'TVC:VIX', 'PEPPERSTONE:US30', 'PEPPERSTONE:US500', 'PEPPERSTONE:NAS100', 'PEPPERSTONE:US2000', 'PEPPERSTONE:EUSTX50', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'PEPPERSTONE:UK100', 'PEPPERSTONE:FRA40', 'PEPPERSTONE:GER40', 'TVC:FTMIB', 'PEPPERSTONE:SWI20', 'OMXSTO:OMXS30', 'RUS:IRUS', 'PEPPERSTONE:JPN225', 'KRX:KOSPI', 'PEPPERSTONE:HK50', 'TWSE:IX0001', 'PEPPERSTONE:CN50', 'CAPITALCOM:OIL_CRUDE', 'TVC:UKOIL', 'TVC:GOLD', 'TVC:SILVER', 'CAPITALCOM:COPPER', 'SGX:FEF1!', 'PEPPERSTONE:NATGAS', 'CAPITALCOM:CORN', 'CAPITALCOM:SOYBEAN', 'CAPITALCOM:COFFEE', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX:GBPUSD', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX:AUDUSD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
+  'TVC:DJI', 'TVC:SPX', 'TVC:NDX', 'TVC:RUT', 'TVC:VIX', 'PEPPERSTONE:US30', 'PEPPERSTONE:US500', 'PEPPERSTONE:NAS100', 'PEPPERSTONE:US2000', 'PEPPERSTONE:EUSTX50', 'PEPPERSTONE:CN50', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'RUS:IRUS', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'CAPITALCOM:OIL_CRUDE', 'TVC:UKOIL', 'TVC:GOLD', 'TVC:SILVER', 'CAPITALCOM:COPPER', 'SGX:FEF1!', 'PEPPERSTONE:NATGAS', 'CAPITALCOM:CORN', 'CAPITALCOM:SOYBEAN', 'CAPITALCOM:COFFEE', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX:GBPUSD', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX:AUDUSD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
 ];
 function _monTheme() {
   if (typeof currentTheme === 'function') return currentTheme();
@@ -4159,20 +4159,20 @@ function _renderMonitorTables(op, br, us) {
   if (c2) c2.innerHTML = [
     _renderQuotePanel('Europa', [
       { sym: 'TVC:SX5E', name: 'Euro Stoxx 50', dec: 2 },
-      { sym: 'PEPPERSTONE:UK100', name: 'Inglaterra', dec: 2 },
-      { sym: 'PEPPERSTONE:FRA40', name: 'França', dec: 2 },
-      { sym: 'PEPPERSTONE:GER40', name: 'Alemanha', dec: 2 },
+      { sym: 'FTSE:UKX', name: 'Inglaterra', dec: 2 },
+      { sym: 'TVC:CAC40', name: 'França', dec: 2 },
+      { sym: 'XETR:DAX', name: 'Alemanha', dec: 2 },
       { sym: 'TVC:FTMIB', name: 'Itália', dec: 0 },
-      { sym: 'PEPPERSTONE:SWI20', name: 'Suíça', dec: 2 },
+      { sym: 'SIX:SMI', name: 'Suíça', dec: 2 },
       { sym: 'OMXSTO:OMXS30', name: 'Suécia', dec: 2 },
       { sym: 'RUS:IRUS', name: 'Rússia', dec: 2 },
     ], q, b3),
     _renderQuotePanel('Ásia e Oceania', [
-      { sym: 'PEPPERSTONE:JPN225', name: 'Japão', dec: 1 },
+      { sym: 'TVC:NI225', name: 'Japão', dec: 2 },
       { sym: 'KRX:KOSPI', name: 'Coreia do Sul', dec: 2 },
-      { sym: 'PEPPERSTONE:HK50', name: 'Hong Kong', dec: 1 },
+      { sym: 'HSI:HSI', name: 'Hong Kong', dec: 2 },
       { sym: 'TWSE:IX0001', name: 'Taiwan', dec: 0 },
-      { sym: 'PEPPERSTONE:CN50', name: 'China A50', dec: 1 },
+      { sym: 'SSE:000001', name: 'China', dec: 2 },
     ], q, b3),
   ].join('');
 
