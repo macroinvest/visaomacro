@@ -3988,7 +3988,7 @@ async function _fetchLocalPublicOp() {
 async function _fetchDirectScanner() {
   const nowBrt = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
   const payload = JSON.stringify({
-    symbols: { tickers: MON_SCAN_TICKERS },
+    symbols: { tickers: Array.from(new Set([...MON_SCAN_TICKERS, 'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME_MINI:RTY1!', 'EUREX:FESXZ2026', 'EUREX:FESXH2027', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'SIX:SMI', 'TVC:NI225', 'HSI:HSI', 'SSE:000001', 'NYMEX:CL1!', 'COMEX:HG1!', 'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!', 'ICEUS:KC1!'])) },
     columns: ['name', 'close', 'change', 'change_abs', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change', 'time']
   });
   const [tvRes, binRes] = await Promise.allSettled([
@@ -4047,6 +4047,35 @@ async function _fetchDirectScanner() {
 
 function _renderMonitorTables(op, br, us) {
   const q = Object.assign({}, op?.quotes || {});
+  const fbMap = {
+    'TVC:DJI': 'DJ:DJI',
+    'TVC:SPX': 'SP:SPX',
+    'TVC:NDX': 'NASDAQ:NDX',
+    'PEPPERSTONE:US30': 'CBOT_MINI:YM1!',
+    'PEPPERSTONE:US500': 'CME_MINI:ES1!',
+    'PEPPERSTONE:NAS100': 'CME_MINI:NQ1!',
+    'PEPPERSTONE:US2000': 'CME_MINI:RTY1!',
+    'PEPPERSTONE:EUSTX50': 'EUREX:FESXZ2026',
+    'PEPPERSTONE:UK100': 'FTSE:UKX',
+    'PEPPERSTONE:FRA40': 'TVC:CAC40',
+    'PEPPERSTONE:GER40': 'XETR:DAX',
+    'PEPPERSTONE:SWI20': 'SIX:SMI',
+    'PEPPERSTONE:JPN225': 'TVC:NI225',
+    'PEPPERSTONE:HK50': 'HSI:HSI',
+    'PEPPERSTONE:CN50': 'SSE:000001',
+    'CAPITALCOM:OIL_CRUDE': 'NYMEX:CL1!',
+    'CAPITALCOM:COPPER': 'COMEX:HG1!',
+    'PEPPERSTONE:NATGAS': 'NYMEX:NG1!',
+    'CAPITALCOM:CORN': 'CBOT:ZC1!',
+    'CAPITALCOM:SOYBEAN': 'CBOT:ZS1!',
+    'CAPITALCOM:COFFEE': 'ICEUS:KC1!',
+  };
+  for (const [prim, fb] of Object.entries(fbMap)) {
+    if (!q[prim] && q[fb]) q[prim] = q[fb];
+  }
+  if (!q['PEPPERSTONE:EUSTX50'] && q['EUREX:FESXH2027']) {
+    q['PEPPERSTONE:EUSTX50'] = q['EUREX:FESXH2027'];
+  }
   const real6l = _getReal6lQuote(q['CME:6L1!']);
   if (real6l) q['CME:6L1!'] = real6l;
   const b3 = op?.b3 || {};
@@ -4155,7 +4184,7 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'TVC:DXY', name: 'Índice Dólar DXY', dec: 2 },
       { sym: 'FX:EURUSD', name: 'Euro (57,6%)', dec: 4 },
       { sym: 'FX:USDJPY', name: 'USD/JPY (13,6%)', dec: 2 },
-      { sym: 'FX:GBPUSD', name: 'USD/GBP (11,9%)', dec: 4 },
+      { sym: 'FX_IDC:USDGBP', name: 'USD/GBP (11,9%)', dec: 4 },
       { sym: 'FX:USDCAD', name: 'USD/CAD (9,1%)', dec: 4 },
       { sym: 'FX:USDSEK', name: 'USD/SEK (4,2%)', dec: 4 },
       { sym: 'FX:USDCHF', name: 'USD/CHF (3,6%)', dec: 4 },
@@ -4163,7 +4192,7 @@ function _renderMonitorTables(op, br, us) {
     _renderQuotePanel('Dólar x Emergentes', [
       { sym: 'FX_IDC:USDMXN', name: 'USD/MXN', dec: 4 },
       { sym: 'FX_IDC:USDZAR', name: 'USD/ZAR', dec: 4 },
-      { sym: 'FX:AUDUSD', name: 'USD/AUD', dec: 4 },
+      { sym: 'FX_IDC:USDAUD', name: 'USD/AUD', dec: 4 },
     ], q, b3),
     _renderQuotePanel('Criptomoedas', [
       { sym: 'BINANCE:BTCUSDT', name: 'Bitcoin', dec: 2 },
