@@ -4031,7 +4031,7 @@ async function _fetchDirectScanner() {
       quotes[sym] = qitem;
     }
   }
-  for (const [fxSym, invSym] of [['FX:GBPUSD', 'FX_IDC:USDGBP'], ['FX:AUDUSD', 'FX_IDC:USDAUD']]) {
+  for (const [fxSym, invSym] of [['FX:EURUSD', 'FX_IDC:USDEUR'], ['FX:GBPUSD', 'FX_IDC:USDGBP'], ['FX:AUDUSD', 'FX_IDC:USDAUD']]) {
     const fq = quotes[fxSym];
     if (fq && fq.price > 0) {
       const den = 1 + (fq.chg || 0) / 100;
@@ -4055,6 +4055,13 @@ async function _fetchDirectScanner() {
 
 function _renderMonitorTables(op, br, us) {
   const q = Object.assign({}, op?.quotes || {});
+  for (const [fxS, invS] of [['FX:EURUSD', 'FX_IDC:USDEUR'], ['FX:GBPUSD', 'FX_IDC:USDGBP'], ['FX:AUDUSD', 'FX_IDC:USDAUD']]) {
+    if (!q[invS] && q[fxS] && q[fxS].price > 0) {
+      const den = 1 + (q[fxS].chg || 0) / 100;
+      const invChg = den !== 0 ? ((1 / den) - 1) * 100 : 0;
+      q[invS] = { price: 1 / q[fxS].price, chg: Number(invChg.toFixed(2)), abs: 0, time: q[fxS].time };
+    }
+  }
   const fbMap = {
     'TVC:DJI': 'DJ:DJI',
     'TVC:SPX': 'SP:SPX',
@@ -4191,7 +4198,7 @@ function _renderMonitorTables(op, br, us) {
   if (c4) c4.innerHTML = [
     _renderQuotePanel('Cesta DXY', [
       { sym: 'TVC:DXY', name: 'Índice Dólar DXY', dec: 2 },
-      { sym: 'FX:EURUSD', name: 'Euro (57,6%)', dec: 4 },
+      { sym: 'FX_IDC:USDEUR', name: 'USD/EUR (57,6%)', dec: 4 },
       { sym: 'FX:USDJPY', name: 'USD/JPY (13,6%)', dec: 2 },
       { sym: 'FX_IDC:USDGBP', name: 'USD/GBP (11,9%)', dec: 4 },
       { sym: 'FX:USDCAD', name: 'USD/CAD (9,1%)', dec: 4 },
