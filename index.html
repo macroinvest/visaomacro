@@ -3703,11 +3703,11 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   const lastF = MON_LAST_FETCH_BY_KEY[key] || 0;
   const wantRemote = forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 2000;
   if (wantRemote) {
-    const apiBase = STATIC_MODE ? 'http://127.0.0.1:8780/api/public-bars' : (IS_GUEST ? '/api/public-bars' : '/api/6l-bars');
+    const apiBase = STATIC_MODE ? 'https://visaomacro-api.onrender.com/api/public-bars' : (IS_GUEST ? '/api/public-bars' : '/api/6l-bars');
     try {
       MON_LAST_FETCH_BY_KEY[key] = nowMs;
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const tmr = ctrl ? setTimeout(() => ctrl.abort(), STATIC_MODE ? 1500 : 8000) : null;
+      const tmr = ctrl ? setTimeout(() => ctrl.abort(), STATIC_MODE ? 5000 : 8000) : null;
       const respBars = await fetch(
         `${apiBase}?sym=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}`,
         STATIC_MODE ? { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined } : { credentials: 'same-origin' }
@@ -3969,9 +3969,9 @@ function _fmtUnixBrt(sec) {
 
 async function _fetchLocalPublicOp() {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const tmr = ctrl ? setTimeout(() => ctrl.abort(), 1300) : null;
+  const tmr = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
   try {
-    const r = await fetch('http://127.0.0.1:8780/api/public-op', {
+    const r = await fetch('https://visaomacro-api.onrender.com/api/public-op', {
       cache: 'no-store',
       signal: ctrl ? ctrl.signal : undefined,
     });
@@ -4382,6 +4382,7 @@ async function _fetchSpotRealtime() {
 }
 
 function initMonitorView() {
+  if (STATIC_MODE) fetch('https://visaomacro-api.onrender.com/api/health', { cache: 'no-store' }).catch(() => {});
   _loadMonitorData();
   if (MONITOR_INITED) return;
   MONITOR_INITED = true;
