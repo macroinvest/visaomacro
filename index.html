@@ -590,7 +590,7 @@
   }
   .static-login-btn:hover:not(:disabled) { background: var(--primary-hover); }
 
-  /* ===== Monitor Operacional (Theme-Aware Desk) ===== */
+  /* ===== Monitor Macro (Theme-Aware Desk) ===== */
   #view-monitor.container-wide { max-width: 100%; padding: 10px 14px 28px; }
   .mon-shell { background: var(--card); color: var(--fg); border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; }
   .mon-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
@@ -662,6 +662,7 @@
         <input id="stPass" class="input" type="password" autocomplete="current-password" required placeholder="••••••••">
       </div>
       <button id="stSubmitBtn" type="submit" class="static-login-btn">Entrar no portal</button>
+      <button id="stBackGuestBtn" type="button" class="btn" style="width:100%;justify-content:center;margin-top:6px;">Voltar ao Monitor Macro (sem login)</button>
     </form>
     <p class="muted" style="font-size:11.5px;margin:16px 0 0;text-align:center;">Protegido com criptografia AES-256-GCM e controle de perfil.</p>
   </main>
@@ -681,7 +682,7 @@
       <button type="button" class="mod-tab" data-view="eua" id="tabMacroEua">Macro EUA</button>
       <button type="button" class="mod-tab" data-view="boletim" id="tabBoletim">Boletim Macro</button>
       <button type="button" class="mod-tab op-tab" data-view="operacional" id="tabOperacional" hidden>Operacional WDOFUT</button>
-      <button type="button" class="mod-tab op-tab" data-view="monitor" id="tabMonitor" hidden>Monitor Operacional</button>
+      <button type="button" class="mod-tab op-tab" data-view="monitor" id="tabMonitor" hidden>Monitor Macro</button>
       <button type="button" class="mod-tab" data-view="admin" id="tabAdmin" hidden>Administração</button>
     </nav>
 
@@ -1310,7 +1311,7 @@
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="macro_eua" checked> Macro EUA</label>
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="boletim" checked> Boletim Macro</label>
           <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="operacional"> Operacional WDOFUT</label>
-          <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="monitor"> Monitor Operacional</label>
+          <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="monitor"> Monitor Macro</label>
           <label class="perm-chk adm"><input type="checkbox" id="nuIsAdmin"> Administrador (acesso total + gestão)</label>
         </div>
       </div>
@@ -1389,7 +1390,7 @@ const PERM_DEFS = [
   { key: 'macro_eua', label: 'Macro EUA', short: 'EUA', view: 'eua' },
   { key: 'boletim', label: 'Boletim Macro', short: 'Boletim', view: 'boletim' },
   { key: 'operacional', label: 'Operacional WDOFUT', short: 'WDOFUT', view: 'operacional', isOp: true },
-  { key: 'monitor', label: 'Monitor Operacional', short: 'Monitor', view: 'monitor', isOp: true }
+  { key: 'monitor', label: 'Monitor Macro', short: 'Monitor', view: 'monitor', isOp: true }
 ];
 let CURRENT_USER = null;
 let CAN_MACRO_BR = false;
@@ -1398,6 +1399,7 @@ let CAN_BOLETIM = false;
 let CAN_OP = false;
 let CAN_MONITOR = false;
 let IS_ADMIN = false;
+let IS_GUEST = false;
 let ACTIVE_VIEW = 'macro';
 let ALL_BULLETINS = [];
 let FILTERED_BULLETINS = [];
@@ -1710,13 +1712,21 @@ document.querySelectorAll('.mod-tab').forEach(b => {
 
 /* ============ Auth & Password Modal ============ */
 $('#logoutBtn').onclick = async () => {
+  if (IS_GUEST) {
+    if (STATIC_MODE) {
+      showStaticLoginGate();
+    } else {
+      window.location.href = '/login';
+    }
+    return;
+  }
   if (STATIC_MODE) {
     try { localStorage.removeItem(GH_SESS_KEY); } catch {}
     window.location.reload();
     return;
   }
   await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
-  window.location.href = '/login';
+  window.location.href = '/';
 };
 const pwDialog = $('#pwDialog');
 const closePw = () => { pwDialog.close(); $('#pwForm').reset(); $('#pwMsg').hidden = true; };
@@ -3413,7 +3423,7 @@ function syncSubnavActive() {
 }
 window.addEventListener('scroll', syncSubnavActive, { passive: true });
 
-/* ============ Monitor Operacional Engine ============ */
+/* ============ Monitor Macro Engine ============ */
 let MONITOR_INITED = false;
 let MONITOR_CLOCK_TIMER = null;
 let MONITOR_DATA_TIMER = null;
@@ -3693,7 +3703,7 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   const lastF = MON_LAST_FETCH_BY_KEY[key] || 0;
   const wantRemote = forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 2000;
   if (wantRemote) {
-    const apiBase = STATIC_MODE ? 'http://127.0.0.1:8780/api/public-bars' : '/api/6l-bars';
+    const apiBase = STATIC_MODE ? 'http://127.0.0.1:8780/api/public-bars' : (IS_GUEST ? '/api/public-bars' : '/api/6l-bars');
     try {
       MON_LAST_FETCH_BY_KEY[key] = nowMs;
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -4205,14 +4215,14 @@ async function _loadMonitorData() {
 
     const opPromise = STATIC_MODE
       ? _fetchLocalPublicOp().then(d => d || _fetchDirectScanner()).catch(() => _fetchDirectScanner().catch(() => null))
-      : fetch('/api/operational', { credentials: 'same-origin', cache: 'no-store' })
+      : fetch(IS_GUEST ? '/api/public-op' : '/api/operational', { credentials: 'same-origin', cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .catch(() => _fetchDirectScanner().catch(() => null));
 
-    const brPromise = needMacro
+    const brPromise = (needMacro && CAN_MACRO_BR)
       ? fetch(brUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
       : Promise.resolve(MON_BR_SNAP);
-    const usPromise = needMacro
+    const usPromise = (needMacro && CAN_MACRO_EUA)
       ? fetch(usUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
       : Promise.resolve(MON_US_SNAP);
 
@@ -4390,6 +4400,7 @@ function formatUserBadge(user, perms) {
 async function startPortalWithUser(user) {
   CURRENT_USER = user;
   IS_ADMIN = Boolean(user.isAdmin || user.role === 'admin');
+  IS_GUEST = Boolean(user.isGuest || user.role === 'guest');
   const perms = IS_ADMIN
     ? ['macro_br', 'macro_eua', 'boletim', 'operacional', 'monitor']
     : (Array.isArray(user.permissions) && user.permissions.length
@@ -4404,43 +4415,47 @@ async function startPortalWithUser(user) {
 
   document.documentElement.classList.remove('static-boot');
   $('#staticLoginScreen').hidden = true;
-  if (STATIC_MODE && $('#pwModalBtn')) $('#pwModalBtn').hidden = true;
+  if ($('#pwModalBtn')) $('#pwModalBtn').hidden = (STATIC_MODE || IS_GUEST);
 
-  $('#userPill').innerHTML = `<span>${esc(CURRENT_USER.displayName)}</span>${formatUserBadge(CURRENT_USER, perms)}`;
+  if (IS_GUEST) {
+    $('#userPill').innerHTML = '<span class="role-tag role-operacional">Acesso livre</span>';
+    if ($('#logoutBtn')) {
+      $('#logoutBtn').textContent = 'Entrar';
+      $('#logoutBtn').className = 'btn sm primary';
+    }
+  } else {
+    $('#userPill').innerHTML = `<span>${esc(CURRENT_USER.displayName)}</span>${formatUserBadge(CURRENT_USER, perms)}`;
+    if ($('#logoutBtn')) {
+      $('#logoutBtn').textContent = 'Sair';
+      $('#logoutBtn').className = 'btn sm';
+    }
+  }
 
-  if (!CAN_MACRO_BR) {
-    if ($('#tabMacroBr')) $('#tabMacroBr').remove();
-    if ($('#view-macro')) $('#view-macro').remove();
+  const toggleMod = (tabSel, viewSel, ok) => {
+    const t = tabSel ? $(tabSel) : null;
+    const v = viewSel ? $(viewSel) : null;
+    if (ok) {
+      if (t) t.hidden = false;
+    } else if (IS_GUEST) {
+      if (t) t.hidden = true;
+      if (v) v.hidden = true;
+    } else {
+      if (t) t.remove();
+      if (v) v.remove();
+    }
+  };
+  toggleMod('#tabMacroBr', '#view-macro', CAN_MACRO_BR);
+  toggleMod('#tabMacroEua', '#view-eua', CAN_MACRO_EUA);
+  toggleMod('#tabBoletim', '#view-boletim', CAN_BOLETIM);
+  if (!CAN_BOLETIM && !IS_GUEST && $('#jumpToMacroBtn')) $('#jumpToMacroBtn').remove();
+  toggleMod('#tabOperacional', '#view-operacional', CAN_OP);
+  if ($('#jumpToOpBtn')) {
+    if (CAN_OP) $('#jumpToOpBtn').hidden = false;
+    else if (!IS_GUEST) $('#jumpToOpBtn').remove();
+    else $('#jumpToOpBtn').hidden = true;
   }
-  if (!CAN_MACRO_EUA) {
-    if ($('#tabMacroEua')) $('#tabMacroEua').remove();
-    if ($('#view-eua')) $('#view-eua').remove();
-  }
-  if (!CAN_BOLETIM) {
-    if ($('#tabBoletim')) $('#tabBoletim').remove();
-    if ($('#view-boletim')) $('#view-boletim').remove();
-    if ($('#jumpToMacroBtn')) $('#jumpToMacroBtn').remove();
-  }
-  if (CAN_OP) {
-    if ($('#tabOperacional')) $('#tabOperacional').hidden = false;
-    if ($('#jumpToOpBtn')) $('#jumpToOpBtn').hidden = false;
-  } else {
-    if ($('#tabOperacional')) $('#tabOperacional').remove();
-    if ($('#view-operacional')) $('#view-operacional').remove();
-    if ($('#jumpToOpBtn')) $('#jumpToOpBtn').remove();
-  }
-  if (CAN_MONITOR) {
-    if ($('#tabMonitor')) $('#tabMonitor').hidden = false;
-  } else {
-    if ($('#tabMonitor')) $('#tabMonitor').remove();
-    if ($('#view-monitor')) $('#view-monitor').remove();
-  }
-  if (IS_ADMIN) {
-    if ($('#tabAdmin')) $('#tabAdmin').hidden = false;
-  } else {
-    if ($('#tabAdmin')) $('#tabAdmin').remove();
-    if ($('#view-admin')) $('#view-admin').remove();
-  }
+  toggleMod('#tabMonitor', '#view-monitor', CAN_MONITOR);
+  toggleMod('#tabAdmin', '#view-admin', IS_ADMIN);
 
   const firstView = firstAllowedView();
   ACTIVE_VIEW = firstView;
@@ -4480,6 +4495,13 @@ function showStaticLoginGate() {
   document.documentElement.classList.add('static-boot');
   const scr = $('#staticLoginScreen');
   scr.hidden = false;
+  const backBtn = $('#stBackGuestBtn');
+  if (backBtn) {
+    backBtn.onclick = () => {
+      document.documentElement.classList.remove('static-boot');
+      scr.hidden = true;
+    };
+  }
   const form = $('#staticLoginForm');
   const errEl = $('#staticLoginErr');
   const btn = $('#stSubmitBtn');
@@ -4489,8 +4511,8 @@ function showStaticLoginGate() {
     btn.disabled = true;
     btn.textContent = 'Verificando chaves…';
     try {
-      const sess = await staticAttemptLogin($('#stUser').value, $('#stPass').value);
-      await activateStaticSession(sess);
+      await staticAttemptLogin($('#stUser').value, $('#stPass').value);
+      window.location.reload();
     } catch (e) {
       errEl.textContent = (e && e.message) ? e.message : 'Erro ao autenticar.';
       errEl.hidden = false;
@@ -4509,7 +4531,14 @@ async function boot() {
         return;
       }
     } catch {}
-    showStaticLoginGate();
+    await startPortalWithUser({
+      username: 'guest',
+      displayName: 'Acesso livre',
+      role: 'guest',
+      isAdmin: false,
+      isGuest: true,
+      permissions: ['monitor']
+    });
     return;
   }
   const meRes = await apiFetch('/api/auth/me');
