@@ -1,7 +1,7 @@
 # Visão Macro — Macro Brasil, Macro EUA, Boletim & Operacional WDOFUT
 
 Portal publicado diretamente no **GitHub Pages**:
-- **URL ao vivo**: https://renatonogueirabatera-png.github.io/macro-brasil/
+- **URL ao vivo**: https://macroinvest.github.io/visaomacro/
 
 ## Módulos incluídos
 1. **Macro Brasil**: IPCA, IPCA-15, IGP-M (BCB SGS e IBGE SIDRA), Selic/CDI, Boletim Focus (BCB Olinda), Curva DI1 futuro (TradingView), Atividade, Fiscal, PTAX (BCB SGS/Olinda com respaldo Investing.com), Calendário (TradingView / Investing.com / IBGE) e Explorar Base 100 (`SGS 11` / `SGS 12`).

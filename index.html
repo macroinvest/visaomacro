@@ -2009,7 +2009,7 @@ async function loadAdmin() {
     ['Última edição', fmtISOBr(st.latestEdition)]
   ].map(([l, v]) => `<div class="card" style="padding:12px 14px;"><div class="muted" style="font-size:12px;">${l}</div><div class="num" style="font-size:21px;font-weight:750;margin-top:2px;">${esc(v)}</div></div>`).join('');
 
-  const ghUrl = data.githubPagesUrl || 'https://renatonogueirabatera-png.github.io/macro-brasil/';
+  const ghUrl = data.githubPagesUrl || 'https://macroinvest.github.io/visaomacro/';
   const ghLast = data.lastGithubPublish ? new Date(data.lastGithubPublish).toLocaleString('pt-BR') : 'Ainda não publicado';
   $('#adminGithubMeta').innerHTML = `URL pública: <a href="${esc(ghUrl)}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:underline;">${esc(ghUrl)}</a> · Última publicação: <b>${esc(ghLast)}</b>`;
 
