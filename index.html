@@ -3701,7 +3701,7 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
   }
   const nowMs = Date.now();
   const lastF = MON_LAST_FETCH_BY_KEY[key] || 0;
-  const wantRemote = forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 2000;
+  const wantRemote = forceApi || !MON_BARS_CACHE[key] || (nowMs - lastF) >= 5000;
   if (wantRemote) {
     const apiBase = STATIC_MODE ? 'https://visaomacro-api.onrender.com/api/public-bars' : (IS_GUEST ? '/api/public-bars' : '/api/6l-bars');
     try {
@@ -4393,7 +4393,7 @@ function initMonitorView() {
   }, 1000);
   MONITOR_DATA_TIMER = setInterval(() => {
     if (ACTIVE_VIEW === 'monitor' && !document.hidden) _loadMonitorData();
-  }, 1000);
+  }, 2000);
   window.addEventListener('offline', () => {
     const sig = document.getElementById('monSigBadge');
     if (sig) {
