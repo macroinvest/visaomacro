@@ -4052,9 +4052,28 @@ function _renderMonitorTables(op, br, us) {
   const b3 = op?.b3 || {};
 
   const sig = document.getElementById('monSigBadge');
-  const hasLive = Object.keys(q).length > 0;
+  const wsOk = (op?.source === 'ws') ? (op?.wsLive !== false) : true;
+  const hasLive = Object.keys(q).length > 0 && wsOk && (typeof navigator === 'undefined' || navigator.onLine !== false);
+  if (hasLive) {
+    try {
+      const parts = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        day: '2-digit', month: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      const gp = t => (parts.find(x => x.type === t) || {}).value || '';
+      const stamp = `${gp('day')}/${gp('month')} ${gp('hour')}:${gp('minute')} BRT`;
+      localStorage.setItem('mon:last_live_brt', stamp);
+    } catch {}
+  }
   if (sig) {
-    sig.textContent = hasLive ? ('AO VIVO · ' + (op.updatedAt || '')) : 'Sem sinal ao vivo';
+    if (hasLive) {
+      sig.textContent = 'AO VIVO';
+    } else {
+      let lastLive = '';
+      try { lastLive = localStorage.getItem('mon:last_live_brt') || ''; } catch {}
+      sig.textContent = lastLive ? ('OFFLINE · Último: ' + lastLive) : 'OFFLINE';
+    }
     sig.classList.toggle('off', !hasLive);
   }
 
@@ -4345,6 +4364,18 @@ function initMonitorView() {
   MONITOR_DATA_TIMER = setInterval(() => {
     if (ACTIVE_VIEW === 'monitor' && !document.hidden) _loadMonitorData();
   }, 1000);
+  window.addEventListener('offline', () => {
+    const sig = document.getElementById('monSigBadge');
+    if (sig) {
+      let lastLive = '';
+      try { lastLive = localStorage.getItem('mon:last_live_brt') || ''; } catch {}
+      sig.textContent = lastLive ? ('OFFLINE · Último: ' + lastLive) : 'OFFLINE';
+      sig.classList.add('off');
+    }
+  });
+  window.addEventListener('online', () => {
+    if (ACTIVE_VIEW === 'monitor') _loadMonitorData();
+  });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && ACTIVE_VIEW === 'monitor') {
       _tickMonitorClock();
