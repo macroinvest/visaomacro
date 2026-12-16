@@ -3421,7 +3421,7 @@ let MON_AUTO_6L = true;
 let MON_CURRENT_CHART_MODE = 'split';
 let MON_LWC_PROMISE = null;
 const MON_SCAN_TICKERS = [
-  'TVC:DJI', 'TVC:SPX', 'TVC:NDX', 'TVC:RUT', 'TVC:VIX', 'PEPPERSTONE:US30', 'PEPPERSTONE:US500', 'PEPPERSTONE:NAS100', 'PEPPERSTONE:US2000', 'PEPPERSTONE:EUSTX50', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'PEPPERSTONE:UK100', 'TVC:CAC40', 'PEPPERSTONE:GER40', 'TVC:FTMIB', 'PEPPERSTONE:SWI20', 'OMXSTO:OMXS30', 'RUS:IRUS', 'PEPPERSTONE:JPN225', 'KRX:KOSPI', 'PEPPERSTONE:HK50', 'TWSE:IX0001', 'PEPPERSTONE:CN50', 'CAPITALCOM:OIL_CRUDE', 'TVC:UKOIL', 'TVC:GOLD', 'TVC:SILVER', 'CAPITALCOM:COPPER', 'SGX:FEF1!', 'PEPPERSTONE:NATGAS', 'CAPITALCOM:CORN', 'CAPITALCOM:SOYBEAN', 'CAPITALCOM:COFFEE', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX_IDC:USDGBP', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX_IDC:USDAUD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
+  'TVC:DJI', 'TVC:SPX', 'TVC:NDX', 'TVC:RUT', 'TVC:VIX', 'PEPPERSTONE:US30', 'PEPPERSTONE:US500', 'PEPPERSTONE:NAS100', 'PEPPERSTONE:US2000', 'PEPPERSTONE:EUSTX50', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'PEPPERSTONE:UK100', 'PEPPERSTONE:FRA40', 'PEPPERSTONE:GER40', 'TVC:FTMIB', 'PEPPERSTONE:SWI20', 'OMXSTO:OMXS30', 'RUS:IRUS', 'PEPPERSTONE:JPN225', 'KRX:KOSPI', 'PEPPERSTONE:HK50', 'TWSE:IX0001', 'PEPPERSTONE:CN50', 'CAPITALCOM:OIL_CRUDE', 'TVC:UKOIL', 'TVC:GOLD', 'TVC:SILVER', 'CAPITALCOM:COPPER', 'SGX:FEF1!', 'PEPPERSTONE:NATGAS', 'CAPITALCOM:CORN', 'CAPITALCOM:SOYBEAN', 'CAPITALCOM:COFFEE', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX:GBPUSD', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX:AUDUSD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
 ];
 function _monTheme() {
   if (typeof currentTheme === 'function') return currentTheme();
@@ -4013,6 +4013,14 @@ async function _fetchDirectScanner() {
       quotes[sym] = qitem;
     }
   }
+  for (const [fxSym, invSym] of [['FX:GBPUSD', 'FX_IDC:USDGBP'], ['FX:AUDUSD', 'FX_IDC:USDAUD']]) {
+    const fq = quotes[fxSym];
+    if (fq && fq.price > 0) {
+      const den = 1 + (fq.chg || 0) / 100;
+      const invChg = den !== 0 ? ((1 / den) - 1) * 100 : 0;
+      quotes[invSym] = { price: 1 / fq.price, chg: Number(invChg.toFixed(2)), abs: 0, time: fq.time };
+    }
+  }
   const binRows = (binRes.status === 'fulfilled' && Array.isArray(binRes.value)) ? binRes.value : [];
   for (const b of binRows) {
     if (b && b.symbol && Number(b.lastPrice) > 0) {
@@ -4078,7 +4086,7 @@ function _renderMonitorTables(op, br, us) {
     _renderQuotePanel('Europa', [
       { sym: 'TVC:SX5E', name: 'Euro Stoxx 50', dec: 2 },
       { sym: 'PEPPERSTONE:UK100', name: 'Inglaterra', dec: 2 },
-      { sym: 'TVC:CAC40', name: 'França', dec: 2 },
+      { sym: 'PEPPERSTONE:FRA40', name: 'França', dec: 2 },
       { sym: 'PEPPERSTONE:GER40', name: 'Alemanha', dec: 2 },
       { sym: 'TVC:FTMIB', name: 'Itália', dec: 0 },
       { sym: 'PEPPERSTONE:SWI20', name: 'Suíça', dec: 2 },
@@ -4118,7 +4126,7 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'TVC:DXY', name: 'Índice Dólar DXY', dec: 2 },
       { sym: 'FX:EURUSD', name: 'Euro (57,6%)', dec: 4 },
       { sym: 'FX:USDJPY', name: 'USD/JPY (13,6%)', dec: 2 },
-      { sym: 'FX_IDC:USDGBP', name: 'USD/GBP (11,9%)', dec: 4 },
+      { sym: 'FX:GBPUSD', name: 'USD/GBP (11,9%)', dec: 4 },
       { sym: 'FX:USDCAD', name: 'USD/CAD (9,1%)', dec: 4 },
       { sym: 'FX:USDSEK', name: 'USD/SEK (4,2%)', dec: 4 },
       { sym: 'FX:USDCHF', name: 'USD/CHF (3,6%)', dec: 4 },
@@ -4126,7 +4134,7 @@ function _renderMonitorTables(op, br, us) {
     _renderQuotePanel('Dólar x Emergentes', [
       { sym: 'FX_IDC:USDMXN', name: 'USD/MXN', dec: 4 },
       { sym: 'FX_IDC:USDZAR', name: 'USD/ZAR', dec: 4 },
-      { sym: 'FX_IDC:USDAUD', name: 'USD/AUD', dec: 4 },
+      { sym: 'FX:AUDUSD', name: 'USD/AUD', dec: 4 },
     ], q, b3),
     _renderQuotePanel('Criptomoedas', [
       { sym: 'BINANCE:BTCUSDT', name: 'Bitcoin', dec: 2 },
