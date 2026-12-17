@@ -1416,7 +1416,7 @@
       <div class="row" style="gap:5px;" id="newsQuickFilters">
         <button type="button" class="chip on" data-qf="ALL">Todas</button>
         <button type="button" class="chip" data-qf="URGENTE">🚨 Urgentes</button>
-        <button type="button" class="chip" data-qf="TG">✈️ Canais TG</button>
+        
         <button type="button" class="chip" data-qf="🇧🇷">🇧🇷 Brasil</button>
         <button type="button" class="chip" data-qf="🇺🇸">🇺🇸 EUA</button>
         <button type="button" class="chip" data-qf="🇨🇳">🇨🇳 China</button>
@@ -5176,7 +5176,7 @@ function renderNoticiasFeed(freshId = null) {
         <span>${n.urgente ? '<span class="badge dn" style="margin-right:6px;">🚨 URGENTE</span>' : ''}${esc(n.bandeira || '🌎')} <b style="color:var(--fg);">${esc(n.fonte)}</b></span>
         <span class="num">${esc(_newsClockBrt(n.publicado_em))} · ${esc(_newsRelTime(n.publicado_em))}</span>
       </div>
-      <a class="news-title" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>
+      ${(n.link && !n.link.includes('t.me/')) ? `<a class="news-title" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>` : `<div class="news-title">${esc(n.titulo)}</div>`}
       ${n.resumo ? `<p class="news-summary">${esc(n.resumo)}</p>` : ''}
       ${tagsHtml ? `<div class="news-tags">${tagsHtml}</div>` : ''}
     </article>`;
