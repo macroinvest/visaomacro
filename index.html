@@ -683,6 +683,11 @@
   [data-theme="light"] .mon-wdo-pill.wdo-neutro, body.light .mon-wdo-pill.wdo-neutro { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
   [data-theme="light"] .mon-wdo-pill.wdo-pend, body.light .mon-wdo-pill.wdo-pend { background: #fffbeb; color: #b45309; border-color: #fde68a; }
 
+
+  .mon-cal-title-clock { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 21px; font-weight: 700; color: var(--fg); letter-spacing: .5px; line-height: 1.2; text-transform: uppercase; }
+  .mon-speaker-svg { width: 13px; height: 13px; vertical-align: -2px; margin-left: 6px; opacity: 0.65; display: inline-block; }
+  .mon-speech-dash { opacity: 0.35; font-weight: 500; }
+
 </style>
 <script>
 (function() {
@@ -1287,15 +1292,15 @@
     </div>
 
     <div class="mon-panel" id="monCalD1Panel" style="margin-top:12px;">
-      <div class="mon-panel-head">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="mon-panel-title">CALEND&Aacute;RIO ECON&Ocirc;MICO D-1 &mdash; INVESTING.COM</span>
-          <span class="mon-tag-warn" id="monCalD1DateBadge" style="font-weight:800;">Carregando D-1...</span>
+      <div class="mon-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span class="mon-cal-title-clock">RESULTADOS DO BOLETIM ANTERIOR</span>
+          <div class="mon-controls" id="monCalD1Filters">
+            <button type="button" class="mon-btn active" data-imp="all">Todos</button>
+            <button type="button" class="mon-btn" data-imp="high">&#9733;&#9733;&#9733; Alta</button>
+          </div>
         </div>
-        <div class="mon-controls" id="monCalD1Filters">
-          <button type="button" class="mon-btn active" data-imp="all">Todos (&#9733;&#9733; e &#9733;&#9733;&#9733;)</button>
-          <button type="button" class="mon-btn" data-imp="high">&#9733;&#9733;&#9733; Alta</button>
-        </div>
+        <span class="mon-sig" id="monCalD1DateBadge">Carregando D-1...</span>
       </div>
       <div class="mon-tbl-wrap" style="overflow-x:auto;max-height:560px;overflow-y:auto;">
         <table class="mon-tbl mon-cal-tbl" id="monCalD1Table">
@@ -4369,6 +4374,10 @@ function _monCalEsc(s) {
     .replace(/"/g, '&quot;');
 }
 
+function _monSpeakerSvg() {
+  return '<svg class="mon-speaker-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" title="Pronunciamento / Evento sem resultado num\u00e9rico"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+}
+
 function _monFlagSvg(ccRaw) {
   var cc = String(ccRaw || '').toUpperCase().split(' ')[0];
   if (cc === 'EZ' || cc === 'EUR') cc = 'EU';
@@ -4406,6 +4415,33 @@ function _fmtPtFullDateJs(iso) {
   return wds[dt.getUTCDay()] + ', ' + dd + ' de ' + mos[m] + ' de ' + y;
 }
 
+function _fmtPtWeekdaySlashJs(iso) {
+  if (!iso || typeof iso !== 'string') return '';
+  var p = iso.split('-');
+  if (p.length !== 3) return iso;
+  var y = parseInt(p[0], 10), m = parseInt(p[1], 10) - 1, d = parseInt(p[2], 10);
+  var dt = new Date(Date.UTC(y, m, d, 12, 0, 0));
+  var wds = ['Domingo', 'Segunda-feira', 'Ter\u00e7a-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'S\u00e1bado'];
+  var dd = d < 10 ? ('0' + d) : String(d);
+  var mm = (m + 1) < 10 ? ('0' + (m + 1)) : String(m + 1);
+  return wds[dt.getUTCDay()] + ', ' + dd + '/' + mm + '/' + y;
+}
+
+function _isSpeechEvent(ev) {
+  if (!ev) return false;
+  if (ev.actualTone === 'speech' || ev.wdoPillCls === 'wdo-speech') return true;
+  var act = String(ev.actual || '').trim();
+  var fc = String(ev.forecast || '').trim();
+  var pr = String(ev.prev || '').trim();
+  if (act === '?' || act === '-' || act === '\u2014') act = '';
+  if (fc === '?' || fc === '-' || fc === '\u2014') fc = '';
+  if (pr === '?' || pr === '-' || pr === '\u2014') pr = '';
+  var tl = String(ev.title || '').toLowerCase();
+  var kw = /discurso|c\u00fapula|cupula|pronunciamento|coletiva|depoimento|audi\u00eancia|livro bege|feriado|\bfala\b/.test(tl);
+  if ((!act && !fc && !pr) || (kw && !act)) return true;
+  return false;
+}
+
 function _parseMonCalNum(v) {
   if (v === null || v === undefined) return NaN;
   var s = String(v).trim();
@@ -4427,7 +4463,10 @@ function _parseMonCalNum(v) {
 }
 
 function _computeWdoResultFallback(ev) {
-  if (ev && ev.wdoPillTxt && ev.wdoPillCls) {
+  if (_isSpeechEvent(ev)) {
+    return { txt: '', cls: 'wdo-speech', tone: 'speech', reason: 'Pronunciamento / evento institucional (sem resultado num\u00e9rico)' };
+  }
+  if (ev && ev.wdoPillTxt && ev.wdoPillCls && ev.wdoPillCls !== 'wdo-speech') {
     return {
       txt: ev.wdoPillTxt,
       cls: ev.wdoPillCls,
@@ -4437,13 +4476,8 @@ function _computeWdoResultFallback(ev) {
   }
   var act = String((ev && ev.actual) || '').trim();
   var fc = String((ev && ev.forecast) || '').trim();
-  var pr = String((ev && ev.prev) || '').trim();
   if (act === '?' || act === '-') act = '';
   if (fc === '?' || fc === '-') fc = '';
-  if (pr === '?' || pr === '-') pr = '';
-  if (!act && !fc && !pr) {
-    return { txt: '\u2194 Neutro WDO', cls: 'wdo-neutro', tone: 'speech', reason: 'Evento / discurso sem indicador num\u00e9rico' };
-  }
   if (!act) {
     return { txt: '\u25f7 Aguardando', cls: 'wdo-pend', tone: 'pend', reason: 'Aguardando divulga\u00e7\u00e3o oficial' };
   }
@@ -4517,9 +4551,17 @@ function _renderMonitorCalD1(calD1, br) {
     return true;
   });
 
+  var indTotal = 0, indReleased = 0;
+  for (var k = 0; k < rows.length; k++) {
+    if (_isSpeechEvent(rows[k])) continue;
+    indTotal++;
+    var av = String(rows[k].actual || '').trim();
+    if (av && av !== '-' && av !== '--' && av !== '\u2014' && av !== '?') indReleased++;
+  }
+
   if (badge) {
-    var headerDate = fullDateLbl ? fullDateLbl.toUpperCase() : (d1Iso || 'D-1');
-    badge.textContent = headerDate + ' \u2022 ' + rows.length + ' EVENTOS';
+    var pillDate = _fmtPtWeekdaySlashJs(d1Iso) || fullDateLbl || 'D-1';
+    badge.textContent = pillDate + ' \u2022 ' + indReleased + '/' + indTotal + ' divulgados';
   }
 
   if (!filtered.length) {
@@ -4541,6 +4583,7 @@ function _renderMonitorCalD1(calD1, br) {
       : '<span title="Volatilidade esperada moderada"><span class="mon-star-on">\u2605\u2605</span><span class="mon-star-off">\u2605</span></span>';
 
     var wdo = _computeWdoResultFallback(ev);
+    var isSpeech = (wdo.tone === 'speech');
     var actRaw = String(ev.actual || '').trim();
     var fcRaw = String(ev.forecast || '').trim();
     var prRaw = String(ev.prev || '').trim();
@@ -4548,32 +4591,41 @@ function _renderMonitorCalD1(calD1, br) {
     if (fcRaw === '?' || fcRaw === '-') fcRaw = '';
     if (prRaw === '?' || prRaw === '-') prRaw = '';
 
-    var actCls = 'mon-val-flat';
-    var actDisp = actRaw;
-    if (!actRaw) {
-      if (wdo.tone === 'speech') {
-        actCls = '';
-        actDisp = '';
-      } else {
+    var titleHtml = _monCalEsc(ev.title || '') + (isSpeech ? _monSpeakerSvg() : '');
+    var actTd = '';
+    var fcTd = '';
+    var prTd = '';
+    var wdoTd = '';
+
+    if (isSpeech) {
+      actTd = '<td class="num"></td>';
+      fcTd = '<td class="num"></td>';
+      prTd = '<td class="num"></td>';
+      wdoTd = '<td class="wdo-col"><span class="mon-speech-dash" title="Pronunciamento / evento institucional sem resultado num\u00e9rico">&mdash;</span></td>';
+    } else {
+      var actCls = 'mon-val-flat';
+      var actDisp = actRaw;
+      if (!actRaw) {
         actCls = 'mon-val-pend';
         actDisp = 'Aguardando';
+      } else if (wdo.tone === 'pos') {
+        actCls = 'mon-val-pos';
+      } else if (wdo.tone === 'neg') {
+        actCls = 'mon-val-neg';
       }
-    } else if (wdo.tone === 'pos') {
-      actCls = 'mon-val-pos';
-    } else if (wdo.tone === 'neg') {
-      actCls = 'mon-val-neg';
+      var tip = _monCalEsc(wdo.reason || '');
+      actTd = '<td class="num ' + actCls + '">' + _monCalEsc(actDisp) + '</td>';
+      fcTd = '<td class="num">' + (fcRaw ? _monCalEsc(fcRaw) : '') + '</td>';
+      prTd = '<td class="num">' + (prRaw ? _monCalEsc(prRaw) : '') + '</td>';
+      wdoTd = '<td class="wdo-col"><span class="mon-wdo-pill ' + _monCalEsc(wdo.cls) + '"' + (tip ? ' title="' + tip + '"' : '') + '>' + _monCalEsc(wdo.txt) + '</span></td>';
     }
 
-    var tip = _monCalEsc(wdo.reason || '');
     htmlRows += '<tr>'
       + '<td style="white-space:nowrap;font-variant-numeric:tabular-nums;">' + _monCalEsc(ev.time || '--:--') + '</td>'
       + '<td>' + _monFlagSvg(ev.country || '') + '</td>'
-      + '<td style="font-weight:600;">' + _monCalEsc(ev.title || '') + '</td>'
+      + '<td style="font-weight:600;">' + titleHtml + '</td>'
       + '<td class="imp-col">' + starsHtml + '</td>'
-      + '<td class="num ' + actCls + '">' + (actDisp ? _monCalEsc(actDisp) : '') + '</td>'
-      + '<td class="num">' + (fcRaw ? _monCalEsc(fcRaw) : '') + '</td>'
-      + '<td class="num">' + (prRaw ? _monCalEsc(prRaw) : '') + '</td>'
-      + '<td class="wdo-col"><span class="mon-wdo-pill ' + _monCalEsc(wdo.cls) + '"' + (tip ? ' title="' + tip + '"' : '') + '>' + _monCalEsc(wdo.txt) + '</span></td>'
+      + actTd + fcTd + prTd + wdoTd
       + '</tr>';
   }
   body.innerHTML = htmlRows;

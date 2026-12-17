@@ -1211,13 +1211,19 @@ def compute_wdo_result(
     t_low = (title or "").lower()
     c_up = SHORT_CC.get((country or "").upper().split()[0], (country or "").upper())
 
-    # Discursos / cupulas / reunioes sem indicador numerico
-    if not act_s and not fc_s and not pr_s:
+    is_speech_kw = bool(
+        re.search(
+            r"(discurso|c\u00fapula|cupula|pronunciamento|coletiva|depoimento|audi\u00eancia|livro bege|feriado|\bfala\b)",
+            t_low,
+            flags=re.I,
+        )
+    )
+    if (not act_s and not fc_s and not pr_s) or (is_speech_kw and not act_s):
         return {
-            "wdoPillTxt": "\u2194 Neutro WDO",
-            "wdoPillCls": "wdo-neutro",
+            "wdoPillTxt": "",
+            "wdoPillCls": "wdo-speech",
             "actualTone": "speech",
-            "wdoReason": "Evento institucional / discurso sem indicador num\u00e9rico",
+            "wdoReason": "Pronunciamento / evento institucional (sem resultado num\u00e9rico)",
         }
 
     if not act_s:

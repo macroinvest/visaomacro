@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T10:05:46-03:00",
+  "updatedAt": "2026-12-17T10:24:44-03:00",
   "d1Date": "2026-12-16",
   "d1DateLabel": "quarta-feira, 16 de dezembro de 2026",
   "source": "Investing.com",
@@ -67,10 +67,10 @@
       "prev": "",
       "economySignal": "",
       "source": "Investing.com",
-      "wdoPillTxt": "↔ Neutro WDO",
-      "wdoPillCls": "wdo-neutro",
+      "wdoPillTxt": "",
+      "wdoPillCls": "wdo-speech",
       "actualTone": "speech",
-      "wdoReason": "Evento institucional / discurso sem indicador numérico"
+      "wdoReason": "Pronunciamento / evento institucional (sem resultado numérico)"
     },
     {
       "date": "2026-12-16",
@@ -152,10 +152,10 @@
       "prev": "",
       "economySignal": "",
       "source": "Investing.com",
-      "wdoPillTxt": "↔ Neutro WDO",
-      "wdoPillCls": "wdo-neutro",
+      "wdoPillTxt": "",
+      "wdoPillCls": "wdo-speech",
       "actualTone": "speech",
-      "wdoReason": "Evento institucional / discurso sem indicador numérico"
+      "wdoReason": "Pronunciamento / evento institucional (sem resultado numérico)"
     },
     {
       "date": "2026-12-16",
