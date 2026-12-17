@@ -5176,24 +5176,47 @@ function renderNoticiasFeed(freshId = null) {
         <span>${n.urgente ? '<span class="badge dn" style="margin-right:6px;">🚨 URGENTE</span>' : ''}${esc(n.bandeira || '🌎')} <b style="color:var(--fg);">${esc(n.fonte)}</b></span>
         <span class="num">${esc(_newsClockBrt(n.publicado_em))} · ${esc(_newsRelTime(n.publicado_em))}</span>
       </div>
-      ${(n.link && !n.link.includes('t.me/')) ? `<a class="news-title" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>` : `<div class="news-title">${esc(n.titulo)}</div>`}
+      ${(n.link && !n.link.includes('t.me/')) ? `${(n.link && !n.link.includes('t.me/')) ? `<a class="news-title" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>` : `<div class="news-title">${esc(n.titulo)}</div>`}` : `<div class="news-title">${esc(n.titulo)}</div>`}
       ${n.resumo ? `<p class="news-summary">${esc(n.resumo)}</p>` : ''}
       ${tagsHtml ? `<div class="news-tags">${tagsHtml}</div>` : ''}
     </article>`;
   }).join('');
 }
-async function fetchNoticiasInitial() {
+let NEWS_SYNC_BUSY = false;
+async function fetchNoticiasInitial(silencioso = false) {
+  if (NEWS_SYNC_BUSY) return;
+  NEWS_SYNC_BUSY = true;
   const badge = $('#newsStatusBadge');
   try {
-    const r = await fetch(`${NEWS_API_BASE}/api/news?limit=450`, { cache: 'no-store' });
+    const r = await fetch(`${NEWS_API_BASE}/api/news?limit=450&_=${Date.now()}`, { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
-    if (Array.isArray(data.items)) NEWS_ITEMS = data.items;
+    let newestId = null;
+    if (Array.isArray(data.items)) {
+      const prevIds = new Set(NEWS_ITEMS.map(x => x.id));
+      const prevTits = new Set(NEWS_ITEMS.map(x => x.titulo));
+      const novas = silencioso && NEWS_ITEMS.length
+        ? data.items.filter(x => !prevIds.has(x.id) && !prevTits.has(x.titulo))
+        : [];
+      NEWS_ITEMS = data.items;
+      if (novas.length) {
+        newestId = novas[0].id;
+        const temUrg = novas.some(x => x.urgente);
+        if (ACTIVE_VIEW !== 'noticias' && temUrg && $('#newsUnreadDot')) $('#newsUnreadDot').hidden = false;
+        _newsBeep(temUrg);
+        if (temUrg) _newsSpeak(novas.find(x => x.urgente));
+      }
+    }
     if (data.brief) NEWS_BRIEF = data.brief;
-    if (badge) { badge.textContent = '🟢 AO VIVO · Tempo Real'; badge.className = 'badge live'; }
-    _renderBriefCard(); _renderDriversPanel(); renderNoticiasFeed();
+    const hora = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
+    if (badge) { badge.textContent = `🟢 AO VIVO · ${hora}`; badge.className = 'badge live'; }
+    if (ACTIVE_VIEW === 'noticias' || !silencioso) {
+      _renderBriefCard(); _renderDriversPanel(); renderNoticiasFeed(newestId);
+    }
   } catch {
-    if (badge) { badge.textContent = 'Acordando servidor…'; badge.className = 'badge neu'; }
+    if (badge && !silencioso) { badge.textContent = 'Acordando servidor…'; badge.className = 'badge neu'; }
+  } finally {
+    NEWS_SYNC_BUSY = false;
   }
 }
 function initNoticiasRealtime() {
@@ -5238,7 +5261,7 @@ function initNoticiasView() {
     document.querySelectorAll('#newsQuickFilters .chip').forEach(b => { b.onclick = () => { NEWS_QUICK_FILTER = b.dataset.qf; document.querySelectorAll('#newsQuickFilters .chip').forEach(x => x.classList.toggle('on', x === b)); renderNoticiasFeed(); }; });
     $('#newsSearchInput').oninput = () => renderNoticiasFeed();
     $('#newsClearFilterBtn').onclick = () => { NEWS_ACTIVE_THEME = null; NEWS_QUICK_FILTER = 'ALL'; $('#newsSearchInput').value = ''; document.querySelectorAll('#newsQuickFilters .chip').forEach(x => x.classList.toggle('on', x.dataset.qf === 'ALL')); _renderDriversPanel(); renderNoticiasFeed(); };
-    setInterval(() => { if (ACTIVE_VIEW === 'noticias' && !document.hidden && NEWS_ITEMS.length) renderNoticiasFeed(); }, 30000);
+    setInterval(() => { if (!document.hidden) fetchNoticiasInitial(true); }, 10000);
   }
   initNoticiasRealtime(); _renderBriefCard(); _renderDriversPanel(); renderNoticiasFeed();
 }
