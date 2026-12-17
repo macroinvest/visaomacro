@@ -5177,8 +5177,14 @@ function renderNoticiasFeed(freshId = null) {
         <span class="num">${esc(_newsClockBrt(n.publicado_em))} · ${esc(_newsRelTime(n.publicado_em))}</span>
       </div>
       ${(n.link && !n.link.includes('t.me/')) ? `${(n.link && !n.link.includes('t.me/')) ? `<a class="news-title" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>` : `<div class="news-title">${esc(n.titulo)}</div>`}` : `<div class="news-title">${esc(n.titulo)}</div>`}
-      ${n.resumo ? `<p class="news-summary">${esc(n.resumo)}</p>` : ''}
-      ${tagsHtml ? `<div class="news-tags">${tagsHtml}</div>` : ''}
+            ${n.resumo ? `<p class="news-summary">${esc(n.resumo)}</p>` : ''}
+      <div class="row-between" style="margin-top:9px;gap:8px;">
+        <div class="news-tags" style="margin-top:0;">${tagsHtml}</div>
+        ${(n.link && !n.link.includes('t.me/'))
+          ? `<a class="btn sm" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;">🔗 Ler matéria na íntegra ↗</a>`
+          : `<a class="btn sm" href="https://news.google.com/search?q=${encodeURIComponent(n.titulo)}&hl=pt-BR&gl=BR" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;">🔍 Ler cobertura completa ↗</a>`
+        }
+      </div>
     </article>`;
   }).join('');
 }
