@@ -704,6 +704,32 @@
   #monCalD1Panel .mon-cal-tbl th.wdo-col, #monCalD1Panel .mon-cal-tbl td.wdo-col { text-align: center !important; width: 146px; }
   #monCalD1Panel .mon-cal-date-row td { text-align: center !important; padding: 7px 12px !important; font-size: 12.5px; }
 
+  /* ===== Aba Notícias ao Vivo, Drivers & Brief 08h30 ===== */
+  .static-boot #view-noticias { display: none !important; }
+  .news-tab-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--error); margin-left: 5px; vertical-align: middle; animation: newsPulse 1.6s infinite; }
+  @keyframes newsPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.25); } }
+  .news-brief-card { background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--primary); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+  .news-brief-body { margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; white-space: pre-line; color: var(--fg); }
+  .news-drivers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
+  .news-driver-btn { text-align: left; background: var(--card-soft); border: 1px solid var(--card-border); border-radius: 10px; padding: 9px 11px; transition: border-color .15s, background .15s, transform .1s; }
+  .news-driver-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .news-driver-btn.active { background: var(--primary-soft); border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+  .news-driver-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 650; }
+  .news-driver-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .news-trending-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--card-border); font-size: 12px; }
+  .news-list { display: flex; flex-direction: column; gap: 9px; }
+  .news-item { background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 12px 14px; transition: border-color .15s, background .15s; }
+  .news-item:hover { border-color: var(--primary); }
+  .news-item.urgente { border-left-color: var(--error); background: linear-gradient(90deg, var(--error-soft) 0%, var(--card) 26%); }
+  .news-item.fresh { animation: newsFlash 1.8s ease-out; }
+  @keyframes newsFlash { 0% { background: var(--primary-soft); } 100% { background: var(--card); } }
+  .news-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .news-title { display: block; font-size: 14.5px; font-weight: 650; line-height: 1.38; color: var(--fg); }
+  .news-title:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+  .news-summary { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .news-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .news-tag { border: 1px solid var(--border); background: var(--card-soft); color: var(--muted); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .news-tag:hover { border-color: var(--primary); color: var(--primary); }
 </style>
 <script>
 (function() {
@@ -757,6 +783,7 @@
       <button type="button" class="mod-tab active" data-view="macro" id="tabMacroBr">Macro Brasil</button>
       <button type="button" class="mod-tab" data-view="eua" id="tabMacroEua">Macro EUA</button>
       <button type="button" class="mod-tab" data-view="boletim" id="tabBoletim">Boletim Macro</button>
+      <button type="button" class="mod-tab" data-view="noticias" id="tabNoticias" hidden>Notícias ao Vivo<span id="newsUnreadDot" class="news-tab-dot" hidden></span></button>
       <button type="button" class="mod-tab op-tab" data-view="operacional" id="tabOperacional" hidden>Operacional DOLFUT</button>
       <button type="button" class="mod-tab op-tab" data-view="monitor" id="tabMonitor" hidden>Monitor Macro</button>
       <button type="button" class="mod-tab" data-view="admin" id="tabAdmin" hidden>Administração</button>
@@ -1341,6 +1368,70 @@
   </div>
 </div>
 
+<!-- ==================== VIEW 5: NOTÍCIAS AO VIVO & DRIVERS ==================== -->
+<div id="view-noticias" class="container-wide" hidden>
+  <div class="reader-toolbar">
+    <div class="row">
+      <strong style="font-size:14.5px;">Radar de Notícias em Tempo Real</strong>
+      <span id="newsStatusBadge" class="badge">Conectando…</span>
+      <span id="newsCounterMeta" class="muted num" style="font-size:12px;"></span>
+    </div>
+    <div class="row">
+      <button type="button" class="btn sm" id="newsSoundBtn" title="Bip discreto ao chegar notícia nova">🔇 Som OFF</button>
+      <button type="button" class="btn sm" id="newsVoiceBtn" title="Lê em voz alta manchetes urgentes (Squawk)">🎙️ Voz OFF</button>
+      <button type="button" class="btn sm primary" id="newsRefreshBtn">↻ Atualizar</button>
+    </div>
+  </div>
+
+  <section id="newsBriefCard" class="news-brief-card">
+    <div class="row-between">
+      <div class="row" style="gap:8px;">
+        <span style="font-size:16px;">🧭</span>
+        <strong id="newsBriefTitle" style="font-size:14.5px;">Brief de Abertura (08h30 BRT)</strong>
+        <span id="newsBriefBadge" class="badge">Aguardando…</span>
+      </div>
+      <button type="button" class="btn sm" id="newsBriefToggle">Recolher</button>
+    </div>
+    <div id="newsBriefDrivers" class="row" style="gap:6px;margin-top:8px;"></div>
+    <div id="newsBriefBody" class="news-brief-body">Carregando resumo de abertura…</div>
+  </section>
+
+  <section class="card" style="margin-bottom:14px;">
+    <div class="row-between">
+      <div>
+        <h3 class="card-h3">🔥 Drivers do Mercado</h3>
+        <p class="muted" style="margin:2px 0 0;font-size:12px;">Clique em qualquer tema para filtrar o feed abaixo pelo driver dominante.</p>
+      </div>
+      <div class="row" style="gap:5px;" id="newsWindowBar">
+        <button type="button" class="chip on" data-win="24">Hoje (24h)</button>
+        <button type="button" class="chip" data-win="168">Semana (7d)</button>
+      </div>
+    </div>
+    <div id="newsDriversGrid" class="news-drivers-grid"></div>
+    <div id="newsTrendingBar" class="news-trending-bar" hidden></div>
+  </section>
+
+  <div class="card" style="padding:12px 14px;margin-bottom:14px;">
+    <div class="row-between" style="gap:10px;">
+      <div class="row" style="gap:5px;" id="newsQuickFilters">
+        <button type="button" class="chip on" data-qf="ALL">Todas</button>
+        <button type="button" class="chip" data-qf="URGENTE">🚨 Urgentes</button>
+        <button type="button" class="chip" data-qf="TG">✈️ Canais TG</button>
+        <button type="button" class="chip" data-qf="🇧🇷">🇧🇷 Brasil</button>
+        <button type="button" class="chip" data-qf="🇺🇸">🇺🇸 EUA</button>
+        <button type="button" class="chip" data-qf="🇨🇳">🇨🇳 China</button>
+      </div>
+      <div class="row" style="gap:6px;flex:1;justify-content:flex-end;min-width:220px;">
+        <input id="newsSearchInput" class="input" type="search" placeholder="Filtrar palavra, fonte ou ativo (ex: Copom, Hormuz, DXY)…" style="width:min(340px,100%);">
+        <button type="button" class="btn sm" id="newsClearFilterBtn" hidden>Limpar filtros</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="newsFeedList" class="news-list">
+    <div class="card muted" style="text-align:center;padding:28px;">Carregando notícias em tempo real…</div>
+  </div>
+</div>
 <div id="view-admin" class="container stack-md" hidden>
   <div class="row-between">
     <div>
@@ -1418,6 +1509,7 @@
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="macro_br" checked> Macro Brasil</label>
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="macro_eua" checked> Macro EUA</label>
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="boletim" checked> Boletim Macro</label>
+          <label class="perm-chk"><input type="checkbox" name="nuPerm" value="noticias" checked> Notícias ao Vivo</label>
           <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="operacional"> Operacional DOLFUT</label>
           <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="monitor"> Monitor Macro</label>
           <label class="perm-chk adm"><input type="checkbox" id="nuIsAdmin"> Administrador (acesso total + gestão)</label>
@@ -1497,6 +1589,7 @@ const PERM_DEFS = [
   { key: 'macro_br', label: 'Macro Brasil', short: 'BR', view: 'macro' },
   { key: 'macro_eua', label: 'Macro EUA', short: 'EUA', view: 'eua' },
   { key: 'boletim', label: 'Boletim Macro', short: 'Boletim', view: 'boletim' },
+  { key: 'noticias', label: 'Notícias ao Vivo', short: 'Notícias', view: 'noticias' },
   { key: 'operacional', label: 'Operacional DOLFUT', short: 'DOLFUT', view: 'operacional', isOp: true },
   { key: 'monitor', label: 'Monitor Macro', short: 'Monitor', view: 'monitor', isOp: true }
 ];
@@ -1504,6 +1597,7 @@ let CURRENT_USER = null;
 let CAN_MACRO_BR = false;
 let CAN_MACRO_EUA = false;
 let CAN_BOLETIM = false;
+let CAN_NOTICIAS = false;
 let CAN_OP = false;
 let CAN_MONITOR = false;
 let IS_ADMIN = false;
@@ -1718,7 +1812,33 @@ function _applyFrameThemeCss(fr) {
 }
 function _injectHtmlThemeCss(rawHtml, theme) {
   let out = rawHtml.replace(/<html\b([^>]*)>/i, (_, attrs) => `<html${attrs.replace(/\sdata-theme="[^"]*"/i, '')} data-theme="${theme}">`);
-  const tag = `<style id="portal-frame-theme-fix">${FRAME_THEME_OVERRIDE_CSS}</style>`;
+  const tag = `<style id="portal-frame-theme-fix">${FRAME_THEME_OVERRIDE_CSS}  /* ===== Aba Notícias ao Vivo, Drivers & Brief 08h30 ===== */
+  .static-boot #view-noticias { display: none !important; }
+  .news-tab-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--error); margin-left: 5px; vertical-align: middle; animation: newsPulse 1.6s infinite; }
+  @keyframes newsPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.25); } }
+  .news-brief-card { background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--primary); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+  .news-brief-body { margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; white-space: pre-line; color: var(--fg); }
+  .news-drivers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
+  .news-driver-btn { text-align: left; background: var(--card-soft); border: 1px solid var(--card-border); border-radius: 10px; padding: 9px 11px; transition: border-color .15s, background .15s, transform .1s; }
+  .news-driver-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .news-driver-btn.active { background: var(--primary-soft); border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+  .news-driver-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 650; }
+  .news-driver-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .news-trending-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--card-border); font-size: 12px; }
+  .news-list { display: flex; flex-direction: column; gap: 9px; }
+  .news-item { background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 12px 14px; transition: border-color .15s, background .15s; }
+  .news-item:hover { border-color: var(--primary); }
+  .news-item.urgente { border-left-color: var(--error); background: linear-gradient(90deg, var(--error-soft) 0%, var(--card) 26%); }
+  .news-item.fresh { animation: newsFlash 1.8s ease-out; }
+  @keyframes newsFlash { 0% { background: var(--primary-soft); } 100% { background: var(--card); } }
+  .news-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .news-title { display: block; font-size: 14.5px; font-weight: 650; line-height: 1.38; color: var(--fg); }
+  .news-title:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+  .news-summary { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .news-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .news-tag { border: 1px solid var(--border); background: var(--card-soft); color: var(--muted); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .news-tag:hover { border-color: var(--primary); color: var(--primary); }
+</style>`;
   if (/<\/head>/i.test(out)) return out.replace(/<\/head>/i, tag + '</head>');
   return tag + out;
 }
@@ -1766,6 +1886,7 @@ function firstAllowedView() {
     ['macro', CAN_MACRO_BR],
     ['eua', CAN_MACRO_EUA],
     ['boletim', CAN_BOLETIM],
+    ['noticias', CAN_NOTICIAS],
     ['operacional', CAN_OP],
     ['monitor', CAN_MONITOR],
     ['admin', IS_ADMIN]
@@ -1777,6 +1898,7 @@ function isViewAllowed(view) {
   if (view === 'macro') return CAN_MACRO_BR;
   if (view === 'eua') return CAN_MACRO_EUA;
   if (view === 'boletim') return CAN_BOLETIM;
+  if (view === 'noticias') return CAN_NOTICIAS;
   if (view === 'operacional') return CAN_OP;
   if (view === 'monitor') return CAN_MONITOR;
   if (view === 'admin') return IS_ADMIN;
@@ -1786,7 +1908,7 @@ function switchView(view, editionDate = null) {
   if (!isViewAllowed(view)) return;
   ACTIVE_VIEW = view;
   document.querySelectorAll('.mod-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
-  ['macro', 'eua', 'boletim', 'operacional', 'monitor', 'admin'].forEach(v => {
+  ['macro', 'eua', 'boletim', 'noticias', 'operacional', 'monitor', 'admin'].forEach(v => {
     const el = $('#view-' + v);
     if (el) el.hidden = (v !== view);
   });
@@ -1803,6 +1925,8 @@ function switchView(view, editionDate = null) {
     ensureBulletinsLoaded().then(() => {
       if (ACTIVE_VIEW === 'operacional') { syncOpControls(); ensureBulletinFrame('operacional'); }
     });
+  } else if (view === 'noticias') {
+    initNoticiasView();
   } else if (view === 'monitor') {
     initMonitorView();
   } else if (view === 'admin') {
@@ -2181,7 +2305,7 @@ async function loadAdmin() {
       const uid = cb.dataset.adminUid;
       const nextAdmin = cb.checked;
       const payload = nextAdmin
-        ? { isAdmin: true, permissions: ['macro_br', 'macro_eua', 'boletim', 'operacional', 'monitor'] }
+        ? { isAdmin: true, permissions: ['macro_br', 'macro_eua', 'boletim', 'noticias', 'operacional', 'monitor'] }
         : { isAdmin: false, permissions: ['macro_br', 'macro_eua', 'boletim'] };
       const r = await apiFetch('/api/admin/users/' + uid, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
@@ -2247,7 +2371,7 @@ if ($('#createUserForm')) $('#createUserForm').onsubmit = async ev => {
   ev.preventDefault();
   const isAdmin = Boolean($('#nuIsAdmin') && $('#nuIsAdmin').checked);
   const permissions = isAdmin
-    ? ['macro_br', 'macro_eua', 'boletim', 'operacional', 'monitor']
+    ? ['macro_br', 'macro_eua', 'boletim', 'noticias', 'operacional', 'monitor']
     : [...document.querySelectorAll('input[name="nuPerm"]:checked')].map(el => el.value);
   if (!isAdmin && !permissions.length) {
     showAdminToast('Selecione pelo menos uma aba para liberar o acesso.', false);
@@ -4892,6 +5016,233 @@ function initMonitorView() {
   });
   setMonitorChartMode('split');
 }
+/* ============ Notícias ao Vivo (Render Direto + SSE), Drivers & Brief 08h30 ============ */
+const NEWS_API_BASE = 'https://radar-noticias-f5sv.onrender.com'.replace(/\/+$/, '');
+
+const NEWS_THEME_META = {
+  GUERRA:            { nome: 'Guerra / Geopolítica', cor: '#ef4444', icone: '⚔️' },
+  FISCAL_BR:         { nome: 'Risco Fiscal BR',      cor: '#f97316', icone: '🏛️' },
+  INFLACAO_BR:       { nome: 'Inflação Brasil',      cor: '#eab308', icone: '🇧🇷' },
+  INFLACAO_EUA:      { nome: 'Inflação EUA',         cor: '#f59e0b', icone: '🇺🇸' },
+  JUROS_BR:          { nome: 'Juros / Copom BR',     cor: '#15803d', icone: '🏦' },
+  JUROS_EUA:         { nome: 'Juros / Fed EUA',      cor: '#2563eb', icone: '🏦' },
+  ATIVIDADE_EUA:     { nome: 'Emprego & PIB EUA',    cor: '#0891b2', icone: '📊' },
+  TARIFAS:           { nome: 'Tarifas & Comércio',   cor: '#7c3aed', icone: '🚢' },
+  CHINA_COMMODITIES: { nome: 'China & Commodities',  cor: '#db2777', icone: '🛢️' },
+  CAMBIO_FX:         { nome: 'Dólar & Câmbio',       cor: '#0f766e', icone: '💵' },
+  POLITICA_BR:       { nome: 'Política & Brasília',  cor: '#64748b', icone: '⚖️' },
+  EUROPA_BCE:        { nome: 'Europa / BCE',         cor: '#4f46e5', icone: '🇪🇺' },
+  CRIPTO:            { nome: 'Cripto',               cor: '#ca8a04', icone: '₿' },
+  MACRO_GERAL:       { nome: 'Macro Geral',          cor: '#64748b', icone: '🌎' }
+};
+
+const NEWS_STOPWORDS = new Set([
+  'para','como','sobre','mais','pelo','pela','apos','entre','contra','pode','deve','esta','isso',
+  'esse','essa','hoje','ontem','semana','anos','brasil','mercado','mercados','noticias','afirma',
+  'segundo','alta','queda','sobe','abre','fecha','milhoes','bilhoes','banco','central','federal',
+  'economia','economico','governo','presidente','dizem','nesta','desta','neste','deste','tambem'
+]);
+
+let NEWS_ITEMS = [], NEWS_BRIEF = null, NEWS_SSE = null;
+let NEWS_RT_STARTED = false, NEWS_UI_BOUND = false;
+let NEWS_WINDOW_HOURS = 24, NEWS_QUICK_FILTER = 'ALL', NEWS_ACTIVE_THEME = null;
+let NEWS_SOUND_ON = false, NEWS_VOICE_ON = false, NEWS_BRIEF_COLLAPSED = false;
+
+function _newsBeep(urgente) {
+  if (!NEWS_SOUND_ON) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new Ctx(), osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = urgente ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(urgente ? 880 : 540, ctx.currentTime);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (urgente ? 0.35 : 0.16));
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + (urgente ? 0.36 : 0.17));
+  } catch {}
+}
+function _newsSpeak(item) {
+  if (!NEWS_VOICE_ON || !item || !item.urgente || !('speechSynthesis' in window)) return;
+  try {
+    const u = new SpeechSynthesisUtterance(`Atenção. ${item.fonte}. ${item.titulo}`);
+    u.lang = 'pt-BR'; u.rate = 1.08;
+    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+  } catch {}
+}
+function _newsRelTime(iso) {
+  const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if (diff < 60) return 'agora';
+  if (diff < 3600) return `há ${Math.floor(diff / 60)} min`;
+  if (diff < 86400) return `há ${Math.floor(diff / 3600)}h`;
+  return `há ${Math.floor(diff / 86400)}d`;
+}
+function _newsClockBrt(iso) {
+  try { return new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+  catch { return ''; }
+}
+function _renderBriefCard() {
+  const titleEl = $('#newsBriefTitle'), badgeEl = $('#newsBriefBadge'), bodyEl = $('#newsBriefBody'), drvEl = $('#newsBriefDrivers');
+  if (!titleEl || !bodyEl) return;
+  if (!NEWS_BRIEF) {
+    titleEl.textContent = 'Brief de Abertura (08h30 BRT)';
+    badgeEl.textContent = 'Aguardando 08h30'; badgeEl.className = 'badge';
+    drvEl.innerHTML = '';
+    bodyEl.textContent = 'O resumo automático dos principais drivers da manhã é gerado todos os dias úteis às 08h30 (horário de Brasília).';
+    bodyEl.hidden = NEWS_BRIEF_COLLAPSED;
+    return;
+  }
+  titleEl.textContent = NEWS_BRIEF.titulo || 'Brief de Abertura (08h30)';
+  badgeEl.textContent = fmtISOBr(NEWS_BRIEF.data_ref); badgeEl.className = 'badge live';
+  const drvs = Array.isArray(NEWS_BRIEF.top_drivers) ? NEWS_BRIEF.top_drivers : [];
+  drvEl.innerHTML = drvs.map(d => {
+    const meta = NEWS_THEME_META[d.tema] || { nome: d.nome || d.tema, icone: '📌' };
+    return `<button type="button" class="news-tag" onclick="selectNewsTheme('${esc(d.tema)}')">${meta.icone} ${esc(meta.nome)} · ${d.pct}%</button>`;
+  }).join('');
+  bodyEl.textContent = NEWS_BRIEF.conteudo || '';
+  bodyEl.hidden = NEWS_BRIEF_COLLAPSED;
+}
+function _renderDriversPanel() {
+  const grid = $('#newsDriversGrid'), trendBar = $('#newsTrendingBar');
+  if (!grid) return;
+  const corte = Date.now() - NEWS_WINDOW_HOURS * 3600 * 1000;
+  const recentes = NEWS_ITEMS.filter(n => new Date(n.publicado_em).getTime() >= corte);
+  const counts = {}; let totalTags = 0;
+  for (const n of recentes) {
+    for (const t of (n.temas || [])) {
+      if (t === 'MACRO_GERAL') continue;
+      counts[t] = (counts[t] || 0) + 1; totalTags++;
+    }
+  }
+  const ranked = Object.entries(counts).map(([cod, qtd]) => ({
+    cod, qtd, pct: totalTags ? Math.round((qtd / totalTags) * 100) : 0,
+    ...(NEWS_THEME_META[cod] || { nome: cod, cor: 'var(--primary)', icone: '📌' })
+  })).sort((a, b) => b.qtd - a.qtd).slice(0, 8);
+
+  grid.innerHTML = ranked.length ? ranked.map(d => `
+    <button type="button" class="news-driver-btn ${NEWS_ACTIVE_THEME === d.cod ? 'active' : ''}" data-driver="${esc(d.cod)}">
+      <div class="news-driver-top"><span>${d.icone} ${esc(d.nome)}</span><span class="num" style="color:${d.cor};">${d.pct}%</span></div>
+      <div class="bar-track" style="margin-top:6px;"><div class="bar-fill" style="width:${Math.max(6, d.pct)}%;background:${d.cor};"></div></div>
+      <div class="news-driver-meta num"><span>${d.qtd} ${d.qtd === 1 ? 'notícia' : 'notícias'}</span><span>${NEWS_WINDOW_HOURS === 24 ? '24h' : '7 dias'}</span></div>
+    </button>`).join('')
+    : '<div class="muted" style="font-size:12.5px;padding:6px 0;">Aguardando fluxo de notícias neste período para calcular os drivers.</div>';
+  grid.querySelectorAll('[data-driver]').forEach(b => { b.onclick = () => selectNewsTheme(b.dataset.driver); });
+
+  const freq = {};
+  for (const n of recentes) {
+    const words = (n.titulo || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/\b[a-z]{4,}\b/g) || [];
+    for (const w of new Set(words)) { if (!NEWS_STOPWORDS.has(w)) freq[w] = (freq[w] || 0) + 1; }
+  }
+  const topTerms = Object.entries(freq).filter(([, c]) => c >= 3).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  if (topTerms.length && trendBar) {
+    trendBar.hidden = false;
+    trendBar.innerHTML = '<span class="muted" style="font-weight:600;">⚡ Em alta:</span>' +
+      topTerms.map(([w, c]) => `<button type="button" class="news-tag" data-trend="${esc(w)}">#${esc(w)} (${c})</button>`).join('');
+    trendBar.querySelectorAll('[data-trend]').forEach(b => { b.onclick = () => { const inp = $('#newsSearchInput'); if (inp) { inp.value = b.dataset.trend; renderNoticiasFeed(); } }; });
+  } else if (trendBar) { trendBar.hidden = true; }
+}
+window.selectNewsTheme = function(tema) {
+  NEWS_ACTIVE_THEME = (NEWS_ACTIVE_THEME === tema) ? null : tema;
+  _renderDriversPanel(); renderNoticiasFeed();
+};
+function renderNoticiasFeed(freshId = null) {
+  const listEl = $('#newsFeedList'); if (!listEl) return;
+  const q = ($('#newsSearchInput') ? $('#newsSearchInput').value : '').trim().toLowerCase();
+  const clearBtn = $('#newsClearFilterBtn');
+  if (clearBtn) clearBtn.hidden = !(NEWS_ACTIVE_THEME || NEWS_QUICK_FILTER !== 'ALL' || q);
+  const filtradas = NEWS_ITEMS.filter(n => {
+    if (NEWS_ACTIVE_THEME && !(n.temas || []).includes(NEWS_ACTIVE_THEME)) return false;
+    if (NEWS_QUICK_FILTER === 'URGENTE' && !n.urgente) return false;
+    if (NEWS_QUICK_FILTER === 'TG' && !(n.fonte || '').includes('(TG)')) return false;
+    if (['🇧🇷', '🇺🇸', '🇨🇳'].includes(NEWS_QUICK_FILTER) && n.bandeira !== NEWS_QUICK_FILTER) return false;
+    if (q) {
+      const hay = `${n.titulo || ''} ${n.resumo || ''} ${n.fonte || ''} ${(n.temas || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const metaEl = $('#newsCounterMeta');
+  if (metaEl) metaEl.textContent = `${filtradas.length} exibidas · ${NEWS_ITEMS.length} total (7d) · ${NEWS_ITEMS.filter(n => n.urgente).length} urgentes`;
+  if (!filtradas.length) {
+    listEl.innerHTML = '<div class="card muted" style="text-align:center;padding:28px;">Nenhuma notícia encontrada para o filtro selecionado.</div>';
+    return;
+  }
+  listEl.innerHTML = filtradas.slice(0, 150).map(n => {
+    const tagsHtml = (n.temas || []).map(t => {
+      const m = NEWS_THEME_META[t] || { nome: t, icone: '📌' };
+      return `<button type="button" class="news-tag" onclick="selectNewsTheme('${esc(t)}')">${m.icone} ${esc(m.nome)}</button>`;
+    }).join('');
+    return `<article class="news-item ${n.urgente ? 'urgente' : ''} ${freshId && n.id === freshId ? 'fresh' : ''}">
+      <div class="news-meta">
+        <span>${n.urgente ? '<span class="badge dn" style="margin-right:6px;">🚨 URGENTE</span>' : ''}${esc(n.bandeira || '🌎')} <b style="color:var(--fg);">${esc(n.fonte)}</b></span>
+        <span class="num">${esc(_newsClockBrt(n.publicado_em))} · ${esc(_newsRelTime(n.publicado_em))}</span>
+      </div>
+      <a class="news-title" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>
+      ${n.resumo ? `<p class="news-summary">${esc(n.resumo)}</p>` : ''}
+      ${tagsHtml ? `<div class="news-tags">${tagsHtml}</div>` : ''}
+    </article>`;
+  }).join('');
+}
+async function fetchNoticiasInitial() {
+  const badge = $('#newsStatusBadge');
+  try {
+    const r = await fetch(`${NEWS_API_BASE}/api/news?limit=450`, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    if (Array.isArray(data.items)) NEWS_ITEMS = data.items;
+    if (data.brief) NEWS_BRIEF = data.brief;
+    if (badge) { badge.textContent = '🟢 AO VIVO · Tempo Real'; badge.className = 'badge live'; }
+    _renderBriefCard(); _renderDriversPanel(); renderNoticiasFeed();
+  } catch {
+    if (badge) { badge.textContent = 'Acordando servidor…'; badge.className = 'badge neu'; }
+  }
+}
+function initNoticiasRealtime() {
+  if (NEWS_RT_STARTED) return;
+  NEWS_RT_STARTED = true;
+  fetchNoticiasInitial();
+
+  try {
+    NEWS_SSE = new EventSource(`${NEWS_API_BASE}/api/stream`);
+    NEWS_SSE.onopen = () => {
+      const badge = $('#newsStatusBadge');
+      if (badge) { badge.textContent = '🟢 AO VIVO · Tempo Real'; badge.className = 'badge live'; }
+    };
+    NEWS_SSE.addEventListener('news', ev => {
+      try {
+        const nova = JSON.parse(ev.data);
+        if (!nova || NEWS_ITEMS.some(x => x.id === nova.id || x.link === nova.link)) return;
+        NEWS_ITEMS.unshift(nova); if (NEWS_ITEMS.length > 600) NEWS_ITEMS.pop();
+        if (ACTIVE_VIEW === 'noticias') { _renderDriversPanel(); renderNoticiasFeed(nova.id); }
+        else if (nova.urgente && $('#newsUnreadDot')) { $('#newsUnreadDot').hidden = false; }
+        _newsBeep(nova.urgente); _newsSpeak(nova);
+      } catch {}
+    });
+    NEWS_SSE.addEventListener('brief', ev => {
+      try { NEWS_BRIEF = JSON.parse(ev.data); _renderBriefCard(); } catch {}
+    });
+    NEWS_SSE.onerror = () => {
+      const badge = $('#newsStatusBadge');
+      if (badge) { badge.textContent = 'Reconectando…'; badge.className = 'badge neu'; }
+    };
+  } catch {}
+}
+function initNoticiasView() {
+  if ($('#newsUnreadDot')) $('#newsUnreadDot').hidden = true;
+  if (!NEWS_UI_BOUND) {
+    NEWS_UI_BOUND = true;
+    $('#newsSoundBtn').onclick = () => { NEWS_SOUND_ON = !NEWS_SOUND_ON; $('#newsSoundBtn').textContent = NEWS_SOUND_ON ? '🔊 Som ON' : '🔇 Som OFF'; if (NEWS_SOUND_ON) _newsBeep(false); };
+    $('#newsVoiceBtn').onclick = () => { NEWS_VOICE_ON = !NEWS_VOICE_ON; $('#newsVoiceBtn').textContent = NEWS_VOICE_ON ? '🎙️ Voz ON' : '🎙️ Voz OFF'; };
+    $('#newsRefreshBtn').onclick = () => fetchNoticiasInitial();
+    $('#newsBriefToggle').onclick = () => { NEWS_BRIEF_COLLAPSED = !NEWS_BRIEF_COLLAPSED; $('#newsBriefToggle').textContent = NEWS_BRIEF_COLLAPSED ? 'Expandir' : 'Recolher'; _renderBriefCard(); };
+    document.querySelectorAll('#newsWindowBar .chip').forEach(b => { b.onclick = () => { NEWS_WINDOW_HOURS = Number(b.dataset.win) || 24; document.querySelectorAll('#newsWindowBar .chip').forEach(x => x.classList.toggle('on', x === b)); _renderDriversPanel(); }; });
+    document.querySelectorAll('#newsQuickFilters .chip').forEach(b => { b.onclick = () => { NEWS_QUICK_FILTER = b.dataset.qf; document.querySelectorAll('#newsQuickFilters .chip').forEach(x => x.classList.toggle('on', x === b)); renderNoticiasFeed(); }; });
+    $('#newsSearchInput').oninput = () => renderNoticiasFeed();
+    $('#newsClearFilterBtn').onclick = () => { NEWS_ACTIVE_THEME = null; NEWS_QUICK_FILTER = 'ALL'; $('#newsSearchInput').value = ''; document.querySelectorAll('#newsQuickFilters .chip').forEach(x => x.classList.toggle('on', x.dataset.qf === 'ALL')); _renderDriversPanel(); renderNoticiasFeed(); };
+    setInterval(() => { if (ACTIVE_VIEW === 'noticias' && !document.hidden && NEWS_ITEMS.length) renderNoticiasFeed(); }, 30000);
+  }
+  initNoticiasRealtime(); _renderBriefCard(); _renderDriversPanel(); renderNoticiasFeed();
+}
+
 /* ============ Bootstrap ============ */
 function formatUserBadge(user, perms) {
   if (IS_ADMIN) return '<span class="role-tag role-admin">Admin</span>';
@@ -4904,16 +5255,17 @@ async function startPortalWithUser(user) {
   IS_ADMIN = Boolean(user.isAdmin || user.role === 'admin');
   IS_GUEST = Boolean(user.isGuest || user.role === 'guest');
   const perms = IS_ADMIN
-    ? ['macro_br', 'macro_eua', 'boletim', 'operacional', 'monitor']
+    ? ['macro_br', 'macro_eua', 'boletim', 'noticias', 'operacional', 'monitor']
     : (Array.isArray(user.permissions) && user.permissions.length
         ? user.permissions
-        : (user.role === 'operacional' ? ['macro_br', 'macro_eua', 'boletim', 'operacional', 'monitor'] : ['macro_br', 'macro_eua', 'boletim']));
+        : (user.role === 'operacional' ? ['macro_br', 'macro_eua', 'boletim', 'noticias', 'operacional', 'monitor'] : ['macro_br', 'macro_eua', 'boletim']));
   CURRENT_USER.permissions = perms;
   CAN_MACRO_BR = IS_ADMIN || perms.includes('macro_br');
   CAN_MACRO_EUA = IS_ADMIN || perms.includes('macro_eua');
   CAN_BOLETIM = IS_ADMIN || perms.includes('boletim');
   CAN_OP = IS_ADMIN || perms.includes('operacional');
   CAN_MONITOR = IS_ADMIN || perms.includes('monitor');
+  CAN_NOTICIAS = !IS_GUEST && (IS_ADMIN || perms.includes('noticias') || perms.includes('macro_br'));
 
   document.documentElement.classList.remove('static-boot');
   $('#staticLoginScreen').hidden = true;
@@ -4956,13 +5308,14 @@ async function startPortalWithUser(user) {
     else if (!IS_GUEST) $('#jumpToOpBtn').remove();
     else $('#jumpToOpBtn').hidden = true;
   }
+  toggleMod('#tabNoticias', '#view-noticias', CAN_NOTICIAS);
   toggleMod('#tabMonitor', '#view-monitor', CAN_MONITOR);
   toggleMod('#tabAdmin', '#view-admin', IS_ADMIN);
 
   const firstView = firstAllowedView();
   ACTIVE_VIEW = firstView;
   document.querySelectorAll('.mod-tab').forEach(b => b.classList.toggle('active', b.dataset.view === firstView));
-  ['macro', 'eua', 'boletim', 'operacional', 'monitor', 'admin'].forEach(v => {
+  ['macro', 'eua', 'boletim', 'noticias', 'operacional', 'monitor', 'admin'].forEach(v => {
     const el = $('#view-' + v);
     if (el) el.hidden = (v !== firstView);
   });
@@ -4983,6 +5336,7 @@ async function startPortalWithUser(user) {
     if (CAN_MACRO_BR && !BR_LOADED) reloadMacro(false);
     if (CAN_MACRO_EUA && !US_LOADED) reloadMacroUS(false);
     if ((CAN_BOLETIM || CAN_OP) && !BULLETINS_LOADED) ensureBulletinsLoaded();
+    if (CAN_NOTICIAS) initNoticiasRealtime();
   }, 120);
 }
 
