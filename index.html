@@ -639,7 +639,7 @@
   @media (max-width: 1320px) { .mon-desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 960px) { .mon-charts-grid, .mon-desk-grid { grid-template-columns: 1fr; } }
 
-  /* Monitor D-1 RESULTADO WDOFUT pills */
+  /* Monitor D-1 RACIONAL D&Oacute;LAR pills */
   .mon-cal-tbl th.num, .mon-cal-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .mon-cal-tbl th.wdo-col, .mon-cal-tbl td.wdo-col { text-align: center; white-space: nowrap; width: 155px; }
   .mon-imp-3 { color: #f59e0b; font-size: 12px; letter-spacing: 1px; white-space: nowrap; }
@@ -659,7 +659,7 @@
   [data-theme="light"] .mon-wdo-pill.wdo-pend, body.light .mon-wdo-pill.wdo-pend { background: #fffbeb; color: #b45309; border-color: #fde68a; }
 
 
-  /* Monitor D-1 Investing.com layout + RESULTADO WDOFUT */
+  /* Monitor D-1 Investing.com layout + RACIONAL D&Oacute;LAR */
   .mon-cal-tbl th.num, .mon-cal-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .mon-cal-tbl th.imp-col, .mon-cal-tbl td.imp-col { text-align: center; white-space: nowrap; width: 78px; }
   .mon-cal-tbl th.wdo-col, .mon-cal-tbl td.wdo-col { text-align: center; white-space: nowrap; width: 155px; }
@@ -726,7 +726,7 @@
       </span>
       <div class="static-login-title">Visão<span>Macro</span></div>
     </div>
-    <p class="static-login-sub">Acesso restrito aos painéis Macro Brasil, Macro EUA, Boletim Macro e Operacional WDOFUT.</p>
+    <p class="static-login-sub">Acesso restrito aos painéis Macro Brasil, Macro EUA, Boletim Macro e Operacional DOLFUT.</p>
     <div id="staticLoginErr" class="toast err" hidden role="alert" style="margin-bottom:12px;"></div>
     <form id="staticLoginForm" class="stack-sm">
       <div class="field">
@@ -757,7 +757,7 @@
       <button type="button" class="mod-tab active" data-view="macro" id="tabMacroBr">Macro Brasil</button>
       <button type="button" class="mod-tab" data-view="eua" id="tabMacroEua">Macro EUA</button>
       <button type="button" class="mod-tab" data-view="boletim" id="tabBoletim">Boletim Macro</button>
-      <button type="button" class="mod-tab op-tab" data-view="operacional" id="tabOperacional" hidden>Operacional WDOFUT</button>
+      <button type="button" class="mod-tab op-tab" data-view="operacional" id="tabOperacional" hidden>Operacional DOLFUT</button>
       <button type="button" class="mod-tab op-tab" data-view="monitor" id="tabMonitor" hidden>Monitor Macro</button>
       <button type="button" class="mod-tab" data-view="admin" id="tabAdmin" hidden>Administração</button>
     </nav>
@@ -1228,11 +1228,11 @@
   </div>
 </div>
 
-<!-- ==================== VIEW 3: OPERACIONAL WDOFUT (RESTRITO) ==================== -->
+<!-- ==================== VIEW 3: OPERACIONAL DOLFUT (RESTRITO) ==================== -->
 <div id="view-operacional" class="container-wide" hidden>
   <div class="reader-toolbar">
     <div class="row">
-      <strong style="font-size:14px;">Operacional WDOFUT</strong>
+      <strong style="font-size:14px;">Operacional DOLFUT</strong>
       <span class="badge live">Painel · Agenda · Mapa</span>
     </div>
     <div class="row">
@@ -1244,7 +1244,7 @@
   </div>
   <div id="opSummary" class="card" style="margin-bottom:12px;padding:12px 16px;"></div>
   <div class="frame-shell">
-    <iframe id="frame-operacional" class="doc-frame" title="Operacional WDOFUT"></iframe>
+    <iframe id="frame-operacional" class="doc-frame" title="Operacional DOLFUT"></iframe>
   </div>
 </div>
 
@@ -1329,7 +1329,7 @@
               <th class="num" style="width:95px;">Atual</th>
               <th class="num" style="width:95px;">Proje&ccedil;&atilde;o</th>
               <th class="num" style="width:95px;">Anterior</th>
-              <th class="wdo-col">RESULTADO WDOFUT</th>
+              <th class="wdo-col">RACIONAL D&Oacute;LAR</th>
             </tr>
           </thead>
           <tbody id="monCalD1Body">
@@ -1418,7 +1418,7 @@
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="macro_br" checked> Macro Brasil</label>
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="macro_eua" checked> Macro EUA</label>
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="boletim" checked> Boletim Macro</label>
-          <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="operacional"> Operacional WDOFUT</label>
+          <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="operacional"> Operacional DOLFUT</label>
           <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="monitor"> Monitor Macro</label>
           <label class="perm-chk adm"><input type="checkbox" id="nuIsAdmin"> Administrador (acesso total + gestão)</label>
         </div>
@@ -1497,7 +1497,7 @@ const PERM_DEFS = [
   { key: 'macro_br', label: 'Macro Brasil', short: 'BR', view: 'macro' },
   { key: 'macro_eua', label: 'Macro EUA', short: 'EUA', view: 'eua' },
   { key: 'boletim', label: 'Boletim Macro', short: 'Boletim', view: 'boletim' },
-  { key: 'operacional', label: 'Operacional WDOFUT', short: 'WDOFUT', view: 'operacional', isOp: true },
+  { key: 'operacional', label: 'Operacional DOLFUT', short: 'DOLFUT', view: 'operacional', isOp: true },
   { key: 'monitor', label: 'Monitor Macro', short: 'Monitor', view: 'monitor', isOp: true }
 ];
 let CURRENT_USER = null;
