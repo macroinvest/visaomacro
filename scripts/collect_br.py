@@ -1076,81 +1076,48 @@ import html as _html
 import json
 import re
 import ssl
-import urllib.parse
 import urllib.request
 from typing import Any
 
 BRT = datetime.timezone(datetime.timedelta(hours=-3))
 
-COUNTRY_NORM = {
-    "BR": "BR (BRL)", "BRA": "BR (BRL)", "BRL": "BR (BRL)",
-    "US": "US (USD)", "USA": "US (USD)", "EUA": "US (USD)", "USD": "US (USD)",
-    "EU": "EZ (EUR)", "EMU": "EZ (EUR)", "EZ": "EZ (EUR)", "EUR": "EZ (EUR)",
-    "DE": "EZ (EUR)", "FR": "EZ (EUR)", "IT": "EZ (EUR)", "ES": "EZ (EUR)",
-    "GB": "UK (GBP)", "UK": "UK (GBP)", "GBP": "UK (GBP)",
-    "JP": "JP (JPY)", "JPN": "JP (JPY)", "JPY": "JP (JPY)",
-    "CN": "CN (CNY)", "CHN": "CN (CNY)", "CNY": "CN (CNY)",
-    "AU": "AU (AUD)", "AUD": "AU (AUD)",
-    "CH": "CH (CHF)", "CHF": "CH (CHF)",
-    "CA": "CA (CAD)", "CAD": "CA (CAD)",
+SHORT_CC = {
+    "BR": "BR", "BRA": "BR", "BRL": "BR",
+    "US": "US", "USA": "US", "EUA": "US", "USD": "US",
+    "EU": "EU", "EMU": "EU", "EZ": "EU", "EUR": "EU",
+    "CN": "CN", "CHN": "CN", "CNY": "CN",
+    "GB": "GB", "UK": "GB", "GBP": "GB",
+    "JP": "JP", "JPN": "JP", "JPY": "JP",
 }
 
-EURO_SUBCOUNTRY_PT = {
-    "DE": "Alemanha",
-    "FR": "Fran\u00e7a",
-    "IT": "It\u00e1lia",
-    "ES": "Espanha",
-    "Germany": "Alemanha",
-    "Alemanha": "Alemanha",
-    "France": "Fran\u00e7a",
-    "Fran\u00e7a": "Fran\u00e7a",
-    "Italy": "It\u00e1lia",
-    "It\u00e1lia": "It\u00e1lia",
-    "Spain": "Espanha",
-    "Espanha": "Espanha",
-}
-
-TV_PTBR_MAP = [
-    ("retail sales ex autos", "N\u00facleo de Vendas no Varejo"),
-    ("core retail sales", "N\u00facleo de Vendas no Varejo"),
-    ("retail sales", "Vendas no Varejo"),
-    ("core inflation rate", "N\u00facleo da Infla\u00e7\u00e3o (IPC)"),
-    ("inflation rate", "Taxa de Infla\u00e7\u00e3o (IPC)"),
-    ("consumer price index", "IPC"),
-    ("services inflation", "Infla\u00e7\u00e3o de Servi\u00e7os"),
-    ("industrial production", "Produ\u00e7\u00e3o Industrial"),
-    ("manufacturing pmi", "PMI Industrial"),
-    ("services pmi", "PMI do Setor de Servi\u00e7os"),
-    ("composite pmi", "PMI Composto"),
-    ("s&p global", ""),
-    ("flash", "(Pr\u00e9via)"),
-    ("business inventories", "Estoques Empresariais"),
-    ("nahb housing market index", "\u00cdndice Imobili\u00e1rio NAHB"),
-    ("eia crude oil stocks change", "Estoques de Petr\u00f3leo Bruto EIA"),
-    ("eia gasoline stocks change", "Estoques de Gasolina EIA"),
-    ("initial jobless claims", "Pedidos Iniciais de Seguro-Desemprego"),
-    ("continuing jobless claims", "Pedidos Cont\u00ednuos de Seguro-Desemprego"),
-    ("unemployment rate", "Taxa de Desemprego"),
-    ("non farm payrolls", "Payroll (Cria\u00e7\u00e3o de Vagas)"),
-    ("balance of trade", "Balan\u00e7a Comercial"),
-    ("current account", "Transa\u00e7\u00f5es Correntes"),
-    ("foreign direct investment", "Investimento Direto no Pa\u00eds (IDP)"),
-    ("foreign exchange flows", "Fluxo Cambial Estrangeiro"),
-    ("igp-10 inflation", "Infla\u00e7\u00e3o IGP-10"),
-    ("building permits", "Alvar\u00e1s de Constru\u00e7\u00e3o"),
-    ("housing starts", "In\u00edcio de Constru\u00e7\u00f5es"),
-    ("existing home sales", "Vendas de Casas Usadas"),
-    ("new home sales", "Vendas de Casas Novas"),
-    ("philadelphia fed manufacturing index", "\u00cdndice Industrial Fed Filad\u00e9lfia"),
-    ("fed interest rate decision", "Decis\u00e3o de Juros do Fed (FOMC)"),
-    ("ecb interest rate decision", "Decis\u00e3o de Juros do BCE"),
-    ("boe interest rate decision", "Decis\u00e3o de Juros do BoE"),
-    ("boj interest rate decision", "Decis\u00e3o de Juros do BoJ"),
-    ("gdp growth rate", "PIB"),
+PT_WEEKDAYS = [
+    "segunda-feira",
+    "ter\u00e7a-feira",
+    "quarta-feira",
+    "quinta-feira",
+    "sexta-feira",
+    "s\u00e1bado",
+    "domingo",
 ]
 
-NOISE_RE = re.compile(
-    r"(mba\s+\d|mortgage|ethanol|distillate|heating oil|cushing|natural gas|"
+PT_MONTHS = [
+    "",
+    "janeiro",
+    "fevereiro",
+    "mar\u00e7o",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
+]
+
+NOISE_FALLBACK_RE = re.compile(
+    r"(mba\s+\d|mortgage|ethanol|distillate|heating oil|natural gas|"
     r"bill auction|bond auction|note auction|tips auction|ltro|tltro|"
     r"redbook|api weekly|baker hughes|cftc|coincident index|leading economic|"
     r"tertiary industry|rpix|capacity utilization|s\.a\b)",
@@ -1158,11 +1125,19 @@ NOISE_RE = re.compile(
 )
 
 
+def format_pt_full_date(day_iso: str) -> str:
+    try:
+        d = datetime.date.fromisoformat(day_iso)
+        return f"{PT_WEEKDAYS[d.weekday()]}, {d.day:02d} de {PT_MONTHS[d.month]} de {d.year}"
+    except Exception:
+        return day_iso
+
+
 def parse_num(val: Any) -> float | None:
     if val is None:
         return None
     s = str(val).strip()
-    if not s or s in ("-", "--", "\u2014", "N/A", "Pendente", "Aguardando"):
+    if not s or s in ("-", "--", "\u2014", "?", "N/A", "Pendente", "Aguardando"):
         return None
     for tok in ("%", "R$", "US$", "$", "\u20ac", "\u00a3", "\u00a5"):
         s = s.replace(tok, "")
@@ -1203,7 +1178,7 @@ def fmt_br_num(val: Any, unit: str = "", potency: str = "") -> str:
     elif abs(f * 10 - round(f * 10)) < 1e-6:
         num_s = f"{f:.1f}".replace(".", ",")
     else:
-        num_s = f"{f:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+        num_s = f"{f:.3f}".rstrip("0").rstrip(".").replace(".", ",")
         if "," not in num_s and unit == "%":
             num_s = f"{f:.1f}".replace(".", ",")
     pot = "" if potency in (None, "", "ZERO") else str(potency).strip()
@@ -1213,87 +1188,6 @@ def fmt_br_num(val: Any, unit: str = "", potency: str = "") -> str:
     if u in ("$", "\u20ac", "\u00a3", "\u00a5", "R$"):
         return f"{num_s}{pot}"
     return f"{num_s}{pot}{u}"
-
-
-def normalize_ptbr_title(raw: str, subcountry: str = "") -> str:
-    s = _html.unescape(str(raw or "")).strip()
-    s = re.sub(r"\s+", " ", s)
-    repls = [
-        ("Vendas a Retalho", "Vendas no Varejo"),
-        ("Pre\u00e7o a Retalho", "Pre\u00e7os no Varejo"),
-        ("\u00cdndice de Pre\u00e7o ao Consumidor", "IPC"),
-        ("\u00cdndice Nacional de Pre\u00e7os ao Consumidor", "IPC Nacional"),
-        ("\u00cdndice Nuclear de Pre\u00e7o ao Consumidor", "N\u00facleo do IPC"),
-        ("Output nuclear PPI", "N\u00facleo do IPP"),
-        ("\u00cdndice de Pre\u00e7o ao Produtor", "IPP"),
-        ("IGC Industrial Markit", "PMI Industrial"),
-        ("Comp\u00f3sito IGC de Markit", "PMI Composto"),
-        ("Composto PMI Markit", "PMI Composto"),
-        ("Relat\u00f3rios Compostos mensais do PMI", "PMI Composto"),
-        ("PMI de Manufatura S&P Global", "PMI Industrial"),
-        ("PMI de Servi\u00e7os S&P Global", "PMI do Setor de Servi\u00e7os"),
-        ("PMI de Servi\u00e7os Markit", "PMI do Setor de Servi\u00e7os"),
-        ("PMI Industrial Markit", "PMI Industrial"),
-        ("PMI Composto S&P Global", "PMI Composto"),
-        ("(em rela\u00e7\u00e3o ao m\u00eas anterior)", "(Mensal)"),
-        ("(em rela\u00e7\u00e3o ao ano anterior)", "(Anual)"),
-        ("(Ano a Ano)", "(Anual)"),
-        ("(YoY)", "(Anual)"),
-        ("(MoM)", "(Mensal)"),
-        ("(QoQ)", "(Trimestral)"),
-        ("n.s.a.", ""),
-    ]
-    for old, new in repls:
-        s = re.sub(re.escape(old), new, s, flags=re.I)
-    low = s.lower()
-    for en, pt in TV_PTBR_MAP:
-        if en in low:
-            s = re.sub(re.escape(en), pt, s, flags=re.I)
-            low = s.lower()
-    s = re.sub(r"\bMoM\b", "(Mensal)", s)
-    s = re.sub(r"\bYoY\b", "(Anual)", s)
-    s = re.sub(r"\bQoQ\b", "(Trimestral)", s)
-    s = re.sub(r"\bNSA\b", "", s)
-    s = re.sub(r"\s{2,}", " ", s).strip(" -")
-    if subcountry and subcountry.lower() not in s.lower():
-        s = f"{s} ({subcountry})"
-    return s
-
-
-def indicator_family(title: str) -> str:
-    t = normalize_ptbr_title(title).lower()
-    if "pmi" in t:
-        if "servi" in t:
-            return "pmi_serv"
-        if "industr" in t or "manuf" in t:
-            return "pmi_ind"
-        if "comp" in t:
-            return "pmi_comp"
-    if "varejo" in t or "retail" in t:
-        if "n\u00facleo" in t or "exceto" in t or "ex " in t:
-            return "retail_core"
-        if "controle" in t:
-            return "retail_ctrl"
-        return "retail_head"
-    if "ipc" in t or "infla" in t or "cpi" in t:
-        is_core = "n\u00facleo" in t or "excl" in t or "core" in t
-        is_mom = "mensal" in t
-        return f"cpi_{'core' if is_core else 'head'}_{'m' if is_mom else 'y'}"
-    if "produ\u00e7\u00e3o industrial" in t:
-        return "ind_prod"
-    if "petr\u00f3leo" in t or "crude" in t:
-        return "eia_crude"
-    if "nahb" in t:
-        return "nahb"
-    if "estoques empresariais" in t or "business inventories" in t:
-        return "bus_inv"
-    if "seguro-desemprego" in t or "jobless" in t:
-        return "claims_cont" if "cont\u00edn" in t else "claims_init"
-    if "desemprego" in t:
-        return "unemp"
-    if "balan\u00e7a comercial" in t:
-        return "trade_bal"
-    return re.sub(r"[^a-z0-9]+", "", t)[:24]
 
 
 def compute_wdo_result(
@@ -1306,7 +1200,27 @@ def compute_wdo_result(
 ) -> dict[str, str]:
     act_s = (actual or "").strip()
     fc_s = (forecast or "").strip()
-    if not act_s or act_s in ("-", "--", "\u2014", "Pendente", "Aguardando"):
+    pr_s = (prev or "").strip()
+    if act_s in ("-", "--", "\u2014", "?"):
+        act_s = ""
+    if fc_s in ("-", "--", "\u2014", "?"):
+        fc_s = ""
+    if pr_s in ("-", "--", "\u2014", "?"):
+        pr_s = ""
+
+    t_low = (title or "").lower()
+    c_up = SHORT_CC.get((country or "").upper().split()[0], (country or "").upper())
+
+    # Discursos / cupulas / reunioes sem indicador numerico
+    if not act_s and not fc_s and not pr_s:
+        return {
+            "wdoPillTxt": "\u2194 Neutro WDO",
+            "wdoPillCls": "wdo-neutro",
+            "actualTone": "speech",
+            "wdoReason": "Evento institucional / discurso sem indicador num\u00e9rico",
+        }
+
+    if not act_s:
         return {
             "wdoPillTxt": "\u25f7 Aguardando",
             "wdoPillCls": "wdo-pend",
@@ -1316,9 +1230,46 @@ def compute_wdo_result(
 
     act_n = parse_num(act_s)
     fc_n = parse_num(fc_s)
-    t_low = (title or "").lower()
-    c_up = (country or "").upper()
 
+    # Fluxo Cambial Estrangeiro (BR): negativo = saida de USD -> Alta WDO; positivo = entrada de USD -> Baixa WDO
+    if "fluxo cambial" in t_low and act_n is not None and fc_n is None:
+        if abs(act_n) < 1e-9:
+            return {
+                "wdoPillTxt": "\u2194 Neutro WDO",
+                "wdoPillCls": "wdo-neutro",
+                "actualTone": "flat",
+                "wdoReason": "Fluxo cambial neutro",
+            }
+        wdo_up = act_n < 0
+        return {
+            "wdoPillTxt": "\u25b2 Alta WDO" if wdo_up else "\u25bc Baixa WDO",
+            "wdoPillCls": "wdo-alta" if wdo_up else "wdo-baixa",
+            "actualTone": "flat",
+            "wdoReason": (
+                f"Sa\u00edda l\u00edquida de d\u00f3lares ({act_s}) pressiona o BRL"
+                if wdo_up
+                else f"Entrada l\u00edquida de d\u00f3lares ({act_s}) fortalece o BRL"
+            ),
+        }
+
+    if act_n is None or fc_n is None:
+        return {
+            "wdoPillTxt": "\u2194 Neutro WDO",
+            "wdoPillCls": "wdo-neutro",
+            "actualTone": "flat",
+            "wdoReason": "Divulgado sem proje\u00e7\u00e3o de consenso",
+        }
+
+    diff = act_n - fc_n
+    if abs(diff) < 1e-9:
+        return {
+            "wdoPillTxt": "\u2194 Neutro WDO",
+            "wdoPillCls": "wdo-neutro",
+            "actualTone": "flat",
+            "wdoReason": f"Em linha com a proje\u00e7\u00e3o ({act_s} vs {fc_s})",
+        }
+
+    above = diff > 0
     is_unemp_or_claims = any(
         k in t_low
         for k in (
@@ -1334,28 +1285,10 @@ def compute_wdo_result(
         any(k in t_low for k in ("petr\u00f3leo", "crude oil", "eia"))
         and any(k in t_low for k in ("estoque", "stocks", "inventories"))
     )
-    is_br_inflation = ("BR" in c_up) and any(
+    is_br_inflation = (c_up == "BR") and any(
         k in t_low for k in ("ipca", "igp-m", "igp-10", "igp-di", "inpc", "ipc-fipe")
     )
 
-    if act_n is None or fc_n is None:
-        return {
-            "wdoPillTxt": "\u2194 Neutro WDO",
-            "wdoPillCls": "wdo-neutro",
-            "actualTone": "flat",
-            "wdoReason": "Divulgado sem consenso num\u00e9rico de refer\u00eancia",
-        }
-
-    diff = act_n - fc_n
-    if abs(diff) < 1e-9:
-        return {
-            "wdoPillTxt": "\u2194 Neutro WDO",
-            "wdoPillCls": "wdo-neutro",
-            "actualTone": "flat",
-            "wdoReason": f"Resultado em linha com o consenso ({act_s} vs {fc_s})",
-        }
-
-    above = diff > 0
     if is_unemp_or_claims or is_crude_stocks or is_br_inflation:
         econ_better = not above
     else:
@@ -1368,71 +1301,71 @@ def compute_wdo_result(
     else:
         actual_tone = "pos" if econ_better else "neg"
 
-    if "US" in c_up:
+    if c_up == "US":
         if is_crude_stocks:
             wdo_up = above
             why = (
-                "Estoque de petr\u00f3leo acima do consenso pressiona commodity"
+                "Estoque de petr\u00f3leo acima da proje\u00e7\u00e3o pressiona commodity"
                 if wdo_up
-                else "Queda nos estoques apoia petr\u00f3leo e moedas de commodities"
+                else "Queda nos estoques de petr\u00f3leo apoia commodities e emergentes"
             )
         elif is_unemp_or_claims:
             wdo_up = not above
             why = (
-                "Mercado de trabalho EUA mais apertado fortalece DXY/Treasuries"
+                "Mercado de trabalho EUA mais forte eleva DXY/Treasuries"
                 if wdo_up
                 else "Mercado de trabalho EUA mais fraco alivia DXY/Treasuries"
             )
         else:
             wdo_up = above
             why = (
-                "Dado dos EUA acima do consenso fortalece DXY/Treasuries"
+                "Dado dos EUA acima da proje\u00e7\u00e3o fortalece DXY/Treasuries"
                 if wdo_up
-                else "Dado dos EUA abaixo do consenso enfraquece DXY/Treasuries"
+                else "Dado dos EUA abaixo da proje\u00e7\u00e3o enfraquece DXY/Treasuries"
             )
-    elif "BR" in c_up:
+    elif c_up == "BR":
         if is_br_inflation:
             wdo_up = above
             why = (
-                "Infla\u00e7\u00e3o local acima do consenso eleva pr\u00eamio na curva"
+                "Infla\u00e7\u00e3o local acima da proje\u00e7\u00e3o eleva pr\u00eamio na curva"
                 if wdo_up
-                else "Infla\u00e7\u00e3o local abaixo do consenso alivia curva dom\u00e9stica"
+                else "Infla\u00e7\u00e3o local abaixo da proje\u00e7\u00e3o alivia curva dom\u00e9stica"
             )
         elif is_unemp_or_claims:
             wdo_up = above
             why = (
-                "Desemprego local acima do consenso pesa sobre o BRL"
+                "Desemprego local acima da proje\u00e7\u00e3o pesa sobre o BRL"
                 if wdo_up
-                else "Desemprego local abaixo do consenso apoia o BRL"
+                else "Desemprego local abaixo da proje\u00e7\u00e3o apoia o BRL"
             )
         else:
             wdo_up = not above
             why = (
-                "Atividade/externo local abaixo do consenso pesa sobre o BRL"
+                "Atividade/externo local abaixo da proje\u00e7\u00e3o pesa sobre o BRL"
                 if wdo_up
-                else "Atividade/externo local acima do consenso fortalece o BRL"
+                else "Atividade/externo local acima da proje\u00e7\u00e3o fortalece o BRL"
             )
     else:
         if is_unemp_or_claims:
             wdo_up = above
             why = (
-                "Desemprego externo acima do consenso enfraquece moeda par vs DXY"
+                "Desemprego externo acima da proje\u00e7\u00e3o enfraquece moeda par vs DXY"
                 if wdo_up
-                else "Desemprego externo abaixo do consenso apoia moeda par vs DXY"
+                else "Desemprego externo abaixo da proje\u00e7\u00e3o fortalece moeda par vs DXY"
             )
         else:
             wdo_up = not above
             why = (
-                "Dado externo abaixo do consenso enfraquece moeda par / apoia DXY"
+                "Dado externo abaixo da proje\u00e7\u00e3o enfraquece moeda par / fortalece DXY"
                 if wdo_up
-                else "Dado externo acima do consenso fortalece moeda par / commodities vs USD"
+                else "Dado externo acima da proje\u00e7\u00e3o fortalece moeda par / commodities vs USD"
             )
 
     return {
         "wdoPillTxt": "\u25b2 Alta WDO" if wdo_up else "\u25bc Baixa WDO",
         "wdoPillCls": "wdo-alta" if wdo_up else "wdo-baixa",
         "actualTone": actual_tone,
-        "wdoReason": f"{why} (Atual {act_s} vs Consenso {fc_s})",
+        "wdoReason": f"{why} (Atual {act_s} vs Proje\u00e7\u00e3o {fc_s})",
     }
 
 
@@ -1449,25 +1382,6 @@ def fetch_investing_day(day_iso: str) -> list[dict[str, Any]]:
         return []
 
     url = "https://br.investing.com/economic-calendar/Service/getCalendarFilteredData"
-    payload = [
-        ("country[]", "32"),
-        ("country[]", "5"),
-        ("country[]", "72"),
-        ("country[]", "17"),
-        ("country[]", "22"),
-        ("country[]", "4"),
-        ("country[]", "35"),
-        ("country[]", "37"),
-        ("importance[]", "2"),
-        ("importance[]", "3"),
-        ("dateFrom", day_iso),
-        ("dateTo", day_iso),
-        ("timeZone", "12"),
-        ("timeFilter", "timeOnly"),
-        ("currentTab", "custom"),
-        ("submitFilters", "1"),
-        ("limit_from", "0"),
-    ]
     headers = {
         "Accept": "application/json, text/javascript, */*; q=0.01",
         "X-Requested-With": "XMLHttpRequest",
@@ -1475,97 +1389,118 @@ def fetch_investing_day(day_iso: str) -> list[dict[str, Any]]:
         "Referer": "https://br.investing.com/economic-calendar/",
         "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8",
     }
-    try:
-        resp = cffi_requests.post(
-            url,
-            data=payload,
-            headers=headers,
-            impersonate="chrome",
-            timeout=15,
-        )
-        if resp.status_code != 200:
-            return []
-        body = resp.json()
-        rows_html = body.get("data") or ""
-    except Exception:
-        return []
 
+    sess = cffi_requests.Session(impersonate="chrome")
+    seen_ids: set[str] = set()
     out: list[dict[str, Any]] = []
-    tr_re = re.compile(r'<tr[^>]*id=["\x27]eventRowId_\d+["\x27][^>]*>(.*?)</tr>', re.S | re.I)
-    for m_tr in tr_re.finditer(rows_html):
-        tr_inner = m_tr.group(1)
-        m_time = re.search(r'<td[^>]*class=["\x27][^"\x27]*\btime\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
-        t_str = _strip_tags(m_time.group(1)) if m_time else "--:--"
-        if not re.match(r"^\d{1,2}:\d{2}$", t_str):
-            t_str = "Dia todo"
 
-        m_cur = re.search(r'<td[^>]*class=["\x27][^"\x27]*\bflagCur\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
-        cur_html = m_cur.group(1) if m_cur else ""
-        cur_txt = _strip_tags(cur_html).upper()
-        cur_m = re.search(r"\b(BRL|USD|EUR|GBP|JPY|CNY|AUD|CHF|CAD)\b", cur_txt)
-        cur_code = cur_m.group(1) if cur_m else "USD"
-        country_lbl = COUNTRY_NORM.get(cur_code, cur_code)
+    for limit_from in (0, 1):
+        payload = [
+            ("country[]", "32"),  # Brasil (BR)
+            ("country[]", "5"),   # Estados Unidos (US)
+            ("country[]", "72"),  # Zona do Euro (EU)
+            ("country[]", "37"),  # China (CN)
+            ("importance[]", "2"),
+            ("importance[]", "3"),
+            ("dateFrom", day_iso),
+            ("dateTo", day_iso),
+            ("timeZone", "12"),   # GMT-3:00 Brasilia
+            ("timeFilter", "timeOnly"),
+            ("currentTab", "custom"),
+            ("submitFilters", "1" if limit_from == 0 else "0"),
+            ("limit_from", str(limit_from)),
+        ]
+        try:
+            resp = sess.post(url, data=payload, headers=headers, timeout=15)
+            if resp.status_code != 200:
+                break
+            body = resp.json()
+            rows_html = body.get("data") or ""
+        except Exception:
+            break
 
-        m_flag_title = re.search(r'title=["\x27]([^"\x27]+)["\x27]', cur_html)
-        flag_country = _html.unescape(m_flag_title.group(1)).strip() if m_flag_title else ""
-        sub_pt = EURO_SUBCOUNTRY_PT.get(flag_country, "") if cur_code == "EUR" else ""
+        tr_re = re.compile(r'<tr[^>]*id=["\x27](eventRowId_\d+)["\x27][^>]*>(.*?)</tr>', re.S | re.I)
+        matches = list(tr_re.finditer(rows_html))
+        if not matches:
+            break
 
-        m_sent = re.search(r'<td[^>]*class=["\x27][^"\x27]*\bsentiment\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
-        sent_full = m_sent.group(0) if m_sent else ""
-        bulls = len(re.findall(r"grayFullBullishIcon", sent_full, flags=re.I))
-        if bulls == 0:
-            if "bull3" in sent_full:
-                bulls = 3
-            elif "bull2" in sent_full:
-                bulls = 2
-        imp = "high" if bulls >= 3 else ("medium" if bulls == 2 else "low")
-        if imp == "low" and cur_code != "BRL":
-            continue
+        for m_tr in matches:
+            row_id = m_tr.group(1)
+            if row_id in seen_ids:
+                continue
+            seen_ids.add(row_id)
+            tr_inner = m_tr.group(2)
 
-        m_ev = re.search(r'<td[^>]*class=["\x27][^"\x27]*\bevent\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
-        raw_title = _strip_tags(m_ev.group(1)) if m_ev else ""
-        if not raw_title or NOISE_RE.search(raw_title):
-            continue
-        title = normalize_ptbr_title(raw_title, sub_pt)
+            m_time = re.search(r'<td[^>]*class=["\x27][^"\x27]*\btime\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
+            t_str = _strip_tags(m_time.group(1)) if m_time else "--:--"
+            if not re.match(r"^\d{1,2}:\d{2}$", t_str):
+                t_str = "Dia todo"
 
-        m_act = re.search(r'<td([^>]*class=["\x27][^"\x27]*\bact\b[^"\x27]*["\x27][^>]*)>(.*?)</td>', tr_inner, flags=re.S | re.I)
-        act_attrs = m_act.group(1) if m_act else ""
-        act_val = _strip_tags(m_act.group(2)) if m_act else ""
-        econ_sig = ""
-        if "greenFont" in act_attrs:
-            econ_sig = "better"
-        elif "redFont" in act_attrs:
-            econ_sig = "worse"
+            m_cur = re.search(r'<td[^>]*class=["\x27][^"\x27]*\bflagCur\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
+            cur_html = m_cur.group(1) if m_cur else ""
+            cur_txt = _strip_tags(cur_html).upper()
+            cur_m = re.search(r"\b(BRL|USD|EUR|CNY|GBP|JPY|BR|US|EU|CN)\b", cur_txt)
+            raw_code = cur_m.group(1) if cur_m else "US"
+            cc_short = SHORT_CC.get(raw_code, raw_code)
 
-        m_fc = re.search(r'<td[^>]*class=["\x27][^"\x27]*\bfore\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
-        fc_val = _strip_tags(m_fc.group(1)) if m_fc else ""
+            m_sent = re.search(r'<td[^>]*class=["\x27][^"\x27]*\bsentiment\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
+            sent_full = m_sent.group(0) if m_sent else ""
+            bulls = len(re.findall(r"grayFullBullishIcon", sent_full, flags=re.I))
+            if bulls == 0:
+                s_low = sent_full.lower()
+                if "bull3" in s_low or "alta" in s_low:
+                    bulls = 3
+                elif "bull2" in s_low or "moderada" in s_low or "m\u00e9dia" in s_low:
+                    bulls = 2
+            stars_num = 3 if bulls >= 3 else 2
+            imp = "high" if stars_num == 3 else "medium"
 
-        m_prev = re.search(r'<td[^>]*class=["\x27][^"\x27]*\bprev\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
-        prev_val = _strip_tags(m_prev.group(1)) if m_prev else ""
+            m_ev = re.search(r'<td[^>]*class=["\x27][^"\x27]*\bevent\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
+            title = _strip_tags(m_ev.group(1)) if m_ev else ""
+            if not title:
+                continue
 
-        wdo = compute_wdo_result(country_lbl, title, act_val, fc_val, prev_val, econ_sig)
-        out.append({
-            "date": day_iso,
-            "time": t_str,
-            "country": country_lbl,
-            "impact": "medium" if imp == "low" else imp,
-            "title": title,
-            "actual": act_val,
-            "forecast": fc_val,
-            "prev": prev_val,
-            "economySignal": econ_sig,
-            "source": "Investing.com",
-            **wdo,
-        })
+            m_act = re.search(r'<td([^>]*class=["\x27][^"\x27]*\bact\b[^"\x27]*["\x27][^>]*)>(.*?)</td>', tr_inner, flags=re.S | re.I)
+            act_attrs = m_act.group(1) if m_act else ""
+            act_val = _strip_tags(m_act.group(2)) if m_act else ""
+            econ_sig = ""
+            if "greenFont" in act_attrs:
+                econ_sig = "better"
+            elif "redFont" in act_attrs:
+                econ_sig = "worse"
+
+            m_fc = re.search(r'<td[^>]*class=["\x27][^"\x27]*\bfore\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
+            fc_val = _strip_tags(m_fc.group(1)) if m_fc else ""
+
+            m_prev = re.search(r'<td[^>]*class=["\x27][^"\x27]*\bprev\b[^"\x27]*["\x27][^>]*>(.*?)</td>', tr_inner, flags=re.S | re.I)
+            prev_val = _strip_tags(m_prev.group(1)) if m_prev else ""
+
+            wdo = compute_wdo_result(cc_short, title, act_val, fc_val, prev_val, econ_sig)
+            out.append({
+                "date": day_iso,
+                "time": t_str,
+                "country": cc_short,
+                "stars": stars_num,
+                "impact": imp,
+                "title": title,
+                "actual": act_val,
+                "forecast": fc_val,
+                "prev": prev_val,
+                "economySignal": econ_sig,
+                "source": "Investing.com",
+                **wdo,
+            })
+
+        if not body.get("bind_scroll_handler"):
+            break
+
     return out
 
 
-def fetch_fxstreet_day(day_iso: str) -> list[dict[str, Any]]:
+def fetch_fxstreet_fallback_day(day_iso: str) -> list[dict[str, Any]]:
     d0 = datetime.date.fromisoformat(day_iso)
     d1 = d0 + datetime.timedelta(days=1)
-    start_utc = f"{d0.isoformat()}T03:00:00Z"
-    end_utc = f"{d1.isoformat()}T02:59:59Z"
-    url = f"https://calendar-api.fxstreet.com/pt/api/v1/eventDates/{start_utc}/{end_utc}"
+    url = f"https://calendar-api.fxstreet.com/pt/api/v1/eventDates/{d0.isoformat()}T03:00:00Z/{d1.isoformat()}T02:59:59Z"
     req = urllib.request.Request(
         url,
         headers={
@@ -1585,22 +1520,20 @@ def fetch_fxstreet_day(day_iso: str) -> list[dict[str, Any]]:
         return []
 
     out: list[dict[str, Any]] = []
-    allowed_cc = {"BR", "US", "EMU", "DE", "FR", "UK", "GB", "JP", "CN"}
     for ev in arr:
         if not isinstance(ev, dict):
             continue
-        cc = str(ev.get("countryCode") or "").upper()
-        if cc not in allowed_cc:
+        cc_raw = str(ev.get("countryCode") or "").upper()
+        if cc_raw not in ("BR", "US", "EMU", "CN"):
             continue
         vol = str(ev.get("volatility") or "").upper()
-        if cc != "BR" and vol not in ("HIGH", "MEDIUM"):
+        if cc_raw != "BR" and vol not in ("HIGH", "MEDIUM"):
             continue
-        raw_name = str(ev.get("name") or "").strip()
-        if not raw_name or NOISE_RE.search(raw_name):
+        title = str(ev.get("name") or "").strip()
+        if not title or NOISE_FALLBACK_RE.search(title):
             continue
-        raw_dt = str(ev.get("dateUtc") or "")
         try:
-            dt_utc = datetime.datetime.fromisoformat(raw_dt.replace("Z", "+00:00"))
+            dt_utc = datetime.datetime.fromisoformat(str(ev.get("dateUtc") or "").replace("Z", "+00:00"))
             dt_brt = dt_utc.astimezone(BRT)
             if dt_brt.date().isoformat() != day_iso:
                 continue
@@ -1608,9 +1541,7 @@ def fetch_fxstreet_day(day_iso: str) -> list[dict[str, Any]]:
         except Exception:
             continue
 
-        sub_pt = EURO_SUBCOUNTRY_PT.get(cc, "")
-        country_lbl = COUNTRY_NORM.get(cc, cc)
-        title = normalize_ptbr_title(raw_name, sub_pt)
+        cc_short = SHORT_CC.get(cc_raw, cc_raw)
         unit = ev.get("unit") or ""
         pot = ev.get("potency") or ""
         act_val = fmt_br_num(ev.get("actual"), unit, pot) if ev.get("actual") is not None else ""
@@ -1618,12 +1549,14 @@ def fetch_fxstreet_day(day_iso: str) -> list[dict[str, Any]]:
         prev_val = fmt_br_num(ev.get("previous"), unit, pot) if ev.get("previous") is not None else ""
         better = ev.get("isBetterThanExpected")
         econ_sig = "better" if better is True else ("worse" if better is False else "")
-        imp = "high" if vol == "HIGH" else "medium"
-        wdo = compute_wdo_result(country_lbl, title, act_val, fc_val, prev_val, econ_sig)
+        stars_num = 3 if vol == "HIGH" else 2
+        imp = "high" if stars_num == 3 else "medium"
+        wdo = compute_wdo_result(cc_short, title, act_val, fc_val, prev_val, econ_sig)
         out.append({
             "date": day_iso,
             "time": t_str,
-            "country": country_lbl,
+            "country": cc_short,
+            "stars": stars_num,
             "impact": imp,
             "title": title,
             "actual": act_val,
@@ -1632,180 +1565,6 @@ def fetch_fxstreet_day(day_iso: str) -> list[dict[str, Any]]:
             "economySignal": econ_sig,
             "source": "FXStreet",
             **wdo,
-        })
-    return out
-
-
-def fetch_tradingview_day(day_iso: str) -> list[dict[str, Any]]:
-    d0 = datetime.date.fromisoformat(day_iso)
-    d1 = d0 + datetime.timedelta(days=1)
-    url = (
-        "https://economic-calendar.tradingview.com/events"
-        f"?from={d0.isoformat()}T03:00:00.000Z"
-        f"&to={d1.isoformat()}T02:59:59.000Z"
-        "&countries=BR,US,EU,DE,FR,GB,JP,CN"
-    )
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "application/json",
-            "Origin": "https://www.tradingview.com",
-            "Referer": "https://www.tradingview.com/",
-        },
-    )
-    ctx = ssl.create_default_context()
-    try:
-        with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
-            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
-    except Exception:
-        return []
-
-    rows = payload.get("result") if isinstance(payload, dict) else None
-    if not isinstance(rows, list):
-        return []
-
-    out: list[dict[str, Any]] = []
-    for ev in rows:
-        if not isinstance(ev, dict):
-            continue
-        cc = str(ev.get("country") or "").upper()
-        imp_num = ev.get("importance", -1)
-        if cc != "BR" and (not isinstance(imp_num, (int, float)) or imp_num < 0):
-            continue
-        raw_title = str(ev.get("title") or "").strip()
-        if not raw_title or NOISE_RE.search(raw_title):
-            continue
-        raw_dt = str(ev.get("date") or "")
-        try:
-            dt_utc = datetime.datetime.fromisoformat(raw_dt.replace("Z", "+00:00"))
-            dt_brt = dt_utc.astimezone(BRT)
-            if dt_brt.date().isoformat() != day_iso:
-                continue
-            t_str = dt_brt.strftime("%H:%M")
-        except Exception:
-            continue
-
-        sub_pt = EURO_SUBCOUNTRY_PT.get(cc, "")
-        country_lbl = COUNTRY_NORM.get(cc, cc)
-        title = normalize_ptbr_title(raw_title, sub_pt)
-        unit = str(ev.get("unit") or "")
-        scale = str(ev.get("scale") or "")
-        act_val = fmt_br_num(ev.get("actual"), unit, scale) if ev.get("actual") is not None else ""
-        fc_val = fmt_br_num(ev.get("forecast"), unit, scale) if ev.get("forecast") is not None else ""
-        prev_val = fmt_br_num(ev.get("previous"), unit, scale) if ev.get("previous") is not None else ""
-        imp = "high" if imp_num >= 1 else "medium"
-        wdo = compute_wdo_result(country_lbl, title, act_val, fc_val, prev_val, "")
-        out.append({
-            "date": day_iso,
-            "time": t_str,
-            "country": country_lbl,
-            "impact": imp,
-            "title": title,
-            "actual": act_val,
-            "forecast": fc_val,
-            "prev": prev_val,
-            "economySignal": "",
-            "source": "TradingView",
-            **wdo,
-        })
-    return out
-
-
-def fetch_day_events_merged(day_iso: str) -> tuple[list[dict[str, Any]], str]:
-    inv = fetch_investing_day(day_iso)
-    fxs = fetch_fxstreet_day(day_iso)
-    tv = fetch_tradingview_day(day_iso)
-
-    primary_src = "Investing.com" if len(inv) >= 4 else ("FXStreet + TradingView" if fxs else "TradingView")
-    merged: dict[tuple[str, str, str], dict[str, Any]] = {}
-
-    for pool in (inv, fxs, tv):
-        for ev in pool:
-            sub_tag = ""
-            m_sub = re.search(r"\((Alemanha|Fran\u00e7a|It\u00e1lia|Espanha)\)", ev["title"], flags=re.I)
-            if m_sub:
-                sub_tag = m_sub.group(1).lower()
-            key = (ev["time"], ev["country"] + ":" + sub_tag, indicator_family(ev["title"]))
-            if key not in merged:
-                merged[key] = dict(ev)
-            else:
-                cur = merged[key]
-                if not cur.get("actual") and ev.get("actual"):
-                    cur["actual"] = ev["actual"]
-                if not cur.get("forecast") and ev.get("forecast"):
-                    cur["forecast"] = ev["forecast"]
-                if not cur.get("prev") and ev.get("prev"):
-                    cur["prev"] = ev["prev"]
-                if not cur.get("economySignal") and ev.get("economySignal"):
-                    cur["economySignal"] = ev["economySignal"]
-                if cur.get("impact") != "high" and ev.get("impact") == "high":
-                    cur["impact"] = "high"
-                cur.update(
-                    compute_wdo_result(
-                        cur["country"],
-                        cur["title"],
-                        cur.get("actual", ""),
-                        cur.get("forecast", ""),
-                        cur.get("prev", ""),
-                        cur.get("economySignal", ""),
-                    )
-                )
-
-    imp_rank = {"high": 0, "medium": 1, "low": 2}
-    events = sorted(
-        merged.values(),
-        key=lambda e: (
-            "99:99" if e["time"] == "Dia todo" else e["time"],
-            imp_rank.get(e["impact"], 9),
-            e["country"],
-            e["title"],
-        ),
-    )
-    return events, primary_src
-
-
-def extract_parte3_events_from_html(html_text: str) -> list[dict[str, Any]]:
-    if not html_text:
-        return []
-    pos = -1
-    for m in re.finditer(r"Indicador\s*/\s*Evento", html_text, flags=re.I):
-        pos = m.start()
-        break
-    if pos == -1:
-        return []
-    tbody_m = re.search(r"<tbody[^>]*>(.*?)</tbody>", html_text[pos:], flags=re.S | re.I)
-    if not tbody_m:
-        return []
-
-    out: list[dict[str, Any]] = []
-    for tr_m in re.finditer(r"<tr[^>]*>(.*?)</tr>", tbody_m.group(1), flags=re.S | re.I):
-        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr_m.group(1), flags=re.S | re.I)
-        if len(tds) < 7:
-            continue
-        t_str = _strip_tags(tds[0])
-        c_raw = _strip_tags(tds[1]).upper()
-        c_code = c_raw.split()[0] if c_raw else "US"
-        country_lbl = COUNTRY_NORM.get(c_code, c_raw or "US (USD)")
-        stars = _strip_tags(tds[2])
-        imp = "high" if stars.count("\u2605") >= 3 or "alta" in stars.lower() else "medium"
-        title = normalize_ptbr_title(_strip_tags(tds[3]))
-        prev_val = _strip_tags(tds[4])
-        fc_val = _strip_tags(tds[5])
-        if prev_val in ("-", "--", "\u2014"):
-            prev_val = ""
-        if fc_val in ("-", "--", "\u2014"):
-            fc_val = ""
-        pill_txt = _strip_tags(tds[6])
-        out.append({
-            "time": t_str,
-            "country": country_lbl,
-            "impact": imp,
-            "title": title,
-            "actual": "",
-            "forecast": fc_val,
-            "prev": prev_val,
-            "d0BiasTxt": pill_txt,
         })
     return out
 
@@ -1823,75 +1582,33 @@ def build_cal_d1_document(
     today_html_text: str = "",
 ) -> dict[str, Any]:
     prev_doc = prev_doc if isinstance(prev_doc, dict) else {}
-    history: dict[str, list[dict[str, Any]]] = {}
-    raw_hist = prev_doc.get("history")
-    if isinstance(raw_hist, dict):
-        for k, v in raw_hist.items():
-            if isinstance(k, str) and isinstance(v, list):
-                history[k] = v
-
-    today_iso = today_date.isoformat()
-    if today_html_text:
-        p3_rows = extract_parte3_events_from_html(today_html_text)
-        if p3_rows:
-            history[today_iso] = p3_rows
-
-    for k in sorted(history.keys())[:-12]:
-        history.pop(k, None)
-
     d1_iso = prev_business_day(today_date).isoformat()
-    live_pool, primary_src = fetch_day_events_merged(d1_iso)
+    d1_label = format_pt_full_date(d1_iso)
 
-    hist_rows = history.get(d1_iso) or []
-    final_events: list[dict[str, Any]] = []
-
-    if hist_rows:
-        used_idx: set[int] = set()
-        for h in hist_rows:
-            h_fam = indicator_family(h.get("title", ""))
-            h_cc = (h.get("country") or "")[:2]
-            h_time = h.get("time") or ""
-            best_i = -1
-            for idx, lv in enumerate(live_pool):
-                if idx in used_idx:
-                    continue
-                if lv["country"][:2] != h_cc:
-                    continue
-                if indicator_family(lv["title"]) == h_fam and (lv["time"] == h_time or h_fam != ""):
-                    best_i = idx
-                    break
-            matched = live_pool[best_i] if best_i >= 0 else None
-            if best_i >= 0:
-                used_idx.add(best_i)
-
-            act_v = (matched.get("actual") if matched else "") or h.get("actual", "")
-            fc_v = (matched.get("forecast") if matched else "") or h.get("forecast", "")
-            pr_v = (matched.get("prev") if matched else "") or h.get("prev", "")
-            esig = (matched.get("economySignal") if matched else "") or ""
-            wdo = compute_wdo_result(h["country"], h["title"], act_v, fc_v, pr_v, esig)
-            final_events.append({
-                "date": d1_iso,
-                "time": h.get("time", "--:--"),
-                "country": h["country"],
-                "impact": h.get("impact", "medium"),
-                "title": h["title"],
-                "actual": act_v,
-                "forecast": fc_v,
-                "prev": pr_v,
-                "economySignal": esig,
-                "source": (matched.get("source") if matched else primary_src),
-                **wdo,
-            })
+    inv_events = fetch_investing_day(d1_iso)
+    if inv_events:
+        final_events = inv_events
+        primary_src = "Investing.com"
+    elif (
+        prev_doc.get("d1Date") == d1_iso
+        and prev_doc.get("source") == "Investing.com"
+        and isinstance(prev_doc.get("events"), list)
+        and len(prev_doc["events"]) > 0
+    ):
+        # Preserva lista oficial do Investing.com caso um runner em nuvem tome 403
+        final_events = prev_doc["events"]
+        primary_src = "Investing.com"
     else:
-        final_events = live_pool
+        final_events = fetch_fxstreet_fallback_day(d1_iso)
+        primary_src = "FXStreet"
 
     now_brt = datetime.datetime.now(BRT).strftime("%Y-%m-%dT%H:%M:%S-03:00")
     return {
         "updatedAt": now_brt,
         "d1Date": d1_iso,
+        "d1DateLabel": d1_label,
         "source": primary_src,
         "events": final_events,
-        "history": history,
     }
 def refresh_cal_d1_results(out_path: Path) -> None:
     try:

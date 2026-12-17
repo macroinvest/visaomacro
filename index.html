@@ -658,6 +658,31 @@
   [data-theme="light"] .mon-wdo-pill.wdo-neutro, body.light .mon-wdo-pill.wdo-neutro { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
   [data-theme="light"] .mon-wdo-pill.wdo-pend, body.light .mon-wdo-pill.wdo-pend { background: #fffbeb; color: #b45309; border-color: #fde68a; }
 
+
+  /* Monitor D-1 Investing.com layout + RESULTADO WDOFUT */
+  .mon-cal-tbl th.num, .mon-cal-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mon-cal-tbl th.imp-col, .mon-cal-tbl td.imp-col { text-align: center; white-space: nowrap; width: 78px; }
+  .mon-cal-tbl th.wdo-col, .mon-cal-tbl td.wdo-col { text-align: center; white-space: nowrap; width: 155px; }
+  .mon-cal-date-row td { background: rgba(37,99,235,0.14); color: #93c5fd; font-weight: 800; font-size: 12.5px; text-align: center !important; padding: 8px 12px !important; letter-spacing: 0.02em; border-top: 1px solid rgba(59,130,246,0.28); border-bottom: 1px solid rgba(59,130,246,0.28); }
+  [data-theme="light"] .mon-cal-date-row td, body.light .mon-cal-date-row td { background: #eff6ff; color: #1e3a8a; border-top-color: #bfdbfe; border-bottom-color: #bfdbfe; }
+  .mon-cc-cell { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; white-space: nowrap; }
+  .mon-flag-svg { width: 17px; height: 12px; border-radius: 2px; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(148,163,184,0.25); }
+  .mon-star-on { color: #f59e0b; font-size: 12.5px; letter-spacing: 1px; }
+  .mon-star-off { color: rgba(148,163,184,0.32); font-size: 12.5px; letter-spacing: 1px; }
+  .mon-val-pos { color: #10b981 !important; font-weight: 800; }
+  .mon-val-neg { color: #ef4444 !important; font-weight: 800; }
+  .mon-val-flat { font-weight: 800; }
+  .mon-val-pend { opacity: 0.65; font-style: italic; font-weight: 500; }
+  .mon-wdo-pill { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; border: 1px solid transparent; cursor: default; }
+  .mon-wdo-pill.wdo-alta { background: rgba(16,185,129,0.14); color: #10b981; border-color: rgba(16,185,129,0.35); }
+  .mon-wdo-pill.wdo-baixa { background: rgba(239,68,68,0.14); color: #f87171; border-color: rgba(239,68,68,0.35); }
+  .mon-wdo-pill.wdo-neutro { background: rgba(148,163,184,0.14); color: #cbd5e1; border-color: rgba(148,163,184,0.30); }
+  .mon-wdo-pill.wdo-pend { background: rgba(245,158,11,0.12); color: #fbbf24; border-color: rgba(245,158,11,0.30); }
+  [data-theme="light"] .mon-wdo-pill.wdo-alta, body.light .mon-wdo-pill.wdo-alta { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  [data-theme="light"] .mon-wdo-pill.wdo-baixa, body.light .mon-wdo-pill.wdo-baixa { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+  [data-theme="light"] .mon-wdo-pill.wdo-neutro, body.light .mon-wdo-pill.wdo-neutro { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  [data-theme="light"] .mon-wdo-pill.wdo-pend, body.light .mon-wdo-pill.wdo-pend { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+
 </style>
 <script>
 (function() {
@@ -1264,25 +1289,25 @@
     <div class="mon-panel" id="monCalD1Panel" style="margin-top:12px;">
       <div class="mon-panel-head">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="mon-panel-title">CALEND&Aacute;RIO ECON&Ocirc;MICO D-1 &mdash; RESULTADOS DO BOLETIM ANTERIOR</span>
-          <span class="mon-tag-warn" id="monCalD1DateBadge">Carregando D-1...</span>
+          <span class="mon-panel-title">CALEND&Aacute;RIO ECON&Ocirc;MICO D-1 &mdash; INVESTING.COM</span>
+          <span class="mon-tag-warn" id="monCalD1DateBadge" style="font-weight:800;">Carregando D-1...</span>
         </div>
         <div class="mon-controls" id="monCalD1Filters">
-          <button type="button" class="mon-btn active" data-imp="all">Todos</button>
+          <button type="button" class="mon-btn active" data-imp="all">Todos (&#9733;&#9733; e &#9733;&#9733;&#9733;)</button>
           <button type="button" class="mon-btn" data-imp="high">&#9733;&#9733;&#9733; Alta</button>
         </div>
       </div>
-      <div class="mon-tbl-wrap" style="overflow-x:auto;max-height:440px;overflow-y:auto;">
+      <div class="mon-tbl-wrap" style="overflow-x:auto;max-height:560px;overflow-y:auto;">
         <table class="mon-tbl mon-cal-tbl" id="monCalD1Table">
           <thead>
             <tr>
-              <th>Hor&aacute;rio</th>
-              <th>Pa&iacute;s</th>
-              <th>Imp.</th>
-              <th>Indicador / Evento</th>
-              <th class="num">Resultado (Atual)</th>
-              <th class="num">Consenso</th>
-              <th class="num">Anterior</th>
+              <th style="width:68px;">Hora</th>
+              <th style="width:86px;">Moeda</th>
+              <th>Evento</th>
+              <th class="imp-col">Import.</th>
+              <th class="num" style="width:95px;">Atual</th>
+              <th class="num" style="width:95px;">Proje&ccedil;&atilde;o</th>
+              <th class="num" style="width:95px;">Anterior</th>
               <th class="wdo-col">RESULTADO WDOFUT</th>
             </tr>
           </thead>
@@ -4344,10 +4369,47 @@ function _monCalEsc(s) {
     .replace(/"/g, '&quot;');
 }
 
+function _monFlagSvg(ccRaw) {
+  var cc = String(ccRaw || '').toUpperCase().split(' ')[0];
+  if (cc === 'EZ' || cc === 'EUR') cc = 'EU';
+  if (cc === 'UK' || cc === 'GBP') cc = 'GB';
+  if (cc === 'BRL') cc = 'BR';
+  if (cc === 'USD') cc = 'US';
+  if (cc === 'CNY') cc = 'CN';
+  if (cc === 'JPY') cc = 'JP';
+  var svg = '';
+  if (cc === 'BR') {
+    svg = '<svg class="mon-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/></svg>';
+  } else if (cc === 'US') {
+    svg = '<svg class="mon-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#ffffff"/><rect width="24" height="2.3" y="0" fill="#b22234"/><rect width="24" height="2.3" y="4.6" fill="#b22234"/><rect width="24" height="2.3" y="9.2" fill="#b22234"/><rect width="24" height="2.3" y="13.7" fill="#b22234"/><rect width="11" height="8.8" fill="#3c3b6e"/></svg>';
+  } else if (cc === 'EU') {
+    svg = '<svg class="mon-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.6" fill="none" stroke="#ffcc00" stroke-width="1.5" stroke-dasharray="1.3 1.7"/></svg>';
+  } else if (cc === 'CN') {
+    svg = '<svg class="mon-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#de2910"/><polygon points="5,2.5 5.9,5.2 8.7,5.2 6.4,6.8 7.3,9.5 5,7.9 2.7,9.5 3.6,6.8 1.3,5.2 4.1,5.2" fill="#ffde00"/></svg>';
+  } else if (cc === 'GB') {
+    svg = '<svg class="mon-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#ffffff" stroke-width="3"/><rect x="10" width="4" height="16" fill="#ffffff"/><rect y="6" width="24" height="4" fill="#ffffff"/><rect x="10.8" width="2.4" height="16" fill="#c8102e"/><rect y="6.8" width="24" height="2.4" fill="#c8102e"/></svg>';
+  } else if (cc === 'JP') {
+    svg = '<svg class="mon-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#ffffff"/><circle cx="12" cy="8" r="4.2" fill="#bc002d"/></svg>';
+  }
+  return '<span class="mon-cc-cell">' + svg + '<span>' + _monCalEsc(cc) + '</span></span>';
+}
+
+function _fmtPtFullDateJs(iso) {
+  if (!iso || typeof iso !== 'string') return '';
+  var p = iso.split('-');
+  if (p.length !== 3) return iso;
+  var y = parseInt(p[0], 10), m = parseInt(p[1], 10) - 1, d = parseInt(p[2], 10);
+  var dt = new Date(Date.UTC(y, m, d, 12, 0, 0));
+  var wds = ['domingo', 'segunda-feira', 'ter\u00e7a-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 's\u00e1bado'];
+  var mos = ['janeiro', 'fevereiro', 'mar\u00e7o', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var dd = d < 10 ? ('0' + d) : String(d);
+  return wds[dt.getUTCDay()] + ', ' + dd + ' de ' + mos[m] + ' de ' + y;
+}
+
 function _parseMonCalNum(v) {
   if (v === null || v === undefined) return NaN;
   var s = String(v).trim();
-  if (!s || s === '-' || s === '--' || s === '\u2014' || s === 'Pendente' || s === 'Aguardando') return NaN;
+  if (!s || s === '-' || s === '--' || s === '\u2014' || s === '?' || s === 'Pendente' || s === 'Aguardando') return NaN;
   s = s.replace(/[%R$US\u20ac\u00a3\u00a5]/g, '').trim();
   var mult = 1;
   if (/[Bb]$/.test(s)) { mult = 1e9; s = s.slice(0, -1); }
@@ -4375,17 +4437,24 @@ function _computeWdoResultFallback(ev) {
   }
   var act = String((ev && ev.actual) || '').trim();
   var fc = String((ev && ev.forecast) || '').trim();
-  if (!act || act === '-' || act === '--' || act === '\u2014' || act === 'Pendente') {
+  var pr = String((ev && ev.prev) || '').trim();
+  if (act === '?' || act === '-') act = '';
+  if (fc === '?' || fc === '-') fc = '';
+  if (pr === '?' || pr === '-') pr = '';
+  if (!act && !fc && !pr) {
+    return { txt: '\u2194 Neutro WDO', cls: 'wdo-neutro', tone: 'speech', reason: 'Evento / discurso sem indicador num\u00e9rico' };
+  }
+  if (!act) {
     return { txt: '\u25f7 Aguardando', cls: 'wdo-pend', tone: 'pend', reason: 'Aguardando divulga\u00e7\u00e3o oficial' };
   }
   var aN = _parseMonCalNum(act);
   var fN = _parseMonCalNum(fc);
   if (isNaN(aN) || isNaN(fN)) {
-    return { txt: '\u2194 Neutro WDO', cls: 'wdo-neutro', tone: 'flat', reason: 'Divulgado sem consenso num\u00e9rico de refer\u00eancia' };
+    return { txt: '\u2194 Neutro WDO', cls: 'wdo-neutro', tone: 'flat', reason: 'Divulgado sem proje\u00e7\u00e3o de consenso' };
   }
   var diff = aN - fN;
   if (Math.abs(diff) < 1e-9) {
-    return { txt: '\u2194 Neutro WDO', cls: 'wdo-neutro', tone: 'flat', reason: 'Resultado em linha com o consenso (' + act + ' vs ' + fc + ')' };
+    return { txt: '\u2194 Neutro WDO', cls: 'wdo-neutro', tone: 'flat', reason: 'Em linha com a proje\u00e7\u00e3o (' + act + ' vs ' + fc + ')' };
   }
   var above = diff > 0;
   var tl = String((ev && ev.title) || '').toLowerCase();
@@ -4407,7 +4476,7 @@ function _computeWdoResultFallback(ev) {
     txt: wdoUp ? '\u25b2 Alta WDO' : '\u25bc Baixa WDO',
     cls: wdoUp ? 'wdo-alta' : 'wdo-baixa',
     tone: tone,
-    reason: 'Atual ' + act + ' vs Consenso ' + fc
+    reason: 'Atual ' + act + ' vs Proje\u00e7\u00e3o ' + fc
   };
 }
 
@@ -4418,9 +4487,11 @@ function _renderMonitorCalD1(calD1, br) {
 
   var rows = [];
   var d1Iso = '';
+  var fullDateLbl = '';
   if (calD1 && Array.isArray(calD1.events) && calD1.events.length) {
     rows = calD1.events.slice();
     d1Iso = calD1.d1Date || '';
+    fullDateLbl = calD1.d1DateLabel || _fmtPtFullDateJs(d1Iso);
   } else if (br && br.calendar && Array.isArray(br.calendar.events)) {
     var todayIso = new Date().toISOString().slice(0, 10);
     var pastDates = {};
@@ -4429,6 +4500,7 @@ function _renderMonitorCalD1(calD1, br) {
     });
     var sortedPast = Object.keys(pastDates).sort();
     d1Iso = sortedPast.length ? sortedPast[sortedPast.length - 1] : '';
+    fullDateLbl = _fmtPtFullDateJs(d1Iso);
     if (d1Iso) {
       rows = br.calendar.events.filter(function(e) { return e.date === d1Iso; });
     }
@@ -4440,47 +4512,52 @@ function _renderMonitorCalD1(calD1, br) {
   var filtered = rows.filter(function(r) {
     if (impFilter === 'high' || impFilter === 'alto' || impFilter === '3') {
       var imp = String(r.impact || '').toLowerCase();
-      return imp === 'high' || imp === 'alto';
+      return imp === 'high' || imp === 'alto' || r.stars === 3;
     }
     return true;
   });
 
-  var releasedCount = 0;
-  for (var k = 0; k < rows.length; k++) {
-    var av = String(rows[k].actual || '').trim();
-    if (av && av !== '-' && av !== '--' && av !== '\u2014' && av !== 'Pendente') releasedCount++;
-  }
-
   if (badge) {
-    var parts = String(d1Iso || '').split('-');
-    var dLbl = parts.length === 3 ? (parts[2] + '/' + parts[1] + '/' + parts[0]) : 'D-1';
-    badge.textContent = dLbl + ' \u2022 ' + rows.length + ' indicadores \u2022 ' + releasedCount + ' divulgados';
+    var headerDate = fullDateLbl ? fullDateLbl.toUpperCase() : (d1Iso || 'D-1');
+    badge.textContent = headerDate + ' \u2022 ' + rows.length + ' EVENTOS';
   }
 
   if (!filtered.length) {
-    body.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:18px;opacity:0.7;">Nenhum indicador D-1 encontrado para o filtro selecionado.</td></tr>';
+    body.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:18px;opacity:0.7;">Nenhum evento D-1 encontrado para o filtro selecionado.</td></tr>';
     return;
   }
 
   var htmlRows = '';
+  if (fullDateLbl) {
+    htmlRows += '<tr class="mon-cal-date-row"><td colspan="8">' + _monCalEsc(fullDateLbl) + '</td></tr>';
+  }
+
   for (var i = 0; i < filtered.length; i++) {
     var ev = filtered[i];
     var impLow = String(ev.impact || '').toLowerCase();
-    var isHigh = (impLow === 'high' || impLow === 'alto');
+    var isHigh = (ev.stars === 3 || impLow === 'high' || impLow === 'alto');
     var starsHtml = isHigh
-      ? '<span class="mon-imp-3" title="Impacto Alto">\u2605\u2605\u2605</span>'
-      : '<span class="mon-imp-2" title="Impacto M\u00e9dio">\u2605\u2605</span>';
+      ? '<span title="Volatilidade esperada alta"><span class="mon-star-on">\u2605\u2605\u2605</span></span>'
+      : '<span title="Volatilidade esperada moderada"><span class="mon-star-on">\u2605\u2605</span><span class="mon-star-off">\u2605</span></span>';
 
     var wdo = _computeWdoResultFallback(ev);
     var actRaw = String(ev.actual || '').trim();
     var fcRaw = String(ev.forecast || '').trim();
     var prRaw = String(ev.prev || '').trim();
+    if (actRaw === '?' || actRaw === '-') actRaw = '';
+    if (fcRaw === '?' || fcRaw === '-') fcRaw = '';
+    if (prRaw === '?' || prRaw === '-') prRaw = '';
 
     var actCls = 'mon-val-flat';
     var actDisp = actRaw;
-    if (!actRaw || actRaw === '-' || actRaw === '--' || actRaw === '\u2014' || actRaw === 'Pendente') {
-      actCls = 'mon-val-pend';
-      actDisp = 'Aguardando';
+    if (!actRaw) {
+      if (wdo.tone === 'speech') {
+        actCls = '';
+        actDisp = '';
+      } else {
+        actCls = 'mon-val-pend';
+        actDisp = 'Aguardando';
+      }
     } else if (wdo.tone === 'pos') {
       actCls = 'mon-val-pos';
     } else if (wdo.tone === 'neg') {
@@ -4490,12 +4567,12 @@ function _renderMonitorCalD1(calD1, br) {
     var tip = _monCalEsc(wdo.reason || '');
     htmlRows += '<tr>'
       + '<td style="white-space:nowrap;font-variant-numeric:tabular-nums;">' + _monCalEsc(ev.time || '--:--') + '</td>'
-      + '<td style="white-space:nowrap;font-weight:700;">' + _monCalEsc(ev.country || '') + '</td>'
-      + '<td>' + starsHtml + '</td>'
+      + '<td>' + _monFlagSvg(ev.country || '') + '</td>'
       + '<td style="font-weight:600;">' + _monCalEsc(ev.title || '') + '</td>'
-      + '<td class="num ' + actCls + '">' + _monCalEsc(actDisp) + '</td>'
-      + '<td class="num">' + (fcRaw ? _monCalEsc(fcRaw) : '&mdash;') + '</td>'
-      + '<td class="num">' + (prRaw ? _monCalEsc(prRaw) : '&mdash;') + '</td>'
+      + '<td class="imp-col">' + starsHtml + '</td>'
+      + '<td class="num ' + actCls + '">' + (actDisp ? _monCalEsc(actDisp) : '') + '</td>'
+      + '<td class="num">' + (fcRaw ? _monCalEsc(fcRaw) : '') + '</td>'
+      + '<td class="num">' + (prRaw ? _monCalEsc(prRaw) : '') + '</td>'
       + '<td class="wdo-col"><span class="mon-wdo-pill ' + _monCalEsc(wdo.cls) + '"' + (tip ? ' title="' + tip + '"' : '') + '>' + _monCalEsc(wdo.txt) + '</span></td>'
       + '</tr>';
   }
@@ -4554,7 +4631,7 @@ async function _loadMonitorData() {
       ? fetch(brUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
       : Promise.resolve(MON_BR_SNAP);
     const calD1Promise = (needMacro || !MON_CAL_D1_SNAP)
-      ? (STATIC_MODE ? fetch(`./data/cal_d1.json?t=${Math.floor(bust / 60000)}`, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null))
+      ? (STATIC_MODE ? fetch(`./data/cal_d1.json?t=${bust}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null))
       : Promise.resolve(MON_CAL_D1_SNAP);
     const usPromise = (needMacro && CAN_MACRO_EUA)
       ? fetch(usUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
