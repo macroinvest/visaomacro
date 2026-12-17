@@ -23,7 +23,9 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from .config import MACRO_JSON_PATH, SEED_MACRO_JSON, STORAGE_DIR
+STORAGE_DIR = Path(__file__).resolve().parent.parent / "data"
+MACRO_JSON_PATH = STORAGE_DIR / "macro.json"
+SEED_MACRO_JSON = MACRO_JSON_PATH
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = STORAGE_DIR
@@ -1071,7 +1073,7 @@ def canonical_payload(doc: dict[str, Any]) -> dict[str, Any]:
 
 
 # === INICIO INVESTING_CALENDAR ===
-import datetime
+import datetime as _dt
 import html as _html
 import json
 import re
@@ -1079,7 +1081,7 @@ import ssl
 import urllib.request
 from typing import Any
 
-BRT = datetime.timezone(datetime.timedelta(hours=-3))
+BRT = _dt.timezone(_dt.timedelta(hours=-3))
 
 SHORT_CC = {
     "BR": "BR", "BRA": "BR", "BRL": "BR",
@@ -1127,7 +1129,7 @@ NOISE_FALLBACK_RE = re.compile(
 
 def format_pt_full_date(day_iso: str) -> str:
     try:
-        d = datetime.date.fromisoformat(day_iso)
+        d = _dt.date.fromisoformat(day_iso)
         return f"{PT_WEEKDAYS[d.weekday()]}, {d.day:02d} de {PT_MONTHS[d.month]} de {d.year}"
     except Exception:
         return day_iso
@@ -1504,8 +1506,8 @@ def fetch_investing_day(day_iso: str) -> list[dict[str, Any]]:
 
 
 def fetch_fxstreet_fallback_day(day_iso: str) -> list[dict[str, Any]]:
-    d0 = datetime.date.fromisoformat(day_iso)
-    d1 = d0 + datetime.timedelta(days=1)
+    d0 = _dt.date.fromisoformat(day_iso)
+    d1 = d0 + _dt.timedelta(days=1)
     url = f"https://calendar-api.fxstreet.com/pt/api/v1/eventDates/{d0.isoformat()}T03:00:00Z/{d1.isoformat()}T02:59:59Z"
     req = urllib.request.Request(
         url,
@@ -1539,7 +1541,7 @@ def fetch_fxstreet_fallback_day(day_iso: str) -> list[dict[str, Any]]:
         if not title or NOISE_FALLBACK_RE.search(title):
             continue
         try:
-            dt_utc = datetime.datetime.fromisoformat(str(ev.get("dateUtc") or "").replace("Z", "+00:00"))
+            dt_utc = _dt._dt.fromisoformat(str(ev.get("dateUtc") or "").replace("Z", "+00:00"))
             dt_brt = dt_utc.astimezone(BRT)
             if dt_brt.date().isoformat() != day_iso:
                 continue
@@ -1575,15 +1577,15 @@ def fetch_fxstreet_fallback_day(day_iso: str) -> list[dict[str, Any]]:
     return out
 
 
-def prev_business_day(d: datetime.date) -> datetime.date:
-    cur = d - datetime.timedelta(days=1)
+def prev_business_day(d: _dt.date) -> _dt.date:
+    cur = d - _dt.timedelta(days=1)
     while cur.weekday() >= 5:
-        cur -= datetime.timedelta(days=1)
+        cur -= _dt.timedelta(days=1)
     return cur
 
 
 def build_cal_d1_document(
-    today_date: datetime.date,
+    today_date: _dt.date,
     prev_doc: dict[str, Any] | None = None,
     today_html_text: str = "",
 ) -> dict[str, Any]:
@@ -1608,7 +1610,7 @@ def build_cal_d1_document(
         final_events = fetch_fxstreet_fallback_day(d1_iso)
         primary_src = "FXStreet"
 
-    now_brt = datetime.datetime.now(BRT).strftime("%Y-%m-%dT%H:%M:%S-03:00")
+    now_brt = _dt._dt.now(BRT).strftime("%Y-%m-%dT%H:%M:%S-03:00")
     return {
         "updatedAt": now_brt,
         "d1Date": d1_iso,
@@ -1625,12 +1627,13 @@ def refresh_cal_d1_results(out_path: Path) -> None:
                 prev_doc = json.loads(cal_d1_path.read_text(encoding="utf-8"))
             except Exception:
                 prev_doc = {}
-        today_brt = datetime.datetime.now(BRT).date()
+        today_brt = _dt._dt.now(BRT).date()
         doc = build_cal_d1_document(today_brt, prev_doc=prev_doc, today_html_text="")
         cal_d1_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[OK] cal_d1.json atualizado ({doc.get('d1Date')}: {len(doc.get('events', []))} eventos | fonte={doc.get('source')})")
     except Exception as exc:
         print(f"[WARN] refresh_cal_d1_results falhou: {exc}")
+# === FIM INVESTING_CALENDAR ===
 
 def main() -> int:
     now_utc = datetime.now(timezone.utc)
