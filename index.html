@@ -688,6 +688,22 @@
   .mon-speaker-svg { width: 13px; height: 13px; vertical-align: -2px; margin-left: 6px; opacity: 0.65; display: inline-block; }
   .mon-speech-dash { opacity: 0.35; font-weight: 500; }
 
+
+  /* Monitor D-1 Layout Polish: largura controlada + cabecalho + alinhamento */
+  #monCalD1Panel { max-width: 1080px; width: 100%; margin: 14px auto 0 !important; border-radius: 10px; box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
+  #monCalD1Panel .mon-panel-head { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  #monCalD1Panel .mon-cal-title-clock { font-size: 18px; font-weight: 800; letter-spacing: .4px; color: var(--fg); }
+  #monCalD1Panel .mon-cal-tbl { width: 100%; table-layout: auto; }
+  #monCalD1Panel .mon-cal-tbl thead th { background: var(--card-soft); padding: 9px 12px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
+  #monCalD1Panel .mon-cal-tbl tbody td { padding: 8px 12px; font-size: 13px; }
+  #monCalD1Panel .mon-cal-tbl th:nth-child(1), #monCalD1Panel .mon-cal-tbl td:nth-child(1) { text-align: left !important; width: 64px; }
+  #monCalD1Panel .mon-cal-tbl th:nth-child(2), #monCalD1Panel .mon-cal-tbl td:nth-child(2) { text-align: left !important; width: 78px; }
+  #monCalD1Panel .mon-cal-tbl th:nth-child(3), #monCalD1Panel .mon-cal-tbl td:nth-child(3) { text-align: left !important; width: auto; }
+  #monCalD1Panel .mon-cal-tbl th.imp-col, #monCalD1Panel .mon-cal-tbl td.imp-col { text-align: center !important; width: 74px; }
+  #monCalD1Panel .mon-cal-tbl th.num, #monCalD1Panel .mon-cal-tbl td.num { text-align: right !important; width: 88px; }
+  #monCalD1Panel .mon-cal-tbl th.wdo-col, #monCalD1Panel .mon-cal-tbl td.wdo-col { text-align: center !important; width: 146px; }
+  #monCalD1Panel .mon-cal-date-row td { text-align: center !important; padding: 7px 12px !important; font-size: 12.5px; }
+
 </style>
 <script>
 (function() {
