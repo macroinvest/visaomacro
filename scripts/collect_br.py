@@ -849,7 +849,7 @@ def collect_calendar_ibge(today: date, end_date: date) -> dict[str, Any]:
             }
         )
     events.sort(key=lambda e: (e["date"], e["time"], e["title"]))
-    return {"from": today.isoformat(), "to": end_date.isoformat(), "source": "IBGE", "events": events}
+    return {"from": start_date.isoformat(), "to": end_date.isoformat(), "source": "IBGE", "events": events}
 
 
 def _clean_cal_cell(fragment: str) -> str:
@@ -902,7 +902,7 @@ def collect_calendar_investing(
             continue
         ev_date = f"{m_dt.group(1)}-{m_dt.group(2)}-{m_dt.group(3)}"
         ev_time = m_dt.group(4)
-        if ev_date < today.isoformat() or ev_date > end_date.isoformat():
+        if ev_date < start_date.isoformat() or ev_date > end_date.isoformat():
             continue
         if "ceFlags Brazil" in tr:
             country_raw, country = "BR", "BRA"
@@ -958,10 +958,11 @@ def collect_calendar_investing(
 
 
 def collect_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    start_date = today - timedelta(days=3)
     end_date = today + timedelta(days=7)
     url = (
         "https://economic-calendar.tradingview.com/events"
-        f"?from={today.isoformat()}T00:00:00.000Z"
+        f"?from={start_date.isoformat()}T00:00:00.000Z"
         f"&to={end_date.isoformat()}T23:59:59.000Z"
         "&countries=BR,US"
     )
@@ -1068,6 +1069,96 @@ def canonical_payload(doc: dict[str, Any]) -> dict[str, Any]:
         "di": di_norm,
         "calendar": doc.get("calendar") or {},
     }
+
+
+
+
+def refresh_cal_d1_results() -> None:
+    """Atualiza resultados 'actual' do cal_d1.json (se existir) no ciclo horario do GitHub Actions."""
+    cal_path = DATA_DIR / "cal_d1.json"
+    if not cal_path.exists():
+        return
+    try:
+        doc = json.loads(cal_path.read_text(encoding="utf-8"))
+        d1_str = str(doc.get("d1Date") or "").strip()
+        rows = doc.get("events") or []
+        if not d1_str or not rows:
+            return
+        d1_dt = date.fromisoformat(d1_str)
+        url = (
+            "https://economic-calendar.tradingview.com/events"
+            f"?from={d1_dt.isoformat()}T00:00:00.000Z"
+            f"&to={(d1_dt + timedelta(days=1)).isoformat()}T06:00:00.000Z"
+            "&countries=BR,US,EU,DE,FR,GB,JP,CN,AU,CH"
+        )
+        payload = fetch_json(url, headers={"Origin": "https://www.tradingview.com", "Referer": "https://www.tradingview.com/"}, tries=2)
+        raw_evs = payload.get("result") if isinstance(payload, dict) else None
+        if not isinstance(raw_evs, list):
+            return
+        cmap = {"BR": "BR", "US": "US", "EU": "EZ", "DE": "EZ", "FR": "EZ", "GB": "UK", "JP": "JP", "CN": "CN", "AU": "AU", "CH": "CH"}
+        tv_rows = []
+        for ev in raw_evs:
+            try:
+                dt_brt = datetime.fromisoformat(str(ev.get("date") or "").replace("Z", "+00:00")).astimezone(BRT)
+            except Exception:
+                continue
+            if dt_brt.strftime("%Y-%m-%d") != d1_str:
+                continue
+            tv_rows.append({
+                "time": dt_brt.strftime("%H:%M"),
+                "cp": cmap.get(str(ev.get("country") or "").upper(), str(ev.get("country") or "").upper()[:2]),
+                "title": translate_title(str(ev.get("title") or ""), str(ev.get("country") or "").upper()),
+                "actual": format_cal_value(ev.get("actual"), ev.get("unit"), ev.get("scale")),
+                "forecast": format_cal_value(ev.get("forecast"), ev.get("unit"), ev.get("scale")),
+                "prev": format_cal_value(ev.get("previous"), ev.get("unit"), ev.get("scale")),
+            })
+        from difflib import SequenceMatcher
+        changed = False
+        used = set()
+        for row in rows:
+            cp = str(row.get("country") or "").upper()[:2]
+            if cp == "EA":
+                cp = "EZ"
+            best_i, best_sc = None, -1.0
+            for idx, tv in enumerate(tv_rows):
+                if idx in used or tv["time"] != row.get("time") or tv["cp"] != cp:
+                    continue
+                sc = SequenceMatcher(None, str(row.get("title") or "").lower(), tv["title"].lower()).ratio()
+                if sc > best_sc:
+                    best_sc, best_i = sc, idx
+            if best_i is not None:
+                used.add(best_i)
+                m = tv_rows[best_i]
+                for k in ("actual", "forecast", "prev"):
+                    if m[k] and m[k] != "?" and row.get(k) != m[k]:
+                        row[k] = m[k]
+                        changed = True
+                # Recalcula desvio vs consenso
+                a_s, f_s = str(row.get("actual") or ""), str(row.get("forecast") or "")
+                if a_s and a_s not in ("?", "A divulgar"):
+                    def _pn(x):
+                        z = x.strip().lower()
+                        mul = 1e3 if z.endswith("k") else (1e6 if z.endswith("m") else (1e9 if z.endswith("b") else 1.0))
+                        z = re.sub(r"[kmb%]", "", z).replace(".", "").replace(",", ".") if ("," in z and "." in z) else re.sub(r"[kmb%]", "", z).replace(",", ".")
+                        mm = re.search(r"[-+]?\d+(?:\.\d+)?", z)
+                        return float(mm.group(0)) * mul if mm else None
+                    av, fv = _pn(a_s), _pn(f_s)
+                    if av is not None and fv is not None:
+                        diff = av - fv
+                        nd, nt = ("neu", "Em linha") if abs(diff) <= max(1e-6, abs(fv) * 1e-4) else (("up", "Acima do consenso") if diff > 0 else ("dn", "Abaixo do consenso"))
+                    else:
+                        nd, nt = "neu", "Divulgado"
+                    if row.get("surpriseDir") != nd or row.get("surpriseTxt") != nt:
+                        row["surpriseDir"], row["surpriseTxt"] = nd, nt
+                        changed = True
+        if changed:
+            doc["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            if isinstance(doc.get("history"), dict) and d1_str in doc["history"]:
+                doc["history"][d1_str] = rows
+            cal_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"[cal_d1] atualizado ({d1_str})")
+    except Exception as exc:
+        print(f"[cal_d1] aviso: {exc}", file=sys.stderr)
 
 
 def main() -> int:

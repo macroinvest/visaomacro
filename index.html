@@ -626,6 +626,16 @@
   .mon-dn { color: var(--error); font-weight: 700; }
   .mon-neu { color: var(--muted); font-weight: 600; }
   .mon-tm { color: var(--muted); font-size: 12px; font-family: inherit; font-variant-numeric: tabular-nums; }
+    .mon-cal-tbl th, .mon-cal-tbl td { white-space: normal; vertical-align: middle; line-height: 1.35; }
+  .mon-cal-tbl td.mon-num, .mon-cal-tbl th.mon-num { text-align: right; white-space: nowrap; }
+  .mon-cal-tbl td.mon-time { white-space: nowrap; font-weight: 700; color: var(--fg); }
+  .mon-cal-tbl td:first-child { max-width: none; }
+  .mon-imp-3 { color: var(--error); font-weight: 700; letter-spacing: .5px; white-space: nowrap; }
+  .mon-imp-2 { color: var(--warning); font-weight: 700; letter-spacing: .5px; white-space: nowrap; }
+  .mon-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .mon-pill.up { background: var(--success-soft); color: var(--success); }
+  .mon-pill.dn { background: var(--error-soft); color: var(--error); }
+  .mon-pill.neu { background: var(--card); border: 1px solid var(--border); color: var(--muted); }
   @media (max-width: 1320px) { .mon-desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 960px) { .mon-charts-grid, .mon-desk-grid { grid-template-columns: 1fr; } }
 </style>
@@ -1228,6 +1238,39 @@
           </div>
         </div>
         <div id="monChartB" class="mon-chart-frame"></div>
+      </div>
+    </div>
+
+    <div class="mon-panel" id="monCalD1Panel" style="margin-top:12px;">
+      <div class="mon-panel-h">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>Calend?rio Econ?mico D-1 ? Resultados do Boletim Anterior</span>
+          <span class="mon-tag-warn" id="monCalD1DateBadge">Carregando D-1...</span>
+        </div>
+        <div class="mon-controls" id="monCalD1Filters">
+          <button type="button" class="mon-btn active" data-imp="all">Todos</button>
+          <button type="button" class="mon-btn" data-imp="3">??? Alta</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="mon-tbl mon-cal-tbl" id="monCalD1Table">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Pa?s</th>
+              <th>Imp.</th>
+              <th>Indicador / Evento (Boletim D-1)</th>
+              <th class="mon-num">Anterior</th>
+              <th class="mon-num">Consenso</th>
+              <th class="mon-num">Resultado (Atual)</th>
+              <th>Desvio vs. Consenso</th>
+              <th>Vi?s Boletim D-1</th>
+            </tr>
+          </thead>
+          <tbody id="monCalD1Body">
+            <tr><td colspan="9" class="mon-neu" style="text-align:center;padding:12px;">Carregando resultados do calend?rio D-1...</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -4238,6 +4281,112 @@ function _renderMonitorTables(op, br, us) {
   }
 }
 
+
+let MON_CAL_D1_SNAP = null;
+let MON_CAL_IMP_FILTER = 'all';
+let MON_LAST_CAL_SIG = '';
+
+function _parseCalNumJs(raw) {
+  let s = String(raw || '').trim();
+  if (!s || s === '?' || s === '-' || s.toLowerCase() === 'a divulgar') return null;
+  let mult = 1;
+  const low = s.toLowerCase();
+  if (low.endsWith('k')) { mult = 1e3; s = s.slice(0, -1); }
+  else if (low.endsWith('m')) { mult = 1e6; s = s.slice(0, -1); }
+  else if (low.endsWith('b')) { mult = 1e9; s = s.slice(0, -1); }
+  else if (low.endsWith('t')) { mult = 1e12; s = s.slice(0, -1); }
+  s = s.replace(/%|p\.p\./gi, '').trim();
+  if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (s.includes(',')) s = s.replace(',', '.');
+  const m = s.match(/[-+]?\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) * mult : null;
+}
+
+function _calSurpriseFallback(actual, forecast) {
+  const a = String(actual || '').trim();
+  if (!a || a === '?' || a === '-' || a.toLowerCase() === 'a divulgar') return ['neu', 'Aguardando'];
+  const av = _parseCalNumJs(a), fv = _parseCalNumJs(forecast);
+  if (av === null || fv === null) return ['neu', 'Divulgado'];
+  const diff = av - fv;
+  if (Math.abs(diff) <= Math.max(1e-6, Math.abs(fv) * 1e-4)) return ['neu', 'Em linha'];
+  return diff > 0 ? ['up', 'Acima do consenso'] : ['dn', 'Abaixo do consenso'];
+}
+
+function _fmtIsoBr(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso || '--');
+}
+
+function _renderMonitorCalD1(calD1, br) {
+  const body = document.getElementById('monCalD1Body');
+  const badge = document.getElementById('monCalD1DateBadge');
+  if (!body) return;
+
+  let d1Date = calD1?.d1Date || '';
+  let events = Array.isArray(calD1?.events) ? calD1.events : [];
+
+  if (!events.length && Array.isArray(br?.calendar?.events)) {
+    const todayBrt = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+    const dates = [...new Set(br.calendar.events.map(e => e.date).filter(d => d && d < todayBrt))].sort().reverse();
+    if (dates.length) {
+      d1Date = dates[0];
+      events = br.calendar.events
+        .filter(e => e.date === d1Date && (e.impact === 'alto' || e.impact === 'medio'))
+        .map(e => ({
+          time: e.time,
+          country: e.country,
+          imp: e.impact === 'alto' ? 3 : 2,
+          title: e.title,
+          prev: e.prev,
+          forecast: e.forecast,
+          actual: e.actual,
+        }));
+    }
+  }
+
+  const filtered = MON_CAL_IMP_FILTER === '3' ? events.filter(e => Number(e.imp) >= 3) : events;
+  const sig = JSON.stringify([d1Date, MON_CAL_IMP_FILTER, filtered.length, filtered.map(e => [e.time, e.actual, e.forecast])]);
+  if (sig === MON_LAST_CAL_SIG) return;
+  MON_LAST_CAL_SIG = sig;
+
+  const releasedCnt = events.filter(e => e.actual && e.actual !== '?' && String(e.actual).toLowerCase() !== 'a divulgar').length;
+  if (badge) {
+    badge.textContent = d1Date
+      ? `D-1: ${_fmtIsoBr(d1Date)} ? ${events.length} eventos (${releasedCnt} com resultado)`
+      : 'Sem eventos D-1 dispon?veis';
+  }
+
+  if (!filtered.length) {
+    body.innerHTML = '<tr><td colspan="9" class="mon-neu" style="text-align:center;padding:12px;">Nenhum indicador D-1 encontrado para o filtro selecionado.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = filtered.map(ev => {
+    const impNum = Number(ev.imp) >= 3 ? 3 : 2;
+    const impHtml = impNum === 3 ? '<span class="mon-imp-3">???</span>' : '<span class="mon-imp-2">??</span>';
+    const act = String(ev.actual || '?');
+    const isPending = !act || act === '?' || act.toLowerCase() === 'a divulgar';
+    let sDir = ev.surpriseDir, sTxt = ev.surpriseTxt;
+    if (!sTxt) [sDir, sTxt] = _calSurpriseFallback(act, ev.forecast);
+    const actCls = isPending ? 'mon-neu' : (sDir === 'up' ? 'mon-up' : (sDir === 'dn' ? 'mon-dn' : 'mon-val'));
+    const surpCls = sDir === 'up' ? 'up' : (sDir === 'dn' ? 'dn' : 'neu');
+    const surpArrow = sDir === 'up' ? '? ' : (sDir === 'dn' ? '? ' : '');
+    const pillDir = ev.pillDir || 'neu';
+    const pillTxt = ev.pillTxt ? `<span class="mon-pill ${esc(pillDir)}">${esc(ev.pillTxt)}</span>` : '<span class="mon-neu">?</span>';
+    return `<tr>
+      <td class="mon-time">${esc(ev.time || '--:--')}</td>
+      <td>${esc(ev.country || '?')}</td>
+      <td>${impHtml}</td>
+      <td><strong>${esc(ev.title || '')}</strong></td>
+      <td class="mon-num">${esc(ev.prev || '?')}</td>
+      <td class="mon-num">${esc(ev.forecast || '?')}</td>
+      <td class="mon-num ${actCls}">${esc(isPending ? 'Pendente' : act)}</td>
+      <td><span class="mon-pill ${esc(surpCls)}">${surpArrow}${esc(sTxt)}</span></td>
+      <td>${pillTxt}</td>
+    </tr>`;
+  }).join('');
+}
+
 let MON_LOAD_BUSY = false;
 let MON_BR_SNAP = null;
 let MON_US_SNAP = null;
@@ -4289,6 +4438,9 @@ async function _loadMonitorData() {
     const brPromise = (needMacro && CAN_MACRO_BR)
       ? fetch(brUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
       : Promise.resolve(MON_BR_SNAP);
+    const calD1Promise = (needMacro || !MON_CAL_D1_SNAP)
+      ? (STATIC_MODE ? fetch(`./data/cal_d1.json?t=${Math.floor(bust / 60000)}`, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null))
+      : Promise.resolve(MON_CAL_D1_SNAP);
     const usPromise = (needMacro && CAN_MACRO_EUA)
       ? fetch(usUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
       : Promise.resolve(MON_US_SNAP);
@@ -4300,12 +4452,14 @@ async function _loadMonitorData() {
         }).catch(() => null)
       : Promise.resolve(null);
 
-    const [rBr, rUs, rOp, rCh] = await Promise.allSettled([
+    const [rBr, rUs, rOp, rCh, rCal] = await Promise.allSettled([
       brPromise,
       usPromise,
       opPromise,
       chartsPromise,
+      calD1Promise,
     ]);
+    if (rCal.status === 'fulfilled' && rCal.value) MON_CAL_D1_SNAP = rCal.value;
     const br = (rBr.status === 'fulfilled' && rBr.value) ? rBr.value : MON_BR_SNAP;
     const us = (rUs.status === 'fulfilled' && rUs.value) ? rUs.value : MON_US_SNAP;
     if (needMacro && (br || us)) {
@@ -4330,6 +4484,7 @@ async function _loadMonitorData() {
     });
 
     _renderMonitorTables(op, br, us);
+    _renderMonitorCalD1(MON_CAL_D1_SNAP, br);
 
     const qLive = op?.quotes || {};
     if (document.getElementById('monSpotRt')) {
@@ -4468,6 +4623,13 @@ function initMonitorView() {
     _renderEwzChart(true);
   };
 
+  document.querySelectorAll('#monCalD1Filters .mon-btn[data-imp]').forEach(b => {
+    b.onclick = () => {
+      MON_CAL_IMP_FILTER = b.dataset.imp || 'all';
+      document.querySelectorAll('#monCalD1Filters .mon-btn[data-imp]').forEach(x => x.classList.toggle('active', x === b));
+      _renderMonitorCalD1(MON_CAL_D1_SNAP, MON_BR_SNAP);
+    };
+  });
   setMonitorChartMode('split');
 }
 /* ============ Bootstrap ============ */

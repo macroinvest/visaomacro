@@ -25,6 +25,7 @@ jobs:
           git config user.name "macro-brasil-bot"
           git config user.email "macro-brasil-bot@users.noreply.github.com"
           git add data/macro.json data/macro.js data/macro_eua.json
+          [ -f data/cal_d1.json ] && git add data/cal_d1.json || true
           if git diff --cached --quiet; then
             echo "sem mudanças"
           else
