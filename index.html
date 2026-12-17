@@ -5177,7 +5177,7 @@ function renderNoticiasFeed(freshId = null) {
     const btnTexto = temLinkReal ? '🔗 Ler matéria na íntegra ↗' : '🔍 Ver cobertura completa ↗';
     return `<article class="news-item ${n.urgente ? 'urgente' : ''} ${freshId && n.id === freshId ? 'fresh' : ''}">
       <div class="news-meta">
-        <span>${n.urgente ? '<span class="badge dn" style="margin-right:6px;">🚨 URGENTE</span>' : ''}${esc(n.bandeira || '🌎')} <b style="color:var(--fg);">${esc(n.fonte)}</b></span>
+        <span>${n.urgente ? '<span class="badge dn" style="margin-right:6px;">🚨 URGENTE</span>' : ''}${esc(n.bandeira || '🌎')}${n.fonte ? ` <b style="color:var(--fg);">${esc(n.fonte)}</b>` : ''}</span>
         <span class="num">${esc(_newsClockBrt(n.publicado_em))} · ${esc(_newsRelTime(n.publicado_em))}</span>
       </div>
       <a class="news-title" href="${esc(linkFinal)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>
@@ -5190,14 +5190,23 @@ function renderNoticiasFeed(freshId = null) {
   }).join('');
 }
 let NEWS_SYNC_BUSY = false;
+let NEWS_STATE_VER = 0;
 async function fetchNoticiasInitial(silencioso = false) {
   if (NEWS_SYNC_BUSY) return;
   NEWS_SYNC_BUSY = true;
   const badge = $('#newsStatusBadge');
   try {
-    const r = await fetch(`${NEWS_API_BASE}/api/news?limit=450&_=${Date.now()}`, { cache: 'no-store' });
+    const verParam = (silencioso && NEWS_STATE_VER) ? `&since_ver=${NEWS_STATE_VER}` : '';
+    const r = await fetch(`${NEWS_API_BASE}/api/news?limit=450${verParam}&_=${Date.now()}`, { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
+
+    // Se NÃO houve nenhuma notícia nova desde a última checagem, NÃO mexe na tela!
+    if (silencioso && data.changed === false) {
+      return;
+    }
+
+    if (typeof data.ver === 'number') NEWS_STATE_VER = data.ver;
     let newestId = null;
     if (Array.isArray(data.items)) {
       const prevIds = new Set(NEWS_ITEMS.map(x => x.id));
@@ -5216,7 +5225,7 @@ async function fetchNoticiasInitial(silencioso = false) {
     }
     if (data.brief) NEWS_BRIEF = data.brief;
     const hora = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
-    if (badge) { badge.textContent = `🟢 AO VIVO · ${hora}`; badge.className = 'badge live'; }
+    if (badge) { badge.textContent = `🟢 AO VIVO · Última: ${hora}`; badge.className = 'badge live'; }
     if (ACTIVE_VIEW === 'noticias' || !silencioso) {
       _renderBriefCard(); _renderDriversPanel(); renderNoticiasFeed(newestId);
     }
