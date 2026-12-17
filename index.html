@@ -5152,7 +5152,6 @@ function renderNoticiasFeed(freshId = null) {
   const filtradas = NEWS_ITEMS.filter(n => {
     if (NEWS_ACTIVE_THEME && !(n.temas || []).includes(NEWS_ACTIVE_THEME)) return false;
     if (NEWS_QUICK_FILTER === 'URGENTE' && !n.urgente) return false;
-    if (NEWS_QUICK_FILTER === 'TG' && !(n.fonte || '').includes('(TG)')) return false;
     if (['🇧🇷', '🇺🇸', '🇨🇳'].includes(NEWS_QUICK_FILTER) && n.bandeira !== NEWS_QUICK_FILTER) return false;
     if (q) {
       const hay = `${n.titulo || ''} ${n.resumo || ''} ${n.fonte || ''} ${(n.temas || []).join(' ')}`.toLowerCase();
@@ -5171,19 +5170,21 @@ function renderNoticiasFeed(freshId = null) {
       const m = NEWS_THEME_META[t] || { nome: t, icone: '📌' };
       return `<button type="button" class="news-tag" onclick="selectNewsTheme('${esc(t)}')">${m.icone} ${esc(m.nome)}</button>`;
     }).join('');
+    const temLinkReal = Boolean(n.link && n.link.startsWith('http') && !n.link.includes('t.me/'));
+    const linkFinal = temLinkReal
+      ? n.link
+      : `https://news.google.com/search?q=${encodeURIComponent(n.titulo)}&hl=pt-BR&gl=BR`;
+    const btnTexto = temLinkReal ? '🔗 Ler matéria na íntegra ↗' : '🔍 Ver cobertura completa ↗';
     return `<article class="news-item ${n.urgente ? 'urgente' : ''} ${freshId && n.id === freshId ? 'fresh' : ''}">
       <div class="news-meta">
         <span>${n.urgente ? '<span class="badge dn" style="margin-right:6px;">🚨 URGENTE</span>' : ''}${esc(n.bandeira || '🌎')} <b style="color:var(--fg);">${esc(n.fonte)}</b></span>
         <span class="num">${esc(_newsClockBrt(n.publicado_em))} · ${esc(_newsRelTime(n.publicado_em))}</span>
       </div>
-      ${(n.link && !n.link.includes('t.me/')) ? `${(n.link && !n.link.includes('t.me/')) ? `<a class="news-title" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>` : `<div class="news-title">${esc(n.titulo)}</div>`}` : `<div class="news-title">${esc(n.titulo)}</div>`}
-            ${n.resumo ? `<p class="news-summary">${esc(n.resumo)}</p>` : ''}
+      <a class="news-title" href="${esc(linkFinal)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>
+      ${n.resumo ? `<p class="news-summary">${esc(n.resumo)}</p>` : ''}
       <div class="row-between" style="margin-top:9px;gap:8px;">
         <div class="news-tags" style="margin-top:0;">${tagsHtml}</div>
-        ${(n.link && !n.link.includes('t.me/'))
-          ? `<a class="btn sm" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;">🔗 Ler matéria na íntegra ↗</a>`
-          : `<a class="btn sm" href="https://news.google.com/search?q=${encodeURIComponent(n.titulo)}&hl=pt-BR&gl=BR" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;">🔍 Ler cobertura completa ↗</a>`
-        }
+        <a class="btn sm" href="${esc(linkFinal)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;">${btnTexto}</a>
       </div>
     </article>`;
   }).join('');
@@ -5246,6 +5247,7 @@ function initNoticiasRealtime() {
         _newsBeep(nova.urgente); _newsSpeak(nova);
       } catch {}
     });
+    NEWS_SSE.addEventListener('news_update', ev => { try { const u = JSON.parse(ev.data); const it = NEWS_ITEMS.find(x => x.id === u.id); if (it && u.resumo) { it.resumo = u.resumo; if (ACTIVE_VIEW === 'noticias') renderNoticiasFeed(); } } catch {} });
     NEWS_SSE.addEventListener('brief', ev => {
       try { NEWS_BRIEF = JSON.parse(ev.data); _renderBriefCard(); } catch {}
     });
@@ -5267,7 +5269,7 @@ function initNoticiasView() {
     document.querySelectorAll('#newsQuickFilters .chip').forEach(b => { b.onclick = () => { NEWS_QUICK_FILTER = b.dataset.qf; document.querySelectorAll('#newsQuickFilters .chip').forEach(x => x.classList.toggle('on', x === b)); renderNoticiasFeed(); }; });
     $('#newsSearchInput').oninput = () => renderNoticiasFeed();
     $('#newsClearFilterBtn').onclick = () => { NEWS_ACTIVE_THEME = null; NEWS_QUICK_FILTER = 'ALL'; $('#newsSearchInput').value = ''; document.querySelectorAll('#newsQuickFilters .chip').forEach(x => x.classList.toggle('on', x.dataset.qf === 'ALL')); _renderDriversPanel(); renderNoticiasFeed(); };
-    setInterval(() => { if (!document.hidden) fetchNoticiasInitial(true); }, 10000);
+    setInterval(() => { if (!document.hidden) fetchNoticiasInitial(true); }, 5000);
   }
   initNoticiasRealtime(); _renderBriefCard(); _renderDriversPanel(); renderNoticiasFeed();
 }
