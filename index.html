@@ -4079,8 +4079,9 @@ function _set6lVolBadge(vol) {
   const el = document.getElementById('mon6lVolBadge');
   if (!el) return;
   const n = Number(vol);
-  if (Number.isFinite(n) && n > 0) {
-    el.innerHTML = 'VOL CME: <span style="color:var(--primary);font-weight:700;">' + Math.round(n).toLocaleString('pt-BR') + '</span>';
+  if (Number.isFinite(n) && n >= 0) {
+    const cor = n < 250 ? 'var(--dn,#dc2626)' : 'var(--primary)';
+    el.innerHTML = 'VOL CME: <span style="color:' + cor + ';font-weight:700;">' + Math.round(n).toLocaleString('pt-BR') + '</span>';
   }
 }
 function _push6lTick(price) {
