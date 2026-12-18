@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T07:26:58Z",
+  "updatedAt": "2026-12-18T11:55:39Z",
   "sgs": {
     "ipca": [
       [
@@ -40455,7 +40455,7 @@
     ]
   },
   "di": {
-    "asOf": "2026-12-18 04:26:59",
+    "asOf": "2026-12-18 08:55:39",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
@@ -40893,7 +40893,7 @@
         "impact": "medio",
         "prev": "US$ 9,09 bi",
         "forecast": "US$ 8,30 bi",
-        "actual": "—"
+        "actual": "US$ 11,3 bi"
       },
       {
         "date": "2026-12-18",
@@ -40903,7 +40903,7 @@
         "impact": "medio",
         "prev": "US$ -3,97 bi",
         "forecast": "US$ -4,30 bi",
-        "actual": "—"
+        "actual": "US$ -4,38 bi"
       },
       {
         "date": "2026-12-18",
