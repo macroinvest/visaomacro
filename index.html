@@ -5264,6 +5264,50 @@ function renderNoticiasFeed(freshId = null) {
     </article>`;
   }).join('');
 }
+const NEWS_SEEN_KEYS = new Set();
+let NEWS_LAST_BEEP_TS = 0;
+
+function _newsPassaFiltroAtual(n) {
+  const q = ($('#newsSearchInput') ? $('#newsSearchInput').value : '').trim().toLowerCase();
+  if (NEWS_ACTIVE_THEME && !(n.temas || []).includes(NEWS_ACTIVE_THEME)) return false;
+  if (NEWS_QUICK_FILTER === 'URGENTE' && !n.urgente) return false;
+  if (NEWS_QUICK_FILTER === 'ALTO' && n.impacto !== 'ALTO' && !n.urgente) return false;
+  if (['🇧🇷', '🇺🇸', '🇨🇳'].includes(NEWS_QUICK_FILTER) && n.bandeira !== NEWS_QUICK_FILTER) return false;
+  if (q) {
+    const hay = `${n.titulo || ''} ${n.resumo || ''} ${n.fonte || ''} ${(n.temas || []).join(' ')} ${n.vies_wdo || ''} ${n.tom_bc || ''}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function _newsEhRecente(n) {
+  if (!n || !n.publicado_em) return false;
+  const idadeMs = Date.now() - new Date(n.publicado_em).getTime();
+  return idadeMs >= -120000 && idadeMs <= 10 * 60 * 1000; // Últimos 10 minutos
+}
+
+function _newsChave(n) {
+  return n.link || `id:${n.id}`;
+}
+
+function _newsNotificarSeValida(listaNovas) {
+  const validas = (listaNovas || []).filter(n => {
+    const k = _newsChave(n);
+    if (NEWS_SEEN_KEYS.has(k)) return false;
+    NEWS_SEEN_KEYS.add(k);
+    return _newsEhRecente(n) && _newsPassaFiltroAtual(n);
+  });
+  if (!validas.length) return;
+  const temUrg = validas.some(x => x.urgente || x.impacto === 'ALTO');
+  if (ACTIVE_VIEW !== 'noticias' && temUrg && $('#newsUnreadDot')) $('#newsUnreadDot').hidden = false;
+  const agora = Date.now();
+  if (agora - NEWS_LAST_BEEP_TS >= 3000) {
+    NEWS_LAST_BEEP_TS = agora;
+    _newsBeep(temUrg);
+    if (temUrg) _newsSpeak(validas.find(x => x.urgente || x.impacto === 'ALTO'));
+  }
+}
+
 let NEWS_SYNC_BUSY = false;
 let NEWS_STATE_VER = 0;
 async function fetchNoticiasInitial(silencioso = false) {
@@ -5284,18 +5328,16 @@ async function fetchNoticiasInitial(silencioso = false) {
     if (typeof data.ver === 'number') NEWS_STATE_VER = data.ver;
     let newestId = null;
     if (Array.isArray(data.items)) {
-      const prevIds = new Set(NEWS_ITEMS.map(x => x.id));
-      const prevTits = new Set(NEWS_ITEMS.map(x => x.titulo));
-      const novas = silencioso && NEWS_ITEMS.length
-        ? data.items.filter(x => !prevIds.has(x.id) && !prevTits.has(x.titulo))
+      const primeiraCarga = NEWS_SEEN_KEYS.size === 0;
+      const novas = (!primeiraCarga && silencioso)
+        ? data.items.filter(x => !NEWS_SEEN_KEYS.has(_newsChave(x)))
         : [];
       NEWS_ITEMS = data.items;
-      if (novas.length) {
+      if (primeiraCarga) {
+        data.items.forEach(x => NEWS_SEEN_KEYS.add(_newsChave(x)));
+      } else if (novas.length) {
         newestId = novas[0].id;
-        const temUrg = novas.some(x => x.urgente);
-        if (ACTIVE_VIEW !== 'noticias' && temUrg && $('#newsUnreadDot')) $('#newsUnreadDot').hidden = false;
-        _newsBeep(temUrg);
-        if (temUrg) _newsSpeak(novas.find(x => x.urgente));
+        _newsNotificarSeValida(novas);
       }
     }
     if (data.brief) NEWS_BRIEF = data.brief;
@@ -5328,7 +5370,7 @@ function initNoticiasRealtime() {
         NEWS_ITEMS.unshift(nova); if (NEWS_ITEMS.length > 600) NEWS_ITEMS.pop();
         if (ACTIVE_VIEW === 'noticias') { _renderDriversPanel(); renderNoticiasFeed(nova.id); }
         else if (nova.urgente && $('#newsUnreadDot')) { $('#newsUnreadDot').hidden = false; }
-        _newsBeep(nova.urgente); _newsSpeak(nova);
+        _newsNotificarSeValida([nova]);
       } catch {}
     });
     NEWS_SSE.addEventListener('news_update', ev => { try { const u = JSON.parse(ev.data); const it = NEWS_ITEMS.find(x => x.id === u.id); if (it && u.resumo) { it.resumo = u.resumo; if (ACTIVE_VIEW === 'noticias') renderNoticiasFeed(); } } catch {} });
