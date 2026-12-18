@@ -277,6 +277,8 @@ def _tv_ws_recv(sock: ssl.SSLSocket) -> str | None:
     return data.decode("utf-8", errors="replace")
 
 
+_LAST_YAHOO_VOL: dict[str, int] = {}
+
 def _fetch_yahoo_ohlc(symbol: str, interval: str = "5", count: int = 240) -> list[list[float]]:
     """Coleta candles OHLCV intraday/estendidos via Yahoo Finance (6L=F e EWZ, ~0.6s, 10m delay CME)."""
     sym_u = (symbol or "").upper().strip()
@@ -313,6 +315,9 @@ def _fetch_yahoo_ohlc(symbol: str, interval: str = "5", count: int = 240) -> lis
             if not res_list:
                 continue
             res = res_list[0]
+            _rmv = (res.get("meta") or {}).get("regularMarketVolume")
+            if _rmv is not None and float(_rmv) > 0:
+                _LAST_YAHOO_VOL[y_sym] = int(float(_rmv))
             ts_list = res.get("timestamp") or []
             q_list = ((res.get("indicators") or {}).get("quote") or [{}])[0]
             opens = q_list.get("open") or []
@@ -499,6 +504,10 @@ def collect_cme_6l_bars(prev_cme: dict[str, Any] | None = None) -> dict[str, Any
             if isinstance(ewz_prev.get(tf), list):
                 ewz_out[tf] = ewz_prev[tf]
     out["ewz"] = ewz_out
+    if _LAST_YAHOO_VOL.get("6L=F"):
+        out["vol6l"] = int(_LAST_YAHOO_VOL["6L=F"])
+    elif prev_map.get("vol6l"):
+        out["vol6l"] = int(prev_map["vol6l"])
     return out
 
 def _parse_br_dt(s: str) -> date:

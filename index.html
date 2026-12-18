@@ -1326,6 +1326,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span id="mon6lHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:inherit;font-variant-numeric:tabular-nums;">CME:6L1! carregando...</span>
+            <span id="mon6lVolBadge" class="mon-pre-badge">VOL CME: <span class="mon-neu">--</span></span>
           </div>
         </div>
         <div id="monChartA" class="mon-chart-frame"></div>
@@ -3988,6 +3989,7 @@ async function _loadSymbolBars(sym, tf, usSnap, forceApi) {
       if (tmr) clearTimeout(tmr);
       if (respBars.ok) {
         const d = await respBars.json();
+        if (sym === 'CME:6L1!' && d?.vol) _set6lVolBadge(d.vol);
         if (Array.isArray(d?.bars) && d.bars.length) {
           MON_BARS_CACHE[key] = d.bars;
           _saveBarsCache();
@@ -4073,6 +4075,14 @@ function _getReal6lQuote(fallbackQ) {
   return fallbackQ || null;
 }
 
+function _set6lVolBadge(vol) {
+  const el = document.getElementById('mon6lVolBadge');
+  if (!el) return;
+  const n = Number(vol);
+  if (Number.isFinite(n) && n > 0) {
+    el.innerHTML = 'VOL CME: <span style="color:var(--primary);font-weight:700;">' + Math.round(n).toLocaleString('pt-BR') + '</span>';
+  }
+}
 function _push6lTick(price) {
   // Desativado para CME:6L1! porque o scanner devolve 0.1729 congelado; usa apenas candles reais
 }
@@ -4493,6 +4503,7 @@ function _renderMonitorTables(op, br, us) {
   const qEwz = q['AMEX:EWZ'];
   if (q6l) {
     _push6lTick(q6l.price);
+    if (q6l.vol) _set6lVolBadge(q6l.vol);
     const [cTxt, cCls] = _fmtChg(q6l.chg);
     const b = document.getElementById('mon6lLiveBadge');
     if (b) b.innerHTML = `${_fmtPx(q6l.price, 5)} <span class="${cCls}">(${cTxt})</span>`;
@@ -4885,6 +4896,7 @@ async function _loadMonitorData() {
       calD1Promise,
     ]);
     if (rCal.status === 'fulfilled' && rCal.value) MON_CAL_D1_SNAP = rCal.value;
+    if (rCh.status === 'fulfilled' && rCh.value && rCh.value.vol6l) _set6lVolBadge(rCh.value.vol6l);
     const br = (rBr.status === 'fulfilled' && rBr.value) ? rBr.value : MON_BR_SNAP;
     const us = (rUs.status === 'fulfilled' && rUs.value) ? rUs.value : MON_US_SNAP;
     if (needMacro && (br || us)) {
