@@ -782,7 +782,7 @@
         <input id="stPass" class="input" type="password" autocomplete="current-password" required placeholder="••••••••">
       </div>
       <button id="stSubmitBtn" type="submit" class="static-login-btn">Entrar no portal</button>
-      <button id="stBackGuestBtn" type="button" class="btn" style="width:100%;justify-content:center;margin-top:6px;">Voltar ao Monitor Macro (sem login)</button>
+      <button id="stBackGuestBtn" type="button" class="btn" style="width:100%;justify-content:center;margin-top:6px;">Voltar ao Monitor Macro / Notícias (sem login)</button>
     </form>
     <p class="muted" style="font-size:11.5px;margin:16px 0 0;text-align:center;">Protegido com criptografia AES-256-GCM e controle de perfil.</p>
   </main>
@@ -5092,7 +5092,7 @@ const NEWS_THEME_META = {
 
 const NEWS_STOPWORDS = new Set([
   'para','como','sobre','mais','pelo','pela','apos','entre','contra','pode','deve','esta','isso',
-  'esse','essa','hoje','ontem','semana','anos','brasil','mercado','mercados','noticias','afirma',
+  'esse','essa','hoje','ontem','semana','anos','brasil','mercado','mercados','noticias','afirma','enquanto','diante','antes','ainda','mesmo','segue','opera','busca','mantem','recua','sobe','avanca','podem','devem','sobre','entre','contra',
   'segundo','alta','queda','sobe','abre','fecha','milhoes','bilhoes','banco','central','federal',
   'economia','economico','governo','presidente','dizem','nesta','desta','neste','deste','tambem'
 ]);
@@ -5516,7 +5516,7 @@ async function startPortalWithUser(user) {
     ? ['macro_br', 'macro_eua', 'boletim', 'noticias', 'operacional', 'monitor']
     : (Array.isArray(user.permissions) && user.permissions.length
         ? user.permissions
-        : (user.role === 'operacional' ? ['macro_br', 'macro_eua', 'boletim', 'noticias', 'operacional', 'monitor'] : ['macro_br', 'macro_eua', 'boletim']));
+        : (user.role === 'operacional' ? ['macro_br', 'macro_eua', 'boletim', 'noticias', 'operacional', 'monitor'] : ['macro_br', 'macro_eua', 'boletim', 'noticias']));
   CURRENT_USER.permissions = perms;
   CAN_MACRO_BR = IS_ADMIN || perms.includes('macro_br');
   CAN_MACRO_EUA = IS_ADMIN || perms.includes('macro_eua');
