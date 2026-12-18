@@ -727,19 +727,22 @@
   .news-driver-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 650; }
   .news-driver-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
   .news-trending-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--card-border); font-size: 12px; }
-  .news-list { display: flex; flex-direction: column; gap: 9px; }
-  .news-item { background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 12px 14px; transition: border-color .15s, background .15s; }
-  .news-item:hover { border-color: var(--primary); }
+  .news-list { display: flex; flex-direction: column; gap: 7px; }
+  .news-item { background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--primary); border-radius: 11px; padding: 10px 14px; transition: border-color .15s, background .15s, box-shadow .15s; }
+  .news-item:hover { border-color: var(--primary); box-shadow: 0 2px 10px rgba(15, 23, 42, .06); }
   .news-item.urgente { border-left-color: var(--error); background: linear-gradient(90deg, var(--error-soft) 0%, var(--card) 26%); }
   .news-item.fresh { animation: newsFlash 1.8s ease-out; }
   @keyframes newsFlash { 0% { background: var(--primary-soft); } 100% { background: var(--card); } }
   .news-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-  .news-title { display: block; font-size: 14.5px; font-weight: 650; line-height: 1.38; color: var(--fg); }
+  .news-title { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--fg); }
   .news-title:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
-  .news-summary { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .news-summary { margin: 4px 0 0; font-size: 12.6px; color: var(--muted); line-height: 1.44; }
   .news-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
   .news-tag { border: 1px solid var(--border); background: var(--card-soft); color: var(--muted); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
   .news-tag:hover { border-color: var(--primary); color: var(--primary); }
+  .news-flag-svg { display: inline-block; width: 16px; height: 11px; border-radius: 2px; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .14); flex-shrink: 0; }
+  .news-open-link { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 600; color: var(--muted); padding: 2px 7px; border-radius: 6px; text-decoration: none; white-space: nowrap; transition: color .15s, background .15s; }
+  .news-open-link:hover { color: var(--primary); background: var(--primary-soft); }
 </style>
 <script>
 (function() {
@@ -1430,9 +1433,9 @@
         <button type="button" class="chip" data-qf="WDO_ALTA">▲ Alta WDO</button>
         <button type="button" class="chip" data-qf="WDO_BAIXA">▼ Baixa WDO</button>
         
-        <button type="button" class="chip" data-qf="🇧🇷">🇧🇷 Brasil</button>
-        <button type="button" class="chip" data-qf="🇺🇸">🇺🇸 EUA</button>
-        <button type="button" class="chip" data-qf="🇨🇳">🇨🇳 China</button>
+        <button type="button" class="chip" data-qf="🇧🇷"><svg class="news-flag-svg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.2,7 10,12.4 1.8,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/><path d="M7.1,6.3 Q10,5.2 12.9,7.3" fill="none" stroke="#fff" stroke-width="0.7"/></svg> Brasil</button>
+        <button type="button" class="chip" data-qf="🇺🇸"><svg class="news-flag-svg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#b22234"/><rect y="2" width="20" height="1.6" fill="#fff"/><rect y="5.2" width="20" height="1.6" fill="#fff"/><rect y="8.4" width="20" height="1.6" fill="#fff"/><rect y="11.6" width="20" height="1.6" fill="#fff"/><rect width="8.6" height="7.6" fill="#3c3b6e"/></svg> EUA</button>
+        <button type="button" class="chip" data-qf="🇨🇳"><svg class="news-flag-svg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#de2910"/><circle cx="4.6" cy="4.4" r="1.9" fill="#ffde00"/><circle cx="8.2" cy="2.3" r="0.6" fill="#ffde00"/><circle cx="9.2" cy="4.1" r="0.6" fill="#ffde00"/><circle cx="9.1" cy="6.1" r="0.6" fill="#ffde00"/><circle cx="7.9" cy="7.5" r="0.6" fill="#ffde00"/></svg> China</button>
       </div>
       <div class="row" style="gap:6px;flex:1;justify-content:flex-end;min-width:220px;">
         <input id="newsSearchInput" class="input" type="search" placeholder="Filtrar palavra, fonte ou ativo (ex: Copom, Hormuz, DXY)…" style="width:min(340px,100%);">
@@ -1848,19 +1851,22 @@ function _injectHtmlThemeCss(rawHtml, theme) {
   .news-driver-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 650; }
   .news-driver-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
   .news-trending-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--card-border); font-size: 12px; }
-  .news-list { display: flex; flex-direction: column; gap: 9px; }
-  .news-item { background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 12px 14px; transition: border-color .15s, background .15s; }
-  .news-item:hover { border-color: var(--primary); }
+  .news-list { display: flex; flex-direction: column; gap: 7px; }
+  .news-item { background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--primary); border-radius: 11px; padding: 10px 14px; transition: border-color .15s, background .15s, box-shadow .15s; }
+  .news-item:hover { border-color: var(--primary); box-shadow: 0 2px 10px rgba(15, 23, 42, .06); }
   .news-item.urgente { border-left-color: var(--error); background: linear-gradient(90deg, var(--error-soft) 0%, var(--card) 26%); }
   .news-item.fresh { animation: newsFlash 1.8s ease-out; }
   @keyframes newsFlash { 0% { background: var(--primary-soft); } 100% { background: var(--card); } }
   .news-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-  .news-title { display: block; font-size: 14.5px; font-weight: 650; line-height: 1.38; color: var(--fg); }
+  .news-title { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--fg); }
   .news-title:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
-  .news-summary { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .news-summary { margin: 4px 0 0; font-size: 12.6px; color: var(--muted); line-height: 1.44; }
   .news-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
   .news-tag { border: 1px solid var(--border); background: var(--card-soft); color: var(--muted); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
   .news-tag:hover { border-color: var(--primary); color: var(--primary); }
+  .news-flag-svg { display: inline-block; width: 16px; height: 11px; border-radius: 2px; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .14); flex-shrink: 0; }
+  .news-open-link { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 600; color: var(--muted); padding: 2px 7px; border-radius: 6px; text-decoration: none; white-space: nowrap; transition: color .15s, background .15s; }
+  .news-open-link:hover { color: var(--primary); background: var(--primary-soft); }
 </style>`;
   if (/<\/head>/i.test(out)) return out.replace(/<\/head>/i, tag + '</head>');
   return tag + out;
@@ -5042,6 +5048,15 @@ function initMonitorView() {
 /* ============ Notícias ao Vivo (Render Direto + SSE), Drivers & Brief 08h30 ============ */
 const NEWS_API_BASE = 'https://radar-noticias-f5sv.onrender.com'.replace(/\/+$/, '');
 
+const NEWS_FLAGS_SVG = {
+  '🇧🇷': '<svg class="news-flag-svg" viewBox="0 0 20 14" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.2,7 10,12.4 1.8,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/><path d="M7.1,6.3 Q10,5.2 12.9,7.3" fill="none" stroke="#fff" stroke-width="0.7"/></svg>',
+  '🇺🇸': '<svg class="news-flag-svg" viewBox="0 0 20 14" aria-label="EUA"><rect width="20" height="14" fill="#b22234"/><rect y="2" width="20" height="1.6" fill="#fff"/><rect y="5.2" width="20" height="1.6" fill="#fff"/><rect y="8.4" width="20" height="1.6" fill="#fff"/><rect y="11.6" width="20" height="1.6" fill="#fff"/><rect width="8.6" height="7.6" fill="#3c3b6e"/></svg>',
+  '🇨🇳': '<svg class="news-flag-svg" viewBox="0 0 20 14" aria-label="China"><rect width="20" height="14" fill="#de2910"/><circle cx="4.6" cy="4.4" r="1.9" fill="#ffde00"/><circle cx="8.2" cy="2.3" r="0.6" fill="#ffde00"/><circle cx="9.2" cy="4.1" r="0.6" fill="#ffde00"/><circle cx="9.1" cy="6.1" r="0.6" fill="#ffde00"/><circle cx="7.9" cy="7.5" r="0.6" fill="#ffde00"/></svg>',
+  '🇪🇺': '<svg class="news-flag-svg" viewBox="0 0 20 14" aria-label="Europa"><rect width="20" height="14" fill="#003399"/><circle cx="10" cy="7" r="4.2" fill="none" stroke="#ffcc00" stroke-width="1.15" stroke-dasharray="1 1.2"/></svg>'
+};
+function _newsFlag(ico) {
+  return NEWS_FLAGS_SVG[ico] || esc(ico || '🌎');
+}
 const NEWS_THEME_META = {
   GUERRA:            { nome: 'Guerra / Geopolítica', cor: '#ef4444', icone: '⚔️' },
   FISCAL_BR:         { nome: 'Risco Fiscal BR',      cor: '#f97316', icone: '🏛️' },
@@ -5051,7 +5066,9 @@ const NEWS_THEME_META = {
   JUROS_EUA:         { nome: 'Juros / Fed EUA',      cor: '#2563eb', icone: '🏦' },
   ATIVIDADE_EUA:     { nome: 'Emprego & PIB EUA',    cor: '#0891b2', icone: '📊' },
   TARIFAS:           { nome: 'Tarifas & Comércio',   cor: '#7c3aed', icone: '🚢' },
-  CHINA_COMMODITIES: { nome: 'China & Commodities',  cor: '#db2777', icone: '🛢️' },
+  COMMODITIES:       { nome: 'Commodities & Energia', cor: '#db2777', icone: '🛢️' },
+  CHINA:             { nome: 'China & Ásia',          cor: '#e11d48', icone: '🇨🇳' },
+  CHINA_COMMODITIES: { nome: 'Commodities & Energia', cor: '#db2777', icone: '🛢️' },
   CAMBIO_FX:         { nome: 'Dólar & Câmbio',       cor: '#0f766e', icone: '💵' },
   POLITICA_BR:       { nome: 'Política & Brasília',  cor: '#64748b', icone: '⚖️' },
   EUROPA_BCE:        { nome: 'Europa / BCE',         cor: '#4f46e5', icone: '🇪🇺' },
@@ -5144,7 +5161,7 @@ function _renderBriefCard() {
 
   drvEl.innerHTML = sentPill + drvs.map(d => {
     const meta = NEWS_THEME_META[d.tema] || { nome: d.nome || d.tema, icone: '📌' };
-    return `<button type="button" class="news-tag" onclick="selectNewsTheme('${esc(d.tema)}')">${meta.icone} ${esc(meta.nome)} · ${d.pct}%</button>`;
+    return `<button type="button" class="news-tag" onclick="selectNewsTheme('${esc(d.tema)}')">${_newsFlag(meta.icone)} ${esc(meta.nome)} · ${d.pct}%</button>`;
   }).join('');
 
   if (parsed && parsed.drivers) {
@@ -5156,7 +5173,7 @@ function _renderBriefCard() {
           <p class="news-brief-col-p">${_fmtBriefInline(parsed.drivers)}</p>
         </div>
         <div class="news-brief-col br">
-          <div class="news-brief-col-h">🇧🇷 Brasil · Fiscal, BC &amp; Política</div>
+          <div class="news-brief-col-h">${_newsFlag('🇧🇷')} Brasil · Fiscal, BC &amp; Política</div>
           <p class="news-brief-col-p">${_fmtBriefInline(parsed.brasil || 'Sem destaques domésticos relevantes nas últimas horas.')}</p>
         </div>
         <div class="news-brief-col ext">
@@ -5191,7 +5208,7 @@ function _renderDriversPanel() {
 
   grid.innerHTML = ranked.length ? ranked.map(d => `
     <button type="button" class="news-driver-btn ${NEWS_ACTIVE_THEME === d.cod ? 'active' : ''}" data-driver="${esc(d.cod)}">
-      <div class="news-driver-top"><span>${d.icone} ${esc(d.nome)}</span><span class="num" style="color:${d.cor};">${d.pct}%</span></div>
+      <div class="news-driver-top"><span style="display:inline-flex;align-items:center;gap:5px;">${_newsFlag(d.icone)} ${esc(d.nome)}</span><span class="num" style="color:${d.cor};">${d.pct}%</span></div>
       <div class="bar-track" style="margin-top:6px;"><div class="bar-fill" style="width:${Math.max(6, d.pct)}%;background:${d.cor};"></div></div>
       <div class="news-driver-meta num"><span>${d.qtd} ${d.qtd === 1 ? 'notícia' : 'notícias'}</span><span>${NEWS_WINDOW_HOURS === 24 ? '24h' : '7 dias'}</span></div>
     </button>`).join('')
@@ -5249,7 +5266,7 @@ function renderNoticiasFeed(freshId = null) {
   listEl.innerHTML = filtradas.slice(0, 150).map(n => {
     const tagsHtml = (n.temas || []).map(t => {
       const m = NEWS_THEME_META[t] || { nome: t, icone: '📌' };
-      return `<button type="button" class="news-tag" onclick="selectNewsTheme('${esc(t)}')">${m.icone} ${esc(m.nome)}</button>`;
+      return `<button type="button" class="news-tag" onclick="selectNewsTheme('${esc(t)}')">${_newsFlag(m.icone)} ${esc(m.nome)}</button>`;
     }).join('');
     const aiBadges = [];
     if (n.impacto === 'ALTO') aiBadges.push('<span class="badge dn">🔴 Alto Impacto</span>');
@@ -5262,12 +5279,12 @@ function renderNoticiasFeed(freshId = null) {
     const linkFinal = temLinkReal
       ? n.link
       : `https://news.google.com/search?q=${encodeURIComponent(n.titulo)}&hl=pt-BR&gl=BR`;
-    const btnTexto = temLinkReal ? '🔗 Ler matéria na íntegra ↗' : '🔍 Ver cobertura completa ↗';
+    const btnTexto = temLinkReal ? 'Matéria ↗' : 'Cobertura ↗';
     return `<article class="news-item ${(n.urgente || n.impacto === 'ALTO') ? 'urgente' : ''} ${freshId && n.id === freshId ? 'fresh' : ''}">
       <div class="news-meta">
         <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
           ${n.urgente ? '<span class="badge dn">🚨 URGENTE</span>' : ''}
-          ${esc(n.bandeira || '🌎')}${n.fonte ? ` <b style="color:var(--fg);">${esc(n.fonte)}</b>` : ''}
+          ${_newsFlag(n.bandeira || '🌎')}${n.fonte ? ` <b style="color:var(--fg);">${esc(n.fonte)}</b>` : ''}
           ${aiBadges.join('')}
         </span>
         <span class="num">${esc(_newsClockBrt(n.publicado_em))} · ${esc(_newsRelTime(n.publicado_em))}</span>
@@ -5276,7 +5293,7 @@ function renderNoticiasFeed(freshId = null) {
       ${n.resumo ? `<p class="news-summary">${esc(n.resumo)}</p>` : ''}
       <div class="row-between" style="margin-top:9px;gap:8px;">
         <div class="news-tags" style="margin-top:0;">${tagsHtml}</div>
-        <a class="btn sm" href="${esc(linkFinal)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;">${btnTexto}</a>
+        <a class="news-open-link" href="${esc(linkFinal)}" target="_blank" rel="noopener noreferrer">${btnTexto}</a>
       </div>
     </article>`;
   }).join('');
