@@ -3704,7 +3704,7 @@ let MON_AUTO_6L = true;
 let MON_CURRENT_CHART_MODE = 'split';
 let MON_LWC_PROMISE = null;
 const MON_SCAN_TICKERS = [
-  'TVC:DJI', 'TVC:SPX', 'TVC:NDX', 'TVC:RUT', 'TVC:VIX', 'PEPPERSTONE:US30', 'PEPPERSTONE:US500', 'PEPPERSTONE:NAS100', 'PEPPERSTONE:US2000', 'PEPPERSTONE:EUSTX50', 'PEPPERSTONE:CN50', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'RUS:IRUS', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'CAPITALCOM:OIL_CRUDE', 'TVC:UKOIL', 'TVC:GOLD', 'TVC:SILVER', 'CAPITALCOM:COPPER', 'SGX:FEF1!', 'PEPPERSTONE:NATGAS', 'CAPITALCOM:CORN', 'CAPITALCOM:SOYBEAN', 'CAPITALCOM:COFFEE', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX:EURUSD', 'FX:USDJPY', 'FX:GBPUSD', 'FX:USDCAD', 'FX:USDSEK', 'FX:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX:AUDUSD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
+  'TVC:DJI', 'TVC:SPX', 'TVC:NDX', 'TVC:RUT', 'TVC:VIX', 'PEPPERSTONE:US30', 'PEPPERSTONE:US500', 'PEPPERSTONE:NAS100', 'PEPPERSTONE:US2000', 'PEPPERSTONE:EUSTX50', 'PEPPERSTONE:CN50', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'RUS:IRUS', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'CAPITALCOM:OIL_CRUDE', 'TVC:UKOIL', 'TVC:GOLD', 'TVC:SILVER', 'CAPITALCOM:COPPER', 'SGX:FEF1!', 'PEPPERSTONE:NATGAS', 'CAPITALCOM:CORN', 'CAPITALCOM:SOYBEAN', 'CAPITALCOM:COFFEE', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX_IDC:EURUSD', 'FX_IDC:USDJPY', 'FX_IDC:GBPUSD', 'FX_IDC:USDCAD', 'FX_IDC:USDSEK', 'FX_IDC:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX:AUDUSD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
 ];
 function _monTheme() {
   if (typeof currentTheme === 'function') return currentTheme();
@@ -4304,7 +4304,7 @@ async function _fetchDirectScanner() {
       quotes[sym] = qitem;
     }
   }
-  for (const [fxSym, invSym] of [['FX:EURUSD', 'FX_IDC:USDEUR'], ['FX:GBPUSD', 'FX_IDC:USDGBP'], ['FX:AUDUSD', 'FX_IDC:USDAUD']]) {
+  for (const [fxSym, invSym] of [['FX_IDC:EURUSD', 'FX_IDC:USDEUR'], ['FX_IDC:GBPUSD', 'FX_IDC:USDGBP'], ['FX:AUDUSD', 'FX_IDC:USDAUD']]) {
     const fq = quotes[fxSym];
     if (fq && fq.price > 0) {
       const den = 1 + (fq.chg || 0) / 100;
@@ -4328,7 +4328,7 @@ async function _fetchDirectScanner() {
 
 function _renderMonitorTables(op, br, us) {
   const q = Object.assign({}, op?.quotes || {});
-  for (const [fxS, invS] of [['FX:EURUSD', 'FX_IDC:USDEUR'], ['FX:GBPUSD', 'FX_IDC:USDGBP'], ['FX:AUDUSD', 'FX_IDC:USDAUD']]) {
+  for (const [fxS, invS] of [['FX_IDC:EURUSD', 'FX_IDC:USDEUR'], ['FX_IDC:GBPUSD', 'FX_IDC:USDGBP'], ['FX:AUDUSD', 'FX_IDC:USDAUD']]) {
     if (!q[invS] && q[fxS] && q[fxS].price > 0) {
       const den = 1 + (q[fxS].chg || 0) / 100;
       const invChg = den !== 0 ? ((1 / den) - 1) * 100 : 0;
@@ -4471,11 +4471,11 @@ function _renderMonitorTables(op, br, us) {
     _renderQuotePanel('Cesta DXY', [
       { sym: 'TVC:DXY', name: 'Índice Dólar DXY', dec: 2 },
       { sym: 'FX_IDC:USDEUR', name: 'USD/EUR (57,6%)', dec: 4 },
-      { sym: 'FX:USDJPY', name: 'USD/JPY (13,6%)', dec: 2 },
+      { sym: 'FX_IDC:USDJPY', name: 'USD/JPY (13,6%)', dec: 2 },
       { sym: 'FX_IDC:USDGBP', name: 'USD/GBP (11,9%)', dec: 4 },
-      { sym: 'FX:USDCAD', name: 'USD/CAD (9,1%)', dec: 4 },
-      { sym: 'FX:USDSEK', name: 'USD/SEK (4,2%)', dec: 4 },
-      { sym: 'FX:USDCHF', name: 'USD/CHF (3,6%)', dec: 4 },
+      { sym: 'FX_IDC:USDCAD', name: 'USD/CAD (9,1%)', dec: 4 },
+      { sym: 'FX_IDC:USDSEK', name: 'USD/SEK (4,2%)', dec: 4 },
+      { sym: 'FX_IDC:USDCHF', name: 'USD/CHF (3,6%)', dec: 4 },
     ], q, b3),
     _renderQuotePanel('Dólar x Emergentes', [
       { sym: 'FX_IDC:USDMXN', name: 'USD/MXN', dec: 4 },
