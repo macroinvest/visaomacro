@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T23:47:16Z",
+  "updatedAt": "2026-12-18T03:00:31Z",
   "sgs": {
     "ipca": [
       [
@@ -1448,10 +1448,6 @@
       ]
     ],
     "selic_ad": [
-      [
-        "19/12/2016",
-        0.050788
-      ],
       [
         "20/12/2016",
         0.050788
@@ -11486,10 +11482,6 @@
       ]
     ],
     "cdi_ad": [
-      [
-        "19/12/2016",
-        0.050718
-      ],
       [
         "20/12/2016",
         0.050718
@@ -24259,6 +24251,10 @@
       [
         "17/12/2026",
         13.75
+      ],
+      [
+        "18/12/2026",
+        13.75
       ]
     ],
     "cdi": [
@@ -26140,10 +26136,6 @@
       ]
     ],
     "ptax": [
-      [
-        "19/12/2016",
-        3.3778
-      ],
       [
         "20/12/2016",
         3.3586
@@ -40463,12 +40455,12 @@
     ]
   },
   "di": {
-    "asOf": "2026-12-17 20:47:17",
+    "asOf": "2026-12-18 00:00:31",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
         "jan/27",
-        10,
+        9,
         13.652,
         13.652,
         -0.2,
@@ -40478,7 +40470,7 @@
       ],
       [
         "fev/27",
-        30,
+        29,
         13.66,
         13.664,
         0.0,
@@ -40488,7 +40480,7 @@
       ],
       [
         "mar/27",
-        48,
+        47,
         13.661,
         13.663,
         -0.5,
@@ -40498,9 +40490,9 @@
       ],
       [
         "abr/27",
-        70,
+        69,
         13.675,
-        13.706,
+        13.705,
         -0.5,
         401852,
         "DI1J27",
@@ -40508,7 +40500,7 @@
       ],
       [
         "mai/27",
-        91,
+        90,
         13.665,
         13.632,
         -0.7,
@@ -40518,7 +40510,7 @@
       ],
       [
         "jun/27",
-        111,
+        110,
         13.665,
         13.665,
         0.1,
@@ -40528,7 +40520,7 @@
       ],
       [
         "jul/27",
-        133,
+        132,
         13.66,
         13.635,
         0.1,
@@ -40538,7 +40530,7 @@
       ],
       [
         "ago/27",
-        155,
+        154,
         13.655,
         13.625,
         0.5,
@@ -40548,9 +40540,9 @@
       ],
       [
         "set/27",
-        177,
+        176,
         13.64,
-        13.534,
+        13.535,
         0.8,
         2106,
         "DI1U27",
@@ -40558,7 +40550,7 @@
       ],
       [
         "out/27",
-        198,
+        197,
         13.625,
         13.499,
         0.5,
@@ -40568,9 +40560,9 @@
       ],
       [
         "nov/27",
-        218,
+        217,
         13.595,
-        13.298,
+        13.3,
         0.5,
         930,
         "DI1X27",
@@ -40578,9 +40570,9 @@
       ],
       [
         "dez/27",
-        238,
+        237,
         13.575,
-        13.357,
+        13.358,
         0.7,
         5383,
         "DI1Z27",
@@ -40588,9 +40580,9 @@
       ],
       [
         "jan/28",
-        261,
+        260,
         13.56,
-        13.405,
+        13.406,
         0.7,
         761775,
         "DI1F28",
@@ -40598,7 +40590,7 @@
       ],
       [
         "abr/28",
-        324,
+        323,
         13.53,
         13.406,
         0.7,
@@ -40608,9 +40600,9 @@
       ],
       [
         "jul/28",
-        385,
+        384,
         13.505,
-        13.372,
+        13.373,
         0.2,
         77451,
         "DI1N28",
@@ -40618,7 +40610,7 @@
       ],
       [
         "out/28",
-        449,
+        448,
         13.51,
         13.54,
         0.4,
@@ -40628,7 +40620,7 @@
       ],
       [
         "nov/28",
-        470,
+        469,
         13.51,
         13.51,
         0.9,
@@ -40638,9 +40630,9 @@
       ],
       [
         "dez/28",
-        489,
+        488,
         13.505,
-        13.381,
+        13.382,
         0.2,
         219,
         "DI1Z28",
@@ -40648,9 +40640,9 @@
       ],
       [
         "jan/29",
-        509,
+        508,
         13.525,
-        14.015,
+        14.014,
         1.3,
         378675,
         "DI1F29",
@@ -40658,7 +40650,7 @@
       ],
       [
         "abr/29",
-        570,
+        569,
         13.565,
         13.899,
         0.0,
@@ -40668,9 +40660,9 @@
       ],
       [
         "jul/29",
-        633,
+        632,
         13.605,
-        13.968,
+        13.967,
         0.0,
         199546,
         "DI1N29",
@@ -40678,7 +40670,7 @@
       ],
       [
         "out/29",
-        697,
+        696,
         13.635,
         13.932,
         -0.1,
@@ -40688,7 +40680,7 @@
       ],
       [
         "nov/29",
-        719,
+        718,
         13.63,
         13.472,
         -1.1,
@@ -40698,9 +40690,9 @@
       ],
       [
         "dez/29",
-        738,
+        737,
         13.645,
-        14.214,
+        14.213,
         -0.6,
         144,
         "DI1Z29",
@@ -40708,9 +40700,9 @@
       ],
       [
         "jan/30",
-        758,
+        757,
         13.665,
-        14.405,
+        14.404,
         0.2,
         150248,
         "DI1F30",
@@ -40718,7 +40710,7 @@
       ],
       [
         "abr/30",
-        819,
+        818,
         13.695,
         14.068,
         1.7,
@@ -40728,7 +40720,7 @@
       ],
       [
         "jul/30",
-        881,
+        880,
         13.71,
         13.908,
         -0.2,
@@ -40738,7 +40730,7 @@
       ],
       [
         "out/30",
-        947,
+        946,
         13.74,
         14.141,
         1.3,
@@ -40748,9 +40740,9 @@
       ],
       [
         "jan/31",
-        1010,
+        1009,
         13.77,
-        14.222,
+        14.221,
         1.4,
         292314,
         "DI1F31",
@@ -40758,9 +40750,9 @@
       ],
       [
         "abr/31",
-        1071,
+        1070,
         13.785,
-        14.034,
+        14.033,
         1.7,
         909,
         "DI1J31",
@@ -40768,7 +40760,7 @@
       ],
       [
         "jul/31",
-        1132,
+        1131,
         13.815,
         14.343,
         1.3,
@@ -40778,9 +40770,9 @@
       ],
       [
         "out/31",
-        1198,
+        1197,
         13.84,
-        14.27,
+        14.269,
         1.5,
         1916,
         "DI1V31",
@@ -40788,7 +40780,7 @@
       ],
       [
         "jan/32",
-        1262,
+        1261,
         13.875,
         14.532,
         1.3,
@@ -40798,7 +40790,7 @@
       ],
       [
         "jan/33",
-        1514,
+        1513,
         13.95,
         14.326,
         1.8,
@@ -40808,9 +40800,9 @@
       ],
       [
         "jan/34",
-        1765,
+        1764,
         13.99,
-        14.232,
+        14.231,
         1.9,
         605,
         "DI1F34",
@@ -40818,7 +40810,7 @@
       ],
       [
         "jan/35",
-        2013,
+        2012,
         14.01,
         14.152,
         2.1,
@@ -40828,7 +40820,7 @@
       ],
       [
         "jan/36",
-        2262,
+        2261,
         14.0,
         13.919,
         3.0,
@@ -40838,7 +40830,7 @@
       ],
       [
         "jan/37",
-        2515,
+        2514,
         14.0,
         14.0,
         1.5,
@@ -40848,9 +40840,9 @@
       ],
       [
         "jan/38",
-        2764,
+        2763,
         13.955,
-        13.501,
+        13.502,
         -2.3,
         307,
         "DI1F38",
@@ -40858,7 +40850,7 @@
       ],
       [
         "jan/39",
-        3015,
+        3014,
         13.92,
         13.535,
         -2.8,
@@ -40868,7 +40860,7 @@
       ],
       [
         "jan/40",
-        3266,
+        3265,
         13.925,
         13.985,
         -0.5,
@@ -40878,7 +40870,7 @@
       ],
       [
         "jan/41",
-        3516,
+        3515,
         14.02,
         15.268,
         9.9,
@@ -40889,510 +40881,10 @@
     ]
   },
   "calendar": {
-    "from": "2026-12-17",
-    "to": "2026-12-24",
+    "from": "2026-12-18",
+    "to": "2026-12-25",
     "source": "TradingView",
     "events": [
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Início de Construções",
-        "impact": "alto",
-        "prev": "1,28 mi",
-        "forecast": "1,25 mi",
-        "actual": "1,19 mi"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Permissões para Construção (prévia)",
-        "impact": "alto",
-        "prev": "1,29 mi",
-        "forecast": "1,31 mi",
-        "actual": "1,19 mi"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Início de Construções (m/m)",
-        "impact": "medio",
-        "prev": "7,10%",
-        "forecast": "—",
-        "actual": "-7,10%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Pedidos Iniciais por Seguro-Desemprego",
-        "impact": "medio",
-        "prev": "195 mil",
-        "forecast": "195 mil",
-        "actual": "181 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Permissões para Construção (m/m) (prévia)",
-        "impact": "medio",
-        "prev": "-7,40%",
-        "forecast": "—",
-        "actual": "-8,20%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Preços de Exportação (m/m)",
-        "impact": "medio",
-        "prev": "1,30%",
-        "forecast": "-0,80%",
-        "actual": "-0,70%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Preços de Importação (m/m)",
-        "impact": "medio",
-        "prev": "1,10%",
-        "forecast": "-0,40%",
-        "actual": "0,80%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Pork Gross Export Sales",
-        "impact": "medio",
-        "prev": "39,4 mil",
-        "forecast": "—",
-        "actual": "26,8 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Pork Net Export Sales",
-        "impact": "medio",
-        "prev": "35,5 mil",
-        "forecast": "—",
-        "actual": "23,9 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "United States-Imports/Exports-Preços de Exportação YY *",
-        "impact": "medio",
-        "prev": "11,70%",
-        "forecast": "—",
-        "actual": "11,90%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Índice Industrial Fed Filadélfia",
-        "impact": "medio",
-        "prev": "6,30",
-        "forecast": "12",
-        "actual": "2,30"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Jobless Claims 4-week Average",
-        "impact": "baixo",
-        "prev": "192,2 mil",
-        "forecast": "—",
-        "actual": "187 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Pedidos Contínuos por Seguro-Desemprego",
-        "impact": "baixo",
-        "prev": "1.653 mil",
-        "forecast": "1.690 mil",
-        "actual": "1.683 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Philly Fed Business Conditions",
-        "impact": "baixo",
-        "prev": "33,60",
-        "forecast": "—",
-        "actual": "26,40"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Philly Fed CAPEX Index",
-        "impact": "baixo",
-        "prev": "18,90",
-        "forecast": "—",
-        "actual": "35,10"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Philly Fed Employment",
-        "impact": "baixo",
-        "prev": "11,60",
-        "forecast": "—",
-        "actual": "5,30"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Philly Fed New Orders",
-        "impact": "baixo",
-        "prev": "-0,40",
-        "forecast": "—",
-        "actual": "21,50"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Philly Fed Prices Paid",
-        "impact": "baixo",
-        "prev": "58,20",
-        "forecast": "—",
-        "actual": "51,30"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Preços de Exportação (a/a)",
-        "impact": "baixo",
-        "prev": "11,76%",
-        "forecast": "—",
-        "actual": "11,91%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "Preços de Importação (a/a)",
-        "impact": "baixo",
-        "prev": "8,03%",
-        "forecast": "—",
-        "actual": "9,70%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Beef Gross Export Sales",
-        "impact": "baixo",
-        "prev": "15,7 mil",
-        "forecast": "—",
-        "actual": "11,1 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Beef Net Export Sales",
-        "impact": "baixo",
-        "prev": "7,80 mil",
-        "forecast": "—",
-        "actual": "9,20 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Corn Gross Export Sales",
-        "impact": "baixo",
-        "prev": "967,1 mil",
-        "forecast": "—",
-        "actual": "1.039,9 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Corn Net Export Sales",
-        "impact": "baixo",
-        "prev": "950,8 mil",
-        "forecast": "—",
-        "actual": "1.020,5 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Corn Net Export Sales Next Year",
-        "impact": "baixo",
-        "prev": "0,00 mil",
-        "forecast": "—",
-        "actual": "0,00 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Corn Net Export Sales Total",
-        "impact": "baixo",
-        "prev": "950,8 mil",
-        "forecast": "—",
-        "actual": "1.020,5 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Soybean Gross Export Sales",
-        "impact": "baixo",
-        "prev": "2.324,4 mil",
-        "forecast": "—",
-        "actual": "1.063,6 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Soybean Meal Net Export Sales",
-        "impact": "baixo",
-        "prev": "74,3 mil",
-        "forecast": "—",
-        "actual": "298,1 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Soybean Meal Net Export Sales Next Year",
-        "impact": "baixo",
-        "prev": "0,00 mil",
-        "forecast": "—",
-        "actual": "0,00 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Soybean Meal Net Export Sales Total",
-        "impact": "baixo",
-        "prev": "74,3 mil",
-        "forecast": "—",
-        "actual": "298,1 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Soybean Net Export Sales",
-        "impact": "baixo",
-        "prev": "2.268,9 mil",
-        "forecast": "—",
-        "actual": "1.026,5 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Soybean Net Export Sales Next Year",
-        "impact": "baixo",
-        "prev": "0,60 mil",
-        "forecast": "—",
-        "actual": "14,5 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Soybean Net Export Sales Total",
-        "impact": "baixo",
-        "prev": "2.269,5 mil",
-        "forecast": "—",
-        "actual": "1.041 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Soybean Oil Net Export Sales",
-        "impact": "baixo",
-        "prev": "1,90 mil",
-        "forecast": "—",
-        "actual": "-0,90 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Soybean Oil Net Export Sales Total",
-        "impact": "baixo",
-        "prev": "1,90 mil",
-        "forecast": "—",
-        "actual": "-0,90 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Upland Cotton Gross Export Sales",
-        "impact": "baixo",
-        "prev": "535 mil",
-        "forecast": "—",
-        "actual": "98,3 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Upland Cotton Net Export Sales",
-        "impact": "baixo",
-        "prev": "526,3 mil",
-        "forecast": "—",
-        "actual": "74,8 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Wheat Gross Export Sales",
-        "impact": "baixo",
-        "prev": "412,2 mil",
-        "forecast": "—",
-        "actual": "603,1 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Wheat Net Export Sales",
-        "impact": "baixo",
-        "prev": "399,9 mil",
-        "forecast": "—",
-        "actual": "493,9 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Wheat Net Export Sales Next Year",
-        "impact": "baixo",
-        "prev": "12,6 mil",
-        "forecast": "—",
-        "actual": "30,0 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "USDA Wheat Net Export Sales Total",
-        "impact": "baixo",
-        "prev": "412,5 mil",
-        "forecast": "—",
-        "actual": "523,9 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "10:30",
-        "country": "EUA",
-        "title": "United States-ExportSales-Soybn Oil Exp Sls Nxt Yr Net *",
-        "impact": "baixo",
-        "prev": "0,00 mil",
-        "forecast": "—",
-        "actual": "0,00 mil"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "12:00",
-        "country": "EUA",
-        "title": "Vendas Pendentes de Moradias (m/m)",
-        "impact": "medio",
-        "prev": "-4,50%",
-        "forecast": "-0,10%",
-        "actual": "-0,60%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "12:00",
-        "country": "EUA",
-        "title": "Índice de Vendas Pendentes de Moradias",
-        "impact": "medio",
-        "prev": "63,10",
-        "forecast": "—",
-        "actual": "62,70"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "12:30",
-        "country": "EUA",
-        "title": "EIA Natural Gas Stocks Change",
-        "impact": "baixo",
-        "prev": "-23,0 bi",
-        "forecast": "—",
-        "actual": "-55,0 bi"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "13:00",
-        "country": "EUA",
-        "title": "Kansas Fed Composite Index",
-        "impact": "baixo",
-        "prev": "18",
-        "forecast": "—",
-        "actual": "14"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "13:00",
-        "country": "EUA",
-        "title": "Kansas Fed Manufacturing Index",
-        "impact": "baixo",
-        "prev": "23",
-        "forecast": "—",
-        "actual": "20"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "13:30",
-        "country": "EUA",
-        "title": "4-Week Bill Auction",
-        "impact": "baixo",
-        "prev": "4,11%",
-        "forecast": "—",
-        "actual": "4,13%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "14:00",
-        "country": "EUA",
-        "title": "30-Year Mortgage Rate",
-        "impact": "baixo",
-        "prev": "7,23%",
-        "forecast": "—",
-        "actual": "7,15%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "18:30",
-        "country": "EUA",
-        "title": "Fed Balance Sheet",
-        "impact": "baixo",
-        "prev": "US$ 6,74 tri",
-        "forecast": "—",
-        "actual": "US$ 6,75 tri"
-      },
       {
         "date": "2026-12-18",
         "time": "08:30",
