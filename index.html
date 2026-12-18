@@ -793,7 +793,7 @@
       <button type="button" class="mod-tab" data-view="boletim" id="tabBoletim">Boletim Macro</button>
       <button type="button" class="mod-tab op-tab" data-view="operacional" id="tabOperacional" hidden>Operacional DOLFUT</button>
       <button type="button" class="mod-tab op-tab" data-view="monitor" id="tabMonitor" hidden>Monitor Macro</button>
-      <button type="button" class="mod-tab" data-view="noticias" id="tabNoticias" hidden>Notícias ao Vivo<span id="newsUnreadDot" class="news-tab-dot" hidden></span></button>
+      <button type="button" class="mod-tab" data-view="noticias" id="tabNoticias" hidden>Últimas Notícias<span id="newsUnreadDot" class="news-tab-dot" hidden></span></button>
       <button type="button" class="mod-tab" data-view="admin" id="tabAdmin" hidden>Administração</button>
     </nav>
 
@@ -1380,7 +1380,7 @@
 <div id="view-noticias" class="container-wide" hidden>
   <div class="reader-toolbar">
     <div class="row">
-      <strong style="font-size:14.5px;">Radar de Notícias em Tempo Real</strong>
+      <strong style="font-size:14.5px;">Radar de Notícias</strong>
       <span id="newsStatusBadge" class="badge">Conectando…</span>
       <span id="newsCounterMeta" class="muted num" style="font-size:12px;"></span>
     </div>
@@ -1395,7 +1395,7 @@
     <div class="row-between">
       <div class="row" style="gap:8px;">
         <span style="font-size:16px;">🧭</span>
-        <strong id="newsBriefTitle" style="font-size:14.5px;">Brief de Abertura (08h30 BRT)</strong>
+        <strong id="newsBriefTitle" style="font-size:14.5px;">Brief de Abertura</strong>
         <span id="newsBriefBadge" class="badge">Aguardando…</span>
       </div>
       <button type="button" class="btn sm" id="newsBriefToggle">Recolher</button>
@@ -1518,7 +1518,7 @@
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="macro_br" checked> Macro Brasil</label>
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="macro_eua" checked> Macro EUA</label>
           <label class="perm-chk"><input type="checkbox" name="nuPerm" value="boletim" checked> Boletim Macro</label>
-          <label class="perm-chk"><input type="checkbox" name="nuPerm" value="noticias" checked> Notícias ao Vivo</label>
+          <label class="perm-chk"><input type="checkbox" name="nuPerm" value="noticias" checked> Últimas Notícias</label>
           <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="operacional"> Operacional DOLFUT</label>
           <label class="perm-chk op"><input type="checkbox" name="nuPerm" value="monitor"> Monitor Macro</label>
           <label class="perm-chk adm"><input type="checkbox" id="nuIsAdmin"> Administrador (acesso total + gestão)</label>
@@ -1598,7 +1598,7 @@ const PERM_DEFS = [
   { key: 'macro_br', label: 'Macro Brasil', short: 'BR', view: 'macro' },
   { key: 'macro_eua', label: 'Macro EUA', short: 'EUA', view: 'eua' },
   { key: 'boletim', label: 'Boletim Macro', short: 'Boletim', view: 'boletim' },
-  { key: 'noticias', label: 'Notícias ao Vivo', short: 'Notícias', view: 'noticias' },
+  { key: 'noticias', label: 'Últimas Notícias', short: 'Notícias', view: 'noticias' },
   { key: 'operacional', label: 'Operacional DOLFUT', short: 'DOLFUT', view: 'operacional', isOp: true },
   { key: 'monitor', label: 'Monitor Macro', short: 'Monitor', view: 'monitor', isOp: true }
 ];
@@ -5106,15 +5106,18 @@ function _renderBriefCard() {
   const titleEl = $('#newsBriefTitle'), badgeEl = $('#newsBriefBadge'), bodyEl = $('#newsBriefBody'), drvEl = $('#newsBriefDrivers');
   if (!titleEl || !bodyEl) return;
   if (!NEWS_BRIEF) {
-    titleEl.textContent = 'Brief de Abertura (08h30 BRT)';
+    titleEl.textContent = 'Brief de Abertura';
     badgeEl.textContent = 'Aguardando 08h30'; badgeEl.className = 'badge';
     drvEl.innerHTML = '';
     bodyEl.innerHTML = '<span class="muted">O resumo automático dos principais drivers da manhã é gerado todos os dias úteis às 08h30 (horário de Brasília).</span>';
     bodyEl.hidden = NEWS_BRIEF_COLLAPSED;
     return;
   }
-  titleEl.textContent = NEWS_BRIEF.titulo || 'Brief de Abertura (08h30)';
-  badgeEl.textContent = fmtISOBr(NEWS_BRIEF.data_ref); badgeEl.className = 'badge live';
+  const mHora = (NEWS_BRIEF.titulo || '').match(/\((\d{2}h\d{2})\)/);
+  const horaBrief = mHora ? mHora[1] : '08h30';
+  titleEl.textContent = 'Brief de Abertura';
+  badgeEl.textContent = `${fmtISOBr(NEWS_BRIEF.data_ref)} · ${horaBrief}`;
+  badgeEl.className = 'badge live';
   const drvs = Array.isArray(NEWS_BRIEF.top_drivers) ? NEWS_BRIEF.top_drivers : [];
 
   let parsed = null;
@@ -5153,17 +5156,14 @@ function _renderBriefCard() {
           <p class="news-brief-col-p">${_fmtBriefInline(parsed.exterior || 'Sem destaques externos relevantes nas últimas horas.')}</p>
         </div>
       </div>
-      ${parsed.implicacao_wdo_di ? `<div class="news-brief-callout"><b>💡 Leitura de Abertura (WDO &amp; DI):</b> ${_fmtBriefInline(parsed.implicacao_wdo_di)}</div>` : ''}
     `;
   } else {
-    // Compatibilidade com briefs antigos em texto: remove cabeçalho duplicado e formata negritos
     const linhas = raw.split(/\r?\n/).filter(l => l.trim() && !/brief(?:ing)?\s+de\s+abertura/i.test(l));
     bodyEl.style.whiteSpace = 'normal';
     bodyEl.innerHTML = linhas.map(l => `<p style="margin:0 0 7px;">${_fmtBriefInline(l)}</p>`).join('');
   }
   bodyEl.hidden = NEWS_BRIEF_COLLAPSED;
 }
-
 function _renderDriversPanel() {
   const grid = $('#newsDriversGrid'), trendBar = $('#newsTrendingBar');
   if (!grid) return;
@@ -5342,7 +5342,7 @@ async function fetchNoticiasInitial(silencioso = false) {
     }
     if (data.brief) NEWS_BRIEF = data.brief;
     const hora = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
-    if (badge) { badge.textContent = `🟢 AO VIVO · Última: ${hora}`; badge.className = 'badge live'; }
+    if (badge) { badge.textContent = `🟢 Última: ${hora}`; badge.className = 'badge live'; }
     if (ACTIVE_VIEW === 'noticias' || !silencioso) {
       _renderBriefCard(); _renderDriversPanel(); renderNoticiasFeed(newestId);
     }
@@ -5361,7 +5361,7 @@ function initNoticiasRealtime() {
     NEWS_SSE = new EventSource(`${NEWS_API_BASE}/api/stream`);
     NEWS_SSE.onopen = () => {
       const badge = $('#newsStatusBadge');
-      if (badge) { badge.textContent = '🟢 AO VIVO · Tempo Real'; badge.className = 'badge live'; }
+      if (badge && !badge.textContent.includes('Última:')) { badge.textContent = '🟢 Conectado'; badge.className = 'badge live'; }
     };
     NEWS_SSE.addEventListener('news', ev => {
       try {
