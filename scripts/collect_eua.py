@@ -277,15 +277,90 @@ def _tv_ws_recv(sock: ssl.SSLSocket) -> str | None:
     return data.decode("utf-8", errors="replace")
 
 
+def _fetch_yahoo_ohlc(symbol: str, interval: str = "5", count: int = 240) -> list[list[float]]:
+    """Coleta candles OHLCV intraday/estendidos via Yahoo Finance (6L=F e EWZ, ~0.6s, 10m delay CME)."""
+    sym_u = (symbol or "").upper().strip()
+    if "6L1" in sym_u or sym_u == "6L=F":
+        y_sym = "6L=F"
+    elif "EWZ" in sym_u:
+        y_sym = "EWZ"
+    else:
+        y_sym = sym_u.split(":")[-1]
+
+    iv_map = {
+        "1": ("1m", "5d"),
+        "5": ("5m", "5d"),
+        "15": ("15m", "1mo"),
+        "60": ("60m", "3mo"),
+        "1D": ("1d", "1y"),
+    }
+    y_iv, y_rng = iv_map.get(str(interval), ("5m", "5d"))
+
+    last_err = None
+    for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+        url = f"https://{host}/v8/finance/chart/{y_sym}?interval={y_iv}&range={y_rng}&includePrePost=true"
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+                    "Accept": "application/json",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=8) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            res_list = (data.get("chart") or {}).get("result") or []
+            if not res_list:
+                continue
+            res = res_list[0]
+            ts_list = res.get("timestamp") or []
+            q_list = ((res.get("indicators") or {}).get("quote") or [{}])[0]
+            opens = q_list.get("open") or []
+            highs = q_list.get("high") or []
+            lows = q_list.get("low") or []
+            closes = q_list.get("close") or []
+            vols = q_list.get("volume") or []
+            by_ts: dict[int, list[float]] = {}
+            for i, t in enumerate(ts_list):
+                if t is None or i >= len(closes) or closes[i] is None:
+                    continue
+                c = float(closes[i])
+                o = float(opens[i]) if (i < len(opens) and opens[i] is not None) else c
+                h = float(highs[i]) if (i < len(highs) and highs[i] is not None) else max(o, c)
+                l = float(lows[i]) if (i < len(lows) and lows[i] is not None) else min(o, c)
+                v = float(vols[i]) if (i < len(vols) and vols[i] is not None) else 0.0
+                if c <= 0:
+                    continue
+                ti = int(t)
+                by_ts[ti] = [ti, round(o, 6), round(h, 6), round(l, 6), round(c, 6), round(v, 2)]
+            if by_ts:
+                ordered = [by_ts[k] for k in sorted(by_ts)]
+                return ordered[-int(count):] if count and len(ordered) > int(count) else ordered
+        except Exception as exc:
+            last_err = exc
+    if last_err:
+        raise last_err
+    return []
+
+
 def fetch_tv_ohlc(symbol: str = "CME:6L1!", interval: str = "5", count: int = 240) -> list[list[float]]:
-    """Coleta candles OHLCV reais do websocket publico do TradingView (delayed para CME)."""
+    """Coleta candles OHLCV reais via Yahoo Finance (primario rapido) com fallback TV WS (deadline 5s)."""
+    try:
+        y_bars = _fetch_yahoo_ohlc(symbol, interval, count)
+        if y_bars:
+            return y_bars
+    except Exception:
+        pass
+
+    # Fallback TradingView WS (com buffer corrigido e deadline rigido de 5s)
     ctx = ssl.create_default_context()
-    raw_sock = socket.create_connection(("data.tradingview.com", 443), timeout=12)
+    raw_sock = socket.create_connection(("data.tradingview.com", 443), timeout=5)
     sock = ctx.wrap_socket(raw_sock, server_hostname="data.tradingview.com")
+    sock.settimeout(3)
     try:
         key = base64.b64encode(os.urandom(16)).decode("ascii")
         req = (
-            "GET /socket.io/websocket HTTP/1.1\r\n"
+            "GET /socket.io/websocket?from=chart%2F HTTP/1.1\r\n"
             "Host: data.tradingview.com\r\n"
             "Upgrade: websocket\r\n"
             "Connection: Upgrade\r\n"
@@ -295,14 +370,43 @@ def fetch_tv_ohlc(symbol: str = "CME:6L1!", interval: str = "5", count: int = 24
             "User-Agent: Mozilla/5.0\r\n\r\n"
         )
         sock.sendall(req.encode("ascii"))
-        resp = b""
-        while b"\r\n\r\n" not in resp:
+        buf = bytearray()
+        while b"\r\n\r\n" not in buf:
             chunk = sock.recv(4096)
             if not chunk:
                 raise EOFError("ws handshake eof")
-            resp += chunk
-        _tv_ws_recv(sock)  # welcome packet
+            buf.extend(chunk)
+        sep = buf.index(b"\r\n\r\n")
+        del buf[:sep + 4]
 
+        def _exact(n: int) -> bytes:
+            while len(buf) < n:
+                c = sock.recv(max(4096, n - len(buf)))
+                if not c:
+                    raise EOFError("ws eof")
+                buf.extend(c)
+            out = bytes(buf[:n])
+            del buf[:n]
+            return out
+
+        def _recv_frame():
+            b1, b2 = _exact(2)
+            ln = b2 & 0x7F
+            if ln == 126:
+                ln = struct.unpack("!H", _exact(2))[0]
+            elif ln == 127:
+                ln = struct.unpack("!Q", _exact(8))[0]
+            if b2 & 0x80:
+                _exact(4)
+            data = _exact(ln)
+            op = b1 & 0x0F
+            if op == 0x8:
+                raise EOFError("ws close")
+            if op == 0x9:
+                return None
+            return data.decode("utf-8", errors="replace")
+
+        _recv_frame()
         cs = f"cs_{os.urandom(4).hex()}"
         _tv_ws_send(sock, _tv_ws_pack("set_auth_token", ["unauthorized_user_token"]))
         _tv_ws_send(sock, _tv_ws_pack("chart_create_session", [cs, ""]))
@@ -316,13 +420,15 @@ def fetch_tv_ohlc(symbol: str = "CME:6L1!", interval: str = "5", count: int = 24
         _tv_ws_send(sock, _tv_ws_pack("create_series", [cs, "sds_1", "s1", "sds_sym_1", str(interval), int(count), ""]))
 
         bars: list[list[float]] = []
-        for _ in range(18):
+        deadline = time.time() + 5.0
+        while time.time() < deadline:
             try:
-                txt = _tv_ws_recv(sock)
+                txt = _recv_frame()
             except Exception:
                 break
             if not txt:
                 continue
+            stop_err = False
             for part in re.split(r"~m~\d+~m~", txt):
                 if not part:
                     continue
@@ -333,7 +439,11 @@ def fetch_tv_ohlc(symbol: str = "CME:6L1!", interval: str = "5", count: int = 24
                     obj = json.loads(part)
                 except Exception:
                     continue
-                if obj.get("m") in ("timescale_update", "du"):
+                m = obj.get("m")
+                if m in ("series_error", "symbol_error", "critical_error", "protocol_error"):
+                    stop_err = True
+                    break
+                if m in ("timescale_update", "du"):
                     p = obj.get("p") or []
                     if len(p) >= 2 and isinstance(p[1], dict):
                         s1 = p[1].get("sds_1") or {}
@@ -348,7 +458,7 @@ def fetch_tv_ohlc(symbol: str = "CME:6L1!", interval: str = "5", count: int = 24
                                     round(float(v[4]), 6),
                                     round(float(v[5]), 2) if len(v) >= 6 else 0.0,
                                 ])
-            if bars and "series_completed" in txt:
+            if stop_err or (bars and "series_completed" in txt):
                 break
         by_ts = {b[0]: b for b in bars}
         return [by_ts[t] for t in sorted(by_ts)]
@@ -357,7 +467,6 @@ def fetch_tv_ohlc(symbol: str = "CME:6L1!", interval: str = "5", count: int = 24
             sock.close()
         except Exception:
             pass
-
 
 def collect_cme_6l_bars(prev_cme: dict[str, Any] | None = None) -> dict[str, Any]:
     prev_map = prev_cme if isinstance(prev_cme, dict) else {}
