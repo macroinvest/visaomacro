@@ -709,6 +709,14 @@
   .news-tab-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--error); margin-left: 5px; vertical-align: middle; animation: newsPulse 1.6s infinite; }
   @keyframes newsPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.25); } }
   .news-brief-card { background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--primary); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+    .news-brief-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (max-width: 900px) { .news-brief-grid { grid-template-columns: 1fr; } }
+  .news-brief-col { background: var(--card-soft); border: 1px solid var(--card-border); border-top: 3px solid var(--primary); border-radius: 10px; padding: 11px 13px; }
+  .news-brief-col.br { border-top-color: var(--success); }
+  .news-brief-col.ext { border-top-color: var(--warning); }
+  .news-brief-col-h { font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--fg); display: flex; align-items: center; gap: 6px; }
+  .news-brief-col-p { margin: 0; font-size: 13px; line-height: 1.52; color: var(--fg); }
+  .news-brief-callout { margin-top: 10px; padding: 10px 13px; border-radius: 10px; background: var(--primary-soft); border: 1px solid var(--card-border); border-left: 3px solid var(--primary); font-size: 13px; line-height: 1.5; color: var(--fg); }
   .news-brief-body { margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; white-space: pre-line; color: var(--fg); }
   .news-drivers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
   .news-driver-btn { text-align: left; background: var(--card-soft); border: 1px solid var(--card-border); border-radius: 10px; padding: 9px 11px; transition: border-color .15s, background .15s, transform .1s; }
@@ -1818,6 +1826,14 @@ function _injectHtmlThemeCss(rawHtml, theme) {
   .news-tab-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--error); margin-left: 5px; vertical-align: middle; animation: newsPulse 1.6s infinite; }
   @keyframes newsPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.25); } }
   .news-brief-card { background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--primary); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+    .news-brief-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (max-width: 900px) { .news-brief-grid { grid-template-columns: 1fr; } }
+  .news-brief-col { background: var(--card-soft); border: 1px solid var(--card-border); border-top: 3px solid var(--primary); border-radius: 10px; padding: 11px 13px; }
+  .news-brief-col.br { border-top-color: var(--success); }
+  .news-brief-col.ext { border-top-color: var(--warning); }
+  .news-brief-col-h { font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--fg); display: flex; align-items: center; gap: 6px; }
+  .news-brief-col-p { margin: 0; font-size: 13px; line-height: 1.52; color: var(--fg); }
+  .news-brief-callout { margin-top: 10px; padding: 10px 13px; border-radius: 10px; background: var(--primary-soft); border: 1px solid var(--card-border); border-left: 3px solid var(--primary); font-size: 13px; line-height: 1.5; color: var(--fg); }
   .news-brief-body { margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; white-space: pre-line; color: var(--fg); }
   .news-drivers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
   .news-driver-btn { text-align: left; background: var(--card-soft); border: 1px solid var(--card-border); border-radius: 10px; padding: 9px 11px; transition: border-color .15s, background .15s, transform .1s; }
@@ -5081,6 +5097,11 @@ function _newsClockBrt(iso) {
   try { return new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
   catch { return ''; }
 }
+function _fmtBriefInline(str) {
+  return esc(str || '')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\*(.+?)\*/g, '<i>$1</i>');
+}
 function _renderBriefCard() {
   const titleEl = $('#newsBriefTitle'), badgeEl = $('#newsBriefBadge'), bodyEl = $('#newsBriefBody'), drvEl = $('#newsBriefDrivers');
   if (!titleEl || !bodyEl) return;
@@ -5088,20 +5109,61 @@ function _renderBriefCard() {
     titleEl.textContent = 'Brief de Abertura (08h30 BRT)';
     badgeEl.textContent = 'Aguardando 08h30'; badgeEl.className = 'badge';
     drvEl.innerHTML = '';
-    bodyEl.textContent = 'O resumo automático dos principais drivers da manhã é gerado todos os dias úteis às 08h30 (horário de Brasília).';
+    bodyEl.innerHTML = '<span class="muted">O resumo automático dos principais drivers da manhã é gerado todos os dias úteis às 08h30 (horário de Brasília).</span>';
     bodyEl.hidden = NEWS_BRIEF_COLLAPSED;
     return;
   }
   titleEl.textContent = NEWS_BRIEF.titulo || 'Brief de Abertura (08h30)';
   badgeEl.textContent = fmtISOBr(NEWS_BRIEF.data_ref); badgeEl.className = 'badge live';
   const drvs = Array.isArray(NEWS_BRIEF.top_drivers) ? NEWS_BRIEF.top_drivers : [];
-  drvEl.innerHTML = drvs.map(d => {
+
+  let parsed = null;
+  const raw = (NEWS_BRIEF.conteudo || '').trim();
+  if (raw.startsWith('{')) {
+    try { parsed = JSON.parse(raw); } catch {}
+  }
+
+  let sentPill = '';
+  if (parsed && parsed.sentimento) {
+    const s = parsed.sentimento.toUpperCase();
+    const sCls = s.includes('ON') ? 'up' : (s.includes('OFF') ? 'dn' : 'neu');
+    const sIco = s.includes('ON') ? '🟢' : (s.includes('OFF') ? '🔴' : '🟡');
+    sentPill = `<span class="badge ${sCls}" style="font-weight:700;">${sIco} Tom: ${esc(s)}</span>`;
+  }
+
+  drvEl.innerHTML = sentPill + drvs.map(d => {
     const meta = NEWS_THEME_META[d.tema] || { nome: d.nome || d.tema, icone: '📌' };
     return `<button type="button" class="news-tag" onclick="selectNewsTheme('${esc(d.tema)}')">${meta.icone} ${esc(meta.nome)} · ${d.pct}%</button>`;
   }).join('');
-  bodyEl.textContent = NEWS_BRIEF.conteudo || '';
+
+  if (parsed && parsed.drivers) {
+    bodyEl.style.whiteSpace = 'normal';
+    bodyEl.innerHTML = `
+      <div class="news-brief-grid">
+        <div class="news-brief-col">
+          <div class="news-brief-col-h">🎯 Drivers de Preço</div>
+          <p class="news-brief-col-p">${_fmtBriefInline(parsed.drivers)}</p>
+        </div>
+        <div class="news-brief-col br">
+          <div class="news-brief-col-h">🇧🇷 Brasil · Fiscal, BC &amp; Política</div>
+          <p class="news-brief-col-p">${_fmtBriefInline(parsed.brasil || 'Sem destaques domésticos relevantes nas últimas horas.')}</p>
+        </div>
+        <div class="news-brief-col ext">
+          <div class="news-brief-col-h">🌎 Exterior · Fed, Ásia &amp; Commodities</div>
+          <p class="news-brief-col-p">${_fmtBriefInline(parsed.exterior || 'Sem destaques externos relevantes nas últimas horas.')}</p>
+        </div>
+      </div>
+      ${parsed.implicacao_wdo_di ? `<div class="news-brief-callout"><b>💡 Leitura de Abertura (WDO &amp; DI):</b> ${_fmtBriefInline(parsed.implicacao_wdo_di)}</div>` : ''}
+    `;
+  } else {
+    // Compatibilidade com briefs antigos em texto: remove cabeçalho duplicado e formata negritos
+    const linhas = raw.split(/\r?\n/).filter(l => l.trim() && !/brief(?:ing)?\s+de\s+abertura/i.test(l));
+    bodyEl.style.whiteSpace = 'normal';
+    bodyEl.innerHTML = linhas.map(l => `<p style="margin:0 0 7px;">${_fmtBriefInline(l)}</p>`).join('');
+  }
   bodyEl.hidden = NEWS_BRIEF_COLLAPSED;
 }
+
 function _renderDriversPanel() {
   const grid = $('#newsDriversGrid'), trendBar = $('#newsTrendingBar');
   if (!grid) return;
