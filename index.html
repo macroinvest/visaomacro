@@ -1405,7 +1405,7 @@
     <div class="row-between">
       <div class="row" style="gap:8px;">
         <span style="font-size:16px;">🧭</span>
-        <strong id="newsBriefTitle" style="font-size:14.5px;">Brief de Abertura</strong>
+        <strong id="newsBriefTitle" style="font-size:14.5px;">Brief da Última Hora</strong>
         <span id="newsBriefBadge" class="badge">Aguardando…</span>
       </div>
       <button type="button" class="btn sm" id="newsBriefToggle">Recolher</button>
@@ -5141,17 +5141,20 @@ function _renderBriefCard() {
   const titleEl = $('#newsBriefTitle'), badgeEl = $('#newsBriefBadge'), bodyEl = $('#newsBriefBody'), drvEl = $('#newsBriefDrivers');
   if (!titleEl || !bodyEl) return;
   if (!NEWS_BRIEF) {
-    titleEl.textContent = 'Brief de Abertura';
-    badgeEl.textContent = 'Aguardando 08h30'; badgeEl.className = 'badge';
+    titleEl.textContent = 'Brief da Última Hora';
+    badgeEl.textContent = 'Atualizando…'; badgeEl.className = 'badge';
     drvEl.innerHTML = '';
-    bodyEl.innerHTML = '<span class="muted">O resumo automático dos destaques recentes é gerado todos os dias úteis às 08h30 (horário de Brasília).</span>';
+    bodyEl.innerHTML = '<span class="muted">O resumo automático da última hora é atualizado a cada 60 minutos com os principais destaques do mercado.</span>';
     bodyEl.hidden = NEWS_BRIEF_COLLAPSED;
     return;
   }
   const mHora = (NEWS_BRIEF.titulo || '').match(/\((\d{2}h\d{2})\)/);
-  const horaBrief = mHora ? mHora[1] : '08h30';
-  titleEl.textContent = 'Brief de Abertura';
-  badgeEl.textContent = `${fmtISOBr(NEWS_BRIEF.data_ref)} · ${horaBrief}`;
+  let horaBrief = mHora ? mHora[1] : '';
+  if (!horaBrief && NEWS_BRIEF.criado_em) {
+    try { horaBrief = new Date(NEWS_BRIEF.criado_em).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).replace(':', 'h'); } catch {}
+  }
+  titleEl.textContent = 'Brief da Última Hora';
+  badgeEl.textContent = horaBrief ? `${fmtISOBr(NEWS_BRIEF.data_ref)} · ${horaBrief}` : fmtISOBr(NEWS_BRIEF.data_ref);
   badgeEl.className = 'badge live';
 
   let parsed = null;
