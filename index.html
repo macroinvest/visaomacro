@@ -5065,6 +5065,7 @@ const NEWS_FLAGS_SVG = {
   '🇺🇸': '<svg class="news-flag-svg" viewBox="0 0 20 14" aria-label="EUA"><rect width="20" height="14" fill="#b22234"/><rect y="2" width="20" height="1.6" fill="#fff"/><rect y="5.2" width="20" height="1.6" fill="#fff"/><rect y="8.4" width="20" height="1.6" fill="#fff"/><rect y="11.6" width="20" height="1.6" fill="#fff"/><rect width="8.6" height="7.6" fill="#3c3b6e"/></svg>',
   '🇨🇳': '<svg class="news-flag-svg" viewBox="0 0 20 14" aria-label="China"><rect width="20" height="14" fill="#de2910"/><circle cx="4.6" cy="4.4" r="1.9" fill="#ffde00"/><circle cx="8.2" cy="2.3" r="0.6" fill="#ffde00"/><circle cx="9.2" cy="4.1" r="0.6" fill="#ffde00"/><circle cx="9.1" cy="6.1" r="0.6" fill="#ffde00"/><circle cx="7.9" cy="7.5" r="0.6" fill="#ffde00"/></svg>',
   '🇪🇺': '<svg class="news-flag-svg" viewBox="0 0 20 14" aria-label="Europa"><rect width="20" height="14" fill="#003399"/><circle cx="10" cy="7" r="4.2" fill="none" stroke="#ffcc00" stroke-width="1.15" stroke-dasharray="1 1.2"/></svg>',
+  '🇬🇧': '<svg class="news-flag-svg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#012169"/><path d="M0,0 L20,14 M20,0 L0,14" stroke="#fff" stroke-width="2.6"/><path d="M0,0 L20,14 M20,0 L0,14" stroke="#c8102e" stroke-width="1.2"/><path d="M10,0 V14 M0,7 H20" stroke="#fff" stroke-width="4"/><path d="M10,0 V14 M0,7 H20" stroke="#c8102e" stroke-width="2.2"/></svg>',
   '🇯🇵': '<svg class="news-flag-svg" viewBox="0 0 20 14" aria-label="Japão"><rect width="20" height="14" fill="#ffffff"/><circle cx="10" cy="7" r="4" fill="#bc002d"/></svg>'
 };
 function _newsFlag(ico) {
@@ -5522,7 +5523,7 @@ async function startPortalWithUser(user) {
   CAN_BOLETIM = IS_ADMIN || perms.includes('boletim');
   CAN_OP = IS_ADMIN || perms.includes('operacional');
   CAN_MONITOR = IS_ADMIN || perms.includes('monitor');
-  CAN_NOTICIAS = !IS_GUEST && (IS_ADMIN || perms.includes('noticias') || perms.includes('macro_br'));
+  CAN_NOTICIAS = IS_ADMIN || perms.includes('noticias') || perms.includes('macro_br');
 
   document.documentElement.classList.remove('static-boot');
   $('#staticLoginScreen').hidden = true;
@@ -5650,7 +5651,7 @@ async function boot() {
       role: 'guest',
       isAdmin: false,
       isGuest: true,
-      permissions: ['monitor']
+      permissions: ['monitor', 'noticias']
     });
     return;
   }
