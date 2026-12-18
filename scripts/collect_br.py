@@ -1541,7 +1541,7 @@ def fetch_fxstreet_fallback_day(day_iso: str) -> list[dict[str, Any]]:
         if not title or NOISE_FALLBACK_RE.search(title):
             continue
         try:
-            dt_utc = _dt._dt.fromisoformat(str(ev.get("dateUtc") or "").replace("Z", "+00:00"))
+            dt_utc = _dt.datetime.fromisoformat(str(ev.get("dateUtc") or "").replace("Z", "+00:00"))
             dt_brt = dt_utc.astimezone(BRT)
             if dt_brt.date().isoformat() != day_iso:
                 continue
@@ -1610,7 +1610,7 @@ def build_cal_d1_document(
         final_events = fetch_fxstreet_fallback_day(d1_iso)
         primary_src = "FXStreet"
 
-    now_brt = _dt._dt.now(BRT).strftime("%Y-%m-%dT%H:%M:%S-03:00")
+    now_brt = _dt.datetime.now(BRT).strftime("%Y-%m-%dT%H:%M:%S-03:00")
     return {
         "updatedAt": now_brt,
         "d1Date": d1_iso,
@@ -1627,7 +1627,7 @@ def refresh_cal_d1_results(out_path: Path) -> None:
                 prev_doc = json.loads(cal_d1_path.read_text(encoding="utf-8"))
             except Exception:
                 prev_doc = {}
-        today_brt = _dt._dt.now(BRT).date()
+        today_brt = _dt.datetime.now(BRT).date()
         doc = build_cal_d1_document(today_brt, prev_doc=prev_doc, today_html_text="")
         cal_d1_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[OK] cal_d1.json atualizado ({doc.get('d1Date')}: {len(doc.get('events', []))} eventos | fonte={doc.get('source')})")
