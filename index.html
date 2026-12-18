@@ -1435,12 +1435,14 @@
         <button type="button" class="chip on" data-qf="ALL">Todas</button>
         <button type="button" class="chip" data-qf="URGENTE">🚨 Urgentes</button>
         <button type="button" class="chip" data-qf="ALTO">🔴 Alto Impacto</button>
-        <button type="button" class="chip" data-qf="WDO_ALTA">▲ Alta WDO</button>
-        <button type="button" class="chip" data-qf="WDO_BAIXA">▼ Baixa WDO</button>
+        <button type="button" class="chip" data-qf="WDO_ALTA">▲ Alta DOLFUT</button>
+        <button type="button" class="chip" data-qf="WDO_BAIXA">▼ Baixa DOLFUT</button>
         
         <button type="button" class="chip" data-qf="🇧🇷"><svg class="news-flag-svg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.2,7 10,12.4 1.8,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/><path d="M7.1,6.3 Q10,5.2 12.9,7.3" fill="none" stroke="#fff" stroke-width="0.7"/></svg> Brasil</button>
         <button type="button" class="chip" data-qf="🇺🇸"><svg class="news-flag-svg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#b22234"/><rect y="2" width="20" height="1.6" fill="#fff"/><rect y="5.2" width="20" height="1.6" fill="#fff"/><rect y="8.4" width="20" height="1.6" fill="#fff"/><rect y="11.6" width="20" height="1.6" fill="#fff"/><rect width="8.6" height="7.6" fill="#3c3b6e"/></svg> EUA</button>
         <button type="button" class="chip" data-qf="🇨🇳"><svg class="news-flag-svg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#de2910"/><circle cx="4.6" cy="4.4" r="1.9" fill="#ffde00"/><circle cx="8.2" cy="2.3" r="0.6" fill="#ffde00"/><circle cx="9.2" cy="4.1" r="0.6" fill="#ffde00"/><circle cx="9.1" cy="6.1" r="0.6" fill="#ffde00"/><circle cx="7.9" cy="7.5" r="0.6" fill="#ffde00"/></svg> China</button>
+          <button type="button" class="chip on" data-qf="🇪🇺">🇪🇺 Europa</button>
+          <button type="button" class="chip on" data-qf="🇯🇵">🇯🇵 Japão</button>
       </div>
       <div class="row" style="gap:6px;flex:1;justify-content:flex-end;min-width:220px;">
         <input id="newsSearchInput" class="input" type="search" placeholder="Filtrar palavra, fonte ou ativo (ex: Copom, Hormuz, DXY)…" style="width:min(340px,100%);">
@@ -4686,7 +4688,7 @@ function _computeWdoResultFallback(ev) {
     wdoUp = isUnemp ? above : !above;
   }
   return {
-    txt: wdoUp ? '\u25b2 Alta WDO' : '\u25bc Baixa WDO',
+    txt: wdoUp ? '\u25b2 Alta DOLFUT' : '\u25bc Baixa DOLFUT',
     cls: wdoUp ? 'wdo-alta' : 'wdo-baixa',
     tone: tone,
     reason: 'Atual ' + act + ' vs Proje\u00e7\u00e3o ' + fc
@@ -5248,7 +5250,7 @@ function renderNoticiasFeed(freshId = null) {
   if (clearBtn) clearBtn.hidden = !(NEWS_ACTIVE_THEME || NEWS_QUICK_FILTER !== 'ALL' || q);
   const filtradas = NEWS_ITEMS.filter(n => {
     if (NEWS_ACTIVE_THEME && !(n.temas || []).includes(NEWS_ACTIVE_THEME)) return false;
-    if (NEWS_QUICK_FILTER === 'URGENTE' && !n.urgente) return false;
+    if (NEWS_QUICK_FILTER === 'URGENTE' && !(n.urgente && n.impacto !== 'BAIXO' && n.impacto !== 'MEDIO')) return false;
     if (NEWS_QUICK_FILTER === 'ALTO' && n.impacto !== 'ALTO' && !n.urgente) return false;
     if (NEWS_QUICK_FILTER === 'WDO_ALTA' && n.vies_wdo !== 'ALTA') return false;
     if (NEWS_QUICK_FILTER === 'WDO_BAIXA' && n.vies_wdo !== 'BAIXA') return false;
@@ -5266,7 +5268,7 @@ function renderNoticiasFeed(freshId = null) {
   const rec4h = NEWS_ITEMS.filter(n => new Date(n.publicado_em).getTime() >= corte4h);
   const wdoAlta4h = rec4h.filter(n => n.vies_wdo === 'ALTA').length;
   const wdoBaixa4h = rec4h.filter(n => n.vies_wdo === 'BAIXA').length;
-  const wdoResumo = (wdoAlta4h || wdoBaixa4h) ? ` · WDO 4h: ▲ ${wdoAlta4h} / ▼ ${wdoBaixa4h}` : '';
+  const wdoResumo = (wdoAlta4h || wdoBaixa4h) ? ` · DOLFUT 4h: ▲ ${wdoAlta4h} / ▼ ${wdoBaixa4h}` : '';
   if (metaEl) metaEl.textContent = `${filtradas.length} exibidas · ${NEWS_ITEMS.length} total (7d) · ${NEWS_ITEMS.filter(n => n.urgente || n.impacto === 'ALTO').length} alto impacto${wdoResumo}`;
   if (!filtradas.length) {
     listEl.innerHTML = '<div class="card muted" style="text-align:center;padding:28px;">Nenhuma notícia encontrada para o filtro selecionado.</div>';
@@ -5289,8 +5291,8 @@ function renderNoticiasFeed(freshId = null) {
     }).join('');
     const aiBadges = [];
     if (n.impacto === 'ALTO') aiBadges.push('<span class="badge dn">🔴 Alto Impacto</span>');
-    if (n.vies_wdo === 'ALTA') aiBadges.push('<span class="mon-wdo-pill wdo-alta" style="padding:1px 8px;font-size:11px;">▲ Alta WDO</span>');
-    else if (n.vies_wdo === 'BAIXA') aiBadges.push('<span class="mon-wdo-pill wdo-baixa" style="padding:1px 8px;font-size:11px;">▼ Baixa WDO</span>');
+    if (n.vies_wdo === 'ALTA') aiBadges.push('<span class="mon-wdo-pill wdo-alta" style="padding:1px 8px;font-size:11px;">▲ Alta DOLFUT</span>');
+    else if (n.vies_wdo === 'BAIXA') aiBadges.push('<span class="mon-wdo-pill wdo-baixa" style="padding:1px 8px;font-size:11px;">▼ Baixa DOLFUT</span>');
     if (n.tom_bc === 'HAWKISH') aiBadges.push('<span class="badge neu">🦅 Hawkish</span>');
     else if (n.tom_bc === 'DOVISH') aiBadges.push('<span class="badge up">🕊️ Dovish</span>');
 
@@ -5302,7 +5304,7 @@ function renderNoticiasFeed(freshId = null) {
     return `<article class="news-item ${(n.urgente || n.impacto === 'ALTO') ? 'urgente' : ''} ${freshId && n.id === freshId ? 'fresh' : ''}">
       <div class="news-meta">
         <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          ${n.urgente ? '<span class="badge dn">🚨 URGENTE</span>' : ''}
+          ${(n.urgente && n.impacto !== 'BAIXO' && n.impacto !== 'MEDIO') ? '<span class="badge dn">🚨 URGENTE</span>' : ''}
           ${_newsFlag(n.bandeira || '🌎')}${n.fonte ? ` <b style="color:var(--fg);">${esc(n.fonte)}</b>` : ''}
           ${aiBadges.join('')}
         </span>
@@ -5323,7 +5325,7 @@ let NEWS_LAST_BEEP_TS = 0;
 function _newsPassaFiltroAtual(n) {
   const q = ($('#newsSearchInput') ? $('#newsSearchInput').value : '').trim().toLowerCase();
   if (NEWS_ACTIVE_THEME && !(n.temas || []).includes(NEWS_ACTIVE_THEME)) return false;
-  if (NEWS_QUICK_FILTER === 'URGENTE' && !n.urgente) return false;
+  if (NEWS_QUICK_FILTER === 'URGENTE' && !(n.urgente && n.impacto !== 'BAIXO' && n.impacto !== 'MEDIO')) return false;
   if (NEWS_QUICK_FILTER === 'ALTO' && n.impacto !== 'ALTO' && !n.urgente) return false;
     if (NEWS_QUICK_FILTER === 'WDO_ALTA' && n.vies_wdo !== 'ALTA') return false;
     if (NEWS_QUICK_FILTER === 'WDO_BAIXA' && n.vies_wdo !== 'BAIXA') return false;
