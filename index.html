@@ -1416,6 +1416,7 @@
       <div class="row" style="gap:5px;" id="newsQuickFilters">
         <button type="button" class="chip on" data-qf="ALL">Todas</button>
         <button type="button" class="chip" data-qf="URGENTE">🚨 Urgentes</button>
+        <button type="button" class="chip" data-qf="ALTO">🔴 Alto Impacto</button>
         
         <button type="button" class="chip" data-qf="🇧🇷">🇧🇷 Brasil</button>
         <button type="button" class="chip" data-qf="🇺🇸">🇺🇸 EUA</button>
@@ -5152,15 +5153,16 @@ function renderNoticiasFeed(freshId = null) {
   const filtradas = NEWS_ITEMS.filter(n => {
     if (NEWS_ACTIVE_THEME && !(n.temas || []).includes(NEWS_ACTIVE_THEME)) return false;
     if (NEWS_QUICK_FILTER === 'URGENTE' && !n.urgente) return false;
+    if (NEWS_QUICK_FILTER === 'ALTO' && n.impacto !== 'ALTO' && !n.urgente) return false;
     if (['🇧🇷', '🇺🇸', '🇨🇳'].includes(NEWS_QUICK_FILTER) && n.bandeira !== NEWS_QUICK_FILTER) return false;
     if (q) {
-      const hay = `${n.titulo || ''} ${n.resumo || ''} ${n.fonte || ''} ${(n.temas || []).join(' ')}`.toLowerCase();
+      const hay = `${n.titulo || ''} ${n.resumo || ''} ${n.fonte || ''} ${(n.temas || []).join(' ')} ${n.vies_wdo || ''} ${n.tom_bc || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
   const metaEl = $('#newsCounterMeta');
-  if (metaEl) metaEl.textContent = `${filtradas.length} exibidas · ${NEWS_ITEMS.length} total (7d) · ${NEWS_ITEMS.filter(n => n.urgente).length} urgentes`;
+  if (metaEl) metaEl.textContent = `${filtradas.length} exibidas · ${NEWS_ITEMS.length} total (7d) · ${NEWS_ITEMS.filter(n => n.urgente || n.impacto === 'ALTO').length} alto impacto`;
   if (!filtradas.length) {
     listEl.innerHTML = '<div class="card muted" style="text-align:center;padding:28px;">Nenhuma notícia encontrada para o filtro selecionado.</div>';
     return;
@@ -5170,14 +5172,25 @@ function renderNoticiasFeed(freshId = null) {
       const m = NEWS_THEME_META[t] || { nome: t, icone: '📌' };
       return `<button type="button" class="news-tag" onclick="selectNewsTheme('${esc(t)}')">${m.icone} ${esc(m.nome)}</button>`;
     }).join('');
+    const aiBadges = [];
+    if (n.impacto === 'ALTO') aiBadges.push('<span class="badge dn">🔴 Alto Impacto</span>');
+    if (n.vies_wdo === 'ALTA') aiBadges.push('<span class="mon-wdo-pill wdo-alta" style="padding:1px 8px;font-size:11px;">▲ Alta WDO</span>');
+    else if (n.vies_wdo === 'BAIXA') aiBadges.push('<span class="mon-wdo-pill wdo-baixa" style="padding:1px 8px;font-size:11px;">▼ Baixa WDO</span>');
+    if (n.tom_bc === 'HAWKISH') aiBadges.push('<span class="badge neu">🦅 Hawkish</span>');
+    else if (n.tom_bc === 'DOVISH') aiBadges.push('<span class="badge up">🕊️ Dovish</span>');
+
     const temLinkReal = Boolean(n.link && n.link.startsWith('http') && !n.link.includes('t.me/'));
     const linkFinal = temLinkReal
       ? n.link
       : `https://news.google.com/search?q=${encodeURIComponent(n.titulo)}&hl=pt-BR&gl=BR`;
     const btnTexto = temLinkReal ? '🔗 Ler matéria na íntegra ↗' : '🔍 Ver cobertura completa ↗';
-    return `<article class="news-item ${n.urgente ? 'urgente' : ''} ${freshId && n.id === freshId ? 'fresh' : ''}">
+    return `<article class="news-item ${(n.urgente || n.impacto === 'ALTO') ? 'urgente' : ''} ${freshId && n.id === freshId ? 'fresh' : ''}">
       <div class="news-meta">
-        <span>${n.urgente ? '<span class="badge dn" style="margin-right:6px;">🚨 URGENTE</span>' : ''}${esc(n.bandeira || '🌎')}${n.fonte ? ` <b style="color:var(--fg);">${esc(n.fonte)}</b>` : ''}</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          ${n.urgente ? '<span class="badge dn">🚨 URGENTE</span>' : ''}
+          ${esc(n.bandeira || '🌎')}${n.fonte ? ` <b style="color:var(--fg);">${esc(n.fonte)}</b>` : ''}
+          ${aiBadges.join('')}
+        </span>
         <span class="num">${esc(_newsClockBrt(n.publicado_em))} · ${esc(_newsRelTime(n.publicado_em))}</span>
       </div>
       <a class="news-title" href="${esc(linkFinal)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>
@@ -5257,6 +5270,7 @@ function initNoticiasRealtime() {
       } catch {}
     });
     NEWS_SSE.addEventListener('news_update', ev => { try { const u = JSON.parse(ev.data); const it = NEWS_ITEMS.find(x => x.id === u.id); if (it && u.resumo) { it.resumo = u.resumo; if (ACTIVE_VIEW === 'noticias') renderNoticiasFeed(); } } catch {} });
+    NEWS_SSE.addEventListener('refresh', () => { fetchNoticiasInitial(true); });
     NEWS_SSE.addEventListener('brief', ev => {
       try { NEWS_BRIEF = JSON.parse(ev.data); _renderBriefCard(); } catch {}
     });
