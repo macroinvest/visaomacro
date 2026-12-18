@@ -1326,7 +1326,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span id="mon6lHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:inherit;font-variant-numeric:tabular-nums;">CME:6L1! carregando...</span>
-            <span id="mon6lVolBadge" class="mon-pre-badge" style="font-size:13.5px;font-variant-numeric:tabular-nums;">· VOL CME: <span class="mon-neu">--</span></span>
+            <span id="mon6lVolBadge" class="mon-pre-badge"><span style="color:var(--muted,#64748b);font-weight:400;">· VOLUME CME:</span> <span class="mon-neu">--</span></span>
           </div>
         </div>
         <div id="monChartA" class="mon-chart-frame"></div>
@@ -4081,7 +4081,7 @@ function _set6lVolBadge(vol) {
   const n = Number(vol);
   if (Number.isFinite(n) && n >= 0) {
     const cor = n < 250 ? 'var(--dn,#dc2626)' : 'var(--primary)';
-    el.innerHTML = '\u00b7 VOL CME: <span style="color:' + cor + ';font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;">' + Math.round(n).toLocaleString('pt-BR') + '</span>';
+    el.innerHTML = '<span style="color:var(--muted,#64748b);font-weight:400;">\u00b7 VOLUME CME:</span> <span style="color:' + cor + ';font-weight:700;">' + Math.round(n).toLocaleString('pt-BR') + '</span>';
   }
 }
 function _push6lTick(price) {
