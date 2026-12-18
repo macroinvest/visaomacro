@@ -610,8 +610,13 @@
   .mon-charts-grid.single { grid-template-columns: 1fr; }
   .mon-chart-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
   .mon-chart-hdr { display: flex; flex-direction: column; align-items: stretch; justify-content: center; padding: 8px 12px; background: var(--card-soft); border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--fg); gap: 6px; }
-  .mon-pre-badge { display: inline; padding: 0; border: none; background: transparent; font-family:inherit;font-variant-numeric:tabular-nums; font-size: 13.5px; font-weight: 700; color: var(--primary); }
-  .mon-chart-frame { height: 400px; width: 100%; position: relative; }
+  .mon-pre-badge { display: inline-flex; align-items: baseline; gap: 4px; padding: 0; border: none; background: transparent; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 700; color: var(--primary); line-height: 1.35; }
+  .mon-chart-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-height: 28px; }
+  .mon-chart-title { font-family: inherit; font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; line-height: 1.3; }
+  .mon-chart-metrics { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; min-height: 22px; margin-top: 2px; font-family: inherit; font-size: 13.5px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+  .mon-hdr-price { font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; line-height: 1.35; }
+  .mon-hdr-lbl { font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--muted, #64748b); letter-spacing: 0.01em; line-height: 1.35; }
+.mon-chart-frame { height: 400px; width: 100%; position: relative; }
   .mon-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .mon-panel { background: var(--card-soft); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
   .mon-panel-h { background: var(--card); border-bottom: 1px solid var(--border); padding: 7px 10px; font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
@@ -1313,8 +1318,8 @@
     <div class="mon-charts-grid" id="monChartsGrid">
       <div class="mon-chart-box" id="monBoxA">
         <div class="mon-chart-hdr">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span id="monHdrA">CME:6L1! — Real Brasileiro Futuro (CME)</span>
+          <div class="mon-chart-top">
+            <span id="monHdrA" class="mon-chart-title">CME:6L1! — Real Brasileiro Futuro (CME)</span>
             <div class="mon-controls" id="mon6lTfBar">
               <button type="button" class="mon-btn" data-tf="1">1m</button>
               <button type="button" class="mon-btn active" data-tf="5">5m</button>
@@ -1324,17 +1329,17 @@
               <button type="button" class="mon-btn" id="mon6lStyleBtn">Candles</button>
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span id="mon6lHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:inherit;font-variant-numeric:tabular-nums;">CME:6L1! carregando...</span>
-            <span id="mon6lVolBadge" class="mon-pre-badge"><span style="color:var(--muted,#64748b);font-weight:700;">· VOLUME CME:</span> <span class="mon-neu">--</span></span>
+          <div class="mon-chart-metrics">
+            <span id="mon6lHdrPrice" class="mon-hdr-price">CME:6L1! carregando...</span>
+            <span id="mon6lVolBadge" class="mon-pre-badge"><span class="mon-hdr-lbl">· VOLUME CME:</span> <span class="mon-hdr-lbl">--</span></span>
           </div>
         </div>
         <div id="monChartA" class="mon-chart-frame"></div>
       </div>
       <div class="mon-chart-box" id="monBoxB">
         <div class="mon-chart-hdr">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span id="monHdrB">AMEX:EWZ — iShares MSCI Brazil ETF</span>
+          <div class="mon-chart-top">
+            <span id="monHdrB" class="mon-chart-title">AMEX:EWZ — iShares MSCI Brazil ETF</span>
             <div class="mon-controls" id="monEwzTfBar">
               <button type="button" class="mon-btn" data-tf="1">1m</button>
               <button type="button" class="mon-btn active" data-tf="5">5m</button>
@@ -1344,9 +1349,9 @@
               <button type="button" class="mon-btn" id="monEwzStyleBtn">Candles</button>
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span id="monEwzHdrPrice" style="font-size:13.5px;font-weight:700;color:var(--primary);font-family:inherit;font-variant-numeric:tabular-nums;">Proxy acionário Brasil em USD</span>
-            <span id="monEwzPreMarket" class="mon-pre-badge">PRÉ-MARKET: <span class="mon-neu">--</span></span>
+          <div class="mon-chart-metrics">
+            <span id="monEwzHdrPrice" class="mon-hdr-price">Proxy acionário Brasil em USD</span>
+            <span id="monEwzPreMarket" class="mon-pre-badge"><span class="mon-hdr-lbl">· PRÉ-MARKET:</span> <span class="mon-hdr-lbl">--</span></span>
           </div>
         </div>
         <div id="monChartB" class="mon-chart-frame"></div>
@@ -4081,7 +4086,7 @@ function _set6lVolBadge(vol) {
   const n = Number(vol);
   if (Number.isFinite(n) && n >= 0) {
     const cor = n < 250 ? 'var(--dn,#dc2626)' : 'var(--primary)';
-    el.innerHTML = '<span style="color:var(--muted,#64748b);font-weight:700;">\u00b7 VOLUME CME:</span> <span style="color:' + cor + ';font-weight:700;">' + Math.round(n).toLocaleString('pt-BR') + '</span>';
+    el.innerHTML = '<span class="mon-hdr-lbl">\u00b7 VOLUME CME:</span> <span style="color:' + cor + ';font-weight:700;">' + Math.round(n).toLocaleString('pt-BR') + '</span>';
   }
 }
 function _push6lTick(price) {
@@ -4939,15 +4944,15 @@ async function _loadMonitorData() {
       const chunks = [];
       if (ewzQ && ewzQ.pre > 0) {
         const [pTxt, pCls] = _fmtChg(ewzQ.preChg);
-        chunks.push(`<span class="mon-neu">PRÉ-MARKET:</span> US$ ${_fmtPx(ewzQ.pre, 2)} (<span class="${pCls}">${pTxt}</span>)`);
+        chunks.push(`<span class="mon-hdr-lbl">PRÉ-MARKET:</span> US$ ${_fmtPx(ewzQ.pre, 2)} (<span class="${pCls}">${pTxt}</span>)`);
       }
       if (ewzQ && ewzQ.post > 0) {
         const [aTxt, aCls] = _fmtChg(ewzQ.postChg);
-        chunks.push(`<span class="mon-neu">PÓS:</span> US$ ${_fmtPx(ewzQ.post, 2)} (<span class="${aCls}">${aTxt}</span>)`);
+        chunks.push(`<span class="mon-hdr-lbl">PÓS:</span> US$ ${_fmtPx(ewzQ.post, 2)} (<span class="${aCls}">${aTxt}</span>)`);
       }
       ewzPreEl.innerHTML = chunks.length
-        ? `<span class="mon-neu">·</span> ` + chunks.join(` <span class="mon-neu">·</span> `)
-        : `<span class="mon-neu">· PRÉ-MARKET: --</span>`;
+        ? `<span class="mon-hdr-lbl">·</span> ` + chunks.join(` <span class="mon-hdr-lbl">·</span> `)
+        : `<span class="mon-hdr-lbl">· PRÉ-MARKET: --</span>`;
     }
 
     const ptaxPts = br?.sgs?.ptax || [];
