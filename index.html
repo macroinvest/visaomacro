@@ -5271,7 +5271,17 @@ function renderNoticiasFeed(freshId = null) {
     listEl.innerHTML = '<div class="card muted" style="text-align:center;padding:28px;">Nenhuma notícia encontrada para o filtro selecionado.</div>';
     return;
   }
-  listEl.innerHTML = filtradas.slice(0, 150).map(n => {
+  const _seenL = new Set(), _seenT = new Set();
+  const unicas = filtradas.filter(n => {
+    const lk = (n.link || '').replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase();
+    const tk = (n.titulo || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    if (lk && _seenL.has(lk)) return false;
+    if (tk && _seenT.has(tk)) return false;
+    if (lk) _seenL.add(lk);
+    if (tk) _seenT.add(tk);
+    return true;
+  });
+  listEl.innerHTML = unicas.slice(0, 150).map(n => {
     const tagsHtml = (n.temas || []).map(t => {
       const m = NEWS_THEME_META[t] || { nome: t, icone: '📌' };
       return `<button type="button" class="news-tag" onclick="selectNewsTheme('${esc(t)}')">${_newsFlag(m.icone)} ${esc(m.nome)}</button>`;
