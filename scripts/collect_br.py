@@ -1629,6 +1629,12 @@ def refresh_cal_d1_results(out_path: Path) -> None:
                 prev_doc = {}
         today_brt = _dt.datetime.now(BRT).date()
         doc = build_cal_d1_document(today_brt, prev_doc=prev_doc, today_html_text="")
+        if not doc.get("events") and prev_doc.get("events"):
+            print("[WARN] cal_d1.json sem novos eventos; mantendo snapshot anterior.")
+            return
+        if prev_doc.get("d1Date") == doc.get("d1Date") and prev_doc.get("source") == doc.get("source") and prev_doc.get("events") == doc.get("events"):
+            print(f"[SKIP] cal_d1.json ja atualizado ({doc.get('d1Date')}: {len(doc.get('events', []))} eventos | fonte={doc.get('source')})")
+            return
         cal_d1_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[OK] cal_d1.json atualizado ({doc.get('d1Date')}: {len(doc.get('events', []))} eventos | fonte={doc.get('source')})")
     except Exception as exc:
@@ -1668,6 +1674,7 @@ def main() -> int:
             f"Sem mudanças nos dados (sgs={len(sgs_data)}, focus={len(focus_data.get('rows', []))}, "
             f"di={len(di_data.get('vertices', []))}, cal={len(cal_data.get('events', []))})."
         )
+        refresh_cal_d1_results(JSON_PATH)
         return 0
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
