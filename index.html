@@ -775,7 +775,7 @@
       </span>
       <div class="static-login-title">Visão<span>Macro</span></div>
     </div>
-    <p class="static-login-sub">Acesso restrito aos painéis Macro Brasil, Macro EUA, Boletim Macro e Operacional DOLFUT.</p>
+    <p class="static-login-sub">Acesso restrito aos painéis Macro Brasil, Macro EUA, Boletim Macro.</p>
     <div id="staticLoginErr" class="toast err" hidden role="alert" style="margin-bottom:12px;"></div>
     <form id="staticLoginForm" class="stack-sm">
       <div class="field">
@@ -806,7 +806,7 @@
       <button type="button" class="mod-tab active" data-view="macro" id="tabMacroBr">Macro Brasil</button>
       <button type="button" class="mod-tab" data-view="eua" id="tabMacroEua">Macro EUA</button>
       <button type="button" class="mod-tab" data-view="boletim" id="tabBoletim">Boletim Macro</button>
-      <button type="button" class="mod-tab op-tab" data-view="operacional" id="tabOperacional" hidden>Operacional DOLFUT</button>
+      <button type="button" class="mod-tab op-tab" data-view="operacional" id="tabOperacional" hidden style="display:none !important;">Operacional DOLFUT</button>
       <button type="button" class="mod-tab op-tab" data-view="monitor" id="tabMonitor" hidden>Monitor Macro</button>
       <button type="button" class="mod-tab" data-view="noticias" id="tabNoticias" hidden>Últimas Notícias<span id="newsUnreadDot" class="news-tab-dot" hidden></span></button>
       <button type="button" class="mod-tab" data-view="admin" id="tabAdmin" hidden>Administração</button>
@@ -1257,7 +1257,7 @@
   </footer>
 </div>
 
-<!-- ==================== VIEW 2: BOLETIM MACRO & POLÍTICO ==================== -->
+<!-- ==================== VIEW 2: BOLETIM MACRO & OPERACIONAL (UNIFICADO) ==================== -->
 <div id="view-boletim" class="container-wide" hidden>
   <div class="reader-toolbar">
     <div class="row">
@@ -1267,35 +1267,28 @@
       <button type="button" class="btn sm" id="bolPrev">← Anterior</button>
       <select class="select num" id="bolSelect" aria-label="Selecionar edição"></select>
       <button type="button" class="btn sm" id="bolNext">Próxima →</button>
-      <button type="button" class="btn sm teal" id="jumpToOpBtn" hidden>Operacional desta data →</button>
+      <button type="button" class="btn sm teal" id="jumpToOpBtn" hidden style="display:none !important;">Operacional desta data →</button>
     </div>
   </div>
 
+  <div id="opSummary" class="card" style="margin-bottom:12px;padding:12px 16px;" hidden></div>
+  <div class="frame-shell" id="opUnifiedShell" style="margin-bottom:16px;" hidden>
+    <iframe id="frame-operacional" class="doc-frame" title="Operacional DOLFUT"></iframe>
+  </div>
+
   <div class="reader-layout" id="bolLayout">
-    <div class="frame-shell">
+    <div class="frame-shell" id="macroUnifiedShell">
       <iframe id="frame-macro" class="doc-frame" title="Boletim Macro e Político"></iframe>
     </div>
   </div>
 </div>
 
-<!-- ==================== VIEW 3: OPERACIONAL DOLFUT (RESTRITO) ==================== -->
-<div id="view-operacional" class="container-wide" hidden>
-  <div class="reader-toolbar">
-    <div class="row">
-      <strong style="font-size:14px;">Operacional DOLFUT</strong>
-      <span class="badge live">Painel · Agenda · Mapa</span>
-    </div>
-    <div class="row">
-      <button type="button" class="btn sm" id="opPrev">← Anterior</button>
-      <select class="select num" id="opSelect" aria-label="Selecionar edição operacional"></select>
-      <button type="button" class="btn sm" id="opNext">Próxima →</button>
-      <button type="button" class="btn sm primary" id="jumpToMacroBtn">← Boletim Macro desta data</button>
-    </div>
-  </div>
-  <div id="opSummary" class="card" style="margin-bottom:12px;padding:12px 16px;"></div>
-  <div class="frame-shell">
-    <iframe id="frame-operacional" class="doc-frame" title="Operacional DOLFUT"></iframe>
-  </div>
+<!-- Mantido oculto apenas para compatibilidade -->
+<div id="view-operacional" class="container-wide" hidden style="display:none !important;">
+  <select class="select num" id="opSelect" hidden></select>
+  <button type="button" class="btn sm" id="opPrev" hidden></button>
+  <button type="button" class="btn sm" id="opNext" hidden></button>
+  <button type="button" class="btn sm primary" id="jumpToMacroBtn" hidden></button>
 </div>
 
 <!-- ==================== VIEW 4: ADMINISTRAÇÃO (RESTRITO) ==================== -->
@@ -1932,9 +1925,8 @@ function firstAllowedView() {
   const order = [
     ['macro', CAN_MACRO_BR],
     ['eua', CAN_MACRO_EUA],
-    ['boletim', CAN_BOLETIM],
+    ['boletim', CAN_BOLETIM || CAN_OP],
     ['noticias', CAN_NOTICIAS],
-    ['operacional', CAN_OP],
     ['monitor', CAN_MONITOR],
     ['admin', IS_ADMIN]
   ];
@@ -1944,14 +1936,15 @@ function firstAllowedView() {
 function isViewAllowed(view) {
   if (view === 'macro') return CAN_MACRO_BR;
   if (view === 'eua') return CAN_MACRO_EUA;
-  if (view === 'boletim') return CAN_BOLETIM;
+  if (view === 'boletim') return CAN_BOLETIM || CAN_OP;
   if (view === 'noticias') return CAN_NOTICIAS;
-  if (view === 'operacional') return CAN_OP;
+  if (view === 'operacional') return CAN_BOLETIM || CAN_OP;
   if (view === 'monitor') return CAN_MONITOR;
   if (view === 'admin') return IS_ADMIN;
   return false;
 }
 function switchView(view, editionDate = null) {
+  if (view === 'operacional') view = 'boletim';
   if (!isViewAllowed(view)) return;
   ACTIVE_VIEW = view;
   document.querySelectorAll('.mod-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
@@ -2182,6 +2175,10 @@ function syncOpControls() {
 
 async function ensureBulletinFrame(kind, force = false) {
   if (!SELECTED_DATE) return;
+  if (kind === 'macro' && CAN_OP) {
+    if (typeof syncOpControls === 'function') syncOpControls();
+    ensureBulletinFrame('operacional', force);
+  }
   if (kind === 'macro' && !CAN_BOLETIM) return;
   if (kind === 'operacional' && !CAN_OP) return;
   const frameMap = { macro: '#frame-macro', operacional: '#frame-operacional' };
@@ -5576,14 +5573,13 @@ async function startPortalWithUser(user) {
   };
   toggleMod('#tabMacroBr', '#view-macro', CAN_MACRO_BR);
   toggleMod('#tabMacroEua', '#view-eua', CAN_MACRO_EUA);
-  toggleMod('#tabBoletim', '#view-boletim', CAN_BOLETIM);
-  if (!CAN_BOLETIM && !IS_GUEST && $('#jumpToMacroBtn')) $('#jumpToMacroBtn').remove();
-  toggleMod('#tabOperacional', '#view-operacional', CAN_OP);
-  if ($('#jumpToOpBtn')) {
-    if (CAN_OP) $('#jumpToOpBtn').hidden = false;
-    else if (!IS_GUEST) $('#jumpToOpBtn').remove();
-    else $('#jumpToOpBtn').hidden = true;
-  }
+  toggleMod('#tabBoletim', '#view-boletim', CAN_BOLETIM || CAN_OP);
+  if ($('#tabOperacional')) $('#tabOperacional').hidden = true;
+  if ($('#view-operacional')) $('#view-operacional').hidden = true;
+  if ($('#opSummary')) $('#opSummary').hidden = !CAN_OP;
+  if ($('#opUnifiedShell')) $('#opUnifiedShell').hidden = !CAN_OP;
+  if ($('#macroUnifiedShell')) $('#macroUnifiedShell').hidden = !CAN_BOLETIM;
+  if ($('#bolLayout')) $('#bolLayout').hidden = !CAN_BOLETIM;
   toggleMod('#tabNoticias', '#view-noticias', CAN_NOTICIAS);
   toggleMod('#tabMonitor', '#view-monitor', CAN_MONITOR);
   toggleMod('#tabAdmin', '#view-admin', IS_ADMIN);
