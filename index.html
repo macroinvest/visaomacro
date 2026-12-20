@@ -769,6 +769,258 @@
   padding: 0 !important;
 }
 
+
+/* ===== Unified Macro BR x EUA + Carry Trade ===== */
+.macro-uni-bar {
+  background: var(--card);
+  border-bottom: 1px solid var(--card-border);
+  position: sticky;
+  top: 56px;
+  z-index: 45;
+}
+.macro-uni-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+.macro-uni-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.uni-pill {
+  border: 1px solid var(--border);
+  background: var(--card-soft);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.uni-pill:hover { border-color: var(--accent); color: var(--accent); }
+.uni-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+.macro-uni-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.carry-hero-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.carry-gauge-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.carry-score-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.carry-score-val {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.carry-meter {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626 0%, #f59e0b 48%, #16a34a 100%);
+  position: relative;
+  margin: 4px 0 2px;
+}
+.carry-meter-pin {
+  position: absolute;
+  top: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--text);
+  transform: translateX(-50%);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.28);
+  transition: left .3s ease;
+}
+.carry-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.carry-badge.bull { background: rgba(22,163,74,0.12); color: #15803d; border-color: rgba(22,163,74,0.35); }
+.carry-badge.bear { background: rgba(220,38,38,0.12); color: #b91c1c; border-color: rgba(220,38,38,0.35); }
+.carry-badge.neu  { background: rgba(217,119,6,0.12); color: #b45309; border-color: rgba(217,119,6,0.35); }
+[data-theme="dark"] .carry-badge.bull { color: #4ade80; }
+[data-theme="dark"] .carry-badge.bear { color: #f87171; }
+[data-theme="dark"] .carry-badge.neu  { color: #fbbf24; }
+.carry-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.carry-kpi {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.carry-kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.carry-kpi-lbl { font-size: 13px; font-weight: 600; color: var(--muted); }
+.carry-kpi-val { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.carry-kpi-sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.carry-kpi-why {
+  font-size: 12.5px;
+  color: var(--text);
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+  margin-top: auto;
+  line-height: 1.45;
+}
+.carry-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.carry-card-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.carry-range-btns {
+  display: flex;
+  gap: 6px;
+}
+.carry-range-btn {
+  border: 1px solid var(--border);
+  background: var(--card-soft);
+  color: var(--text);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.carry-range-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.carry-chart-box {
+  position: relative;
+  width: 100%;
+  min-height: 270px;
+}
+.carry-chart-tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.16);
+  z-index: 10;
+  display: none;
+  min-width: 170px;
+}
+.carry-be-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.carry-be-item {
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 14px;
+}
+.carry-tbl-wrap { overflow-x: auto; }
+.carry-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 720px;
+}
+.carry-tbl th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.carry-tbl td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.carry-tbl tr:last-child td { border-bottom: 0; }
+.carry-divider {
+  max-width: 1240px;
+  margin: 24px auto 4px;
+  padding: 12px 20px;
+  border-top: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.carry-divider h2 { margin: 0; font-size: 18px; font-weight: 800; }
+@media (max-width: 980px) {
+  .carry-hero-wrap { grid-template-columns: 1fr; }
+  .carry-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .carry-be-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .carry-grid-6 { grid-template-columns: 1fr; }
+  .carry-be-grid { grid-template-columns: 1fr; }
+  .macro-uni-bar { top: 52px; }
+}
+
 </style>
 <script>
 (function() {
@@ -819,8 +1071,8 @@
     </a>
 
     <nav class="mod-tabs" id="modTabs" aria-label="Módulos do portal">
-      <button type="button" class="mod-tab active" data-view="macro" id="tabMacroBr">Macro Brasil</button>
-      <button type="button" class="mod-tab" data-view="eua" id="tabMacroEua">Macro EUA</button>
+      <button type="button" class="mod-tab active" data-view="macro" id="tabMacroBr">Macro &amp; Carry</button>
+      <button type="button" class="mod-tab" data-view="eua" id="tabMacroEua" hidden style="display:none !important;">Macro EUA</button>
       <button type="button" class="mod-tab" data-view="boletim" id="tabBoletim">Boletim Diário</button>
       <button type="button" class="mod-tab op-tab" data-view="operacional" id="tabOperacional" hidden style="display:none !important;">Operacional DOLFUT</button>
       <button type="button" class="mod-tab op-tab" data-view="monitor" id="tabMonitor" hidden>Monitor Macro</button>
@@ -838,6 +1090,143 @@
 </header>
 
 <!-- ==================== VIEW 1: PAINEL MACRO ==================== -->
+
+<!-- ==================== BARRA UNIFICADA: MACRO & CARRY TRADE ==================== -->
+<div id="macroUnifiedBar" class="macro-uni-bar" hidden>
+  <div class="macro-uni-inner">
+    <div class="macro-uni-pills" role="tablist" aria-label="Sub-visões Macro Brasil e EUA">
+      <button type="button" class="uni-pill active" data-macro-sub="carry" id="subTabCarry">Carry Trade BR × EUA</button>
+      <button type="button" class="uni-pill" data-macro-sub="br" id="subTabBr">Macro Brasil</button>
+      <button type="button" class="uni-pill" data-macro-sub="eua" id="subTabEua">Macro EUA</button>
+      <button type="button" class="uni-pill" data-macro-sub="all" id="subTabAll">Ver tudo (Carry + BR + EUA)</button>
+    </div>
+    <div class="macro-uni-meta num" id="carryQuickMeta">Carregando diferencial Brasil × EUA…</div>
+  </div>
+</div>
+
+<!-- ==================== VIEW CARRY TRADE (BR x EUA) ==================== -->
+<div id="view-carry" hidden>
+  <div class="ticker-wrap" aria-label="Indicadores cruzados de Carry Trade Brasil x EUA">
+    <div id="carry-ticker" class="ticker num"><span class="ticker-empty">Calculando diferencial de juros Brasil × EUA…</span></div>
+  </div>
+
+  <main class="container stack-lg">
+    <section id="carry-hero" class="stack-md">
+      <div class="carry-hero-wrap">
+        <div class="carry-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div class="muted" style="font-size:13px;">Macroeconomia Comparada · Brasil × Estados Unidos · Fluxo de C?mbio</div>
+            <h1 id="carry-title" class="hero-h1" style="margin-top:4px;">Analisando diferencial de juros e fluxo de Carry Trade…</h1>
+            <p id="carry-sub" class="muted" style="margin:8px 0 0;line-height:1.55;"></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" id="carry-quick-actions">
+            <button type="button" class="btn sm primary" onclick="switchMacroSub('br')">Abrir Macro Brasil completo →</button>
+            <button type="button" class="btn sm" onclick="switchMacroSub('eua')">Abrir Macro EUA completo →</button>
+            <button type="button" class="btn sm" onclick="switchMacroSub('all')">Ver tudo em uma tela</button>
+          </div>
+        </div>
+
+        <div class="carry-gauge-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="muted" style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;">Termômetro Carry Trade</span>
+            <span id="carry-regime-badge" class="carry-badge neu">Calculando…</span>
+          </div>
+          <div class="carry-score-row">
+            <div>
+              <span id="carry-score-num" class="carry-score-val num">--</span>
+              <span class="muted" style="font-size:13px;font-weight:600;"> / 100</span>
+            </div>
+            <span id="carry-dolfut-bias" class="carry-badge neu" style="font-size:11.5px;">Impacto DOLFUT: --</span>
+          </div>
+          <div class="carry-meter" aria-hidden="true">
+            <div class="carry-meter-pin" id="carry-meter-pin" style="left:50%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+            <span>0 · Desmontagem (Alta USD)</span>
+            <span>50 · Neutro</span>
+            <span>100 · Forte Carry (Baixa USD)</span>
+          </div>
+          <div id="carry-score-note" style="font-size:12.5px;color:var(--muted);line-height:1.45;border-top:1px dashed var(--border);padding-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="carry-kpis" class="stack-md">
+      <div>
+        <h3 style="margin:0;font-size:17px;font-weight:700;">Carry Trade em 60 segundos</h3>
+        <p class="muted" style="margin:4px 0 0;font-size:13.5px;">Os 6 vetores que comandam a entrada ou saída de capital estrangeiro entre dólar (EUA) e real (Brasil).</p>
+      </div>
+      <div class="carry-grid-6" id="carry-sixty"></div>
+    </section>
+
+    <section id="carry-chart-sec" class="carry-card stack-md">
+      <div class="carry-card-hdr">
+        <div>
+          <h3 style="margin:0;font-size:17px;font-weight:700;">Diferencial de Juros (Selic − Fed EFFR) × Dólar PTAX</h3>
+          <p class="muted" style="margin:4px 0 0;font-size:13px;">Histórico cruzado: quando o spread amplia sem choque fiscal/global, o carrego tende a segurar ou derrubar o USD/BRL; quando estreita ou o risco dispara, há desmontagem.</p>
+        </div>
+        <div class="carry-range-btns" id="carryRangeBtns">
+          <button type="button" class="carry-range-btn" data-months="12">12M</button>
+          <button type="button" class="carry-range-btn active" data-months="24">24M</button>
+          <button type="button" class="carry-range-btn" data-months="60">5A</button>
+        </div>
+      </div>
+      <div class="carry-chart-box" id="carryChartBox">
+        <div class="muted" style="padding:28px;text-align:center;">Montando gráfico histórico de Carry Trade…</div>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);align-items:center;" id="carryChartLegend">
+        <span><span style="display:inline-block;width:12px;height:3px;background:#2563eb;vertical-align:middle;margin-right:6px;border-radius:2px;"></span>Spread Nominal Selic − EFFR (p.p., eixo esq.)</span>
+        <span><span style="display:inline-block;width:12px;height:3px;background:#ea580c;vertical-align:middle;margin-right:6px;border-radius:2px;"></span>Dólar PTAX (R$, eixo dir.)</span>
+        <span id="carryChartCorr" class="num" style="margin-left:auto;"></span>
+      </div>
+    </section>
+
+    <section id="carry-breakeven-sec" class="carry-card">
+      <div class="carry-card-hdr" style="margin-bottom:6px;">
+        <div>
+          <h3 style="margin:0;font-size:17px;font-weight:700;">Régua de Carrego &amp; Breakeven Cambial (Proteção do Real)</h3>
+          <p class="muted" style="margin:4px 0 0;font-size:13px;">Quanto o investidor estrangeiro ganha apenas carregando CDI/Selic contra Fed Funds — e até que cotação o dólar pode subir antes de anular o carrego no período.</p>
+        </div>
+      </div>
+      <div class="carry-be-grid num" id="carryBreakevenGrid"></div>
+    </section>
+
+    <section id="carry-matrix-sec" class="carry-card">
+      <div class="carry-card-hdr">
+        <div>
+          <h3 style="margin:0;font-size:17px;font-weight:700;">Matriz Comparativa Brasil × EUA → Efeito no Carry Trade &amp; DOLFUT</h3>
+          <p class="muted" style="margin:4px 0 0;font-size:13px;">Todos os grandes pilares macroeconômicos lado a lado, traduzidos para a dinâmica de fluxo cambial.</p>
+        </div>
+      </div>
+      <div class="carry-tbl-wrap">
+        <table class="carry-tbl">
+          <thead>
+            <tr>
+              <th>Pilar Macro</th>
+              <th>Brasil</th>
+              <th>Estados Unidos</th>
+              <th>Diferencial / Relativo</th>
+              <th>Efeito no Carry Trade &amp; DOLFUT</th>
+            </tr>
+          </thead>
+          <tbody id="carryMatrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="carry-reading-sec" class="carry-card">
+      <h3 style="margin:0 0 8px;font-size:17px;font-weight:700;">Leitura Estratégica: O que observar no fluxo de Carry Trade agora</h3>
+      <div id="carryStrategicText" style="font-size:14px;line-height:1.6;color:var(--text);"></div>
+      <div id="carryUpdatedLine" class="muted num" style="font-size:12px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);"></div>
+    </section>
+  </main>
+</div>
+
+<div id="carryDivBr" class="carry-divider" hidden>
+  <h2>Painel Completo — Macro Brasil</h2>
+  <button type="button" class="btn sm" onclick="switchMacroSub('carry')">↑ Voltar ao Carry Trade</button>
+</div>
+
 <div id="view-macro">
   <div class="ticker-wrap" aria-label="Indicadores principais">
     <div id="ticker" class="ticker num"><span class="ticker-empty">Carregando indicadores…</span></div>
@@ -1022,6 +1411,12 @@
 </div>
 
 <!-- ==================== VIEW 1B: PAINEL MACRO EUA ==================== -->
+
+<div id="carryDivEua" class="carry-divider" hidden>
+  <h2>Painel Completo — Macro Estados Unidos</h2>
+  <button type="button" class="btn sm" onclick="switchMacroSub('carry')">↑ Voltar ao Carry Trade</button>
+</div>
+
 <div id="view-eua" hidden>
   <div class="ticker-wrap" aria-label="Principais indicadores dos EUA">
     <div id="us-ticker" class="ticker num"><span class="ticker-empty">Carregando indicadores dos EUA…</span></div>
@@ -1939,8 +2334,7 @@ window.addEventListener('message', ev => {
 /* ============ View Switching ============ */
 function firstAllowedView() {
   const order = [
-    ['macro', CAN_MACRO_BR],
-    ['eua', CAN_MACRO_EUA],
+    ['macro', CAN_MACRO_BR || CAN_MACRO_EUA],
     ['boletim', CAN_BOLETIM || CAN_OP],
     ['noticias', CAN_NOTICIAS],
     ['monitor', CAN_MONITOR],
@@ -1950,8 +2344,8 @@ function firstAllowedView() {
   return hit ? hit[0] : 'macro';
 }
 function isViewAllowed(view) {
-  if (view === 'macro') return CAN_MACRO_BR;
-  if (view === 'eua') return CAN_MACRO_EUA;
+  if (view === 'macro') return CAN_MACRO_BR || CAN_MACRO_EUA;
+  if (view === 'eua') return CAN_MACRO_BR || CAN_MACRO_EUA;
   if (view === 'boletim') return CAN_BOLETIM || CAN_OP;
   if (view === 'noticias') return CAN_NOTICIAS;
   if (view === 'operacional') return CAN_BOLETIM || CAN_OP;
@@ -1961,6 +2355,7 @@ function isViewAllowed(view) {
 }
 function switchView(view, editionDate = null) {
   if (view === 'operacional') view = 'boletim';
+  if (view === 'eua') { MACRO_SUB_VIEW = 'eua'; view = 'macro'; }
   if (!isViewAllowed(view)) return;
   ACTIVE_VIEW = view;
   document.querySelectorAll('.mod-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
@@ -1968,11 +2363,17 @@ function switchView(view, editionDate = null) {
     const el = $('#view-' + v);
     if (el) el.hidden = (v !== view);
   });
+  if (typeof syncMacroSubVisibility === 'function') syncMacroSubVisibility();
   if (editionDate) SELECTED_DATE = editionDate;
-  if (view === 'macro' && !BR_LOADED) {
-    reloadMacro(false);
-  } else if (view === 'eua' && !US_LOADED) {
-    reloadMacroUS(false);
+  if (view === 'macro') {
+    const tks = [];
+    if (CAN_MACRO_BR && !BR_LOADED) tks.push(reloadMacro(false));
+    if (CAN_MACRO_EUA && !US_LOADED) tks.push(reloadMacroUS(false));
+    if (tks.length) {
+      Promise.all(tks).then(() => { if (typeof buildCarryTrade === 'function') buildCarryTrade(); });
+    } else if (typeof buildCarryTrade === 'function') {
+      buildCarryTrade();
+    }
   } else if (view === 'boletim') {
     ensureBulletinsLoaded().then(() => {
       if (ACTIVE_VIEW === 'boletim') { renderBulletinList(); ensureBulletinFrame('macro'); }
@@ -3311,7 +3712,7 @@ function reloadMacro(forceRefresh = false, triggerServerRefresh = false) {
       loadMacroSeries();
       buildFocus();
       loadDI();
-      buildTicker(); buildCards(); buildHero(); buildInflation(); buildJuros(); buildDI(); buildFX(); buildExplore();
+      buildTicker(); buildCards(); buildHero(); buildInflation(); buildJuros(); buildDI(); buildFX(); buildExplore(); if (typeof buildCarryTrade === 'function') buildCarryTrade();
       if (st) { st.hidden = true; st.innerHTML = ''; }
       const snapAt = window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.updatedAt
         ? new Date(window.MACRO_SNAPSHOT.updatedAt).toLocaleString('pt-BR')
@@ -3971,7 +4372,7 @@ function reloadMacroUS(forceRefresh = false, triggerServerRefresh = false) {
       });
       US_SERIES.gdp_qoq = usPts('gdp_qoq', monthsAgo(48));
       US_SERIES.dxy = usPts('dxy', monthsAgo(12));
-      buildUSTicker(); buildUSHero(); buildUSKeyMonitor(); buildUSCards(); buildUSInflation(); buildUSJuros(); buildUSExpectations(); buildUSTreasury(); buildUSClaims(); buildUSBeigeBook(); buildUSOil(); buildUSFX(); buildUSCal(); buildUSExplore();
+      buildUSTicker(); buildUSHero(); buildUSKeyMonitor(); buildUSCards(); buildUSInflation(); buildUSJuros(); buildUSExpectations(); buildUSTreasury(); buildUSClaims(); buildUSBeigeBook(); buildUSOil(); buildUSFX(); buildUSCal(); buildUSExplore(); if (typeof buildCarryTrade === 'function') buildCarryTrade();
       if (st) { st.hidden = true; st.innerHTML = ''; }
       const snapAt = window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.updatedAt
         ? new Date(window.MACRO_EUA_SNAPSHOT.updatedAt).toLocaleString('pt-BR')
@@ -3994,15 +4395,685 @@ const usSecs = [...document.querySelectorAll('#view-eua main section[id]')];
 const usLinks = [...document.querySelectorAll('#usSubnav a')];
 function syncSubnavActive() {
   if (ACTIVE_VIEW === 'macro') {
-    let cur = macroSecs[0] && macroSecs[0].id;
-    macroSecs.forEach(s => { if (s.getBoundingClientRect().top < 145) cur = s.id; });
-    macroLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-  } else if (ACTIVE_VIEW === 'eua') {
-    let cur = usSecs[0] && usSecs[0].id;
-    usSecs.forEach(s => { if (s.getBoundingClientRect().top < 145) cur = s.id; });
-    usLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    if (MACRO_SUB_VIEW === 'br' || MACRO_SUB_VIEW === 'all') {
+      let cur = macroSecs[0] && macroSecs[0].id;
+      macroSecs.forEach(s => { if (s.getBoundingClientRect().top < 175) cur = s.id; });
+      macroLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    }
+    if (MACRO_SUB_VIEW === 'eua' || MACRO_SUB_VIEW === 'all') {
+      let cur = usSecs[0] && usSecs[0].id;
+      usSecs.forEach(s => { if (s.getBoundingClientRect().top < 175) cur = s.id; });
+      usLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    }
   }
 }
+
+/* ============ Unified Macro (BR x EUA) + Carry Trade Engine ============ */
+let MACRO_SUB_VIEW = 'carry';
+let CARRY_RANGE_MONTHS = 24;
+
+function _defaultMacroSub() {
+  if (CAN_MACRO_BR && CAN_MACRO_EUA) return 'carry';
+  if (CAN_MACRO_BR) return 'br';
+  if (CAN_MACRO_EUA) return 'eua';
+  return 'carry';
+}
+
+function syncMacroSubVisibility() {
+  const bar = $('#macroUnifiedBar');
+  const vCarry = $('#view-carry');
+  const vBr = $('#view-macro');
+  const vEua = $('#view-eua');
+  const dBr = $('#carryDivBr');
+  const dEua = $('#carryDivEua');
+
+  const inMacro = (ACTIVE_VIEW === 'macro');
+  if (bar) bar.hidden = !inMacro;
+
+  if (!inMacro) {
+    if (vCarry) vCarry.hidden = true;
+    if (vBr) vBr.hidden = true;
+    if (vEua) vEua.hidden = true;
+    if (dBr) dBr.hidden = true;
+    if (dEua) dEua.hidden = true;
+    return;
+  }
+
+  // Respeita permissoes individuais
+  const bCarry = $('#subTabCarry');
+  const bBr = $('#subTabBr');
+  const bEua = $('#subTabEua');
+  const bAll = $('#subTabAll');
+  const both = CAN_MACRO_BR && CAN_MACRO_EUA;
+  if (bCarry) bCarry.hidden = !both;
+  if (bAll) bAll.hidden = !both;
+  if (bBr) bBr.hidden = !CAN_MACRO_BR;
+  if (bEua) bEua.hidden = !CAN_MACRO_EUA;
+
+  if (MACRO_SUB_VIEW === 'carry' && !both) MACRO_SUB_VIEW = _defaultMacroSub();
+  if (MACRO_SUB_VIEW === 'all' && !both) MACRO_SUB_VIEW = _defaultMacroSub();
+  if (MACRO_SUB_VIEW === 'br' && !CAN_MACRO_BR) MACRO_SUB_VIEW = _defaultMacroSub();
+  if (MACRO_SUB_VIEW === 'eua' && !CAN_MACRO_EUA) MACRO_SUB_VIEW = _defaultMacroSub();
+
+  document.querySelectorAll('#macroUnifiedBar .uni-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.macroSub === MACRO_SUB_VIEW);
+  });
+
+  if (vCarry) vCarry.hidden = !(MACRO_SUB_VIEW === 'carry' || MACRO_SUB_VIEW === 'all');
+  if (vBr) vBr.hidden = !(CAN_MACRO_BR && (MACRO_SUB_VIEW === 'br' || MACRO_SUB_VIEW === 'all'));
+  if (vEua) vEua.hidden = !(CAN_MACRO_EUA && (MACRO_SUB_VIEW === 'eua' || MACRO_SUB_VIEW === 'all'));
+  if (dBr) dBr.hidden = !(MACRO_SUB_VIEW === 'all' && CAN_MACRO_BR);
+  if (dEua) dEua.hidden = !(MACRO_SUB_VIEW === 'all' && CAN_MACRO_EUA);
+}
+
+function switchMacroSub(sub) {
+  MACRO_SUB_VIEW = sub || _defaultMacroSub();
+  if (ACTIVE_VIEW !== 'macro') {
+    switchView('macro');
+    return;
+  }
+  syncMacroSubVisibility();
+  const tasks = [];
+  if (CAN_MACRO_BR && !BR_LOADED) tasks.push(reloadMacro(false));
+  if (CAN_MACRO_EUA && !US_LOADED) tasks.push(reloadMacroUS(false));
+  if (tasks.length) {
+    Promise.all(tasks).then(() => { if (typeof buildCarryTrade === 'function') buildCarryTrade(); });
+  } else if (typeof buildCarryTrade === 'function') {
+    buildCarryTrade();
+  }
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  if (typeof syncSubnavActive === 'function') syncSubnavActive();
+}
+
+document.querySelectorAll('#macroUnifiedBar .uni-pill').forEach(btn => {
+  btn.onclick = () => switchMacroSub(btn.dataset.macroSub);
+});
+document.querySelectorAll('#carryRangeBtns .carry-range-btn').forEach(btn => {
+  btn.onclick = () => {
+    CARRY_RANGE_MONTHS = parseInt(btn.dataset.months || '24', 10) || 24;
+    document.querySelectorAll('#carryRangeBtns .carry-range-btn').forEach(b => b.classList.toggle('active', b === btn));
+    if (typeof buildCarryChart === 'function') buildCarryChart();
+  };
+});
+
+function _cParseDate(str) {
+  if (!str || typeof str !== 'string') return null;
+  const p = str.split('/');
+  if (p.length === 3) {
+    const d = parseInt(p[0], 10), m = parseInt(p[1], 10) - 1, y = parseInt(p[2], 10);
+    if (!isNaN(d) && !isNaN(m) && !isNaN(y)) return new Date(y, m, d);
+  }
+  const iso = new Date(str);
+  return isNaN(iso.getTime()) ? null : iso;
+}
+function _cLast(arr) {
+  if (!Array.isArray(arr) || !arr.length) return null;
+  for (let i = arr.length - 1; i >= 0; i--) {
+    const it = arr[i];
+    if (Array.isArray(it) && it.length >= 2 && it[1] !== null && it[1] !== undefined && !isNaN(Number(it[1]))) {
+      return { date: it[0], val: Number(it[1]) };
+    }
+  }
+  return null;
+}
+function _cPrevDays(arr, daysBack) {
+  if (!Array.isArray(arr) || arr.length < 2) return null;
+  const last = _cLast(arr);
+  if (!last) return null;
+  const dLast = _cParseDate(last.date);
+  if (!dLast) return null;
+  const target = dLast.getTime() - daysBack * 86400000;
+  let best = null;
+  for (let i = arr.length - 2; i >= 0; i--) {
+    const d = _cParseDate(arr[i][0]);
+    const v = Number(arr[i][1]);
+    if (!d || isNaN(v)) continue;
+    best = { date: arr[i][0], val: v };
+    if (d.getTime() <= target) break;
+  }
+  return best;
+}
+function _cFmt(v, dec = 2, sign = false) {
+  if (v === null || v === undefined || isNaN(v)) return '\u2014';
+  const s = (sign && v > 0 ? '+' : '') + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return s;
+}
+function _cFindDIVertex(vertices, targetYears) {
+  if (!Array.isArray(vertices) || !vertices.length) return null;
+  const targetDU = targetYears * 252;
+  let best = null, bestDiff = Infinity;
+  vertices.forEach(v => {
+    if (!Array.isArray(v) || v.length < 3) return;
+    const du = Number(v[1]);
+    const rate = Number(v[2]);
+    if (isNaN(du) || isNaN(rate) || du <= 0) return;
+    const diff = Math.abs(du - targetDU);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = { label: v[0], du, rate, ticker: v[6] || v[0] };
+    }
+  });
+  return best;
+}
+
+function buildCarryTrade() {
+  const br = window.MACRO_SNAPSHOT;
+  const us = window.MACRO_EUA_SNAPSHOT;
+  if (!br || !us || !$('#carry-sixty')) return;
+
+  const sgs = br.sgs || {};
+  const ser = us.series || {};
+  const diVerts = (br.di && br.di.vertices) || [];
+
+  const selic = _cLast(sgs.selic);
+  const cdi = _cLast(sgs.cdi);
+  const ipca12 = _cLast(sgs.ipca12);
+  const metaBr = _cLast(sgs.meta) || { val: 3.0, date: '' };
+  const ptax = _cLast(sgs.ptax);
+  const ptax30 = _cPrevDays(sgs.ptax, 30);
+  const divBr = _cLast(sgs.divida);
+  const primBr = _cLast(sgs.primario);
+  const ibc = _cLast(sgs.ibc);
+
+  const effr = _cLast(ser.effr);
+  const sofr = _cLast(ser.sofr);
+  const us2y = _cLast(ser.us2y);
+  const us10y = _cLast(ser.us10y);
+  const tips10y = _cLast(ser.tips10y);
+  const be10y = _cLast(ser.breakeven10y);
+  const pceCore = _cLast(ser.core_pce_yoy);
+  const cpiYoy = _cLast(ser.cpi_yoy);
+  const dxy = _cLast(ser.dxy);
+  const dxy30 = _cPrevDays(ser.dxy, 30);
+  const vix = _cLast(ser.vix);
+  const unrate = _cLast(ser.unrate);
+  const payroll = _cLast(ser.payroll);
+  const divUs = _cLast(ser.debt_gdp);
+  const fiscUs = _cLast(ser.fiscal_bal_12m_gdp);
+
+  const di2y = _cFindDIVertex(diVerts, 2) || _cFindDIVertex(diVerts, 1);
+  const di5y = _cFindDIVertex(diVerts, 5) || _cFindDIVertex(diVerts, 3);
+
+  const selicV = selic ? selic.val : null;
+  const effrV = effr ? effr.val : (us.fomc ? (Number(us.fomc.targetFrom) + Number(us.fomc.targetTo)) / 2 : null);
+  const spreadNom = (selicV !== null && effrV !== null) ? (selicV - effrV) : null;
+
+  // Juro real ex-post (Fisher simplificado)
+  const realBr = (selicV !== null && ipca12) ? (((1 + selicV/100)/(1 + ipca12.val/100) - 1) * 100) : null;
+  const realUsShort = (effrV !== null && pceCore) ? (((1 + effrV/100)/(1 + pceCore.val/100) - 1) * 100) : null;
+  const realUsRef = tips10y ? tips10y.val : realUsShort;
+  const spreadReal = (realBr !== null && realUsRef !== null) ? (realBr - realUsRef) : null;
+
+  const spread2y = (di2y && us2y) ? (di2y.rate - us2y.val) : null;
+  const spreadLong = (di5y && us10y) ? (di5y.rate - us10y.val) : null;
+  const carryToVol = (spreadNom !== null && vix && vix.val > 0) ? (spreadNom / vix.val) : null;
+
+  const ptaxChg30 = (ptax && ptax30 && ptax30.val) ? ((ptax.val / ptax30.val - 1) * 100) : null;
+  const dxyChg30 = (dxy && dxy30 && dxy30.val) ? ((dxy.val / dxy30.val - 1) * 100) : null;
+  const dailyCarryBps = spreadNom !== null ? (spreadNom * 100 / 252) : null;
+
+  // Score objetivo de Atratividade do Carry Trade (0 a 100)
+  let score = 50;
+  if (spreadNom !== null) score += Math.max(-18, Math.min(24, (spreadNom - 5.5) * 4.2));
+  if (spreadReal !== null) score += Math.max(-14, Math.min(18, (spreadReal - 3.0) * 3.6));
+  if (vix) {
+    if (vix.val <= 15) score += 10;
+    else if (vix.val <= 20) score += 4;
+    else if (vix.val <= 26) score -= 7;
+    else score -= 18;
+  }
+  if (dxy) {
+    if (dxy.val <= 101) score += 7;
+    else if (dxy.val <= 105) score += 1;
+    else if (dxy.val <= 108) score -= 6;
+    else score -= 12;
+  }
+  if (us10y) {
+    if (us10y.val >= 5.0) score -= 10;
+    else if (us10y.val >= 4.6) score -= 5;
+    else if (us10y.val <= 4.0) score += 6;
+  }
+  if (ipca12 && metaBr) {
+    const devBr = ipca12.val - metaBr.val;
+    if (devBr > 1.5) score -= 5;
+    else if (devBr <= 0.5) score += 4;
+  }
+  score = Math.round(Math.max(5, Math.min(96, score)));
+
+  let regimeCls = 'neu', regimeTxt = 'Carry Atrativo com Cautela', biasTxt = 'DOLFUT: Lateral / Fluxo seletivo', headline = '';
+  if (score >= 66) {
+    regimeCls = 'bull';
+    regimeTxt = 'Carry Trade Forte';
+    biasTxt = 'DOLFUT: Press\u00e3o de Baixa (Pr\u00f3-BRL)';
+    headline = `Diferencial de ${_cFmt(spreadNom, 2, true)} p.p. sustenta apetite por Carry Trade no Real`;
+  } else if (score <= 42) {
+    regimeCls = 'bear';
+    regimeTxt = 'Risco de Desmontagem';
+    biasTxt = 'DOLFUT: Press\u00e3o de Alta (Risk-off)';
+    headline = `Risco global / juros longos EUA pressionam desmontagem de Carry Trade`;
+  } else {
+    regimeCls = 'neu';
+    regimeTxt = 'Carry Alto com Filtro de Risco';
+    biasTxt = 'DOLFUT: Equil\u00edbrio (Carrego \u00d7 DXY/US10Y)';
+    headline = `Carrego elevado (${_cFmt(spreadNom, 2, true)} p.p.) disputa tra\u00e7\u00e3o contra DXY (${_cFmt(dxy && dxy.val, 2)}) e US10Y (${_cFmt(us10y && us10y.val, 2)}%)`;
+  }
+
+  // Barra rapida + Ticker cruzado
+  const qm = $('#carryQuickMeta');
+  if (qm) {
+    qm.innerHTML = `Spread Selic\u2212EFFR: <strong>${_cFmt(spreadNom, 2, true)} p.p.</strong> \u00b7 Real BR\u2212EUA: <strong>${_cFmt(spreadReal, 2, true)} p.p.</strong> \u00b7 Carry/VIX: <strong>${_cFmt(carryToVol, 2)}</strong> \u00b7 Score: <strong>${score}/100</strong>`;
+  }
+  const tk = $('#carry-ticker');
+  if (tk) {
+    const items = [
+      ['SELIC BR', _cFmt(selicV, 2) + '%'],
+      ['FED EFFR', _cFmt(effrV, 2) + '%'],
+      ['SPREAD NOMINAL', _cFmt(spreadNom, 2, true) + ' p.p.', spreadNom >= 6 ? 'up' : 'dn'],
+      ['JURO REAL BR', _cFmt(realBr, 2) + '%'],
+      ['TIPS 10Y EUA', _cFmt(tips10y && tips10y.val, 2) + '%'],
+      ['SPREAD REAL', _cFmt(spreadReal, 2, true) + ' p.p.', spreadReal >= 4 ? 'up' : 'dn'],
+      ['DI 2A \u2212 US 2Y', _cFmt(spread2y, 2, true) + ' p.p.'],
+      ['US 10Y', _cFmt(us10y && us10y.val, 2) + '%'],
+      ['PTAX', 'R$ ' + _cFmt(ptax && ptax.val, 4)],
+      ['DXY', _cFmt(dxy && dxy.val, 2)],
+      ['VIX', _cFmt(vix && vix.val, 2)],
+      ['CARRY / VIX', _cFmt(carryToVol, 2), carryToVol >= 0.45 ? 'up' : 'dn'],
+      ['CARREGO DI\u00c1RIO', _cFmt(dailyCarryBps, 1, true) + ' bps/dia'],
+    ];
+    const htmlOne = items.map(([k, v, cls]) => `<span class="tick"><span class="k">${k}</span> <strong class="${cls || ''}">${v}</strong></span>`).join('');
+    tk.innerHTML = htmlOne + htmlOne;
+  }
+
+  // Hero + Termometro
+  if ($('#carry-title')) $('#carry-title').textContent = headline;
+  if ($('#carry-sub')) {
+    $('#carry-sub').textContent =
+      `Com a Selic em ${_cFmt(selicV, 2)}% contra Fed Funds efetivo (EFFR) de ${_cFmt(effrV, 2)}%, o Brasil oferece um diferencial nominal de ${_cFmt(spreadNom, 2, true)} p.p. ` +
+      `(juro real relativo de ${_cFmt(spreadReal, 2, true)} p.p. frente ao TIPS 10Y). ` +
+      `O filtro externo marca US 10Y em ${_cFmt(us10y && us10y.val, 2)}%, DXY em ${_cFmt(dxy && dxy.val, 2)} e VIX em ${_cFmt(vix && vix.val, 2)} (rela\u00e7\u00e3o Carry/VIX de ${_cFmt(carryToVol, 2)}).`;
+  }
+  const rBadge = $('#carry-regime-badge');
+  if (rBadge) { rBadge.className = 'carry-badge ' + regimeCls; rBadge.textContent = regimeTxt; }
+  const bBadge = $('#carry-dolfut-bias');
+  if (bBadge) { bBadge.className = 'carry-badge ' + regimeCls; bBadge.textContent = biasTxt; }
+  if ($('#carry-score-num')) $('#carry-score-num').textContent = String(score);
+  if ($('#carry-meter-pin')) $('#carry-meter-pin').style.left = score + '%';
+  if ($('#carry-score-note')) {
+    $('#carry-score-note').textContent =
+      score >= 66
+        ? 'O colch\u00e3o de juros favorece a entrada de capital estrangeiro em renda fixa/derivativos BRL, amortecendo repiques do d\u00f3lar em dias sem choque externo.'
+        : (score <= 42
+          ? 'Mesmo com Selic alta, a combina\u00e7\u00e3o de juros americanos/DXY/volatilidade eleva o risco de zeragem de posi\u00e7\u00f5es vendidas em d\u00f3lar (unwind de carry).'
+          : 'O carrego do Real \u00e9 expressivo e ancora o c\u00e2mbio na margem, mas US10Y e DXY elevados mant\u00eam o estrangeiro exigente quanto ao risco fiscal local.');
+  }
+
+  // 6 KPI Cards
+  const cSixty = $('#carry-sixty');
+  if (cSixty) {
+    const devBr = (ipca12 && metaBr) ? (ipca12.val - metaBr.val) : null;
+    const devUs = pceCore ? (pceCore.val - 2.0) : null;
+    const cards = [
+      {
+        lbl: 'Diferencial Nominal (Selic \u2212 EFFR)',
+        badge: spreadNom >= 7 ? ['bull', 'Carrego Alto'] : (spreadNom >= 4.5 ? ['neu', 'Moderado'] : ['bear', 'Comprimido']),
+        val: _cFmt(spreadNom, 2, true) + ' p.p.',
+        sub: `Selic ${_cFmt(selicV, 2)}% vs. EFFR ${_cFmt(effrV, 2)}% \u00b7 Carrego bruto: ~${_cFmt(dailyCarryBps, 1)} bps/dia \u00fatil (~${_cFmt(spreadNom / 12, 2)}% ao m\u00eas).`,
+        why: 'Por que importa \u2014 \u00c9 o ganho bruto de financiar em d\u00f3lar e aplicar em real. Quanto maior, mais caro fica carregar posi\u00e7\u00e3o comprada em DOLFUT.'
+      },
+      {
+        lbl: 'Diferencial de Juro Real (BR \u2212 EUA)',
+        badge: spreadReal >= 4.5 ? ['bull', 'Pr\u00eamio Real Forte'] : (spreadReal >= 2.5 ? ['neu', 'Equilibrado'] : ['bear', 'Apertado']),
+        val: _cFmt(spreadReal, 2, true) + ' p.p.',
+        sub: `Real BR ex-post: ${_cFmt(realBr, 2)}% (Selic vs. IPCA 12m ${_cFmt(ipca12 && ipca12.val, 2)}%) \u00b7 EUA TIPS 10Y: ${_cFmt(tips10y && tips10y.val, 2)}% (EFFR\u2212PCE: ${_cFmt(realUsShort, 2)}%).`,
+        why: 'Por que importa \u2014 Investidores institucionais descontam a infla\u00e7\u00e3o antes de alocar; spread real acima de 4,5 p.p. costuma atrair fluxo estrutural.'
+      },
+      {
+        lbl: 'Spread de Curva Futura (DI 2A \u2212 US 2Y)',
+        badge: spread2y >= 7.5 ? ['bull', 'Curva Pr\u00f3-Carry'] : (spread2y >= 5 ? ['neu', 'Est\u00e1vel'] : ['bear', 'Fechando']),
+        val: _cFmt(spread2y, 2, true) + ' p.p.',
+        sub: `${di2y ? di2y.ticker + ' (' + _cFmt(di2y.rate, 2) + '%)' : 'DI 2A'} vs. US 2Y ${_cFmt(us2y && us2y.val, 2)}% \u00b7 Longo (${di5y ? di5y.ticker : 'DI'} \u2212 US10Y): ${_cFmt(spreadLong, 2, true)} p.p.`,
+        why: 'Por que importa \u2014 Mostra se o mercado precifica manuten\u00e7\u00e3o ou fechamento do carry nos pr\u00f3ximos 24 meses.'
+      },
+      {
+        lbl: '\u00cdndice Carry-to-Vol (Spread \u00f7 VIX)',
+        badge: carryToVol >= 0.50 ? ['bull', 'Alta Efici\u00eancia'] : (carryToVol >= 0.35 ? ['neu', 'Seletivo'] : ['bear', 'Vol Alta']),
+        val: _cFmt(carryToVol, 2) + 'x',
+        sub: `VIX atual: ${_cFmt(vix && vix.val, 2)} pts \u00b7 US 10Y: ${_cFmt(us10y && us10y.val, 2)}% \u00b7 Quanto menor o VIX, mais eficiente \u00e9 o carrego ajustado ao risco.`,
+        why: 'Por que importa \u2014 Fundos sistem\u00e1ticos dimensionam posi\u00e7\u00f5es por Carry/Volatilidade; picos de VIX acima de 22 costumam disparar desmontagem.'
+      },
+      {
+        lbl: 'PTAX \u00d7 DXY (Descolamento 30d)',
+        badge: (ptaxChg30 !== null && dxyChg30 !== null)
+          ? ((ptaxChg30 < dxyChg30 - 0.5) ? ['bull', 'BRL Supera DXY'] : (ptaxChg30 > dxyChg30 + 0.8 ? ['bear', 'Pr\u00eamio Local'] : ['neu', 'Em Linha']))
+          : ['neu', 'C\u00e2mbio'],
+        val: 'R$ ' + _cFmt(ptax && ptax.val, 4),
+        sub: `PTAX 30d: ${_cFmt(ptaxChg30, 2, true)}% \u00b7 DXY: ${_cFmt(dxy && dxy.val, 2)} (${_cFmt(dxyChg30, 2, true)}% em 30d).`,
+        why: 'Por que importa \u2014 Quando o DXY sobe mas a PTAX cai (ou sobe menos), o carry trade est\u00e1 atuando como amortecedor ativo do Real.'
+      },
+      {
+        lbl: 'Risco Relativo: Infla\u00e7\u00e3o & Fiscal',
+        badge: (devBr !== null && devBr > 1.5) ? ['bear', 'Aten\u00e7\u00e3o Fiscal/IPCA'] : ['neu', 'Monitorar'],
+        val: `${_cFmt(divBr && divBr.val, 1)}% vs ${_cFmt(divUs && divUs.val, 1)}%`,
+        sub: `D\u00edvida/PIB BR vs. EUA \u00b7 Desvio da meta: BR ${_cFmt(devBr, 2, true)} p.p. | EUA ${_cFmt(devUs, 2, true)} p.p. \u00b7 Prim\u00e1rio BR: ${_cFmt(primBr && primBr.val, 2)}%.`,
+        why: 'Por que importa \u2014 Deteriora\u00e7\u00e3o fiscal ou desancoragem de infla\u00e7\u00e3o corrompe o carry porque o estrangeiro exige um d\u00f3lar mais alto para entrar.'
+      }
+    ];
+    cSixty.innerHTML = cards.map(c => `
+      <div class="carry-kpi">
+        <div class="carry-kpi-top">
+          <span class="carry-kpi-lbl">${c.lbl}</span>
+          <span class="carry-badge ${c.badge[0]}" style="font-size:11px;padding:2px 8px;">${c.badge[1]}</span>
+        </div>
+        <div class="carry-kpi-val num">${c.val}</div>
+        <div class="carry-kpi-sub num">${c.sub}</div>
+        <div class="carry-kpi-why">${c.why}</div>
+      </div>
+    `).join('');
+  }
+
+  // Regua de Carrego & Breakeven Cambial
+  const beGrid = $('#carryBreakevenGrid');
+  if (beGrid && spreadNom !== null && ptax) {
+    const horizons = [
+      { lbl: '1 M\u00eas (21 d.u.)', frac: 1 / 12 },
+      { lbl: '3 Meses (63 d.u.)', frac: 3 / 12 },
+      { lbl: '6 Meses (126 d.u.)', frac: 6 / 12 },
+      { lbl: '12 Meses (252 d.u.)', frac: 1 }
+    ];
+    beGrid.innerHTML = horizons.map(h => {
+      const carryPct = (Math.pow(1 + spreadNom / 100, h.frac) - 1) * 100;
+      const beFx = ptax.val * (1 + carryPct / 100);
+      const ptsBuf = (beFx - ptax.val) * 1000;
+      return `
+        <div class="carry-be-item">
+          <div class="muted" style="font-size:12px;font-weight:700;">${h.lbl}</div>
+          <div style="font-size:21px;font-weight:800;margin:4px 0;">+${_cFmt(carryPct, 2)}%</div>
+          <div style="font-size:12.5px;color:var(--text);">Breakeven: <strong>R$ ${_cFmt(beFx, 4)}</strong></div>
+          <div class="muted" style="font-size:11.5px;margin-top:2px;">Colch\u00e3o de +${Math.round(ptsBuf)} pts no d\u00f3lar</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Matriz Comparativa Brasil x EUA
+  const tbody = $('#carryMatrixBody');
+  if (tbody) {
+    const rows = [
+      [
+        'Taxa B\u00e1sica (Pol\u00edtica Monet\u00e1ria)',
+        `Selic ${_cFmt(selicV, 2)}% (CDI ${_cFmt(cdi && cdi.val, 2)}%)`,
+        `EFFR ${_cFmt(effrV, 2)}% (Faixa ${us.fomc ? _cFmt(us.fomc.targetFrom, 2) + '\u2013' + _cFmt(us.fomc.targetTo, 2) + '%' : '\u2014'})`,
+        `${_cFmt(spreadNom, 2, true)} p.p.`,
+        spreadNom >= 7 ? ['bull', 'Pr\u00f3-Carry / Baixa DOLFUT', 'Diferencial nominal robusto incentiva tomada em USD e aplica\u00e7\u00e3o em BRL.']
+          : ['neu', 'Neutro / Moderado', 'Carrego menor reduz o custo de carregar posi\u00e7\u00e3o comprada em d\u00f3lar.']
+      ],
+      [
+        'Infla\u00e7\u00e3o 12m vs. Meta',
+        `IPCA ${_cFmt(ipca12 && ipca12.val, 2)}% (Meta ${_cFmt(metaBr.val, 2)}%)`,
+        `Core PCE ${_cFmt(pceCore && pceCore.val, 2)}% ? CPI ${_cFmt(cpiYoy && cpiYoy.val, 2)}% (Meta 2,00%)`,
+        `BR ${_cFmt(ipca12 && (ipca12.val - metaBr.val), 2, true)} vs EUA ${_cFmt(pceCore && (pceCore.val - 2), 2, true)} p.p.`,
+        (pceCore && pceCore.val > 2.8)
+          ? ['bear', 'Press\u00e3o EUA / Alerta', 'Core PCE bem acima de 2% mant\u00e9m o Fed travado (higher-for-longer), limitando al\u00edvio do d\u00f3lar.']
+          : ['bull', 'Desinfla\u00e7\u00e3o / Pr\u00f3-Carry', 'Al\u00edvio inflacion\u00e1rio nos EUA abre espa\u00e7o para queda dos juros americanos e fortalecimento do carry.']
+      ],
+      [
+        'Juro Real',
+        `${_cFmt(realBr, 2)}% a.a. (ex-post)`,
+        `TIPS 10Y ${_cFmt(tips10y && tips10y.val, 2)}% (Curto ${_cFmt(realUsShort, 2)}%)`,
+        `${_cFmt(spreadReal, 2, true)} p.p.`,
+        spreadReal >= 4.5 ? ['bull', 'Atrativo p/ Estrangeiro', 'Retorno real brasileiro continua entre os maiores do mundo emergente.']
+          : ['neu', 'Competitivo c/ Ressalva', 'TIPS 10Y elevado compete diretamente por capital global de renda fixa.']
+      ],
+      [
+        'Curva Curta (2 Anos)',
+        di2y ? `${di2y.ticker}: ${_cFmt(di2y.rate, 2)}%` : '\u2014',
+        `Treasury 2Y: ${_cFmt(us2y && us2y.val, 2)}%`,
+        `${_cFmt(spread2y, 2, true)} p.p.`,
+        spread2y >= 7.5 ? ['bull', 'Carry Blindado 24M', 'Mercado precifica diferencial elevado mantido no horizonte de 2 anos.']
+          : ['neu', 'Em Transi\u00e7\u00e3o', 'Estreitamento da ponta curta reduz o atrativo para novos fluxos de carry.']
+      ],
+      [
+        'Curva Longa (Pr\u00eamio de Prazo)',
+        di5y ? `${di5y.ticker}: ${_cFmt(di5y.rate, 2)}%` : '\u2014',
+        `Treasury 10Y: ${_cFmt(us10y && us10y.val, 2)}% (Breakeven ${_cFmt(be10y && be10y.val, 2)}%)`,
+        `${_cFmt(spreadLong, 2, true)} p.p.`,
+        (us10y && us10y.val >= 4.75)
+          ? ['bear', 'US10Y Alto / Freio', 'Treasury 10Y pr\u00f3ximo de 5% suga liquidez global e pressiona moedas emergentes.']
+          : ['bull', 'Janela Favor\u00e1vel', 'Juros longos EUA comportados liberam apetite a risco em emergentes.']
+      ],
+      [
+        'C\u00e2mbio & D\u00f3lar Global',
+        `PTAX R$ ${_cFmt(ptax && ptax.val, 4)} (${_cFmt(ptaxChg30, 2, true)}% 30d)`,
+        `DXY ${_cFmt(dxy && dxy.val, 2)} (${_cFmt(dxyChg30, 2, true)}% 30d)`,
+        (ptaxChg30 !== null && dxyChg30 !== null) ? `${_cFmt(ptaxChg30 - dxyChg30, 2, true)} p.p. (BRL vs DXY)` : '\u2014',
+        (dxy && dxy.val >= 105.5)
+          ? ['bear', 'DXY Forte / Vento Contra', 'D\u00f3lar global forte acima de 105,5 exige maior fluxo de carry para derrubar o USD/BRL.']
+          : ['bull', 'DXY Comportado', 'D\u00f3lar global mais fraco potencializa o efeito do carry na queda do USD/BRL.']
+      ],
+      [
+        'Volatilidade & Apetite a Risco',
+        `Carry/VIX: ${_cFmt(carryToVol, 2)}x`,
+        `VIX: ${_cFmt(vix && vix.val, 2)} pts`,
+        vix && vix.val < 18 ? 'Ambiente prop\u00edcio' : 'Volatilidade elevada',
+        (vix && vix.val <= 18.5)
+          ? ['bull', 'Pr\u00f3-Carry', 'VIX controlado favorece alavancagem gradual em opera\u00e7\u00f5es de carrego.']
+          : ['bear', 'Risco de Unwind', 'Aumento de volatilidade derruba a raz\u00e3o retorno/risco do carry trade.']
+      ],
+      [
+        'Atividade & Mercado de Trabalho',
+        `IBC-Br ${_cFmt(ibc && ibc.val, 2)} pts`,
+        `Desemprego ${_cFmt(unrate && unrate.val, 1)}% ? Payroll ${_cFmt(payroll && payroll.val, 0, true)} mil`,
+        'Diverg\u00eancia c\u00edclica',
+        (payroll && payroll.val < 80)
+          ? ['bull', 'EUA Desacelerando', 'Arrefecimento no trabalho americano aumenta chance de cortes do Fed (positivo p/ carry BR).']
+          : ['neu', 'Atividade Resiliente', 'Emprego firme nos EUA adia cortes de juros e mant\u00e9m o d\u00f3lar sustentado.']
+      ],
+      [
+        'Fiscal & Solv\u00eancia',
+        `D\u00edvida/PIB ${_cFmt(divBr && divBr.val, 2)}% ? Prim\u00e1rio ${_cFmt(primBr && primBr.val, 2)}%`,
+        `D\u00edvida/PIB ${_cFmt(divUs && divUs.val, 1)}% ? D\u00e9ficit 12m ${_cFmt(fiscUs && fiscUs.val, 2)}%`,
+        'Pr\u00eamio soberano',
+        (divBr && divBr.val >= 68)
+          ? ['neu', 'Risco Fiscal no Radar', 'Embora a d\u00edvida EUA seja maior, o Brasil paga pr\u00eamio cambial imediato a cada ru\u00eddo fiscal.']
+          : ['bull', 'Fiscal Ancorado', 'Trajet\u00f3ria fiscal controlada reduz o pr\u00eamio exigido sobre o Real.']
+      ]
+    ];
+
+    tbody.innerHTML = rows.map(([pilar, cBr, cUs, diff, eff]) => `
+      <tr>
+        <td><strong>${pilar}</strong></td>
+        <td class="num">${cBr}</td>
+        <td class="num">${cUs}</td>
+        <td class="num"><strong>${diff}</strong></td>
+        <td>
+          <span class="carry-badge ${eff[0]}" style="font-size:11px;padding:2px 8px;margin-bottom:4px;">${eff[1]}</span>
+          <div class="muted" style="font-size:12.5px;line-height:1.4;">${eff[2]}</div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // Leitura Estrategica
+  const stEl = $('#carryStrategicText');
+  if (stEl) {
+    stEl.innerHTML =
+      `<p style="margin:0 0 10px;"><strong>1. For\u00e7a do Carrego Hoje:</strong> Com spread nominal de <strong>${_cFmt(spreadNom, 2, true)} p.p.</strong> (Selic ${_cFmt(selicV, 2)}% \u2212 EFFR ${_cFmt(effrV, 2)}%) e spread real de <strong>${_cFmt(spreadReal, 2, true)} p.p.</strong> frente ao TIPS 10Y, o investidor estrangeiro recebe cerca de <strong>${_cFmt(dailyCarryBps, 1)} bps por dia \u00fatil</strong> para permanecer aplicado em Real. Na pr\u00e1tica, isso cria um <em>colch\u00e3o natural</em> contra altas cont\u00ednuas do d\u00f3lar enquanto o cen\u00e1rio externo n\u00e3o sofrer choque de liquidez.</p>` +
+      `<p style="margin:0 0 10px;"><strong>2. O Filtro Americano (Onde o Carry pode travar):</strong> Do lado dos EUA, o Core PCE em <strong>${_cFmt(pceCore && pceCore.val, 2)}%</strong> (acima da meta de 2%) mant\u00e9m o Treasury 10Y em <strong>${_cFmt(us10y && us10y.val, 2)}%</strong> e o DXY em <strong>${_cFmt(dxy && dxy.val, 2)}</strong>. Se o US 10Y romper com for\u00e7a acima de 5,00% ou o VIX saltar acima de 20\u201322 pts, a raz\u00e3o Carry/VIX (hoje em <strong>${_cFmt(carryToVol, 2)}x</strong>) cai rapidamente e dispara zeragem t\u00e1tica de posi\u00e7\u00f5es vendidas em DOLFUT.</p>` +
+      `<p style="margin:0;"><strong>3. Regra Pr\u00e1tica para Operar DOLFUT:</strong> <em>Carry Trade vence em dias de VIX baixo + US 10Y est\u00e1vel/em queda + aus\u00eancia de ru\u00eddo fiscal BR</em> (priorizando vendas em repiques). <em>Desmontagem de Carry vence em dias de VIX subindo + US 10Y/DXY acelerando + curva DI abrindo por risco local</em> (quando o carrego deixa de segurar o c\u00e2mbio).</p>`;
+  }
+
+  const upEl = $('#carryUpdatedLine');
+  if (upEl) {
+    const brAt = br.updatedAt ? new Date(br.updatedAt).toLocaleString('pt-BR') : '\u2014';
+    const usAt = us.updatedAt ? new Date(us.updatedAt).toLocaleString('pt-BR') : '\u2014';
+    upEl.innerHTML = `Fontes ao vivo sincronizadas \u00b7 Macro Brasil: ${brAt} \u00b7 Macro EUA: ${usAt} \u00b7 <button type="button" class="btn-link" onclick="Promise.all([reloadMacro(true), reloadMacroUS(true)]).then(buildCarryTrade)">Atualizar ambos agora</button>`;
+  }
+
+  buildCarryChart();
+}
+
+function buildCarryChart() {
+  const box = $('#carryChartBox');
+  const br = window.MACRO_SNAPSHOT;
+  const us = window.MACRO_EUA_SNAPSHOT;
+  if (!box || !br || !us) return;
+
+  const selicArr = (br.sgs && br.sgs.selic) || [];
+  const ptaxArr = (br.sgs && br.sgs.ptax) || [];
+  const effrArr = (us.series && us.series.effr) || [];
+  if (!selicArr.length || !ptaxArr.length || !effrArr.length) {
+    box.innerHTML = '<div class="muted" style="padding:24px;text-align:center;">S\u00e9ries insuficientes para montar o gr\u00e1fico hist\u00f3rico.</div>';
+    return;
+  }
+
+  // Agrupa por mes (YYYY-MM) pegando o ultimo valor de cada mes
+  const toMonthly = (arr) => {
+    const map = new Map();
+    arr.forEach(it => {
+      if (!Array.isArray(it) || it.length < 2) return;
+      const d = _cParseDate(it[0]);
+      const v = Number(it[1]);
+      if (!d || isNaN(v)) return;
+      const ym = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      map.set(ym, { ym, date: it[0], val: v });
+    });
+    return map;
+  };
+
+  const mSelic = toMonthly(selicArr);
+  const mPtax = toMonthly(ptaxArr);
+  const mEffr = toMonthly(effrArr);
+
+  const allMonths = [...new Set([...mSelic.keys(), ...mPtax.keys(), ...mEffr.keys()])].sort();
+  let lastS = null, lastE = null, lastP = null;
+  const pts = [];
+  allMonths.forEach(ym => {
+    if (mSelic.has(ym)) lastS = mSelic.get(ym).val;
+    if (mEffr.has(ym)) lastE = mEffr.get(ym).val;
+    if (mPtax.has(ym)) lastP = mPtax.get(ym).val;
+    if (lastS !== null && lastE !== null && lastP !== null) {
+      pts.push({ ym, spread: lastS - lastE, ptax: lastP, selic: lastS, effr: lastE });
+    }
+  });
+
+  const sliced = pts.slice(-CARRY_RANGE_MONTHS);
+  if (sliced.length < 3) {
+    box.innerHTML = '<div class="muted" style="padding:24px;text-align:center;">Poucos pontos comuns no per\u00edodo selecionado.</div>';
+    return;
+  }
+
+  // Correlacao de Pearson entre spread e PTAX no periodo
+  const n = sliced.length;
+  const meanS = sliced.reduce((a, p) => a + p.spread, 0) / n;
+  const meanP = sliced.reduce((a, p) => a + p.ptax, 0) / n;
+  let num = 0, denS = 0, denP = 0;
+  sliced.forEach(p => {
+    const ds = p.spread - meanS, dp = p.ptax - meanP;
+    num += ds * dp; denS += ds * ds; denP += dp * dp;
+  });
+  const corr = (denS > 0 && denP > 0) ? (num / Math.sqrt(denS * denP)) : null;
+  const corrEl = $('#carryChartCorr');
+  if (corrEl) {
+    corrEl.textContent = corr !== null ? `Correla\u00e7\u00e3o (${CARRY_RANGE_MONTHS}M): ${_cFmt(corr, 2)}` : '';
+  }
+
+  const W = 980, H = 270, padL = 52, padR = 56, padT = 18, padB = 32;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const sVals = sliced.map(p => p.spread);
+  const pVals = sliced.map(p => p.ptax);
+  let sMin = Math.min(...sVals), sMax = Math.max(...sVals);
+  let pMin = Math.min(...pVals), pMax = Math.max(...pVals);
+  const sPad = Math.max(0.4, (sMax - sMin) * 0.14); sMin -= sPad; sMax += sPad;
+  const pPad = Math.max(0.15, (pMax - pMin) * 0.14); pMin -= pPad; pMax += pPad;
+
+  const xOf = (i) => padL + (i / (n - 1)) * plotW;
+  const yS = (v) => padT + (1 - (v - sMin) / (sMax - sMin)) * plotH;
+  const yP = (v) => padT + (1 - (v - pMin) / (pMax - pMin)) * plotH;
+
+  const pathS = sliced.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yS(p.spread).toFixed(1)}`).join(' ');
+  const areaS = pathS + ` L${xOf(n - 1).toFixed(1)},${(padT + plotH).toFixed(1)} L${xOf(0).toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+  const pathP = sliced.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yP(p.ptax).toFixed(1)}`).join(' ');
+
+  const ticks = 4;
+  let gridSvg = '';
+  for (let t = 0; t <= ticks; t++) {
+    const frac = t / ticks;
+    const y = padT + frac * plotH;
+    const sv = sMax - frac * (sMax - sMin);
+    const pv = pMax - frac * (pMax - pMin);
+    gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.10" stroke-dasharray="3,3"/>`;
+    gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#2563eb" font-size="11" font-weight="600">${_cFmt(sv, 1)}%</text>`;
+    gridSvg += `<text x="${W - padR + 8}" y="${(y + 4).toFixed(1)}" text-anchor="start" fill="#ea580c" font-size="11" font-weight="600">${_cFmt(pv, 2)}</text>`;
+  }
+
+  const xTickCount = Math.min(6, n);
+  let xLabels = '';
+  for (let k = 0; k < xTickCount; k++) {
+    const idx = Math.round(k * (n - 1) / (xTickCount - 1));
+    const ym = sliced[idx].ym.split('-');
+    const lbl = ym[1] + '/' + ym[0].slice(2);
+    xLabels += `<text x="${xOf(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="currentColor" fill-opacity="0.55" font-size="11">${lbl}</text>`;
+  }
+
+  box.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" id="carrySvg">
+      <defs>
+        <linearGradient id="carryAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01"/>
+        </linearGradient>
+      </defs>
+      ${gridSvg}
+      ${xLabels}
+      <path d="${areaS}" fill="url(#carryAreaGrad)"/>
+      <path d="${pathS}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="${pathP}" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round"/>
+      <line id="carryHoverLine" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3,3" style="display:none;"/>
+      <circle id="carryDotS" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="2" style="display:none;"/>
+      <circle id="carryDotP" r="4.5" fill="#ea580c" stroke="#fff" stroke-width="2" style="display:none;"/>
+      <rect id="carryHitArea" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;"/>
+    </svg>
+    <div class="carry-chart-tip num" id="carryChartTip"></div>
+  `;
+
+  const hit = $('#carryHitArea');
+  const tip = $('#carryChartTip');
+  const hLine = $('#carryHoverLine');
+  const dotS = $('#carryDotS');
+  const dotP = $('#carryDotP');
+  if (hit && tip) {
+    hit.addEventListener('mousemove', (ev) => {
+      const rect = hit.getBoundingClientRect();
+      const rel = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+      const idx = Math.round(rel * (n - 1));
+      const p = sliced[idx];
+      const cx = xOf(idx), cys = yS(p.spread), cyp = yP(p.ptax);
+      hLine.setAttribute('x1', cx); hLine.setAttribute('x2', cx); hLine.style.display = '';
+      dotS.setAttribute('cx', cx); dotS.setAttribute('cy', cys); dotS.style.display = '';
+      dotP.setAttribute('cx', cx); dotP.setAttribute('cy', cyp); dotP.style.display = '';
+      const [yy, mm] = p.ym.split('-');
+      tip.innerHTML =
+        `<div style="font-weight:700;margin-bottom:4px;">${mm}/${yy}</div>` +
+        `<div style="color:#2563eb;">Spread: <strong>${_cFmt(p.spread, 2, true)} p.p.</strong></div>` +
+        `<div class="muted" style="font-size:11px;">Selic ${_cFmt(p.selic, 2)}% \u2212 EFFR ${_cFmt(p.effr, 2)}%</div>` +
+        `<div style="color:#ea580c;margin-top:3px;">PTAX: <strong>R$ ${_cFmt(p.ptax, 4)}</strong></div>`;
+      tip.style.display = 'block';
+      const boxRect = box.getBoundingClientRect();
+      const leftPx = ev.clientX - boxRect.left + 14;
+      tip.style.left = (leftPx + 185 > boxRect.width ? Math.max(8, leftPx - 205) : leftPx) + 'px';
+      tip.style.top = '16px';
+    });
+    hit.addEventListener('mouseleave', () => {
+      hLine.style.display = 'none';
+      dotS.style.display = 'none';
+      dotP.style.display = 'none';
+      tip.style.display = 'none';
+    });
+  }
+}
+
 window.addEventListener('scroll', syncSubnavActive, { passive: true });
 
 /* ============ Monitor Macro Engine ============ */
@@ -5877,8 +6948,9 @@ async function startPortalWithUser(user) {
       if (v) v.remove();
     }
   };
-  toggleMod('#tabMacroBr', '#view-macro', CAN_MACRO_BR);
-  toggleMod('#tabMacroEua', '#view-eua', CAN_MACRO_EUA);
+  toggleMod('#tabMacroBr', '#view-macro', CAN_MACRO_BR || CAN_MACRO_EUA);
+  if ($('#tabMacroEua')) { $('#tabMacroEua').hidden = true; $('#tabMacroEua').style.display = 'none'; }
+  if (typeof syncMacroSubVisibility === 'function') syncMacroSubVisibility();
   toggleMod('#tabBoletim', '#view-boletim', CAN_BOLETIM || CAN_OP);
   if ($('#tabOperacional')) $('#tabOperacional').hidden = true;
   if ($('#view-operacional')) $('#view-operacional').hidden = true;
