@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T02:57:24Z",
+  "updatedAt": "2026-12-20T03:57:38Z",
   "sgs": {
     "ipca": [
       [
@@ -1448,10 +1448,6 @@
       ]
     ],
     "selic_ad": [
-      [
-        "21/12/2016",
-        0.050788
-      ],
       [
         "22/12/2016",
         0.050788
@@ -11482,10 +11478,6 @@
       ]
     ],
     "cdi_ad": [
-      [
-        "21/12/2016",
-        0.050718
-      ],
       [
         "22/12/2016",
         0.050718
@@ -24259,6 +24251,10 @@
       [
         "19/12/2026",
         13.75
+      ],
+      [
+        "20/12/2026",
+        13.75
       ]
     ],
     "cdi": [
@@ -26144,10 +26140,6 @@
       ]
     ],
     "ptax": [
-      [
-        "21/12/2016",
-        3.3297
-      ],
       [
         "22/12/2016",
         3.3302
@@ -40223,131 +40215,11 @@
         "Data": "2026-11-05",
         "DataReferencia": "2026",
         "Mediana": 5.35
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-11-04",
-        "DataReferencia": "2030",
-        "Mediana": 10.0
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-11-04",
-        "DataReferencia": "2029",
-        "Mediana": 10.25
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-11-04",
-        "DataReferencia": "2028",
-        "Mediana": 11.0
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-11-04",
-        "DataReferencia": "2027",
-        "Mediana": 12.5
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-11-04",
-        "DataReferencia": "2026",
-        "Mediana": 13.5
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-11-04",
-        "DataReferencia": "2030",
-        "Mediana": 2.0
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-11-04",
-        "DataReferencia": "2029",
-        "Mediana": 2.0
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-11-04",
-        "DataReferencia": "2028",
-        "Mediana": 1.8
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-11-04",
-        "DataReferencia": "2027",
-        "Mediana": 1.17
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-11-04",
-        "DataReferencia": "2026",
-        "Mediana": 1.7579
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-11-04",
-        "DataReferencia": "2030",
-        "Mediana": 3.86
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-11-04",
-        "DataReferencia": "2029",
-        "Mediana": 3.995
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-11-04",
-        "DataReferencia": "2028",
-        "Mediana": 4.0
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-11-04",
-        "DataReferencia": "2027",
-        "Mediana": 4.7988
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-11-04",
-        "DataReferencia": "2026",
-        "Mediana": 5.2166
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-11-04",
-        "DataReferencia": "2030",
-        "Mediana": 5.5
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-11-04",
-        "DataReferencia": "2029",
-        "Mediana": 5.45
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-11-04",
-        "DataReferencia": "2028",
-        "Mediana": 5.41
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-11-04",
-        "DataReferencia": "2027",
-        "Mediana": 5.4
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-11-04",
-        "DataReferencia": "2026",
-        "Mediana": 5.35
       }
     ]
   },
   "di": {
-    "asOf": "2026-12-19 23:57:25",
+    "asOf": "2026-12-20 00:57:39",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
@@ -40773,8 +40645,8 @@
     ]
   },
   "calendar": {
-    "from": "2026-12-19",
-    "to": "2026-12-26",
+    "from": "2026-12-20",
+    "to": "2026-12-27",
     "source": "TradingView",
     "events": [
       {
