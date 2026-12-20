@@ -781,7 +781,7 @@
 .macro-uni-inner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 7px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1024,7 +1024,7 @@
 
 /* ===== Integrated 6-Pillar Macro + Carry Trade Flow (Zero Breaks) ===== */
 .uni-pillar {
-  scroll-margin-top: 118px;
+  scroll-margin-top: 175px;
   padding-top: 8px;
 }
 .uni-pillar-hdr {
@@ -4709,18 +4709,65 @@ const macroSecs = [...document.querySelectorAll('#view-macro main section[id]')]
 const macroLinks = [...document.querySelectorAll('#macroSubnav a')];
 const usSecs = [...document.querySelectorAll('#view-eua main section[id]')];
 const usLinks = [...document.querySelectorAll('#usSubnav a')];
-function syncSubnavActive() {
-  if (ACTIVE_VIEW === 'macro') {
-    const ids = ['uni-carry', 'uni-inflacao', 'uni-juros', 'uni-trabalho', 'uni-fiscal', 'uni-risco', 'uni-dados'];
-    let cur = ids[0];
-    ids.forEach(id => {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top < 175) cur = id;
-    });
-    document.querySelectorAll('#uniMacroNav a[data-uni-sec]').forEach(a => {
-      a.classList.toggle('active', a.dataset.uniSec === cur);
-    });
+let UNI_SPY_LOCK_UNTIL = 0;
+let UNI_FORCED_SEC = null;
+
+function _uniStickyOffset() {
+  const bar = document.getElementById('macroUnifiedBar');
+  if (bar && !bar.hidden) {
+    const r = bar.getBoundingClientRect();
+    if (r.height > 0) return Math.ceil(r.bottom);
   }
+  return 118;
+}
+
+function _setUniActivePill(secId) {
+  document.querySelectorAll('#uniMacroNav a[data-uni-sec]').forEach(a => {
+    a.classList.toggle('active', a.dataset.uniSec === secId);
+  });
+}
+
+function _bindUniNavClicks() {
+  const nav = document.getElementById('uniMacroNav');
+  if (!nav || nav.dataset.boundSpy) return;
+  nav.dataset.boundSpy = '1';
+  nav.querySelectorAll('a[data-uni-sec]').forEach(a => {
+    a.addEventListener('click', (ev) => {
+      const secId = a.dataset.uniSec;
+      const target = document.getElementById(secId);
+      if (!target) return;
+      ev.preventDefault();
+      UNI_FORCED_SEC = secId;
+      UNI_SPY_LOCK_UNTIL = Date.now() + 800;
+      _setUniActivePill(secId);
+      const offset = _uniStickyOffset() + 14;
+      const y = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+      window.scrollTo({ top: y, behavior: 'smooth' });
+      try { history.replaceState(null, '', '#' + secId); } catch(e) {}
+    });
+  });
+}
+
+function syncSubnavActive() {
+  if (ACTIVE_VIEW !== 'macro') return;
+  _bindUniNavClicks();
+  if (Date.now() < UNI_SPY_LOCK_UNTIL && UNI_FORCED_SEC) {
+    _setUniActivePill(UNI_FORCED_SEC);
+    return;
+  }
+  const ids = ['uni-carry', 'uni-inflacao', 'uni-juros', 'uni-trabalho', 'uni-fiscal', 'uni-risco', 'uni-dados'];
+  const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+  if (atBottom) {
+    _setUniActivePill('uni-dados');
+    return;
+  }
+  const threshold = _uniStickyOffset() + 90;
+  let cur = ids[0];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= threshold) cur = id;
+  });
+  _setUniActivePill(cur);
 }
 
 /* ============ Unified Macro (BR x EUA) + Carry Trade Engine ============ */
