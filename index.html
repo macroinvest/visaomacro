@@ -3678,11 +3678,6 @@ async function loadAdmin() {
       dlg.showModal();
     };
   });
-      const d = await r.json().catch(() => ({}));
-      showAdminToast(r.ok ? `Usuário ${btn.dataset.uname} excluído.` : (d.error || 'Erro ao excluir.'), r.ok);
-      loadAdmin();
-    };
-  });
 }
 
 if ($('#toggleKeyBtn')) $('#toggleKeyBtn').onclick = () => {
