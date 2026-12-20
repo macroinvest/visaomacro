@@ -3292,7 +3292,7 @@ function _stitchUnifiedBulletin(macroHtml, opHtml) {
 
   const dtTitle = (mDoc.title || oDoc.title || 'Boletim Di\u00e1rio').replace(/</g, '&lt;');
   const mDateMatch = (oDoc.body.textContent || mDoc.body.textContent || '').match(/\b\d{2}\/\d{2}\/\d{4}\b/);
-  const dtBrand = mDateMatch ? mDateMatch[0] : '';
+  const dtBrand = (typeof SELECTED_DATE === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(SELECTED_DATE)) ? fmtISOBr(SELECTED_DATE) : (mDateMatch ? mDateMatch[0] : '');
 
   const themeNow = (typeof currentTheme === 'function' ? currentTheme() : 'light');
   const unifiedCss = [
