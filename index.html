@@ -1275,6 +1275,19 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
   background: rgba(59, 130, 246, 0.16) !important;
 }
 
+
+/* carry-ticker-spacing */
+#carry-ticker .tick,
+#carry-ticker .ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 22px;
+  border-right: 1px solid var(--border, #cbd5e1);
+  white-space: nowrap;
+}
+#carry-ticker .tick .k { color: var(--muted, #64748b); font-weight: 600; }
+#carry-ticker .tick strong { font-variant-numeric: tabular-nums; }
 </style>
 <script>
 (function() {
@@ -1379,7 +1392,7 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
       <div class="carry-hero-wrap">
         <div class="carry-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
           <div>
-            <div class="muted" style="font-size:13px;">Macroeconomia Comparada · Brasil × Estados Unidos · Fluxo de C?mbio</div>
+            <div class="muted" style="font-size:13px;">Macroeconomia Comparada · Brasil × Estados Unidos · Fluxo de Câmbio</div>
             <h1 id="carry-title" class="hero-h1" style="margin-top:4px;">Analisando diferencial de juros e fluxo de Carry Trade…</h1>
             <p id="carry-sub" class="muted" style="margin:8px 0 0;line-height:1.55;"></p>
           </div>
