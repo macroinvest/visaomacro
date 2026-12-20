@@ -2173,35 +2173,318 @@ function syncOpControls() {
     ${cur.levelsText ? `<div class="bridge-levels num" style="margin-top:8px;">${esc(cur.levelsText)}</div>` : ''}`;
 }
 
+
+/* ============ Costura Unificada (Modelo 11/12/2026) ============ */
+function _stitchUnifiedBulletin(macroHtml, opHtml) {
+  const parser = new DOMParser();
+  const mDoc = parser.parseFromString(macroHtml || '', 'text/html');
+  const oDoc = parser.parseFromString(opHtml || '', 'text/html');
+
+  const isSkipTag = (el) => {
+    if (!el || el.nodeType !== 1) return true;
+    const tag = el.tagName.toUpperCase();
+    if (tag === 'NAV' || tag === 'HEADER' || tag === 'FOOTER' || tag === 'SCRIPT' || tag === 'STYLE') return true;
+    if (el.classList.contains('portal-subbar')) return true;
+    return false;
+  };
+
+  function collectFrom(doc) {
+    const out = { header: null, hero: null, legend: null, blocks: [], footer: null };
+    out.header = doc.querySelector('header.hdr, header');
+    out.footer = doc.querySelector('footer');
+    const root = doc.querySelector('.container, #topo, main') || doc.body;
+    Array.from(root.children).forEach(el => {
+      if (isSkipTag(el)) return;
+      if (el.id === 'op-abertura') {
+        const innerHero = el.querySelector('section.hero, div.hero');
+        if (innerHero) { if (!out.hero) out.hero = innerHero; }
+        else if (!out.hero) out.hero = el;
+        return;
+      }
+      if ((el.tagName === 'SECTION' || el.tagName === 'DIV') && el.classList.contains('hero')) {
+        if (!out.hero) out.hero = el;
+        return;
+      }
+      if (el.classList.contains('legend-bar')) {
+        if (!out.legend) out.legend = el;
+        return;
+      }
+      out.blocks.push(el);
+    });
+    return out;
+  }
+
+  const m = collectFrom(mDoc);
+  const o = collectFrom(oDoc);
+
+  // Header preferencial: o que tiver .hdr-badge (vi?s + Fech/Ajuste/POC/FRP0/CME)
+  let headerEl = (o.header && o.header.querySelector('.hdr-badge')) ? o.header
+    : (m.header && m.header.querySelector('.hdr-badge')) ? m.header
+    : (o.header || m.header);
+
+  // Hero: garante paineis recolhiveis mesmo nas edicoes antigas
+  let heroEl = o.hero || m.hero;
+  let heroHtml = '';
+  if (heroEl) {
+    if (!heroEl.querySelector('.hero-panel-block')) {
+      const topGrid = heroEl.querySelector('.hero-top-grid');
+      const cardsGrid = heroEl.querySelector('.hero-cards-grid');
+      if (topGrid || cardsGrid) {
+        const wrap = [];
+        if (topGrid) {
+          wrap.push(
+            '<div class="part-block hero-panel-block" id="painel-cotacoes">' +
+            '<div class="part-hdr" onclick="togglePart(this)"><h2>PAINEL DE COTA\u00c7\u00d5ES (6 MERCADOS)</h2><span class="toggle-icon">\u25be RECOLHER</span></div>' +
+            '<div class="part-body">' + topGrid.outerHTML + '</div></div>'
+          );
+        }
+        if (cardsGrid) {
+          const nCards = cardsGrid.querySelectorAll('.hero-card').length;
+          wrap.push(
+            '<div class="part-block hero-panel-block" id="painel-leitura-dolfut">' +
+            '<div class="part-hdr" onclick="togglePart(this)"><h2>DIAGN\u00d3STICO E LEITURA DOLFUT (' + nCards + ' PILARES)</h2><span class="toggle-icon">\u25be RECOLHER</span></div>' +
+            '<div class="part-body">' + cardsGrid.outerHTML + '</div></div>'
+          );
+        }
+        heroHtml = '<section class="hero">' + wrap.join('\n') + '</section>';
+      } else {
+        heroHtml = heroEl.outerHTML;
+      }
+    } else {
+      heroHtml = heroEl.outerHTML;
+    }
+  }
+
+  // Legenda
+  let legendHtml = (m.legend || o.legend) ? (m.legend || o.legend).outerHTML : (
+    '<div class="legend-bar">' +
+    '<strong>Legenda Direcional (\u00d3tica Exclusiva DOLFUT):</strong> ' +
+    '<span><span class="wdo-pill up">\u25b2 Alta DOLFUT</span> Fator pressiona d\u00f3lar para cima (enfraquece BRL / risk-off)</span> ' +
+    '<span><span class="wdo-pill dn">\u25bc Baixa DOLFUT</span> Fator pressiona d\u00f3lar para baixo (fortalece BRL / entrada de fluxo)</span> ' +
+    '<span><span class="wdo-pill neu">\u2194 Neutro / Lateral</span> Fator em equil\u00edbrio ou vetores opostos</span>' +
+    '</div>'
+  );
+  legendHtml = legendHtml.replace(/\u25b2 Alta WDO/g, '\u25b2 Alta DOLFUT').replace(/\u25bc Baixa WDO/g, '\u25bc Baixa DOLFUT');
+
+  // Junta estilos unicos de ambos os documentos
+  const seenCss = new Set();
+  const cssParts = [];
+  [mDoc, oDoc].forEach(d => {
+    d.querySelectorAll('style').forEach(st => {
+      const txt = (st.textContent || '').trim();
+      if (txt && !seenCss.has(txt)) { seenCss.add(txt); cssParts.push(txt); }
+    });
+  });
+
+  // Ordem exata: macro blocks (Parte 1, Parte 2, [Matriz]) -> operacional blocks (Parte 3 Agenda, Parte 4 Operacional)
+  const orderedBlocks = [...m.blocks, ...o.blocks];
+  const findAnchor = (sel) => orderedBlocks.some(b => b.matches(sel) || b.querySelector(sel));
+
+  // Identifica IDs de Agenda (Parte 3) e Operacional (Parte 4) em edicoes 4 ou 5 partes
+  const opFirstId = o.blocks[0] && o.blocks[0].id ? o.blocks[0].id : '';
+  const opSecondId = o.blocks[1] && o.blocks[1].id ? o.blocks[1].id : '';
+  const agendaId = findAnchor('#parte3') && o.blocks.some(b => b.id === 'parte3') ? 'parte3'
+    : (findAnchor('#parte4') && o.blocks.some(b => b.id === 'parte4') ? 'parte4' : opFirstId);
+  const operId = o.blocks.some(b => b.id === 'parte5') ? 'parte5'
+    : (o.blocks.some(b => b.id === 'parte4') && agendaId !== 'parte4' ? 'parte4' : opSecondId);
+
+  const navLinks = ['<a href="#topo">TOPO</a>'];
+  if (findAnchor('#parte1')) navLinks.push('<a href="#parte1">1. CRONOLOGIA</a>');
+  if (findAnchor('#parte2')) navLinks.push('<a href="#parte2">2. MACRO &amp; POL\u00cdTICA</a>');
+  if (findAnchor('#secao-brasil')) navLinks.push('<a href="#secao-brasil">BRASIL</a>');
+  if (findAnchor('#secao-eua')) navLinks.push('<a href="#secao-eua">EUA</a>');
+  if (findAnchor('#secao-china')) navLinks.push('<a href="#secao-china">CHINA</a>');
+  if (findAnchor('#secao-mundo')) navLinks.push('<a href="#secao-mundo">MUNDO</a>');
+  if (findAnchor('#secao-commodities')) navLinks.push('<a href="#secao-commodities">COMMODITIES</a>');
+  if (agendaId) navLinks.push('<a href="#' + agendaId + '">3. AGENDA</a>');
+  if (operId && operId !== agendaId) navLinks.push('<a href="#' + operId + '">4. OPERACIONAL</a>');
+
+  const dtTitle = (mDoc.title || oDoc.title || 'Boletim Di\u00e1rio').replace(/</g, '&lt;');
+  const mDateMatch = (oDoc.body.textContent || mDoc.body.textContent || '').match(/\b\d{2}\/\d{2}\/\d{4}\b/);
+  const dtBrand = mDateMatch ? mDateMatch[0] : '';
+
+  const themeNow = (typeof currentTheme === 'function' ? currentTheme() : 'light');
+  const unifiedCss = [
+    '.hero-panel-block { margin-bottom: 10px; border-radius: 6px; box-shadow: none; }',
+    '.hero-panel-block .part-hdr { padding: 8px 14px; }',
+    '.hero-panel-block .part-hdr h2 { font-size: 13.5px; letter-spacing: 0.4px; margin: 0; }',
+    '.hero-panel-block .part-body { padding: 0; }',
+    '.collapsed > .part-body, .collapsed > .sec-body, .collapsed-body { display: none !important; }',
+    '.portal-unified-nav { position: sticky; top: 0; z-index: 999; }',
+    'body { padding-top: 0 !important; }'
+  ].join('\n');
+
+  const unifiedScript = [
+    'function _sendH(){',
+    '  try {',
+    '    var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, 620);',
+    '    parent.postMessage({ type: "portal-frame-height", kind: "macro", height: h + 16 }, "*");',
+    '  } catch(e) {}',
+    '}',
+    'function _syncIcon(hdr, isCollapsed){',
+    '  var ic = hdr ? hdr.querySelector(".toggle-icon") : null;',
+    '  if (ic) ic.textContent = isCollapsed ? "\\u25b8 EXPANDIR" : "\\u25be RECOLHER";',
+    '}',
+    'function togglePart(hdrEl){',
+    '  var blk = hdrEl.parentElement; if (!blk) return;',
+    '  var body = blk.querySelector(":scope > .part-body");',
+    '  var col = blk.classList.toggle("collapsed");',
+    '  if (body) body.classList.toggle("collapsed-body", col);',
+    '  _syncIcon(hdrEl, col); setTimeout(_sendH, 30);',
+    '}',
+    'function toggleSec(hdrEl){',
+    '  var blk = hdrEl.parentElement; if (!blk) return;',
+    '  var body = blk.querySelector(":scope > .sec-body");',
+    '  var col = blk.classList.toggle("collapsed");',
+    '  if (body) body.classList.toggle("collapsed-body", col);',
+    '  _syncIcon(hdrEl, col); setTimeout(_sendH, 30);',
+    '}',
+    'function toggleAllParts(){',
+    '  var btn = document.getElementById("btnCollapseAll");',
+    '  var blks = Array.from(document.querySelectorAll(".part-block"));',
+    '  var anyOpen = blks.some(function(b){ return !b.classList.contains("collapsed"); });',
+    '  blks.forEach(function(b){',
+    '    b.classList.toggle("collapsed", anyOpen);',
+    '    var bd = b.querySelector(":scope > .part-body");',
+    '    if (bd) bd.classList.toggle("collapsed-body", anyOpen);',
+    '    _syncIcon(b.querySelector(":scope > .part-hdr"), anyOpen);',
+    '  });',
+    '  if (btn) btn.textContent = anyOpen ? "\\u25b8 EXPANDIR TUDO" : "\\u25be RECOLHER TUDO";',
+    '  setTimeout(_sendH, 40);',
+    '}',
+    'function toggleTheme(){',
+    '  var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";',
+    '  document.documentElement.setAttribute("data-theme", cur);',
+    '  setTimeout(_sendH, 20);',
+    '}',
+    'window.addEventListener("message", function(ev){',
+    '  if (ev.data && ev.data.type === "portal-theme" && (ev.data.theme === "dark" || ev.data.theme === "light")){',
+    '    document.documentElement.setAttribute("data-theme", ev.data.theme);',
+    '  }',
+    '});',
+    'document.addEventListener("click", function(ev){',
+    '  var a = ev.target.closest("a[href^=\\"#\\"]");',
+    '  if (!a) return;',
+    '  var id = (a.getAttribute("href") || "").slice(1);',
+    '  var t = id ? document.getElementById(id) : null;',
+    '  if (!t) return;',
+    '  ev.preventDefault();',
+    '  var p = t;',
+    '  while (p && p !== document.body) {',
+    '    if (p.classList && (p.classList.contains("part-block") || p.classList.contains("sec-block"))) {',
+    '      p.classList.remove("collapsed");',
+    '      var bd = p.querySelector(":scope > .part-body, :scope > .sec-body");',
+    '      if (bd) bd.classList.remove("collapsed-body");',
+    '      _syncIcon(p.querySelector(":scope > .part-hdr, :scope > .sec-hdr-dark"), false);',
+    '    }',
+    '    p = p.parentElement;',
+    '  }',
+    '  setTimeout(function(){',
+    '    _sendH();',
+    '    var off = t.getBoundingClientRect().top + window.scrollY;',
+    '    parent.postMessage({ type: "portal-frame-scroll", kind: "macro", offsetTop: off }, "*");',
+    '  }, 40);',
+    '});',
+    'window.addEventListener("load", function(){ setTimeout(_sendH, 60); setTimeout(_sendH, 400); });',
+    'window.addEventListener("resize", function(){ setTimeout(_sendH, 80); });',
+    'try { new ResizeObserver(_sendH).observe(document.body); } catch(e) {}'
+  ].join('\n');
+
+  return '<!DOCTYPE html><html lang="pt-BR" data-theme="' + themeNow + '"><head>' +
+    '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+    '<title>' + dtTitle + '</title>' +
+    '<style>\n' + cssParts.join('\n') + '\n' + unifiedCss + '\n</style>' +
+    '</head><body>' +
+    '<nav class="top-nav portal-unified-nav">' +
+      '<div class="brand">BOLETIM DI\u00c1RIO' + (dtBrand ? ' \u00b7 ' + dtBrand : '') + '</div>' +
+      navLinks.join('\n') +
+      '<div class="nav-right">' +
+        '<button type="button" class="btn-theme" onclick="toggleTheme()" title="Alternar Claro/Escuro">\u25d0</button>' +
+        '<button type="button" class="btn-collapse-all" id="btnCollapseAll" onclick="toggleAllParts()">\u25be RECOLHER TUDO</button>' +
+      '</div>' +
+    '</nav>' +
+    '<div class="container" id="topo">' +
+      (headerEl ? headerEl.outerHTML : '') +
+      heroHtml +
+      legendHtml +
+      orderedBlocks.map(b => b.outerHTML).join('\n') +
+      ((m.footer || o.footer) ? (m.footer || o.footer).outerHTML : '') +
+    '</div>' +
+    '<script>\n' + unifiedScript + '\n<\/script>' +
+    '</body></html>';
+}
+
+async function _fetchBulletinRawHtml(targetDate, kind) {
+  if (STATIC_MODE) {
+    const key = kind === 'operacional' ? STATIC_K_OP : STATIC_K_BOLETIM;
+    if (!key) throw new Error('Sem chave para ' + kind);
+    const cacheKey = `${targetDate}|${kind}`;
+    let rawHtml = STATIC_FRAME_CACHE[cacheKey];
+    if (!rawHtml) {
+      const encUrl = `./data/boletins/${encodeURIComponent(targetDate)}/${kind}.enc?v=${encodeURIComponent(STATIC_AUTH ? STATIC_AUTH.keyId : '')}`;
+      rawHtml = await fetchAndDecryptText(encUrl, key);
+      STATIC_FRAME_CACHE[cacheKey] = rawHtml;
+    }
+    return rawHtml;
+  }
+  const resp = await fetch(`/api/boletins/${encodeURIComponent(targetDate)}/${kind}?theme=${currentTheme()}`, { credentials: 'same-origin' });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  return await resp.text();
+}
+
 async function ensureBulletinFrame(kind, force = false) {
   if (!SELECTED_DATE) return;
-  if (kind === 'macro' && CAN_OP) {
-    if (typeof syncOpControls === 'function') syncOpControls();
-    ensureBulletinFrame('operacional', force);
+  const targetDate = SELECTED_DATE;
+
+  // Modo unificado: se o usuario tem ambas permissoes, costura em 1 unico iframe na ordem do modelo 11/12/2026
+  if (CAN_BOLETIM && CAN_OP) {
+    const frame = $('#frame-macro');
+    const opFrame = $('#frame-operacional');
+    const opSum = $('#opSummary');
+    if (opFrame) opFrame.hidden = true;
+    if (opSum) opSum.hidden = true;
+    if (!frame) return;
+    frame.hidden = false;
+    if (!force && LOADED_MACRO_FRAME_DATE === targetDate && LOADED_OP_FRAME_DATE === targetDate) {
+      broadcastTheme();
+      return;
+    }
+    frame.style.height = '760px';
+    try {
+      const [macroHtml, opHtml] = await Promise.all([
+        _fetchBulletinRawHtml(targetDate, 'macro'),
+        _fetchBulletinRawHtml(targetDate, 'operacional'),
+      ]);
+      if (SELECTED_DATE !== targetDate) return;
+      const unified = _stitchUnifiedBulletin(macroHtml, opHtml);
+      frame.onload = () => { _applyFrameThemeCss(frame); };
+      frame.srcdoc = unified;
+      LOADED_MACRO_FRAME_DATE = targetDate;
+      LOADED_OP_FRAME_DATE = targetDate;
+    } catch (e) {
+      frame.srcdoc = `<!DOCTYPE html><html lang="pt-BR"><body style="font-family:system-ui;padding:24px;color:#b91c1c;">Erro ao montar Boletim Diário unificado (${esc(e.message || e)}).</body></html>`;
+    }
+    return;
   }
+
+  // Modo restrito (apenas 1 permissao): comportamento original
   if (kind === 'macro' && !CAN_BOLETIM) return;
   if (kind === 'operacional' && !CAN_OP) return;
   const frameMap = { macro: '#frame-macro', operacional: '#frame-operacional' };
   const frame = $(frameMap[kind]);
   const loaded = kind === 'operacional' ? LOADED_OP_FRAME_DATE : LOADED_MACRO_FRAME_DATE;
   if (!frame) return;
-  if (!force && loaded === SELECTED_DATE) {
+  frame.hidden = false;
+  if (!force && loaded === targetDate) {
     broadcastTheme();
     return;
   }
   frame.style.height = '720px';
-  const targetDate = SELECTED_DATE;
   if (STATIC_MODE) {
     const key = kind === 'operacional' ? STATIC_K_OP : STATIC_K_BOLETIM;
     if (!key) return;
-    const cacheKey = `${targetDate}|${kind}`;
     try {
-      let rawHtml = STATIC_FRAME_CACHE[cacheKey];
-      if (!rawHtml) {
-        const encUrl = `./data/boletins/${encodeURIComponent(targetDate)}/${kind}.enc?v=${encodeURIComponent(STATIC_AUTH ? STATIC_AUTH.keyId : '')}`;
-        rawHtml = await fetchAndDecryptText(encUrl, key);
-        STATIC_FRAME_CACHE[cacheKey] = rawHtml;
-      }
+      const rawHtml = await _fetchBulletinRawHtml(targetDate, kind);
       if (SELECTED_DATE !== targetDate) return;
       frame.onload = () => _applyFrameThemeCss(frame);
       frame.srcdoc = _injectHtmlThemeCss(rawHtml, currentTheme());
