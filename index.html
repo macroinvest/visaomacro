@@ -4094,7 +4094,7 @@ function buildCal() {
         const imp = IMP[c.impact] || IMP.baixo;
         const rCls = c.date === td ? 'cal-row-today' : (c.date && c.date < td ? 'cal-row-past' : '');
         const actTxt = _calFilled(c.actual) ? `<b>${esc(c.actual)}</b>` : '\u2014';
-        return `<tr class="${rCls}"><td class="num" style="white-space:nowrap;">${_calFmtDateShort(c.date)}</td><td class="num" style="white-space:nowrap;">${esc(c.time || '\u2014')}</td><td><span class="chip-sm">${esc(c.country || '\u2014')}</span></td><td class="tl">${esc(c.title || '\u2014')}</td><td class="tl" style="white-space:nowrap;"><span style="color:${imp.c}">\u25cf</span> ${imp.l}</td><td class="num">${esc(_calFilled(c.prev) ? c.prev : '\u2014')}</td><td class="num">${esc(_calFilled(c.forecast) ? c.forecast : '\u2014')}</td><td class="num">${actTxt}</td></tr>`;
+        return `<tr class="${rCls}"><td class="num" style="white-space:nowrap;">${_calFmtDateShort(c.date)}</td><td class="num" style="white-space:nowrap;">${esc(c.time || '\u2014')}</td><td><span class="chip-sm">${esc(c.country || '\u2014')}</span></td><td class="tl">${esc(c.title || '\u2014')}</td><td class="tl" style="white-space:nowrap;"><span style="color:${imp[1]}">\u25cf</span> ${imp[0]}</td><td class="num">${esc(_calFilled(c.prev) ? c.prev : '\u2014')}</td><td class="num">${esc(_calFilled(c.forecast) ? c.forecast : '\u2014')}</td><td class="num">${actTxt}</td></tr>`;
       }).join('');
       $('#cal').innerHTML = `<table class="t"><thead>${head}</thead><tbody>${body}</tbody></table>`;
     }
@@ -4798,7 +4798,7 @@ function buildUSCal() {
         const imp = IMP[c.impact] || IMP.baixo;
         const rCls = c.date === td ? 'cal-row-today' : (c.date && c.date < td ? 'cal-row-past' : '');
         const actTxt = _calFilled(c.actual) ? `<b>${esc(c.actual)}</b>` : '\u2014';
-        return `<tr class="${rCls}"><td class="num" style="white-space:nowrap;">${_calFmtDateShort(c.date)}</td><td class="num" style="white-space:nowrap;">${esc(c.time || '\u2014')}</td><td class="tl">${esc(c.title || '\u2014')}</td><td class="tl" style="white-space:nowrap;"><span style="color:${imp.c}">\u25cf</span> ${imp.l}</td><td class="num">${esc(_calFilled(c.prev) ? c.prev : '\u2014')}</td><td class="num">${esc(_calFilled(c.forecast) ? c.forecast : '\u2014')}</td><td class="num">${actTxt}</td></tr>`;
+        return `<tr class="${rCls}"><td class="num" style="white-space:nowrap;">${_calFmtDateShort(c.date)}</td><td class="num" style="white-space:nowrap;">${esc(c.time || '\u2014')}</td><td class="tl">${esc(c.title || '\u2014')}</td><td class="tl" style="white-space:nowrap;"><span style="color:${imp[1]}">\u25cf</span> ${imp[0]}</td><td class="num">${esc(_calFilled(c.prev) ? c.prev : '\u2014')}</td><td class="num">${esc(_calFilled(c.forecast) ? c.forecast : '\u2014')}</td><td class="num">${actTxt}</td></tr>`;
       }).join('');
       $('#us-cal').innerHTML = `<table class="t"><thead>${head}</thead><tbody>${body}</tbody></table>`;
     }
