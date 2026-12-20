@@ -4017,7 +4017,7 @@ function buildFX() {
 }
 
 let calFilter = 'all', calScope = null;
-let calCountryFlt = 'all', calImpactFlt = 'all', calMonthFlt = 'all', calSearchQ = '', calOnlyActual = false;
+let calCountryFlt = 'all', calImpactSet = new Set(), calMonthFlt = 'all', calSearchQ = '', calOnlyActual = false;
 function _calFilled(v) { const s = String(v || '').trim(); return s !== '' && s !== '-' && s !== '\u2014' && s !== 'null' && s !== 'None'; }
 function _calFmtDateShort(iso) {
   if (!iso || iso.length < 10) return iso || '\u2014';
@@ -4070,7 +4070,7 @@ function buildCal() {
     const q = (calSearchQ || '').trim().toLowerCase();
     const rows = scoped.filter(c => {
       if (calCountryFlt !== 'all' && c.country !== calCountryFlt) return false;
-      if (calImpactFlt !== 'all' && c.impact !== calImpactFlt) return false;
+      if (calImpactSet.size > 0 && !calImpactSet.has(c.impact)) return false;
       if (calMonthFlt !== 'all' && !(c.date || '').startsWith(calMonthFlt)) return false;
       if (calOnlyActual && !_calFilled(c.actual)) return false;
       if (q && !(String(c.title || '').toLowerCase().includes(q))) return false;
@@ -4111,12 +4111,31 @@ function buildCal() {
 
   document.querySelectorAll('#cal-scope .chip').forEach(b => { b.classList.toggle('on', b.dataset.s === calScope); b.onclick = () => { calScope = b.dataset.s; document.querySelectorAll('#cal-scope .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
   document.querySelectorAll('#cal-country .chip').forEach(b => { b.classList.toggle('on', b.dataset.c === calCountryFlt); b.onclick = () => { calCountryFlt = b.dataset.c; document.querySelectorAll('#cal-country .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
-  document.querySelectorAll('#cal-impact .chip').forEach(b => { b.classList.toggle('on', b.dataset.i === calImpactFlt); b.onclick = () => { calImpactFlt = b.dataset.i; document.querySelectorAll('#cal-impact .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
+  const _syncCalImp = () => {
+    document.querySelectorAll('#cal-impact .chip').forEach(x => {
+      const iv = x.dataset.i;
+      x.classList.toggle('on', iv === 'all' ? calImpactSet.size === 0 : calImpactSet.has(iv));
+    });
+  };
+  _syncCalImp();
+  document.querySelectorAll('#cal-impact .chip').forEach(b => {
+    b.onclick = () => {
+      const iv = b.dataset.i;
+      if (iv === 'all') { calImpactSet.clear(); }
+      else {
+        if (calImpactSet.has(iv)) calImpactSet.delete(iv);
+        else calImpactSet.add(iv);
+        if (calImpactSet.size === 3) calImpactSet.clear();
+      }
+      _syncCalImp();
+      draw();
+    };
+  });
   if ($('#cal-only-actual')) { $('#cal-only-actual').classList.toggle('on', calOnlyActual); $('#cal-only-actual').onclick = () => { calOnlyActual = !calOnlyActual; $('#cal-only-actual').classList.toggle('on', calOnlyActual); draw(); }; }
   if (mSel) mSel.onchange = () => { calMonthFlt = mSel.value; draw(); };
   if ($('#cal-search')) { $('#cal-search').value = calSearchQ; $('#cal-search').oninput = () => { calSearchQ = $('#cal-search').value; draw(); }; }
   if ($('#cal-reset')) $('#cal-reset').onclick = () => {
-    calScope = 'all'; calCountryFlt = 'all'; calImpactFlt = 'all'; calMonthFlt = 'all'; calSearchQ = ''; calOnlyActual = false;
+    calScope = 'all'; calCountryFlt = 'all'; calImpactSet.clear(); calMonthFlt = 'all'; calSearchQ = ''; calOnlyActual = false;
     buildCal();
   };
   draw();
@@ -4754,7 +4773,7 @@ function buildUSFX() {
   renderPair(US_SERIES.vix.filter(p => p.t >= m3), '#us-vix-val', '#us-vix-stats', '#us-chart-vix', 'VIX', 'var(--chart-2)');
 }
 let usCalFilter = 'all', usCalScope = null;
-let usCalImpactFlt = 'all', usCalMonthFlt = 'all', usCalSearchQ = '', usCalOnlyActual = false;
+let usCalImpactSet = new Set(), usCalMonthFlt = 'all', usCalSearchQ = '', usCalOnlyActual = false;
 function buildUSCal() {
   const events = usCalEvents(), td = isoDate(today);
   const badge = $('#us-cal-badge');
@@ -4774,7 +4793,7 @@ function buildUSCal() {
     const scoped = _calFilterByScope(events, usCalScope, td);
     const q = (usCalSearchQ || '').trim().toLowerCase();
     const rows = scoped.filter(c => {
-      if (usCalImpactFlt !== 'all' && c.impact !== usCalImpactFlt) return false;
+      if (usCalImpactSet.size > 0 && !usCalImpactSet.has(c.impact)) return false;
       if (usCalMonthFlt !== 'all' && !(c.date || '').startsWith(usCalMonthFlt)) return false;
       if (usCalOnlyActual && !_calFilled(c.actual)) return false;
       if (q && !(String(c.title || '').toLowerCase().includes(q))) return false;
@@ -4812,12 +4831,31 @@ function buildUSCal() {
   };
 
   document.querySelectorAll('#us-cal-scope .chip').forEach(b => { b.classList.toggle('on', b.dataset.s === usCalScope); b.onclick = () => { usCalScope = b.dataset.s; document.querySelectorAll('#us-cal-scope .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
-  document.querySelectorAll('#us-cal-impact .chip').forEach(b => { b.classList.toggle('on', b.dataset.i === usCalImpactFlt); b.onclick = () => { usCalImpactFlt = b.dataset.i; document.querySelectorAll('#us-cal-impact .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
+  const _syncUsCalImp = () => {
+    document.querySelectorAll('#us-cal-impact .chip').forEach(x => {
+      const iv = x.dataset.i;
+      x.classList.toggle('on', iv === 'all' ? usCalImpactSet.size === 0 : usCalImpactSet.has(iv));
+    });
+  };
+  _syncUsCalImp();
+  document.querySelectorAll('#us-cal-impact .chip').forEach(b => {
+    b.onclick = () => {
+      const iv = b.dataset.i;
+      if (iv === 'all') { usCalImpactSet.clear(); }
+      else {
+        if (usCalImpactSet.has(iv)) usCalImpactSet.delete(iv);
+        else usCalImpactSet.add(iv);
+        if (usCalImpactSet.size === 3) usCalImpactSet.clear();
+      }
+      _syncUsCalImp();
+      draw();
+    };
+  });
   if ($('#us-cal-only-actual')) { $('#us-cal-only-actual').classList.toggle('on', usCalOnlyActual); $('#us-cal-only-actual').onclick = () => { usCalOnlyActual = !usCalOnlyActual; $('#us-cal-only-actual').classList.toggle('on', usCalOnlyActual); draw(); }; }
   if (mSel) mSel.onchange = () => { usCalMonthFlt = mSel.value; draw(); };
   if ($('#us-cal-search')) { $('#us-cal-search').value = usCalSearchQ; $('#us-cal-search').oninput = () => { usCalSearchQ = $('#us-cal-search').value; draw(); }; }
   if ($('#us-cal-reset')) $('#us-cal-reset').onclick = () => {
-    usCalScope = 'all'; usCalImpactFlt = 'all'; usCalMonthFlt = 'all'; usCalSearchQ = ''; usCalOnlyActual = false;
+    usCalScope = 'all'; usCalImpactSet.clear(); usCalMonthFlt = 'all'; usCalSearchQ = ''; usCalOnlyActual = false;
     buildUSCal();
   };
   draw();
