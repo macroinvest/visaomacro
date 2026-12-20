@@ -1331,7 +1331,7 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
 
 <header class="portal-bar" id="portalBar">
   <div class="portal-bar-inner">
-    <a href="#macro" class="brand" id="brandHome">
+    <a href="#monitor" class="brand" id="brandHome">
       <span class="brand-icon" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 32 32"><path d="M6 22l6-7 5 4 9-11" stroke="white" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
@@ -1339,11 +1339,11 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
     </a>
 
     <nav class="mod-tabs" id="modTabs" aria-label="Módulos do portal">
-      <button type="button" class="mod-tab active" data-view="macro" id="tabMacroBr">Macro &amp; Carry</button>
+      <button type="button" class="mod-tab op-tab active" data-view="monitor" id="tabMonitor">Monitor Macro</button>
+      <button type="button" class="mod-tab" data-view="macro" id="tabMacroBr">Macro &amp; Carry</button>
       <button type="button" class="mod-tab" data-view="eua" id="tabMacroEua" hidden style="display:none !important;">Macro EUA</button>
       <button type="button" class="mod-tab" data-view="boletim" id="tabBoletim">Boletim Diário</button>
       <button type="button" class="mod-tab op-tab" data-view="operacional" id="tabOperacional" hidden style="display:none !important;">Operacional DOLFUT</button>
-      <button type="button" class="mod-tab op-tab" data-view="monitor" id="tabMonitor" hidden>Monitor Macro</button>
       <button type="button" class="mod-tab" data-view="noticias" id="tabNoticias" hidden>Últimas Notícias<span id="newsUnreadDot" class="news-tab-dot" hidden></span></button>
       <button type="button" class="mod-tab" data-view="admin" id="tabAdmin" hidden>Administração</button>
     </nav>
@@ -2444,7 +2444,7 @@ let CAN_OP = false;
 let CAN_MONITOR = false;
 let IS_ADMIN = false;
 let IS_GUEST = false;
-let ACTIVE_VIEW = 'macro';
+let ACTIVE_VIEW = 'monitor';
 let ALL_BULLETINS = [];
 let FILTERED_BULLETINS = [];
 let SELECTED_DATE = null;
@@ -2743,10 +2743,10 @@ window.addEventListener('message', ev => {
 /* ============ View Switching ============ */
 function firstAllowedView() {
   const order = [
+    ['monitor', CAN_MONITOR],
     ['macro', CAN_MACRO_BR || CAN_MACRO_EUA],
     ['boletim', CAN_BOLETIM || CAN_OP],
     ['noticias', CAN_NOTICIAS],
-    ['monitor', CAN_MONITOR],
     ['admin', IS_ADMIN]
   ];
   const hit = order.find(([, ok]) => ok);
