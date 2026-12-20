@@ -4105,7 +4105,7 @@ function buildCal() {
     const bar = (l, c, col) => `<div style="margin-bottom:8px;"><div class="row-between" style="font-size:13px;"><span style="color:${col}">\u25cf ${l}</span><span class="num">${c} (${Math.round(c / denom * 100)}%)</span></div><div class="bar"><i style="width:${Math.round(c / denom * 100)}%;background:${col}"></i></div></div>`;
     $('#cal-radar').innerHTML =
       `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Radar da agenda</h4><div class="num" style="font-size:28px;font-weight:800;">${n.toLocaleString('pt-BR')}</div><p class="muted" style="margin:4px 0 0;font-size:13px;">divulga\u00e7\u00f5es ${_calScopeLabel(calScope)}</p></div>` +
-      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Distribui\u00e7\u00e3o por impacto</h4>${bar('Alto', cnt('alto'), IMP.alto.c)}${bar('M\u00e9dio', cnt('medio'), IMP.medio.c)}${bar('Baixo', cnt('baixo'), IMP.baixo.c)}</div>` +
+      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Distribui\u00e7\u00e3o por impacto</h4>${bar('Alto', cnt('alto'), IMP.alto[1])}${bar('M\u00e9dio', cnt('medio'), IMP.medio[1])}${bar('Baixo', cnt('baixo'), IMP.baixo[1])}</div>` +
       `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Mercados mais presentes</h4>${bar('Estados Unidos', cc('EUA'), '#2563eb')}${bar('Brasil', cc('BRA'), '#f59e0b')}</div>`;
   };
 
@@ -4808,7 +4808,7 @@ function buildUSCal() {
     const bar = (l, c, col) => `<div style="margin-bottom:8px;"><div class="row-between" style="font-size:13px;"><span style="color:${col}">\u25cf ${l}</span><span class="num">${c} (${Math.round(c / denom * 100)}%)</span></div><div class="bar"><i style="width:${Math.round(c / denom * 100)}%;background:${col}"></i></div></div>`;
     $('#us-cal-radar').innerHTML =
       `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Radar da agenda EUA</h4><div class="num" style="font-size:28px;font-weight:800;">${n.toLocaleString('pt-BR')}</div><p class="muted" style="margin:4px 0 0;font-size:13px;">divulga\u00e7\u00f5es ${_calScopeLabel(usCalScope)}</p></div>` +
-      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Distribui\u00e7\u00e3o por impacto</h4>${bar('Alto', cnt('alto'), IMP.alto.c)}${bar('M\u00e9dio', cnt('medio'), IMP.medio.c)}${bar('Baixo', cnt('baixo'), IMP.baixo.c)}</div>`;
+      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Distribui\u00e7\u00e3o por impacto</h4>${bar('Alto', cnt('alto'), IMP.alto[1])}${bar('M\u00e9dio', cnt('medio'), IMP.medio[1])}${bar('Baixo', cnt('baixo'), IMP.baixo[1])}</div>`;
   };
 
   document.querySelectorAll('#us-cal-scope .chip').forEach(b => { b.classList.toggle('on', b.dataset.s === usCalScope); b.onclick = () => { usCalScope = b.dataset.s; document.querySelectorAll('#us-cal-scope .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
