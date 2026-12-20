@@ -2339,7 +2339,7 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
     <div class="row-between">
       <div class="row" style="gap:8px;">
         <span style="font-size:16px;">🧭</span>
-        <strong id="newsBriefTitle" style="font-size:14.5px;">Resumo da última hora</strong>
+        <strong id="newsBriefTitle" style="font-size:14.5px;">Resumo do momento</strong>
         <span id="newsBriefBadge" class="badge">Aguardando…</span>
       </div>
       <button type="button" class="btn sm" id="newsBriefToggle">Recolher</button>
@@ -7559,10 +7559,10 @@ function _renderBriefCard() {
   const titleEl = $('#newsBriefTitle'), badgeEl = $('#newsBriefBadge'), bodyEl = $('#newsBriefBody'), drvEl = $('#newsBriefDrivers');
   if (!titleEl || !bodyEl) return;
   if (!NEWS_BRIEF) {
-    titleEl.textContent = 'Resumo da última hora';
+    titleEl.textContent = 'Resumo do momento';
     badgeEl.textContent = 'Atualizando…'; badgeEl.className = 'badge';
     drvEl.innerHTML = '';
-    bodyEl.innerHTML = '<span class="muted">O resumo automático da última hora é atualizado a cada 60 minutos com os principais destaques do mercado.</span>';
+    bodyEl.innerHTML = '<span class="muted">O resumo do momento analisa automaticamente as últimas 25 notícias com os assuntos mais citados do mercado.</span>';
     bodyEl.hidden = NEWS_BRIEF_COLLAPSED;
     return;
   }
@@ -7571,7 +7571,7 @@ function _renderBriefCard() {
   if (!horaBrief && NEWS_BRIEF.criado_em) {
     try { horaBrief = new Date(NEWS_BRIEF.criado_em).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).replace(':', 'h'); } catch {}
   }
-  titleEl.textContent = 'Resumo da última hora';
+  titleEl.textContent = 'Resumo do momento';
   badgeEl.textContent = horaBrief ? `${fmtISOBr(NEWS_BRIEF.data_ref)} · ${horaBrief}` : fmtISOBr(NEWS_BRIEF.data_ref);
   badgeEl.className = 'badge live';
 
@@ -7596,7 +7596,7 @@ function _renderBriefCard() {
     const resumoHtml = parsed.resumo ? `<p class="news-brief-resumo">${_fmtBriefInline(parsed.resumo)}</p>` : '';
     const dests = Array.isArray(parsed.destaques) ? parsed.destaques : [];
     const listHtml = dests.length ? `
-      <div class="news-brief-sub">📌 Destaques recentes</div>
+      <div class="news-brief-sub">📌 Assuntos mais citados (últimas 25 notícias)</div>
       <ul class="news-brief-list">
         ${dests.map(d => `<li class="news-brief-li">${_newsFlag(d.bandeira || '🌎')}<span>${_fmtBriefInline(d.texto || '')}</span></li>`).join('')}
       </ul>` : '';
