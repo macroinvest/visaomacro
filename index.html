@@ -1182,6 +1182,39 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
   .uni-bridge-grid { grid-template-columns: 1fr; }
 }
 
+
+/* ===== Fix Menu Ativo + Calendarios 10 linhas com Scroll ===== */
+.uni-pill { text-decoration: none !important; }
+.uni-pill:hover { border-color: #2563eb !important; color: #2563eb !important; text-decoration: none !important; }
+.uni-pill.active {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+}
+.uni-flt-btn.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+.uni-pillar-num { background: #2563eb !important; color: #ffffff !important; }
+.uni-bridge-card { border-left-color: #2563eb !important; }
+.cal-scroll-box {
+  max-height: 430px;
+  overflow-y: auto;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.cal-scroll-box table.t { width: 100%; border-collapse: collapse; }
+.cal-scroll-box table.t thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--card, #ffffff);
+  box-shadow: inset 0 -1px 0 var(--border, #e2e8f0);
+}
+.cal-scroll-box table.t tbody tr { height: 38px; }
+.cal-row-past td { opacity: 0.78; }
+
 </style>
 <script>
 (function() {
@@ -1631,8 +1664,10 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
         </div>
         <div class="row" style="gap:8px;">
           <div class="row" style="gap:5px;" id="cal-scope">
-            <button type="button" class="chip on" data-s="today">Hoje</button>
+            <button type="button" class="chip on" data-s="all">Passado + D+7</button>
+            <button type="button" class="chip" data-s="today">Hoje</button>
             <button type="button" class="chip" data-s="week">Próximos 7 dias</button>
+            <button type="button" class="chip" data-s="past">Passado</button>
           </div>
           <span class="cal-sep" aria-hidden="true"></span>
           <div class="row" style="gap:5px;" id="cal-chips">
@@ -1643,7 +1678,7 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
           </div>
         </div>
       </div>
-      <div class="card" style="padding:10px;overflow-x:auto;"><div id="cal"></div></div>
+      <div class="card" style="padding:10px;"><div id="cal" class="cal-scroll-box"></div></div>
       <div id="cal-radar" class="grid g-3"></div>
     </section>
 
@@ -1891,8 +1926,10 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
         </div>
         <div class="row" style="gap:8px;">
           <div class="row" style="gap:5px;" id="us-cal-scope">
-            <button type="button" class="chip on" data-s="today">Hoje</button>
+            <button type="button" class="chip on" data-s="all">Passado + D+7</button>
+            <button type="button" class="chip" data-s="today">Hoje</button>
             <button type="button" class="chip" data-s="week">Próximos 7 dias</button>
+            <button type="button" class="chip" data-s="past">Passado</button>
           </div>
           <span class="cal-sep" aria-hidden="true"></span>
           <div class="row" style="gap:5px;" id="us-cal-chips">
@@ -1901,7 +1938,7 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
           </div>
         </div>
       </div>
-      <div class="card" style="padding:10px;overflow-x:auto;"><div id="us-cal"></div></div>
+      <div class="card" style="padding:10px;"><div id="us-cal" class="cal-scroll-box"></div></div>
       <div id="us-cal-radar" class="grid g-2"></div>
     </section>
 
@@ -3894,14 +3931,19 @@ function buildCal() {
   const badge = $('#cal-badge');
   badge.textContent = events.length ? 'agenda real' : 'sem eventos';
   badge.className = events.length ? 'badge live' : 'badge';
-  if (calScope === null) calScope = events.some(c => c.date === td) ? 'today' : 'week';
+  const d7 = isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7));
+  const inRange = events.filter(c => !c.date || c.date <= d7);
+  if (calScope === null) calScope = 'all';
   const draw = () => {
-    const scoped = calScope === 'today' ? events.filter(c => c.date === td) : events;
+    const scoped = calScope === 'today' ? inRange.filter(c => c.date === td)
+      : calScope === 'week' ? inRange.filter(c => c.date >= td && c.date <= d7)
+      : calScope === 'past' ? inRange.filter(c => c.date && c.date < td)
+      : inRange;
     const rows = scoped.filter(c => calFilter === 'all' || (calFilter === 'alto' ? c.impact === 'alto' : c.country === calFilter));
     if (!rows.length) {
       $('#cal').innerHTML = '<p class="muted" style="padding:20px;text-align:center;font-size:13px;">Nenhuma divulgação encontrada para este filtro.</p>';
     } else {
-      const sd = calScope === 'week';
+      const sd = calScope !== 'today';
       const head = `<tr>${sd ? '<th>Data</th>' : ''}<th>Horário</th><th>País</th><th class="tl">Indicador</th><th class="tl">Impacto</th><th>Anterior</th><th>Projeção</th><th>Realizado</th></tr>`;
       const body = rows.map(c => {
         const imp = IMP[c.impact] || IMP.baixo;
@@ -4560,14 +4602,19 @@ function buildUSCal() {
   const badge = $('#us-cal-badge');
   badge.textContent = events.length ? 'agenda real' : 'sem eventos';
   badge.className = events.length ? 'badge live' : 'badge';
-  if (usCalScope === null) usCalScope = events.some(c => c.date === td) ? 'today' : 'week';
+  const d7 = isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7));
+  const inRange = events.filter(c => !c.date || c.date <= d7);
+  if (usCalScope === null) usCalScope = 'all';
   const draw = () => {
-    const scoped = usCalScope === 'today' ? events.filter(c => c.date === td) : events;
+    const scoped = usCalScope === 'today' ? inRange.filter(c => c.date === td)
+      : usCalScope === 'week' ? inRange.filter(c => c.date >= td && c.date <= d7)
+      : usCalScope === 'past' ? inRange.filter(c => c.date && c.date < td)
+      : inRange;
     const rows = scoped.filter(c => usCalFilter === 'all' || c.impact === 'alto');
     if (!rows.length) {
       $('#us-cal').innerHTML = '<p class="muted" style="padding:20px;text-align:center;font-size:13px;">Nenhuma divulgação dos EUA encontrada para este filtro.</p>';
     } else {
-      const sd = usCalScope === 'week';
+      const sd = usCalScope !== 'today';
       const head = `<tr>${sd ? '<th>Data</th>' : ''}<th>Horário</th><th class="tl">Indicador</th><th class="tl">Impacto</th><th>Anterior</th><th>Projeção</th><th>Realizado</th></tr>`;
       const body = rows.map(c => {
         const imp = IMP[c.impact] || IMP.baixo;
