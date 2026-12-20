@@ -758,7 +758,9 @@
 .doc-frame[hidden],
 #frame-operacional[hidden],
 #frame-macro[hidden],
-#opSummary[hidden] {
+#opSummary[hidden],
+#opUnifiedShell[hidden],
+.frame-shell[hidden] {
   display: none !important;
   height: 0 !important;
   min-height: 0 !important;
@@ -2459,6 +2461,8 @@ async function ensureBulletinFrame(kind, force = false) {
     const frame = $('#frame-macro');
     const opFrame = $('#frame-operacional');
     const opSum = $('#opSummary');
+    const opShell = $('#opUnifiedShell');
+    if (opShell) { opShell.hidden = true; opShell.style.display = 'none'; opShell.style.minHeight = '0px'; opShell.style.height = '0px'; }
     if (opFrame) { opFrame.hidden = true; opFrame.style.display = 'none'; opFrame.style.height = '0px'; opFrame.removeAttribute('srcdoc'); opFrame.removeAttribute('src'); }
     if (opSum) { opSum.hidden = true; opSum.style.display = 'none'; }
     if (!frame) return;
@@ -5879,7 +5883,7 @@ async function startPortalWithUser(user) {
   if ($('#tabOperacional')) $('#tabOperacional').hidden = true;
   if ($('#view-operacional')) $('#view-operacional').hidden = true;
   if ($('#opSummary')) $('#opSummary').hidden = !CAN_OP;
-  if ($('#opUnifiedShell')) $('#opUnifiedShell').hidden = !CAN_OP;
+  if ($('#opUnifiedShell')) $('#opUnifiedShell').hidden = !(CAN_OP && !CAN_BOLETIM);
   if ($('#macroUnifiedShell')) $('#macroUnifiedShell').hidden = !CAN_BOLETIM;
   if ($('#bolLayout')) $('#bolLayout').hidden = !CAN_BOLETIM;
   toggleMod('#tabNoticias', '#view-noticias', CAN_NOTICIAS);
