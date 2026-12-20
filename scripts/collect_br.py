@@ -957,8 +957,45 @@ def collect_calendar_investing(
     return events
 
 
+
+def _merge_cal_events(prev_events, new_events, end_iso):
+    def _filled(v):
+        s = str(v or "").strip()
+        return s not in ("", "-", "—", "None", "null")
+    merged = {}
+    for ev in (prev_events or []):
+        if not isinstance(ev, dict):
+            continue
+        dt = str(ev.get("date") or "")
+        if not dt or dt > end_iso:
+            continue
+        k = (dt, str(ev.get("time") or ""), str(ev.get("country") or ""), str(ev.get("title") or "").strip().lower())
+        merged[k] = dict(ev)
+    for ev in (new_events or []):
+        if not isinstance(ev, dict):
+            continue
+        dt = str(ev.get("date") or "")
+        if not dt or dt > end_iso:
+            continue
+        k = (dt, str(ev.get("time") or ""), str(ev.get("country") or ""), str(ev.get("title") or "").strip().lower())
+        old = merged.get(k)
+        if not old:
+            merged[k] = dict(ev)
+        else:
+            cur = dict(old)
+            for fld in ("prev", "forecast", "actual", "impact"):
+                nv = ev.get(fld)
+                if _filled(nv) and not (fld == "actual" and _filled(old.get("actual")) and not _filled(nv)):
+                    cur[fld] = nv
+            merged[k] = cur
+    impact_rank = {"alto": 0, "medio": 1, "baixo": 2}
+    out = list(merged.values())
+    out.sort(key=lambda e: (e.get("date",""), e.get("time",""), impact_rank.get(e.get("impact",""), 9), e.get("country",""), e.get("title","")))
+    return out
+
+
 def collect_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str, Any], bool]:
-    start_date = today - timedelta(days=3)
+    start_date = today - timedelta(days=30)
     end_date = today + timedelta(days=7)
     url = (
         "https://economic-calendar.tradingview.com/events"
@@ -998,7 +1035,7 @@ def collect_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str, A
                 continue
             dt_brt = dt_utc.astimezone(BRT)
             ev_date = dt_brt.strftime("%Y-%m-%d")
-            if ev_date < today.isoformat() or ev_date > end_date.isoformat():
+            if ev_date > end_date.isoformat():
                 continue
             ev_time = dt_brt.strftime("%H:%M")
             country = "BRA" if country_raw == "BR" else "EUA"
@@ -1022,9 +1059,10 @@ def collect_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str, A
                 }
             )
 
-        events.sort(key=lambda e: (e["date"], e["time"], impact_rank.get(e["impact"], 9), e["country"], e["title"]))
+        events = _merge_cal_events((prev_cal or {}).get("events") or [], events, end_date.isoformat())
+        oldest = events[0]["date"] if events else today.isoformat()
         return {
-            "from": today.isoformat(),
+            "from": oldest,
             "to": end_date.isoformat(),
             "source": "TradingView",
             "events": events,
@@ -1034,11 +1072,13 @@ def collect_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str, A
         try:
             inv_events = collect_calendar_investing(today, end_date, ("BR", "US"))
             if inv_events:
+                merged_inv = _merge_cal_events((prev_cal or {}).get("events") or [], inv_events, end_date.isoformat())
+                oldest_inv = merged_inv[0]["date"] if merged_inv else today.isoformat()
                 return {
-                    "from": today.isoformat(),
+                    "from": oldest_inv,
                     "to": end_date.isoformat(),
                     "source": "Investing.com",
-                    "events": inv_events,
+                    "events": merged_inv,
                 }, True
             raise ValueError("nenhum evento retornado pelo Investing.com")
         except Exception as inv_exc:

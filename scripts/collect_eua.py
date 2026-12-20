@@ -1211,11 +1211,49 @@ def collect_market_investing_tv(today: date, prev_series: dict[str, Any]) -> tup
     return out, ok_count > 0
 
 
+
+def _merge_cal_events(prev_events, new_events, end_iso):
+    def _filled(v):
+        s = str(v or "").strip()
+        return s not in ("", "-", "—", "None", "null")
+    merged = {}
+    for ev in (prev_events or []):
+        if not isinstance(ev, dict):
+            continue
+        dt = str(ev.get("date") or "")
+        if not dt or dt > end_iso:
+            continue
+        k = (dt, str(ev.get("time") or ""), str(ev.get("country") or ""), str(ev.get("title") or "").strip().lower())
+        merged[k] = dict(ev)
+    for ev in (new_events or []):
+        if not isinstance(ev, dict):
+            continue
+        dt = str(ev.get("date") or "")
+        if not dt or dt > end_iso:
+            continue
+        k = (dt, str(ev.get("time") or ""), str(ev.get("country") or ""), str(ev.get("title") or "").strip().lower())
+        old = merged.get(k)
+        if not old:
+            merged[k] = dict(ev)
+        else:
+            cur = dict(old)
+            for fld in ("prev", "forecast", "actual", "impact"):
+                nv = ev.get(fld)
+                if _filled(nv) and not (fld == "actual" and _filled(old.get("actual")) and not _filled(nv)):
+                    cur[fld] = nv
+            merged[k] = cur
+    impact_rank = {"alto": 0, "medio": 1, "baixo": 2}
+    out = list(merged.values())
+    out.sort(key=lambda e: (e.get("date",""), e.get("time",""), impact_rank.get(e.get("impact",""), 9), e.get("country",""), e.get("title","")))
+    return out
+
+
 def collect_us_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    start_date = today - timedelta(days=30)
     end_date = today + timedelta(days=7)
     url = (
         "https://economic-calendar.tradingview.com/events"
-        f"?from={today.isoformat()}T00:00:00.000Z"
+        f"?from={start_date.isoformat()}T00:00:00.000Z"
         f"&to={end_date.isoformat()}T23:59:59.000Z"
         "&countries=US"
     )
@@ -1249,7 +1287,7 @@ def collect_us_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str
                 continue
             dt_brt = dt_utc.astimezone(BRT)
             ev_date = dt_brt.strftime("%Y-%m-%d")
-            if ev_date < today.isoformat() or ev_date > end_date.isoformat():
+            if ev_date > end_date.isoformat():
                 continue
             ev_time = dt_brt.strftime("%H:%M")
             title = translate_title(raw_title, "US")
@@ -1271,9 +1309,10 @@ def collect_us_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str
                     "actual": format_cal_value(ev.get("actual"), unit, scale),
                 }
             )
-        events.sort(key=lambda e: (e["date"], e["time"], impact_rank.get(e["impact"], 9), e["title"]))
+        events = _merge_cal_events((prev_cal or {}).get("events") or [], events, end_date.isoformat())
+        oldest = events[0]["date"] if events else today.isoformat()
         return {
-            "from": today.isoformat(),
+            "from": oldest,
             "to": end_date.isoformat(),
             "source": "TradingView",
             "events": events,
@@ -1283,11 +1322,13 @@ def collect_us_calendar(today: date, prev_cal: dict[str, Any]) -> tuple[dict[str
         try:
             inv_events = collect_calendar_investing(today, end_date, ("US",))
             if inv_events:
+                merged_inv = _merge_cal_events((prev_cal or {}).get("events") or [], inv_events, end_date.isoformat())
+                oldest_inv = merged_inv[0]["date"] if merged_inv else today.isoformat()
                 return {
-                    "from": today.isoformat(),
+                    "from": oldest_inv,
                     "to": end_date.isoformat(),
                     "source": "Investing.com",
-                    "events": inv_events,
+                    "events": merged_inv,
                 }, True
         except Exception as inv_exc:
             log_warn(f"Calendário EUA Investing.com: {inv_exc}")

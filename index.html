@@ -3939,7 +3939,8 @@ function buildCal() {
       : calScope === 'week' ? inRange.filter(c => c.date >= td && c.date <= d7)
       : calScope === 'past' ? inRange.filter(c => c.date && c.date < td)
       : inRange;
-    const rows = scoped.filter(c => calFilter === 'all' || (calFilter === 'alto' ? c.impact === 'alto' : c.country === calFilter));
+    const rows = scoped.filter(c => calFilter === 'all' || (calFilter === 'alto' ? c.impact === 'alto' : c.country === calFilter)).slice();
+    if (calScope === 'all' || calScope === 'past') rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || ''));
     if (!rows.length) {
       $('#cal').innerHTML = '<p class="muted" style="padding:20px;text-align:center;font-size:13px;">Nenhuma divulgação encontrada para este filtro.</p>';
     } else {
@@ -4610,7 +4611,8 @@ function buildUSCal() {
       : usCalScope === 'week' ? inRange.filter(c => c.date >= td && c.date <= d7)
       : usCalScope === 'past' ? inRange.filter(c => c.date && c.date < td)
       : inRange;
-    const rows = scoped.filter(c => usCalFilter === 'all' || c.impact === 'alto');
+    const rows = scoped.filter(c => usCalFilter === 'all' || c.impact === 'alto').slice();
+    if (usCalScope === 'all' || usCalScope === 'past') rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || ''));
     if (!rows.length) {
       $('#us-cal').innerHTML = '<p class="muted" style="padding:20px;text-align:center;font-size:13px;">Nenhuma divulgação dos EUA encontrada para este filtro.</p>';
     } else {
