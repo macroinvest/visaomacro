@@ -1215,6 +1215,66 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
 .cal-scroll-box table.t tbody tr { height: 38px; }
 .cal-row-past td { opacity: 0.78; }
 
+
+/* ===== Filtros avancados do Calendario ===== */
+.cal-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.cal-toolbar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.cal-flt-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.cal-search-inp {
+  flex: 1 1 200px;
+  min-width: 170px;
+  max-width: 300px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-soft);
+  color: var(--text);
+  font-size: 13px;
+}
+.cal-month-sel {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-soft);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.cal-count-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.cal-row-today td {
+  background: rgba(37, 99, 235, 0.08) !important;
+  font-weight: 600;
+}
+[data-theme="dark"] .cal-row-today td {
+  background: rgba(59, 130, 246, 0.16) !important;
+}
+
 </style>
 <script>
 (function() {
@@ -1660,22 +1720,40 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
       <div class="row-end">
         <div>
           <h2 class="sec-h2">Calendário econômico <span id="cal-badge" class="badge" style="margin-left:6px;">carregando…</span></h2>
-          <p id="cal-sub" class="muted" style="margin:2px 0 0;font-size:13px;">Divulgações econômicas de Brasil e EUA (horário de Brasília).</p>
+          <p id="cal-sub" class="muted" style="margin:2px 0 0;font-size:13px;">Divulgações econômicas de Brasil e EUA (horário de Brasília) — histórico completo acumulado até D+7.</p>
         </div>
-        <div class="row" style="gap:8px;">
-          <div class="row" style="gap:5px;" id="cal-scope">
-            <button type="button" class="chip on" data-s="all">Passado + D+7</button>
-            <button type="button" class="chip" data-s="today">Hoje</button>
-            <button type="button" class="chip" data-s="week">Próximos 7 dias</button>
-            <button type="button" class="chip" data-s="past">Passado</button>
+      </div>
+      <div class="cal-toolbar">
+        <div class="cal-toolbar-row" id="cal-scope">
+          <span class="cal-flt-lbl">Período</span>
+          <button type="button" class="chip on" data-s="all">Passado + D+7</button>
+          <button type="button" class="chip" data-s="today">Hoje</button>
+          <button type="button" class="chip" data-s="week">Próximos 7d</button>
+          <button type="button" class="chip" data-s="last7">Últimos 7d</button>
+          <button type="button" class="chip" data-s="last30">Últimos 30d</button>
+          <button type="button" class="chip" data-s="past">Passado</button>
+          <span class="cal-count-pill num" id="cal-count"></span>
+        </div>
+        <div class="cal-toolbar-row">
+          <div class="row" style="gap:5px;" id="cal-country">
+            <span class="cal-flt-lbl">País</span>
+            <button type="button" class="chip on" data-c="all">Todos</button>
+            <button type="button" class="chip" data-c="BRA">Brasil</button>
+            <button type="button" class="chip" data-c="EUA">EUA</button>
           </div>
           <span class="cal-sep" aria-hidden="true"></span>
-          <div class="row" style="gap:5px;" id="cal-chips">
-            <button type="button" class="chip on" data-f="all">Todos</button>
-            <button type="button" class="chip" data-f="BRA">Brasil</button>
-            <button type="button" class="chip" data-f="EUA">EUA</button>
-            <button type="button" class="chip" data-f="alto">Alta relevância</button>
+          <div class="row" style="gap:5px;" id="cal-impact">
+            <span class="cal-flt-lbl">Impacto</span>
+            <button type="button" class="chip on" data-i="all">Todos</button>
+            <button type="button" class="chip" data-i="alto">Alto</button>
+            <button type="button" class="chip" data-i="medio">Médio</button>
+            <button type="button" class="chip" data-i="baixo">Baixo</button>
           </div>
+          <span class="cal-sep" aria-hidden="true"></span>
+          <button type="button" class="chip" id="cal-only-actual">Com resultado</button>
+          <select class="cal-month-sel num" id="cal-month" aria-label="Filtrar por mês"><option value="all">Todos os meses</option></select>
+          <input type="search" class="cal-search-inp" id="cal-search" placeholder="Buscar indicador (ex.: IPCA, Payroll, FOMC)…" aria-label="Buscar indicador">
+          <button type="button" class="btn sm" id="cal-reset">Limpar</button>
         </div>
       </div>
       <div class="card" style="padding:10px;"><div id="cal" class="cal-scroll-box"></div></div>
@@ -1922,20 +2000,33 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
       <div class="row-end">
         <div>
           <h2 class="sec-h2">Calendário econômico dos EUA <span id="us-cal-badge" class="badge" style="margin-left:6px;">carregando…</span></h2>
-          <p id="us-cal-sub" class="muted" style="margin:2px 0 0;font-size:13px;">Divulgações econômicas norte-americanas (horário de Brasília).</p>
+          <p id="us-cal-sub" class="muted" style="margin:2px 0 0;font-size:13px;">Divulgações norte-americanas (horário de Brasília) — histórico completo acumulado até D+7.</p>
         </div>
-        <div class="row" style="gap:8px;">
-          <div class="row" style="gap:5px;" id="us-cal-scope">
-            <button type="button" class="chip on" data-s="all">Passado + D+7</button>
-            <button type="button" class="chip" data-s="today">Hoje</button>
-            <button type="button" class="chip" data-s="week">Próximos 7 dias</button>
-            <button type="button" class="chip" data-s="past">Passado</button>
+      </div>
+      <div class="cal-toolbar">
+        <div class="cal-toolbar-row" id="us-cal-scope">
+          <span class="cal-flt-lbl">Período</span>
+          <button type="button" class="chip on" data-s="all">Passado + D+7</button>
+          <button type="button" class="chip" data-s="today">Hoje</button>
+          <button type="button" class="chip" data-s="week">Próximos 7d</button>
+          <button type="button" class="chip" data-s="last7">Últimos 7d</button>
+          <button type="button" class="chip" data-s="last30">Últimos 30d</button>
+          <button type="button" class="chip" data-s="past">Passado</button>
+          <span class="cal-count-pill num" id="us-cal-count"></span>
+        </div>
+        <div class="cal-toolbar-row">
+          <div class="row" style="gap:5px;" id="us-cal-impact">
+            <span class="cal-flt-lbl">Impacto</span>
+            <button type="button" class="chip on" data-i="all">Todos</button>
+            <button type="button" class="chip" data-i="alto">Alto</button>
+            <button type="button" class="chip" data-i="medio">Médio</button>
+            <button type="button" class="chip" data-i="baixo">Baixo</button>
           </div>
           <span class="cal-sep" aria-hidden="true"></span>
-          <div class="row" style="gap:5px;" id="us-cal-chips">
-            <button type="button" class="chip on" data-f="all">Todos</button>
-            <button type="button" class="chip" data-f="alto">Alta relevância</button>
-          </div>
+          <button type="button" class="chip" id="us-cal-only-actual">Com resultado</button>
+          <select class="cal-month-sel num" id="us-cal-month" aria-label="Filtrar mês EUA"><option value="all">Todos os meses</option></select>
+          <input type="search" class="cal-search-inp" id="us-cal-search" placeholder="Buscar indicador EUA (ex.: CPI, PCE, NFP)…" aria-label="Buscar indicador EUA">
+          <button type="button" class="btn sm" id="us-cal-reset">Limpar</button>
         </div>
       </div>
       <div class="card" style="padding:10px;"><div id="us-cal" class="cal-scroll-box"></div></div>
@@ -3926,43 +4017,108 @@ function buildFX() {
 }
 
 let calFilter = 'all', calScope = null;
+let calCountryFlt = 'all', calImpactFlt = 'all', calMonthFlt = 'all', calSearchQ = '', calOnlyActual = false;
+function _calFilled(v) { const s = String(v || '').trim(); return s !== '' && s !== '-' && s !== '\u2014' && s !== 'null' && s !== 'None'; }
+function _calFmtDateShort(iso) {
+  if (!iso || iso.length < 10) return iso || '\u2014';
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y.slice(2)}`;
+}
+function _calMonthLabel(ym) {
+  const ms = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+  const [y, m] = ym.split('-');
+  return `${ms[parseInt(m, 10) - 1] || m}/${y}`;
+}
+function _calScopeLabel(sc) {
+  if (sc === 'today') return 'hoje';
+  if (sc === 'week') return 'nos pr\u00f3ximos 7 dias';
+  if (sc === 'last7') return 'nos \u00faltimos 7 dias';
+  if (sc === 'last30') return 'nos \u00faltimos 30 dias';
+  if (sc === 'past') return 'no hist\u00f3rico passado';
+  return 'no per\u00edodo (passado + D+7)';
+}
+function _calFilterByScope(list, sc, td) {
+  const d7 = isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7));
+  const m7 = isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 7));
+  const m30 = isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 30));
+  const base = list.filter(c => !c.date || c.date <= d7);
+  if (sc === 'today') return base.filter(c => c.date === td);
+  if (sc === 'week') return base.filter(c => c.date >= td && c.date <= d7);
+  if (sc === 'last7') return base.filter(c => c.date >= m7 && c.date < td);
+  if (sc === 'last30') return base.filter(c => c.date >= m30 && c.date < td);
+  if (sc === 'past') return base.filter(c => c.date && c.date < td);
+  return base;
+}
+
 function buildCal() {
   const events = getCalEvents(), td = isoDate(today);
   const badge = $('#cal-badge');
-  badge.textContent = events.length ? 'agenda real' : 'sem eventos';
+  badge.textContent = events.length ? `agenda real \u00b7 ${events.length}` : 'sem eventos';
   badge.className = events.length ? 'badge live' : 'badge';
-  const d7 = isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7));
-  const inRange = events.filter(c => !c.date || c.date <= d7);
   if (calScope === null) calScope = 'all';
+
+  const mSel = $('#cal-month');
+  if (mSel) {
+    const months = [...new Set(events.map(e => (e.date || '').slice(0, 7)).filter(Boolean))].sort().reverse();
+    mSel.innerHTML = '<option value="all">Todos os meses</option>' + months.map(ym => `<option value="${ym}">${_calMonthLabel(ym)}</option>`).join('');
+    mSel.value = months.includes(calMonthFlt) ? calMonthFlt : 'all';
+    if (mSel.value !== calMonthFlt) calMonthFlt = 'all';
+  }
+
   const draw = () => {
-    const scoped = calScope === 'today' ? inRange.filter(c => c.date === td)
-      : calScope === 'week' ? inRange.filter(c => c.date >= td && c.date <= d7)
-      : calScope === 'past' ? inRange.filter(c => c.date && c.date < td)
-      : inRange;
-    const rows = scoped.filter(c => calFilter === 'all' || (calFilter === 'alto' ? c.impact === 'alto' : c.country === calFilter)).slice();
-    if (calScope === 'all' || calScope === 'past') rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || ''));
-    if (!rows.length) {
-      $('#cal').innerHTML = '<p class="muted" style="padding:20px;text-align:center;font-size:13px;">Nenhuma divulgação encontrada para este filtro.</p>';
+    const scoped = _calFilterByScope(events, calScope, td);
+    const q = (calSearchQ || '').trim().toLowerCase();
+    const rows = scoped.filter(c => {
+      if (calCountryFlt !== 'all' && c.country !== calCountryFlt) return false;
+      if (calImpactFlt !== 'all' && c.impact !== calImpactFlt) return false;
+      if (calMonthFlt !== 'all' && !(c.date || '').startsWith(calMonthFlt)) return false;
+      if (calOnlyActual && !_calFilled(c.actual)) return false;
+      if (q && !(String(c.title || '').toLowerCase().includes(q))) return false;
+      return true;
+    }).slice();
+
+    if (calScope === 'week' || calScope === 'today') {
+      rows.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || ''));
     } else {
-      const sd = calScope !== 'today';
-      const head = `<tr>${sd ? '<th>Data</th>' : ''}<th>Horário</th><th>País</th><th class="tl">Indicador</th><th class="tl">Impacto</th><th>Anterior</th><th>Projeção</th><th>Realizado</th></tr>`;
+      rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || ''));
+    }
+
+    const cntEl = $('#cal-count');
+    if (cntEl) cntEl.textContent = `Exibindo ${rows.length.toLocaleString('pt-BR')} de ${events.length.toLocaleString('pt-BR')} eventos`;
+
+    if (!rows.length) {
+      $('#cal').innerHTML = '<p class="muted" style="padding:22px;text-align:center;font-size:13px;">Nenhuma divulga\u00e7\u00e3o encontrada para estes filtros.</p>';
+    } else {
+      const head = `<tr><th>Data</th><th>Hor\u00e1rio</th><th>Pa\u00eds</th><th class="tl">Indicador</th><th class="tl">Impacto</th><th>Anterior</th><th>Proje\u00e7\u00e3o</th><th>Realizado</th></tr>`;
       const body = rows.map(c => {
         const imp = IMP[c.impact] || IMP.baixo;
-        return `<tr>${sd ? `<td class="num" style="white-space:nowrap;">${esc(fmtDiaMes(parseISO(c.date)))}</td>` : ''}<td class="num">${esc(c.time)}</td><td>${esc(c.country)}</td><td class="tl">${esc(c.title)}</td><td class="tl" style="white-space:nowrap;"><span style="color:${imp[1]}">● ${imp[0]}</span></td><td>${esc(c.prev)}</td><td>${esc(c.forecast ?? '—')}</td><td><b>${esc(c.actual)}</b></td></tr>`;
+        const rCls = c.date === td ? 'cal-row-today' : (c.date && c.date < td ? 'cal-row-past' : '');
+        const actTxt = _calFilled(c.actual) ? `<b>${esc(c.actual)}</b>` : '\u2014';
+        return `<tr class="${rCls}"><td class="num" style="white-space:nowrap;">${_calFmtDateShort(c.date)}</td><td class="num" style="white-space:nowrap;">${esc(c.time || '\u2014')}</td><td><span class="chip-sm">${esc(c.country || '\u2014')}</span></td><td class="tl">${esc(c.title || '\u2014')}</td><td class="tl" style="white-space:nowrap;"><span style="color:${imp.c}">\u25cf</span> ${imp.l}</td><td class="num">${esc(_calFilled(c.prev) ? c.prev : '\u2014')}</td><td class="num">${esc(_calFilled(c.forecast) ? c.forecast : '\u2014')}</td><td class="num">${actTxt}</td></tr>`;
       }).join('');
       $('#cal').innerHTML = `<table class="t"><thead>${head}</thead><tbody>${body}</tbody></table>`;
     }
-    const n = scoped.length, denom = n || 1;
-    const cnt = k => scoped.filter(c => c.impact === k).length;
-    const cc = k => scoped.filter(c => c.country === k).length;
-    const bar = (l, c, col) => `<div style="margin-bottom:8px;"><div class="row-between" style="font-size:13px;"><span style="color:${col}">● ${l}</span><span class="num">${c} (${n ? Math.round(c / denom * 100) : 0}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${n ? c / denom * 100 : 0}%;background:${col}"></div></div></div>`;
+
+    const n = rows.length, denom = n || 1;
+    const cnt = k => rows.filter(c => c.impact === k).length;
+    const cc = k => rows.filter(c => c.country === k).length;
+    const bar = (l, c, col) => `<div style="margin-bottom:8px;"><div class="row-between" style="font-size:13px;"><span style="color:${col}">\u25cf ${l}</span><span class="num">${c} (${Math.round(c / denom * 100)}%)</span></div><div class="bar"><i style="width:${Math.round(c / denom * 100)}%;background:${col}"></i></div></div>`;
     $('#cal-radar').innerHTML =
-      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Radar da agenda</h4><div class="num" style="font-size:28px;font-weight:750;">${n}</div><div class="muted" style="font-size:13px;">${calScope === 'today' ? 'divulgações no dia' : 'divulgações nos próximos 7 dias'}</div></div>` +
-      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Distribuição por impacto</h4>${bar('Alto', cnt('alto'), IMP.alto[1])}${bar('Médio', cnt('medio'), IMP.medio[1])}${bar('Baixo', cnt('baixo'), 'var(--muted)')}</div>` +
-      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Mercados mais presentes</h4>${bar('Estados Unidos', cc('EUA'), 'var(--chart-1)')}${bar('Brasil', cc('BRA'), 'var(--chart-2)')}</div>`;
+      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Radar da agenda</h4><div class="num" style="font-size:28px;font-weight:800;">${n.toLocaleString('pt-BR')}</div><p class="muted" style="margin:4px 0 0;font-size:13px;">divulga\u00e7\u00f5es ${_calScopeLabel(calScope)}</p></div>` +
+      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Distribui\u00e7\u00e3o por impacto</h4>${bar('Alto', cnt('alto'), IMP.alto.c)}${bar('M\u00e9dio', cnt('medio'), IMP.medio.c)}${bar('Baixo', cnt('baixo'), IMP.baixo.c)}</div>` +
+      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Mercados mais presentes</h4>${bar('Estados Unidos', cc('EUA'), '#2563eb')}${bar('Brasil', cc('BRA'), '#f59e0b')}</div>`;
   };
+
   document.querySelectorAll('#cal-scope .chip').forEach(b => { b.classList.toggle('on', b.dataset.s === calScope); b.onclick = () => { calScope = b.dataset.s; document.querySelectorAll('#cal-scope .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
-  document.querySelectorAll('#cal-chips .chip').forEach(b => { b.classList.toggle('on', b.dataset.f === calFilter); b.onclick = () => { calFilter = b.dataset.f; document.querySelectorAll('#cal-chips .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
+  document.querySelectorAll('#cal-country .chip').forEach(b => { b.classList.toggle('on', b.dataset.c === calCountryFlt); b.onclick = () => { calCountryFlt = b.dataset.c; document.querySelectorAll('#cal-country .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
+  document.querySelectorAll('#cal-impact .chip').forEach(b => { b.classList.toggle('on', b.dataset.i === calImpactFlt); b.onclick = () => { calImpactFlt = b.dataset.i; document.querySelectorAll('#cal-impact .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
+  if ($('#cal-only-actual')) { $('#cal-only-actual').classList.toggle('on', calOnlyActual); $('#cal-only-actual').onclick = () => { calOnlyActual = !calOnlyActual; $('#cal-only-actual').classList.toggle('on', calOnlyActual); draw(); }; }
+  if (mSel) mSel.onchange = () => { calMonthFlt = mSel.value; draw(); };
+  if ($('#cal-search')) { $('#cal-search').value = calSearchQ; $('#cal-search').oninput = () => { calSearchQ = $('#cal-search').value; draw(); }; }
+  if ($('#cal-reset')) $('#cal-reset').onclick = () => {
+    calScope = 'all'; calCountryFlt = 'all'; calImpactFlt = 'all'; calMonthFlt = 'all'; calSearchQ = ''; calOnlyActual = false;
+    buildCal();
+  };
   draw();
 }
 
@@ -4012,8 +4168,8 @@ function reloadMacro(forceRefresh = false, triggerServerRefresh = false) {
       if (forceRefresh && triggerServerRefresh && !STATIC_MODE && IS_ADMIN) {
         await apiFetch('/api/admin/refresh-macro', { method: 'POST' });
       }
-      const snapUrl = (STATIC_MODE ? './data/macro.json' : '/api/macro') + (forceRefresh ? '?t=' + Date.now() : '');
-      const rSnap = await apiFetch(snapUrl, forceRefresh ? { cache: 'no-store' } : {});
+      const snapUrl = (STATIC_MODE ? './data/macro.json' : '/api/macro') + '?v=' + (forceRefresh ? Date.now() : Math.floor(Date.now() / 60000));
+      const rSnap = await apiFetch(snapUrl, { cache: 'no-store' });
       if (!rSnap.ok) throw new Error('HTTP ' + rSnap.status);
       window.MACRO_SNAPSHOT = await rSnap.json();
       rebuildBRPointsCache();
@@ -4598,41 +4754,72 @@ function buildUSFX() {
   renderPair(US_SERIES.vix.filter(p => p.t >= m3), '#us-vix-val', '#us-vix-stats', '#us-chart-vix', 'VIX', 'var(--chart-2)');
 }
 let usCalFilter = 'all', usCalScope = null;
+let usCalImpactFlt = 'all', usCalMonthFlt = 'all', usCalSearchQ = '', usCalOnlyActual = false;
 function buildUSCal() {
   const events = usCalEvents(), td = isoDate(today);
   const badge = $('#us-cal-badge');
-  badge.textContent = events.length ? 'agenda real' : 'sem eventos';
+  badge.textContent = events.length ? `agenda real \u00b7 ${events.length}` : 'sem eventos';
   badge.className = events.length ? 'badge live' : 'badge';
-  const d7 = isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7));
-  const inRange = events.filter(c => !c.date || c.date <= d7);
   if (usCalScope === null) usCalScope = 'all';
+
+  const mSel = $('#us-cal-month');
+  if (mSel) {
+    const months = [...new Set(events.map(e => (e.date || '').slice(0, 7)).filter(Boolean))].sort().reverse();
+    mSel.innerHTML = '<option value="all">Todos os meses</option>' + months.map(ym => `<option value="${ym}">${_calMonthLabel(ym)}</option>`).join('');
+    mSel.value = months.includes(usCalMonthFlt) ? usCalMonthFlt : 'all';
+    if (mSel.value !== usCalMonthFlt) usCalMonthFlt = 'all';
+  }
+
   const draw = () => {
-    const scoped = usCalScope === 'today' ? inRange.filter(c => c.date === td)
-      : usCalScope === 'week' ? inRange.filter(c => c.date >= td && c.date <= d7)
-      : usCalScope === 'past' ? inRange.filter(c => c.date && c.date < td)
-      : inRange;
-    const rows = scoped.filter(c => usCalFilter === 'all' || c.impact === 'alto').slice();
-    if (usCalScope === 'all' || usCalScope === 'past') rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || ''));
-    if (!rows.length) {
-      $('#us-cal').innerHTML = '<p class="muted" style="padding:20px;text-align:center;font-size:13px;">Nenhuma divulgação dos EUA encontrada para este filtro.</p>';
+    const scoped = _calFilterByScope(events, usCalScope, td);
+    const q = (usCalSearchQ || '').trim().toLowerCase();
+    const rows = scoped.filter(c => {
+      if (usCalImpactFlt !== 'all' && c.impact !== usCalImpactFlt) return false;
+      if (usCalMonthFlt !== 'all' && !(c.date || '').startsWith(usCalMonthFlt)) return false;
+      if (usCalOnlyActual && !_calFilled(c.actual)) return false;
+      if (q && !(String(c.title || '').toLowerCase().includes(q))) return false;
+      return true;
+    }).slice();
+
+    if (usCalScope === 'week' || usCalScope === 'today') {
+      rows.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || ''));
     } else {
-      const sd = usCalScope !== 'today';
-      const head = `<tr>${sd ? '<th>Data</th>' : ''}<th>Horário</th><th class="tl">Indicador</th><th class="tl">Impacto</th><th>Anterior</th><th>Projeção</th><th>Realizado</th></tr>`;
+      rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || ''));
+    }
+
+    const cntEl = $('#us-cal-count');
+    if (cntEl) cntEl.textContent = `Exibindo ${rows.length.toLocaleString('pt-BR')} de ${events.length.toLocaleString('pt-BR')} eventos`;
+
+    if (!rows.length) {
+      $('#us-cal').innerHTML = '<p class="muted" style="padding:22px;text-align:center;font-size:13px;">Nenhuma divulga\u00e7\u00e3o dos EUA encontrada para estes filtros.</p>';
+    } else {
+      const head = `<tr><th>Data</th><th>Hor\u00e1rio</th><th class="tl">Indicador</th><th class="tl">Impacto</th><th>Anterior</th><th>Proje\u00e7\u00e3o</th><th>Realizado</th></tr>`;
       const body = rows.map(c => {
         const imp = IMP[c.impact] || IMP.baixo;
-        return `<tr>${sd ? `<td class="num" style="white-space:nowrap;">${esc(fmtDiaMes(parseISO(c.date)))}</td>` : ''}<td class="num">${esc(c.time)}</td><td class="tl">${esc(c.title)}</td><td class="tl" style="white-space:nowrap;"><span style="color:${imp[1]}">● ${imp[0]}</span></td><td>${esc(c.prev)}</td><td>${esc(c.forecast ?? '—')}</td><td><b>${esc(c.actual)}</b></td></tr>`;
+        const rCls = c.date === td ? 'cal-row-today' : (c.date && c.date < td ? 'cal-row-past' : '');
+        const actTxt = _calFilled(c.actual) ? `<b>${esc(c.actual)}</b>` : '\u2014';
+        return `<tr class="${rCls}"><td class="num" style="white-space:nowrap;">${_calFmtDateShort(c.date)}</td><td class="num" style="white-space:nowrap;">${esc(c.time || '\u2014')}</td><td class="tl">${esc(c.title || '\u2014')}</td><td class="tl" style="white-space:nowrap;"><span style="color:${imp.c}">\u25cf</span> ${imp.l}</td><td class="num">${esc(_calFilled(c.prev) ? c.prev : '\u2014')}</td><td class="num">${esc(_calFilled(c.forecast) ? c.forecast : '\u2014')}</td><td class="num">${actTxt}</td></tr>`;
       }).join('');
       $('#us-cal').innerHTML = `<table class="t"><thead>${head}</thead><tbody>${body}</tbody></table>`;
     }
-    const n = scoped.length, denom = n || 1;
-    const cnt = k => scoped.filter(c => c.impact === k).length;
-    const bar = (l, c, col) => `<div style="margin-bottom:8px;"><div class="row-between" style="font-size:13px;"><span style="color:${col}">● ${l}</span><span class="num">${c} (${n ? Math.round(c / denom * 100) : 0}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${n ? c / denom * 100 : 0}%;background:${col}"></div></div></div>`;
+
+    const n = rows.length, denom = n || 1;
+    const cnt = k => rows.filter(c => c.impact === k).length;
+    const bar = (l, c, col) => `<div style="margin-bottom:8px;"><div class="row-between" style="font-size:13px;"><span style="color:${col}">\u25cf ${l}</span><span class="num">${c} (${Math.round(c / denom * 100)}%)</span></div><div class="bar"><i style="width:${Math.round(c / denom * 100)}%;background:${col}"></i></div></div>`;
     $('#us-cal-radar').innerHTML =
-      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Radar da agenda EUA</h4><div class="num" style="font-size:28px;font-weight:750;">${n}</div><div class="muted" style="font-size:13px;">${usCalScope === 'today' ? 'divulgações hoje (BRT)' : 'divulgações nos próximos 7 dias (BRT)'}</div></div>` +
-      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Distribuição por impacto</h4>${bar('Alto', cnt('alto'), IMP.alto[1])}${bar('Médio', cnt('medio'), IMP.medio[1])}${bar('Baixo', cnt('baixo'), 'var(--muted)')}</div>`;
+      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Radar da agenda EUA</h4><div class="num" style="font-size:28px;font-weight:800;">${n.toLocaleString('pt-BR')}</div><p class="muted" style="margin:4px 0 0;font-size:13px;">divulga\u00e7\u00f5es ${_calScopeLabel(usCalScope)}</p></div>` +
+      `<div class="card"><h4 style="margin:0 0 8px;font-size:14px;">Distribui\u00e7\u00e3o por impacto</h4>${bar('Alto', cnt('alto'), IMP.alto.c)}${bar('M\u00e9dio', cnt('medio'), IMP.medio.c)}${bar('Baixo', cnt('baixo'), IMP.baixo.c)}</div>`;
   };
+
   document.querySelectorAll('#us-cal-scope .chip').forEach(b => { b.classList.toggle('on', b.dataset.s === usCalScope); b.onclick = () => { usCalScope = b.dataset.s; document.querySelectorAll('#us-cal-scope .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
-  document.querySelectorAll('#us-cal-chips .chip').forEach(b => { b.classList.toggle('on', b.dataset.f === usCalFilter); b.onclick = () => { usCalFilter = b.dataset.f; document.querySelectorAll('#us-cal-chips .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
+  document.querySelectorAll('#us-cal-impact .chip').forEach(b => { b.classList.toggle('on', b.dataset.i === usCalImpactFlt); b.onclick = () => { usCalImpactFlt = b.dataset.i; document.querySelectorAll('#us-cal-impact .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }; });
+  if ($('#us-cal-only-actual')) { $('#us-cal-only-actual').classList.toggle('on', usCalOnlyActual); $('#us-cal-only-actual').onclick = () => { usCalOnlyActual = !usCalOnlyActual; $('#us-cal-only-actual').classList.toggle('on', usCalOnlyActual); draw(); }; }
+  if (mSel) mSel.onchange = () => { usCalMonthFlt = mSel.value; draw(); };
+  if ($('#us-cal-search')) { $('#us-cal-search').value = usCalSearchQ; $('#us-cal-search').oninput = () => { usCalSearchQ = $('#us-cal-search').value; draw(); }; }
+  if ($('#us-cal-reset')) $('#us-cal-reset').onclick = () => {
+    usCalScope = 'all'; usCalImpactFlt = 'all'; usCalMonthFlt = 'all'; usCalSearchQ = ''; usCalOnlyActual = false;
+    buildUSCal();
+  };
   draw();
 }
 const US_EX = {
@@ -4677,8 +4864,8 @@ function reloadMacroUS(forceRefresh = false, triggerServerRefresh = false) {
       if (forceRefresh && triggerServerRefresh && !STATIC_MODE && IS_ADMIN) {
         await apiFetch('/api/admin/refresh-macro-eua', { method: 'POST' });
       }
-      const usUrl = (STATIC_MODE ? './data/macro_eua.json' : '/api/macro-eua') + (forceRefresh ? '?t=' + Date.now() : '');
-      const r = await apiFetch(usUrl, forceRefresh ? { cache: 'no-store' } : {});
+      const usUrl = (STATIC_MODE ? './data/macro_eua.json' : '/api/macro-eua') + '?v=' + (forceRefresh ? Date.now() : Math.floor(Date.now() / 60000));
+      const r = await apiFetch(usUrl, { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       window.MACRO_EUA_SNAPSHOT = await r.json();
       US_LOADED = true;
