@@ -753,6 +753,20 @@
   .news-flag-svg { display: inline-block; width: 16px; height: 11px; border-radius: 2px; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .14); flex-shrink: 0; }
   .news-open-link { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 600; color: var(--muted); padding: 2px 7px; border-radius: 6px; text-decoration: none; white-space: nowrap; transition: color .15s, background .15s; }
   .news-open-link:hover { color: var(--primary); background: var(--primary-soft); }
+
+/* Fix quadro branco do iframe/painel oculto no modo unificado */
+.doc-frame[hidden],
+#frame-operacional[hidden],
+#frame-macro[hidden],
+#opSummary[hidden] {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 </style>
 <script>
 (function() {
@@ -2310,7 +2324,11 @@ function _stitchUnifiedBulletin(macroHtml, opHtml) {
     '.hero-panel-block .part-hdr h2 { font-size: 13.5px; letter-spacing: 0.4px; margin: 0; }',
     '.hero-panel-block .part-body { padding: 0; }',
     '.collapsed > .part-body, .collapsed > .sec-body, .collapsed-body { display: none !important; }',
-    '.portal-unified-nav { position: sticky; top: 0; z-index: 999; }',
+    '.portal-unified-nav { position: sticky; top: 0; z-index: 999; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 6px 12px; font-size: 12px; overflow-x: auto; }',
+    '.portal-unified-nav .brand { font-size: 12px; white-space: nowrap; flex-shrink: 0; margin-right: 4px; }',
+    '.portal-unified-nav a { font-size: 11.5px; padding: 4px 6px; white-space: nowrap; flex-shrink: 0; }',
+    '.portal-unified-nav .nav-right { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; white-space: nowrap; }',
+    '.portal-unified-nav .btn-theme, .portal-unified-nav .btn-collapse-all { font-size: 11.5px; padding: 4px 8px; white-space: nowrap; flex-shrink: 0; }',
     'body { padding-top: 0 !important; }'
   ].join('\n');
 
@@ -2441,10 +2459,11 @@ async function ensureBulletinFrame(kind, force = false) {
     const frame = $('#frame-macro');
     const opFrame = $('#frame-operacional');
     const opSum = $('#opSummary');
-    if (opFrame) opFrame.hidden = true;
-    if (opSum) opSum.hidden = true;
+    if (opFrame) { opFrame.hidden = true; opFrame.style.display = 'none'; opFrame.style.height = '0px'; opFrame.removeAttribute('srcdoc'); opFrame.removeAttribute('src'); }
+    if (opSum) { opSum.hidden = true; opSum.style.display = 'none'; }
     if (!frame) return;
     frame.hidden = false;
+    frame.style.display = 'block';
     if (!force && LOADED_MACRO_FRAME_DATE === targetDate && LOADED_OP_FRAME_DATE === targetDate) {
       broadcastTheme();
       return;
