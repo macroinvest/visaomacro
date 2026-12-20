@@ -7662,7 +7662,23 @@ function initNoticiasView() {
     NEWS_UI_BOUND = true;
     $('#newsSoundBtn').onclick = () => { NEWS_SOUND_ON = !NEWS_SOUND_ON; $('#newsSoundBtn').textContent = NEWS_SOUND_ON ? '🔊 Som ON' : '🔇 Som OFF'; if (NEWS_SOUND_ON) _newsBeep(false); };
     $('#newsVoiceBtn').onclick = () => { NEWS_VOICE_ON = !NEWS_VOICE_ON; $('#newsVoiceBtn').textContent = NEWS_VOICE_ON ? '🎙️ Voz ON' : '🎙️ Voz OFF'; };
-    $('#newsRefreshBtn').onclick = () => fetchNoticiasInitial();
+    $('#newsRefreshBtn').onclick = async () => {
+      const btn = $('#newsRefreshBtn');
+      if (!btn || btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = '↻ Atualizando…';
+      try {
+        await fetchNoticiasInitial(false);
+        if (typeof _renderBriefCard === 'function') _renderBriefCard();
+        if (typeof _renderDriversPanel === 'function') _renderDriversPanel();
+        if (typeof renderNoticiasFeed === 'function') renderNoticiasFeed();
+        btn.textContent = '✓ Atualizado';
+      } catch (e) {
+        btn.textContent = '⚠ Erro';
+      } finally {
+        setTimeout(() => { btn.disabled = false; btn.textContent = '↻ Atualizar'; }, 1200);
+      }
+    };
     $('#newsBriefToggle').onclick = () => { NEWS_BRIEF_COLLAPSED = !NEWS_BRIEF_COLLAPSED; $('#newsBriefToggle').textContent = NEWS_BRIEF_COLLAPSED ? 'Expandir' : 'Recolher'; _renderBriefCard(); };
     document.querySelectorAll('#newsWindowBar .chip').forEach(b => { b.onclick = () => { NEWS_WINDOW_HOURS = Number(b.dataset.win) || 24; document.querySelectorAll('#newsWindowBar .chip').forEach(x => x.classList.toggle('on', x === b)); _renderDriversPanel(); }; });
     document.querySelectorAll('#newsQuickFilters .chip').forEach(b => { b.onclick = () => { NEWS_QUICK_FILTER = b.dataset.qf; document.querySelectorAll('#newsQuickFilters .chip').forEach(x => x.classList.toggle('on', x === b)); renderNoticiasFeed(); }; });
