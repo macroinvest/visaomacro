@@ -1021,6 +1021,167 @@
   .macro-uni-bar { top: 52px; }
 }
 
+
+/* ===== Integrated 6-Pillar Macro + Carry Trade Flow (Zero Breaks) ===== */
+.uni-pillar {
+  scroll-margin-top: 118px;
+  padding-top: 8px;
+}
+.uni-pillar-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.uni-pillar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.uni-pillar-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.uni-pillar-hdr h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.uni-bridge-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.uni-bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.uni-bridge-col {
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.uni-bridge-col .lbl {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.uni-bridge-col .val {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+}
+.uni-bridge-col .sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.uni-bridge-theory {
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+[data-theme="dark"] .uni-bridge-theory {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+.uni-country-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+.uni-country-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.uni-country-tag.br { background: rgba(22, 163, 74, 0.12); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.35); }
+.uni-country-tag.us { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; border: 1px solid rgba(37, 99, 235, 0.35); }
+[data-theme="dark"] .uni-country-tag.br { color: #4ade80; }
+[data-theme="dark"] .uni-country-tag.us { color: #60a5fa; }
+.uni-filter-group {
+  display: inline-flex;
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.uni-flt-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.uni-flt-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+.uni-details {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.uni-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.uni-details summary::-webkit-details-marker { display: none; }
+.uni-details[open] summary { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+body.uni-filter-br .uni-country-wrap[data-country="us"] { display: none !important; }
+body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !important; }
+@media (max-width: 860px) {
+  .uni-bridge-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 <script>
 (function() {
@@ -1094,13 +1255,23 @@
 <!-- ==================== BARRA UNIFICADA: MACRO & CARRY TRADE ==================== -->
 <div id="macroUnifiedBar" class="macro-uni-bar" hidden>
   <div class="macro-uni-inner">
-    <div class="macro-uni-pills" role="tablist" aria-label="Sub-visões Macro Brasil e EUA">
-      <button type="button" class="uni-pill active" data-macro-sub="carry" id="subTabCarry">Carry Trade BR × EUA</button>
-      <button type="button" class="uni-pill" data-macro-sub="br" id="subTabBr">Macro Brasil</button>
-      <button type="button" class="uni-pill" data-macro-sub="eua" id="subTabEua">Macro EUA</button>
-      <button type="button" class="uni-pill" data-macro-sub="all" id="subTabAll">Ver tudo (Carry + BR + EUA)</button>
+    <nav class="macro-uni-pills" id="uniMacroNav" aria-label="Pilares Macro Brasil x EUA e Carry Trade">
+      <a href="#uni-carry" class="uni-pill active" data-uni-sec="uni-carry">Carry Trade</a>
+      <a href="#uni-inflacao" class="uni-pill" data-uni-sec="uni-inflacao">Inflação</a>
+      <a href="#uni-juros" class="uni-pill" data-uni-sec="uni-juros">Juros</a>
+      <a href="#uni-trabalho" class="uni-pill" data-uni-sec="uni-trabalho">Trabalho</a>
+      <a href="#uni-fiscal" class="uni-pill" data-uni-sec="uni-fiscal">Fiscal</a>
+      <a href="#uni-risco" class="uni-pill" data-uni-sec="uni-risco">Risco</a>
+      <a href="#uni-dados" class="uni-pill" data-uni-sec="uni-dados">Calendário &amp; Dados</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="macro-uni-meta num" id="carryQuickMeta">Carregando Brasil × EUA…</div>
+      <div class="uni-filter-group" id="uniCountryFilter" aria-label="Filtrar país">
+        <button type="button" class="uni-flt-btn active" data-flt="both">BR + EUA</button>
+        <button type="button" class="uni-flt-btn" data-flt="br">Só BR</button>
+        <button type="button" class="uni-flt-btn" data-flt="us">Só EUA</button>
+      </div>
     </div>
-    <div class="macro-uni-meta num" id="carryQuickMeta">Carregando diferencial Brasil × EUA…</div>
   </div>
 </div>
 
@@ -1219,6 +1390,102 @@
       <div id="carryStrategicText" style="font-size:14px;line-height:1.6;color:var(--text);"></div>
       <div id="carryUpdatedLine" class="muted num" style="font-size:12px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);"></div>
     </section>
+
+    <details class="uni-details" id="uniExecDetails">
+      <summary>
+        <span>Panorama Executivo em 60 segundos — Brasil &amp; Estados Unidos (cards rápidos)</span>
+        <span class="muted" style="font-size:12px;">▾ Expandir / Recolher</span>
+      </summary>
+      <div id="slot-geral-br" class="uni-country-wrap" data-country="br"></div>
+      <div id="slot-geral-us" class="uni-country-wrap" data-country="us"></div>
+    </details>
+
+    <!-- PILAR 2: INFLACAO -->
+    <section id="uni-inflacao" class="uni-pillar stack-md">
+      <div class="uni-pillar-hdr">
+        <div class="uni-pillar-title">
+          <span class="uni-pillar-num">2</span>
+          <h2>Inflação — Brasil × EUA &amp; Efeito no Carry Trade</h2>
+        </div>
+        <span id="bridge-inflacao-badge" class="carry-badge neu">Calculando…</span>
+      </div>
+      <div id="bridge-inflacao" class="uni-bridge-card"></div>
+      <div id="slot-inflacao-br" class="uni-country-wrap" data-country="br"></div>
+      <div id="slot-inflacao-us" class="uni-country-wrap" data-country="us"></div>
+    </section>
+
+    <!-- PILAR 3: JUROS -->
+    <section id="uni-juros" class="uni-pillar stack-md">
+      <div class="uni-pillar-hdr">
+        <div class="uni-pillar-title">
+          <span class="uni-pillar-num">3</span>
+          <h2>Juros &amp; Curvas — Brasil × EUA &amp; Motor do Carry Trade</h2>
+        </div>
+        <span id="bridge-juros-badge" class="carry-badge neu">Calculando…</span>
+      </div>
+      <div id="bridge-juros" class="uni-bridge-card"></div>
+      <div id="slot-juros-br" class="uni-country-wrap" data-country="br"></div>
+      <div id="slot-juros-us" class="uni-country-wrap" data-country="us"></div>
+    </section>
+
+    <!-- PILAR 4: TRABALHO & ATIVIDADE -->
+    <section id="uni-trabalho" class="uni-pillar stack-md">
+      <div class="uni-pillar-hdr">
+        <div class="uni-pillar-title">
+          <span class="uni-pillar-num">4</span>
+          <h2>Trabalho &amp; Atividade — Brasil × EUA &amp; Trajetória dos Bancos Centrais</h2>
+        </div>
+        <span id="bridge-trabalho-badge" class="carry-badge neu">Calculando…</span>
+      </div>
+      <div id="bridge-trabalho" class="uni-bridge-card"></div>
+      <div id="slot-trabalho-br" class="uni-country-wrap" data-country="br"></div>
+      <div id="slot-trabalho-us" class="uni-country-wrap" data-country="us"></div>
+      <div id="slot-beigebook-us" class="uni-country-wrap" data-country="us"></div>
+    </section>
+
+    <!-- PILAR 5: FISCAL -->
+    <section id="uni-fiscal" class="uni-pillar stack-md">
+      <div class="uni-pillar-hdr">
+        <div class="uni-pillar-title">
+          <span class="uni-pillar-num">5</span>
+          <h2>Fiscal &amp; Solvência — Brasil × EUA &amp; Prêmio de Risco no Carry</h2>
+        </div>
+        <span id="bridge-fiscal-badge" class="carry-badge neu">Calculando…</span>
+      </div>
+      <div id="bridge-fiscal" class="uni-bridge-card"></div>
+      <div id="slot-fiscal-br" class="uni-country-wrap" data-country="br"></div>
+      <div id="slot-fiscal-us" class="uni-country-wrap" data-country="us"></div>
+    </section>
+
+    <!-- PILAR 6: RISCO & CAMBIO -->
+    <section id="uni-risco" class="uni-pillar stack-md">
+      <div class="uni-pillar-hdr">
+        <div class="uni-pillar-title">
+          <span class="uni-pillar-num">6</span>
+          <h2>Risco, Câmbio &amp; Externo — Volatilidade, DXY e Desmontagem de Carry</h2>
+        </div>
+        <span id="bridge-risco-badge" class="carry-badge neu">Calculando…</span>
+      </div>
+      <div id="bridge-risco" class="uni-bridge-card"></div>
+      <div id="slot-risco-br" class="uni-country-wrap" data-country="br"></div>
+      <div id="slot-risco-us" class="uni-country-wrap" data-country="us"></div>
+    </section>
+
+    <!-- PILAR 7: CALENDARIO & EXPLORADOR -->
+    <section id="uni-dados" class="uni-pillar stack-md">
+      <div class="uni-pillar-hdr">
+        <div class="uni-pillar-title">
+          <span class="uni-pillar-num">7</span>
+          <h2>Calendário Econômico &amp; Explorador de Séries (BR + EUA)</h2>
+        </div>
+      </div>
+      <div id="slot-cal-br" class="uni-country-wrap" data-country="br"></div>
+      <div id="slot-cal-us" class="uni-country-wrap" data-country="us"></div>
+      <div id="slot-exp-br" class="uni-country-wrap" data-country="br"></div>
+      <div id="slot-exp-us" class="uni-country-wrap" data-country="us"></div>
+      <div id="slot-footer-meta" class="stack-sm"></div>
+    </section>
+
   </main>
 </div>
 
@@ -4395,16 +4662,15 @@ const usSecs = [...document.querySelectorAll('#view-eua main section[id]')];
 const usLinks = [...document.querySelectorAll('#usSubnav a')];
 function syncSubnavActive() {
   if (ACTIVE_VIEW === 'macro') {
-    if (MACRO_SUB_VIEW === 'br' || MACRO_SUB_VIEW === 'all') {
-      let cur = macroSecs[0] && macroSecs[0].id;
-      macroSecs.forEach(s => { if (s.getBoundingClientRect().top < 175) cur = s.id; });
-      macroLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-    }
-    if (MACRO_SUB_VIEW === 'eua' || MACRO_SUB_VIEW === 'all') {
-      let cur = usSecs[0] && usSecs[0].id;
-      usSecs.forEach(s => { if (s.getBoundingClientRect().top < 175) cur = s.id; });
-      usLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-    }
+    const ids = ['uni-carry', 'uni-inflacao', 'uni-juros', 'uni-trabalho', 'uni-fiscal', 'uni-risco', 'uni-dados'];
+    let cur = ids[0];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < 175) cur = id;
+    });
+    document.querySelectorAll('#uniMacroNav a[data-uni-sec]').forEach(a => {
+      a.classList.toggle('active', a.dataset.uniSec === cur);
+    });
   }
 }
 
@@ -4420,69 +4686,31 @@ function _defaultMacroSub() {
 }
 
 function syncMacroSubVisibility() {
+  if (typeof _mountUnifiedMacroLayout === 'function') _mountUnifiedMacroLayout();
   const bar = $('#macroUnifiedBar');
   const vCarry = $('#view-carry');
-  const vBr = $('#view-macro');
-  const vEua = $('#view-eua');
-  const dBr = $('#carryDivBr');
-  const dEua = $('#carryDivEua');
-
   const inMacro = (ACTIVE_VIEW === 'macro');
   if (bar) bar.hidden = !inMacro;
-
-  if (!inMacro) {
-    if (vCarry) vCarry.hidden = true;
-    if (vBr) vBr.hidden = true;
-    if (vEua) vEua.hidden = true;
-    if (dBr) dBr.hidden = true;
-    if (dEua) dEua.hidden = true;
-    return;
-  }
-
-  // Respeita permissoes individuais
-  const bCarry = $('#subTabCarry');
-  const bBr = $('#subTabBr');
-  const bEua = $('#subTabEua');
-  const bAll = $('#subTabAll');
-  const both = CAN_MACRO_BR && CAN_MACRO_EUA;
-  if (bCarry) bCarry.hidden = !both;
-  if (bAll) bAll.hidden = !both;
-  if (bBr) bBr.hidden = !CAN_MACRO_BR;
-  if (bEua) bEua.hidden = !CAN_MACRO_EUA;
-
-  if (MACRO_SUB_VIEW === 'carry' && !both) MACRO_SUB_VIEW = _defaultMacroSub();
-  if (MACRO_SUB_VIEW === 'all' && !both) MACRO_SUB_VIEW = _defaultMacroSub();
-  if (MACRO_SUB_VIEW === 'br' && !CAN_MACRO_BR) MACRO_SUB_VIEW = _defaultMacroSub();
-  if (MACRO_SUB_VIEW === 'eua' && !CAN_MACRO_EUA) MACRO_SUB_VIEW = _defaultMacroSub();
-
-  document.querySelectorAll('#macroUnifiedBar .uni-pill').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.macroSub === MACRO_SUB_VIEW);
+  if (vCarry) vCarry.hidden = !inMacro;
+  ['view-macro', 'view-eua', 'carryDivBr', 'carryDivEua'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.hidden = true; el.style.display = 'none'; }
   });
-
-  if (vCarry) vCarry.hidden = !(MACRO_SUB_VIEW === 'carry' || MACRO_SUB_VIEW === 'all');
-  if (vBr) vBr.hidden = !(CAN_MACRO_BR && (MACRO_SUB_VIEW === 'br' || MACRO_SUB_VIEW === 'all'));
-  if (vEua) vEua.hidden = !(CAN_MACRO_EUA && (MACRO_SUB_VIEW === 'eua' || MACRO_SUB_VIEW === 'all'));
-  if (dBr) dBr.hidden = !(MACRO_SUB_VIEW === 'all' && CAN_MACRO_BR);
-  if (dEua) dEua.hidden = !(MACRO_SUB_VIEW === 'all' && CAN_MACRO_EUA);
+  if (inMacro) {
+    const fltBar = $('#uniCountryFilter');
+    if (fltBar) fltBar.hidden = !(CAN_MACRO_BR && CAN_MACRO_EUA);
+    if (CAN_MACRO_BR && !CAN_MACRO_EUA) setUniCountryFilter('br');
+    else if (!CAN_MACRO_BR && CAN_MACRO_EUA) setUniCountryFilter('us');
+  }
 }
 
 function switchMacroSub(sub) {
-  MACRO_SUB_VIEW = sub || _defaultMacroSub();
-  if (ACTIVE_VIEW !== 'macro') {
-    switchView('macro');
-    return;
-  }
-  syncMacroSubVisibility();
-  const tasks = [];
-  if (CAN_MACRO_BR && !BR_LOADED) tasks.push(reloadMacro(false));
-  if (CAN_MACRO_EUA && !US_LOADED) tasks.push(reloadMacroUS(false));
-  if (tasks.length) {
-    Promise.all(tasks).then(() => { if (typeof buildCarryTrade === 'function') buildCarryTrade(); });
-  } else if (typeof buildCarryTrade === 'function') {
-    buildCarryTrade();
-  }
-  window.scrollTo({ top: 0, behavior: 'auto' });
-  if (typeof syncSubnavActive === 'function') syncSubnavActive();
+  if (ACTIVE_VIEW !== 'macro') switchView('macro');
+  if (sub === 'br') { setUniCountryFilter('br'); }
+  else if (sub === 'eua' || sub === 'us') { setUniCountryFilter('us'); }
+  else { setUniCountryFilter('both'); }
+  const t = document.getElementById('uni-carry');
+  if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 document.querySelectorAll('#macroUnifiedBar .uni-pill').forEach(btn => {
@@ -4559,6 +4787,7 @@ function _cFindDIVertex(vertices, targetYears) {
 function buildCarryTrade() {
   const br = window.MACRO_SNAPSHOT;
   const us = window.MACRO_EUA_SNAPSHOT;
+  if (typeof _mountUnifiedMacroLayout === 'function') _mountUnifiedMacroLayout();
   if (!br || !us || !$('#carry-sixty')) return;
 
   const sgs = br.sgs || {};
@@ -4909,8 +5138,234 @@ function buildCarryTrade() {
     upEl.innerHTML = `Fontes ao vivo sincronizadas \u00b7 Macro Brasil: ${brAt} \u00b7 Macro EUA: ${usAt} \u00b7 <button type="button" class="btn-link" onclick="Promise.all([reloadMacro(true), reloadMacroUS(true)]).then(buildCarryTrade)">Atualizar ambos agora</button>`;
   }
 
+  if (typeof buildCarryPillarBridges === 'function') buildCarryPillarBridges();
   buildCarryChart();
 }
+
+/* ============ Integrated 6-Pillar Macro DOM Mount & Carry Bridges ============ */
+let UNI_MOUNTED = false;
+let UNI_COUNTRY_FILTER = 'both';
+
+function _mountUnifiedMacroLayout() {
+  if (UNI_MOUNTED) return;
+  const moveInto = (secId, slotId, tagCls, tagLabel) => {
+    const sec = document.getElementById(secId);
+    const slot = document.getElementById(slotId);
+    if (!sec || !slot) return;
+    if (tagLabel) {
+      const tag = document.createElement('div');
+      tag.className = 'uni-country-tag ' + tagCls;
+      tag.textContent = tagLabel;
+      slot.appendChild(tag);
+    }
+    slot.appendChild(sec);
+  };
+
+  moveInto('geral', 'slot-geral-br', 'br', 'Brasil \u00b7 Vis\u00e3o em 60s');
+  moveInto('us-geral', 'slot-geral-us', 'us', 'Estados Unidos \u00b7 Vis\u00e3o em 60s');
+  moveInto('inflacao', 'slot-inflacao-br', 'br', 'Brasil \u00b7 IPCA / IGP-M / Meta');
+  moveInto('us-inflacao', 'slot-inflacao-us', 'us', 'Estados Unidos \u00b7 PCE / CPI / PPI');
+  moveInto('juros', 'slot-juros-br', 'br', 'Brasil \u00b7 Selic / Focus / Curva DI B3');
+  moveInto('us-juros', 'slot-juros-us', 'us', 'Estados Unidos \u00b7 FOMC / Treasuries / TIPS');
+  moveInto('atividade', 'slot-trabalho-br', 'br', 'Brasil \u00b7 IBC-Br / Varejo / PIB');
+  moveInto('us-atividade', 'slot-trabalho-us', 'us', 'Estados Unidos \u00b7 Payroll / Desemprego / JOLTS');
+  moveInto('us-beigebook', 'slot-beigebook-us', 'us', 'Estados Unidos \u00b7 Livro Bege (Fed)');
+  moveInto('fiscal', 'slot-fiscal-br', 'br', 'Brasil \u00b7 D\u00edvida/PIB & Resultado Prim\u00e1rio');
+  moveInto('us-fiscal', 'slot-fiscal-us', 'us', 'Estados Unidos \u00b7 D\u00edvida Federal & D\u00e9ficit');
+  moveInto('externo', 'slot-risco-br', 'br', 'Brasil \u00b7 PTAX / C\u00e2mbio / Externo');
+  moveInto('us-externo', 'slot-risco-us', 'us', 'Estados Unidos \u00b7 DXY / VIX / Petr\u00f3leo & Risco');
+  moveInto('calendario', 'slot-cal-br', 'br', 'Brasil \u00b7 Calend\u00e1rio');
+  moveInto('us-calendario', 'slot-cal-us', 'us', 'Estados Unidos \u00b7 Calend\u00e1rio');
+  moveInto('explorar', 'slot-exp-br', 'br', 'Brasil \u00b7 Explorador de S\u00e9ries');
+  moveInto('us-explorar', 'slot-exp-us', 'us', 'Estados Unidos \u00b7 Explorador de S\u00e9ries');
+
+  const metaSlot = document.getElementById('slot-footer-meta');
+  if (metaSlot) {
+    ['status', 'us-status', 'updated', 'us-updated'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) metaSlot.appendChild(el);
+    });
+  }
+
+  // Esconde definitivamente os containers antigos duplicados (tickers/subnavs velhos)
+  ['view-macro', 'view-eua', 'carryDivBr', 'carryDivEua'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.hidden = true; el.style.display = 'none'; }
+  });
+
+  // Garante anchor id="uni-carry" no primeiro pilar
+  const cHero = document.getElementById('carry-hero');
+  if (cHero && !document.getElementById('uni-carry')) {
+    cHero.id = 'uni-carry';
+    cHero.classList.add('uni-pillar');
+  }
+
+  // Remova botoes antigos de trocar sub-tela dentro do hero (agora tudo flui numa pagina unica)
+  const qa = document.getElementById('carry-quick-actions');
+  if (qa) {
+    qa.innerHTML =
+      '<a href="#uni-inflacao" class="btn sm">2. Infla\u00e7\u00e3o \u2193</a>' +
+      '<a href="#uni-juros" class="btn sm">3. Juros \u2193</a>' +
+      '<a href="#uni-trabalho" class="btn sm">4. Trabalho \u2193</a>' +
+      '<a href="#uni-fiscal" class="btn sm">5. Fiscal \u2193</a>' +
+      '<a href="#uni-risco" class="btn sm">6. Risco \u2193</a>';
+  }
+
+  UNI_MOUNTED = true;
+}
+
+function setUniCountryFilter(flt) {
+  if (flt === 'both' && !(CAN_MACRO_BR && CAN_MACRO_EUA)) {
+    flt = CAN_MACRO_BR ? 'br' : 'us';
+  }
+  UNI_COUNTRY_FILTER = flt;
+  document.body.classList.remove('uni-filter-br', 'uni-filter-us');
+  if (flt === 'br') document.body.classList.add('uni-filter-br');
+  else if (flt === 'us') document.body.classList.add('uni-filter-us');
+  document.querySelectorAll('#uniCountryFilter .uni-flt-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.flt === flt);
+  });
+}
+
+document.querySelectorAll('#uniCountryFilter .uni-flt-btn').forEach(b => {
+  b.onclick = () => setUniCountryFilter(b.dataset.flt);
+});
+
+function _renderBridge(id, badgeCls, badgeTxt, cols, theoryHtml) {
+  const b = document.getElementById(id + '-badge');
+  if (b) { b.className = 'carry-badge ' + badgeCls; b.textContent = badgeTxt; }
+  const box = document.getElementById(id);
+  if (!box) return;
+  box.innerHTML =
+    '<div class="uni-bridge-grid num">' +
+      cols.map(c => `<div class="uni-bridge-col"><div class="lbl">${c.lbl}</div><div class="val">${c.val}</div><div class="sub">${c.sub}</div></div>`).join('') +
+    '</div>' +
+    '<div class="uni-bridge-theory">' + theoryHtml + '</div>';
+}
+
+function buildCarryPillarBridges() {
+  const br = window.MACRO_SNAPSHOT || {};
+  const us = window.MACRO_EUA_SNAPSHOT || {};
+  const sgs = br.sgs || {};
+  const ser = us.series || {};
+  const diVerts = (br.di && br.di.vertices) || [];
+
+  const selic = _cLast(sgs.selic);
+  const cdi = _cLast(sgs.cdi);
+  const ipca12 = _cLast(sgs.ipca12);
+  const ipcaM = _cLast(sgs.ipca);
+  const igpm = _cLast(sgs.igpm);
+  const metaBr = _cLast(sgs.meta) || { val: 3.0 };
+  const ptax = _cLast(sgs.ptax);
+  const ptax30 = _cPrevDays(sgs.ptax, 30);
+  const euro = _cLast(sgs.euro);
+  const divBr = _cLast(sgs.divida);
+  const primBr = _cLast(sgs.primario);
+  const ibc = _cLast(sgs.ibc);
+  const varejo = _cLast(sgs.varejo);
+
+  const effr = _cLast(ser.effr);
+  const sofr = _cLast(ser.sofr);
+  const us2y = _cLast(ser.us2y);
+  const us10y = _cLast(ser.us10y);
+  const tips10y = _cLast(ser.tips10y);
+  const be10y = _cLast(ser.breakeven10y);
+  const pceCore = _cLast(ser.core_pce_yoy);
+  const cpiYoy = _cLast(ser.cpi_yoy);
+  const ppiYoy = _cLast(ser.ppi_yoy);
+  const payroll = _cLast(ser.payroll);
+  const unrate = _cLast(ser.unrate);
+  const jolts = _cLast(ser.jolts);
+  const claims = _cLast(ser.initial_claims);
+  const ahe = _cLast(ser.ahe_yoy);
+  const dxy = _cLast(ser.dxy);
+  const dxy30 = _cPrevDays(ser.dxy, 30);
+  const vix = _cLast(ser.vix);
+  const oilChg = _cLast(ser.eia_crude_chg);
+  const divUs = _cLast(ser.debt_gdp);
+  const fiscUs = _cLast(ser.fiscal_bal_12m_gdp);
+
+  const di2y = _cFindDIVertex(diVerts, 2) || _cFindDIVertex(diVerts, 1);
+  const di5y = _cFindDIVertex(diVerts, 5) || _cFindDIVertex(diVerts, 3);
+  const selicV = selic ? selic.val : null;
+  const effrV = effr ? effr.val : (us.fomc ? (Number(us.fomc.targetFrom) + Number(us.fomc.targetTo)) / 2 : null);
+  const spreadNom = (selicV !== null && effrV !== null) ? (selicV - effrV) : null;
+  const realBr = (selicV !== null && ipca12) ? (((1 + selicV/100)/(1 + ipca12.val/100) - 1) * 100) : null;
+  const realUs = tips10y ? tips10y.val : ((effrV !== null && pceCore) ? (effrV - pceCore.val) : null);
+  const spreadReal = (realBr !== null && realUs !== null) ? (realBr - realUs) : null;
+  const spread2y = (di2y && us2y) ? (di2y.rate - us2y.val) : null;
+  const carryToVol = (spreadNom !== null && vix && vix.val > 0) ? (spreadNom / vix.val) : null;
+  const ptax30Pct = (ptax && ptax30 && ptax30.val) ? ((ptax.val / ptax30.val - 1) * 100) : null;
+  const dxy30Pct = (dxy && dxy30 && dxy30.val) ? ((dxy.val / dxy30.val - 1) * 100) : null;
+
+  // 2. INFLACAO -> CARRY
+  const devBr = ipca12 ? (ipca12.val - metaBr.val) : null;
+  const devUs = pceCore ? (pceCore.val - 2.0) : null;
+  const infCls = (pceCore && pceCore.val > 2.8) ? 'bear' : ((ipca12 && ipca12.val <= 4.5 && pceCore && pceCore.val <= 2.5) ? 'bull' : 'neu');
+  const infLbl = infCls === 'bear' ? 'Infla\u00e7\u00e3o EUA trava Fed (Alerta Carry)' : (infCls === 'bull' ? 'Desinfla\u00e7\u00e3o Pr\u00f3-Carry' : 'Infla\u00e7\u00e3o Pressionada nos Dois Pa\u00edses');
+  _renderBridge('bridge-inflacao', infCls, infLbl, [
+    { lbl: 'Brasil \u00b7 IPCA 12m', val: _cFmt(ipca12 && ipca12.val, 2) + '%', sub: `Meta ${_cFmt(metaBr.val, 2)}% (desvio ${_cFmt(devBr, 2, true)} p.p.) \u00b7 M\u00eas ${_cFmt(ipcaM && ipcaM.val, 2)}% \u00b7 IGP-M ${_cFmt(igpm && igpm.val, 2)}%` },
+    { lbl: 'EUA \u00b7 Core PCE 12m', val: _cFmt(pceCore && pceCore.val, 2) + '%', sub: `Meta Fed 2,00% (desvio ${_cFmt(devUs, 2, true)} p.p.) \u00b7 CPI ${_cFmt(cpiYoy && cpiYoy.val, 2)}% \u00b7 PPI ${_cFmt(ppiYoy && ppiYoy.val, 2)}%` },
+    { lbl: 'Diferencial de Infla\u00e7\u00e3o (BR \u2212 EUA)', val: _cFmt((ipca12 && pceCore) ? (ipca12.val - pceCore.val) : null, 2, true) + ' p.p.', sub: `Corros\u00e3o relativa do poder de compra; define o juro real l\u00edquido do carry.` }
+  ],
+    `<strong>Conex\u00e3o com a Teoria do Carry Trade:</strong> Na pr\u00e1tica, o investidor estrangeiro compara o <em>juro real</em> (juro nominal menos infla\u00e7\u00e3o) e antecipa a rea\u00e7\u00e3o dos bancos centrais. ` +
+    `Com o Core PCE americano em <strong>${_cFmt(pceCore && pceCore.val, 2)}%</strong> (acima de 2%), o Fed resiste a cortar juros \u2014 o que mant\u00e9m alto o custo de financiamento em d\u00f3lar. ` +
+    `No Brasil, o IPCA 12m em <strong>${_cFmt(ipca12 && ipca12.val, 2)}%</strong> obriga o BC a manter a Selic alta (segurando o spread), mas infla\u00e7\u00e3o desancorada corrompe o carrego real se o mercado passar a cobrar pr\u00eamio cambial.`
+  );
+
+  // 3. JUROS -> CARRY
+  const jurCls = (spreadNom !== null && spreadNom >= 7 && (!us10y || us10y.val < 4.9)) ? 'bull' : ((us10y && us10y.val >= 4.9) ? 'neu' : 'bear');
+  const jurLbl = jurCls === 'bull' ? 'Motor do Carry Ligado (Spread Forte)' : (jurCls === 'neu' ? 'Spread Alto \u00d7 US10Y Pressionando' : 'Diferencial Comprimido');
+  _renderBridge('bridge-juros', jurCls, jurLbl, [
+    { lbl: 'Brasil \u00b7 Selic & Curva DI', val: `Selic ${_cFmt(selicV, 2)}%`, sub: `CDI ${_cFmt(cdi && cdi.val, 2)}% \u00b7 ${di2y ? di2y.ticker + ' ' + _cFmt(di2y.rate, 2) + '%' : ''} \u00b7 Real ex-post ${_cFmt(realBr, 2)}%` },
+    { lbl: 'EUA \u00b7 Fed & Treasuries', val: `EFFR ${_cFmt(effrV, 2)}%`, sub: `SOFR ${_cFmt(sofr && sofr.val, 2)}% \u00b7 US 2Y ${_cFmt(us2y && us2y.val, 2)}% \u00b7 US 10Y ${_cFmt(us10y && us10y.val, 2)}% \u00b7 TIPS 10Y ${_cFmt(tips10y && tips10y.val, 2)}%` },
+    { lbl: 'Spreads (Nominal / Real / 2A)', val: `${_cFmt(spreadNom, 2, true)} / ${_cFmt(spreadReal, 2, true)} p.p.`, sub: `Curva 2A (DI \u2212 US2Y): ${_cFmt(spread2y, 2, true)} p.p. \u00b7 Longo vs US10Y: ${_cFmt((di5y && us10y) ? (di5y.rate - us10y.val) : null, 2, true)} p.p.` }
+  ],
+    `<strong>Conex\u00e3o com a Teoria do Carry Trade (Paridade Descoberta de Juros \u2014 UIP):</strong> \u00c9 o cora\u00e7\u00e3o do carry trade. ` +
+    `Tomar financiamento em USD perto de <strong>${_cFmt(effrV, 2)}%</strong> (EFFR/SOFR) e aplicar em BRL a <strong>${_cFmt(selicV, 2)}%</strong> gera <strong>${_cFmt(spreadNom, 2, true)} p.p.</strong> de carrego bruto (${_cFmt(spreadNom ? spreadNom*100/252 : null, 1)} bps/dia \u00fatil). ` +
+    `Ponto de aten\u00e7\u00e3o: quando o Treasury 10Y (${_cFmt(us10y && us10y.val, 2)}%) e o TIPS 10Y (${_cFmt(tips10y && tips10y.val, 2)}%) sobem juntos, o t\u00edtulo americano passa a competir por capital global e reduz a for\u00e7a de queda do DOLFUT.`
+  );
+
+  // 4. TRABALHO & ATIVIDADE -> CARRY
+  const trbCls = (payroll && payroll.val < 80) ? 'bull' : ((unrate && unrate.val < 3.9) ? 'bear' : 'neu');
+  const trbLbl = trbCls === 'bull' ? 'Arrefecimento EUA favorece cortes do Fed' : (trbCls === 'bear' ? 'Trabalho EUA aquecido trava Fed' : 'Ciclo Equilibrado (Monitorar Fed/BC)');
+  _renderBridge('bridge-trabalho', trbCls, trbLbl, [
+    { lbl: 'Brasil \u00b7 Atividade', val: `IBC-Br ${_cFmt(ibc && ibc.val, 2)}`, sub: `Varejo ${_cFmt(varejo && varejo.val, 2)} pts \u00b7 Atividade firme prolonga Selic restritiva` },
+    { lbl: 'EUA \u00b7 Mercado de Trabalho', val: `Payroll ${_cFmt(payroll && payroll.val, 0, true)} mil`, sub: `Desemprego ${_cFmt(unrate && unrate.val, 1)}% \u00b7 JOLTS ${_cFmt(jolts && jolts.val, 2)} mi \u00b7 Claims ${_cFmt(claims && claims.val, 0)} mil \u00b7 Sal\u00e1rios ${_cFmt(ahe && ahe.val, 2)}%` },
+    { lbl: 'Diverg\u00eancia C\u00edclica', val: (payroll && payroll.val < 50) ? 'EUA em desacelera\u00e7\u00e3o' : 'EUA resiliente', sub: `Define quem corta juros primeiro (Fed vs. Copom) e para onde vai o spread.` }
+  ],
+    `<strong>Conex\u00e3o com a Teoria do Carry Trade:</strong> O mercado de trabalho americano \u00e9 o principal gatilho para precifica\u00e7\u00e3o do Fed. ` +
+    `Um <em>soft landing</em> nos EUA (Payroll fraco em <strong>${_cFmt(payroll && payroll.val, 0, true)} mil</strong> com desemprego comportado em <strong>${_cFmt(unrate && unrate.val, 1)}%</strong>, sem recess\u00e3o aguda) \u00e9 o cen\u00e1rio dos sonhos do Carry Trade: derruba os Treasuries e amplia o apetite por Real. ` +
+    `J\u00e1 uma recess\u00e3o abrupta nos EUA eleva o VIX e dispara desmontagem; e superaquecimento americano adia cortes do Fed.`
+  );
+
+  // 5. FISCAL -> CARRY
+  const fisCls = (divBr && divBr.val >= 70) ? 'bear' : ((divBr && divBr.val >= 67) ? 'neu' : 'bull');
+  const fisLbl = fisCls === 'bear' ? 'Risco Fiscal eleva pr\u00eamio cambial' : (fisCls === 'neu' ? 'Fiscal sob Vigil\u00e2ncia do Estrangeiro' : 'Fiscal Ancorado (Pr\u00f3-Carry)');
+  _renderBridge('bridge-fiscal', fisCls, fisLbl, [
+    { lbl: 'Brasil \u00b7 D\u00edvida & Prim\u00e1rio', val: `D\u00edvida/PIB ${_cFmt(divBr && divBr.val, 2)}%`, sub: `Resultado prim\u00e1rio: ${_cFmt(primBr && primBr.val, 2)}% \u00b7 Sensibilidade alta na ponta longa do DI` },
+    { lbl: 'EUA \u00b7 D\u00edvida & D\u00e9ficit', val: `D\u00edvida/PIB ${_cFmt(divUs && divUs.val, 1)}%`, sub: `D\u00e9ficit 12m: ${_cFmt(fiscUs && fiscUs.val, 2)}% do PIB \u00b7 Pressiona emiss\u00e3o de Treasuries` },
+    { lbl: 'Assimetria de Pr\u00eamio', val: 'Moeda Reserva vs. Emergente', sub: `D\u00e9ficit EUA empina US10Y; ru\u00eddo fiscal BR bate direto no c\u00e2mbio e anula o carrego.` }
+  ],
+    `<strong>Conex\u00e3o com a Teoria do Carry Trade:</strong> O risco fiscal \u00e9 o <em>"freio de m\u00e3o"</em> do Carry Trade em emergentes. ` +
+    `Mesmo com diferencial de <strong>${_cFmt(spreadNom, 2, true)} p.p.</strong>, se o investidor perceber trajet\u00f3ria insustent\u00e1vel da d\u00edvida brasileira (<strong>${_cFmt(divBr && divBr.val, 2)}% do PIB</strong>), ele exige pr\u00eamio de risco soberano maior \u2014 abrindo a curva DI e empurrando o d\u00f3lar para cima apesar da Selic alta. ` +
+    `Nos EUA, a d\u00edvida em <strong>${_cFmt(divUs && divUs.val, 1)}% do PIB</strong> n\u00e3o gera fuga do d\u00f3lar, mas aumenta o <em>term premium</em> do US10Y, apertando a liquidez global.`
+  );
+
+  // 6. RISCO & CAMBIO -> CARRY
+  const rskCls = (vix && vix.val <= 18.5 && dxy && dxy.val < 105.5) ? 'bull' : ((vix && vix.val > 21) || (dxy && dxy.val >= 106.5) ? 'bear' : 'neu');
+  const rskLbl = rskCls === 'bull' ? 'Ambiente Pr\u00f3-Carry (Vol Baixa)' : (rskCls === 'bear' ? 'Risco Externo / DXY Forte (Alerta Unwind)' : 'Vol Controlada \u00d7 DXY Elevado');
+  _renderBridge('bridge-risco', rskCls, rskLbl, [
+    { lbl: 'Brasil \u00b7 C\u00e2mbio (PTAX / Euro)', val: `PTAX R$ ${_cFmt(ptax && ptax.val, 4)}`, sub: `Var. 30d: ${_cFmt(ptax30Pct, 2, true)}% \u00b7 Euro PTAX: R$ ${_cFmt(euro && euro.val, 4)}` },
+    { lbl: 'EUA \u00b7 DXY, VIX & Petr\u00f3leo', val: `DXY ${_cFmt(dxy && dxy.val, 2)} \u00b7 VIX ${_cFmt(vix && vix.val, 2)}`, sub: `DXY 30d: ${_cFmt(dxy30Pct, 2, true)}% \u00b7 Estoques EIA: ${_cFmt(oilChg && oilChg.val, 2, true)} mi bbl` },
+    { lbl: 'Raz\u00e3o Carry-to-Vol', val: _cFmt(carryToVol, 2) + 'x', sub: `Spread ${_cFmt(spreadNom, 2)} \u00f7 VIX ${_cFmt(vix && vix.val, 2)} (ideal > 0,50x p/ entrada sistem\u00e1tica)` }
+  ],
+    `<strong>Conex\u00e3o com a Teoria do Carry Trade (Estrat\u00e9gia "Short Volatility"):</strong> Carry Trade ganha dinheiro de forma constante em ambientes calmos ("sobe de escada") e devolve r\u00e1pido em choques ("desce de elevador"). ` +
+    `Com VIX em <strong>${_cFmt(vix && vix.val, 2)}</strong> e rela\u00e7\u00e3o Carry/VIX em <strong>${_cFmt(carryToVol, 2)}x</strong>, a volatilidade ainda permite captura do carrego; por\u00e9m, com o DXY em <strong>${_cFmt(dxy && dxy.val, 2)}</strong>, o Real enfrenta vento contr\u00e1rio global. ` +
+    `Acompanhe a diverg\u00eancia <strong>PTAX (${_cFmt(ptax30Pct, 2, true)}%) vs. DXY (${_cFmt(dxy30Pct, 2, true)}%)</strong>: ela entrega se o fluxo de carry est\u00e1 realmente entrando no Brasil.`
+  );
+}
+
 
 function buildCarryChart() {
   const box = $('#carryChartBox');
