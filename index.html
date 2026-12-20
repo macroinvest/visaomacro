@@ -2210,7 +2210,7 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
     <div class="row-between">
       <div class="row" style="gap:8px;">
         <span style="font-size:16px;">🧭</span>
-        <strong id="newsBriefTitle" style="font-size:14.5px;">Brief da Última Hora</strong>
+        <strong id="newsBriefTitle" style="font-size:14.5px;">Resumo da última hora</strong>
         <span id="newsBriefBadge" class="badge">Aguardando…</span>
       </div>
       <button type="button" class="btn sm" id="newsBriefToggle">Recolher</button>
@@ -3030,9 +3030,13 @@ function _stitchUnifiedBulletin(macroHtml, opHtml) {
   const o = collectFrom(oDoc);
 
   // Header preferencial: o que tiver .hdr-badge (vi?s + Fech/Ajuste/POC/FRP0/CME)
-  let headerEl = (o.header && o.header.querySelector('.hdr-badge')) ? o.header
-    : (m.header && m.header.querySelector('.hdr-badge')) ? m.header
-    : (o.header || m.header);
+  let headerEl = (o.header && o.header.querySelector('.hdr-badge')) ? o.header.cloneNode(true)
+    : (m.header && m.header.querySelector('.hdr-badge')) ? m.header.cloneNode(true)
+    : ((o.header || m.header) ? (o.header || m.header).cloneNode(true) : null);
+  if (headerEl) {
+    const hTitle = headerEl.querySelector('.hdr-title');
+    if (hTitle) hTitle.textContent = 'Boletim Estrat\u00e9gico | Macro & Pol\u00edtica';
+  }
 
   // Hero: garante paineis recolhiveis mesmo nas edicoes antigas
   let heroEl = o.hero || m.hero;
@@ -7313,7 +7317,7 @@ function _renderBriefCard() {
   const titleEl = $('#newsBriefTitle'), badgeEl = $('#newsBriefBadge'), bodyEl = $('#newsBriefBody'), drvEl = $('#newsBriefDrivers');
   if (!titleEl || !bodyEl) return;
   if (!NEWS_BRIEF) {
-    titleEl.textContent = 'Brief da Última Hora';
+    titleEl.textContent = 'Resumo da última hora';
     badgeEl.textContent = 'Atualizando…'; badgeEl.className = 'badge';
     drvEl.innerHTML = '';
     bodyEl.innerHTML = '<span class="muted">O resumo automático da última hora é atualizado a cada 60 minutos com os principais destaques do mercado.</span>';
@@ -7325,7 +7329,7 @@ function _renderBriefCard() {
   if (!horaBrief && NEWS_BRIEF.criado_em) {
     try { horaBrief = new Date(NEWS_BRIEF.criado_em).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).replace(':', 'h'); } catch {}
   }
-  titleEl.textContent = 'Brief da Última Hora';
+  titleEl.textContent = 'Resumo da última hora';
   badgeEl.textContent = horaBrief ? `${fmtISOBr(NEWS_BRIEF.data_ref)} · ${horaBrief}` : fmtISOBr(NEWS_BRIEF.data_ref);
   badgeEl.className = 'badge live';
 
@@ -7828,6 +7832,41 @@ async function boot() {
   await startPortalWithUser(meData.user);
 }
 boot();
+
+(function _bindNewsRefreshFix() {
+  const attach = () => {
+    const btn = document.getElementById('newsRefreshBtn');
+    if (!btn || btn.dataset.refreshFixed) return;
+    btn.dataset.refreshFixed = '1';
+    const origOnclick = btn.onclick;
+    btn.onclick = async (ev) => {
+      if (btn.disabled) return;
+      const origTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '\u21bb Atualizando\u2026';
+      try {
+        if (typeof loadNoticias === 'function') {
+          await loadNoticias(true);
+        } else if (typeof fetchNoticias === 'function') {
+          await fetchNoticias(true);
+        } else if (typeof origOnclick === 'function') {
+          await origOnclick.call(btn, ev);
+        } else if (typeof initNoticiasView === 'function') {
+          await initNoticiasView(true);
+        }
+        btn.textContent = '\u2713 Atualizado';
+      } catch (e) {
+        btn.textContent = '\u26a0 Tente novamente';
+      } finally {
+        setTimeout(() => { btn.disabled = false; btn.textContent = origTxt || '\u21bb Atualizar'; }, 1200);
+      }
+    };
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attach);
+  else attach();
+  setTimeout(attach, 400);
+})();
+
 </script>
 </body>
 </html>
