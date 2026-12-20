@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T11:51:14Z",
+  "updatedAt": "2026-12-20T14:04:42Z",
   "sgs": {
     "ipca": [
       [
@@ -40219,7 +40219,7 @@
     ]
   },
   "di": {
-    "asOf": "2026-12-20 08:51:14",
+    "asOf": "2026-12-20 11:04:42",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
@@ -40645,10 +40645,5490 @@
     ]
   },
   "calendar": {
-    "from": "2026-12-20",
+    "from": "2026-11-20",
     "to": "2026-12-27",
     "source": "TradingView",
     "events": [
+      {
+        "date": "2026-11-20",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Confiança do Consumidor Michigan (final)",
+        "impact": "medio",
+        "prev": "48",
+        "forecast": "51,50",
+        "actual": "51,50"
+      },
+      {
+        "date": "2026-11-20",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan 5 Year Inflation Expectations (final)",
+        "impact": "baixo",
+        "prev": "3,50%",
+        "forecast": "—",
+        "actual": "3,30%"
+      },
+      {
+        "date": "2026-11-20",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan Consumer Expectations (final)",
+        "impact": "baixo",
+        "prev": "48,80",
+        "forecast": "—",
+        "actual": "52,90"
+      },
+      {
+        "date": "2026-11-20",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan Current Conditions (final)",
+        "impact": "baixo",
+        "prev": "46,70",
+        "forecast": "51,60",
+        "actual": "49,40"
+      },
+      {
+        "date": "2026-11-20",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan Inflation Expectations (final)",
+        "impact": "baixo",
+        "prev": "4,70%",
+        "forecast": "—",
+        "actual": "3,70%"
+      },
+      {
+        "date": "2026-11-20",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Gás Baker Hughes",
+        "impact": "medio",
+        "prev": "127",
+        "forecast": "—",
+        "actual": "128"
+      },
+      {
+        "date": "2026-11-20",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Petróleo Baker Hughes",
+        "impact": "baixo",
+        "prev": "463",
+        "forecast": "—",
+        "actual": "469"
+      },
+      {
+        "date": "2026-11-20",
+        "time": "17:00",
+        "country": "EUA",
+        "title": "Cattle Marketed",
+        "impact": "baixo",
+        "prev": "93",
+        "forecast": "95",
+        "actual": "95"
+      },
+      {
+        "date": "2026-11-20",
+        "time": "17:00",
+        "country": "EUA",
+        "title": "Cattle Placed on Feed",
+        "impact": "baixo",
+        "prev": "88",
+        "forecast": "96,60",
+        "actual": "93"
+      },
+      {
+        "date": "2026-11-20",
+        "time": "17:00",
+        "country": "EUA",
+        "title": "Cattle on Feed",
+        "impact": "baixo",
+        "prev": "100",
+        "forecast": "99,70",
+        "actual": "99"
+      },
+      {
+        "date": "2026-11-23",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Chicago Fed National Activity Index",
+        "impact": "medio",
+        "prev": "0,05",
+        "forecast": "—",
+        "actual": "-0,06"
+      },
+      {
+        "date": "2026-11-23",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "S&P Global Composite PMI Flash",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-11-23",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "S&P Global Manufacturing PMI Flash",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "54,50",
+        "actual": "—"
+      },
+      {
+        "date": "2026-11-23",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "S&P Global Services PMI Flash",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "55,70",
+        "actual": "—"
+      },
+      {
+        "date": "2026-11-23",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Corn Export Inspections",
+        "impact": "baixo",
+        "prev": "869,7 mil",
+        "forecast": "—",
+        "actual": "1.203,9 mil"
+      },
+      {
+        "date": "2026-11-23",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Soybean Export Inspections",
+        "impact": "baixo",
+        "prev": "1.734,7 mil",
+        "forecast": "—",
+        "actual": "1.631,4 mil"
+      },
+      {
+        "date": "2026-11-23",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Wheat Export Inspections",
+        "impact": "baixo",
+        "prev": "413,5 mil",
+        "forecast": "—",
+        "actual": "350,3 mil"
+      },
+      {
+        "date": "2026-11-23",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "3-Month Bill Auction",
+        "impact": "baixo",
+        "prev": "4,16%",
+        "forecast": "—",
+        "actual": "4,18%"
+      },
+      {
+        "date": "2026-11-23",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "6-Month Bill Auction",
+        "impact": "baixo",
+        "prev": "4,31%",
+        "forecast": "—",
+        "actual": "4,34%"
+      },
+      {
+        "date": "2026-11-23",
+        "time": "15:00",
+        "country": "EUA",
+        "title": "2-Year Note Auction",
+        "impact": "baixo",
+        "prev": "4,71%",
+        "forecast": "—",
+        "actual": "4,70%"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "08:00",
+        "country": "BRA",
+        "title": "FGV Confiança do Consumidor",
+        "impact": "baixo",
+        "prev": "84,70",
+        "forecast": "—",
+        "actual": "83,50"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "10:15",
+        "country": "EUA",
+        "title": "Emprego Privado ADP (semanal)",
+        "impact": "medio",
+        "prev": "23.000",
+        "forecast": "—",
+        "actual": "21.000"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "10:55",
+        "country": "EUA",
+        "title": "Redbook (a/a)",
+        "impact": "baixo",
+        "prev": "9,50%",
+        "forecast": "—",
+        "actual": "11,30%"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "S&P/Case-Shiller 20-City Home Price (m/m) (dessaz.)",
+        "impact": "medio",
+        "prev": "0,20%",
+        "forecast": "0,20%",
+        "actual": "0,10%"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "S&P/Case-Shiller Home Price (a/a)",
+        "impact": "medio",
+        "prev": "2,60%",
+        "forecast": "2,70%",
+        "actual": "2,60%"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "House Price Index",
+        "impact": "baixo",
+        "prev": "444,30",
+        "forecast": "—",
+        "actual": "444,40"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "House Price Index (a/a)",
+        "impact": "baixo",
+        "prev": "2,40%",
+        "forecast": "—",
+        "actual": "2,50%"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "House Price Index (m/m)",
+        "impact": "baixo",
+        "prev": "0,20%",
+        "forecast": "—",
+        "actual": "0,00%"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "S&P/Case-Shiller Home Price (m/m)",
+        "impact": "baixo",
+        "prev": "-0,40%",
+        "forecast": "—",
+        "actual": "-0,50%"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "CB Confiança do Consumidor",
+        "impact": "medio",
+        "prev": "91,90",
+        "forecast": "92,50",
+        "actual": "103,30"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Richmond Fed Composite Index",
+        "impact": "baixo",
+        "prev": "-2",
+        "forecast": "—",
+        "actual": "3"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Richmond Fed Manufacturing Shipments Index",
+        "impact": "baixo",
+        "prev": "0",
+        "forecast": "—",
+        "actual": "2"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Richmond Fed Services Revenues Index",
+        "impact": "baixo",
+        "prev": "2",
+        "forecast": "—",
+        "actual": "-7"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "52-Week Bill Auction",
+        "impact": "baixo",
+        "prev": "4,29%",
+        "forecast": "—",
+        "actual": "4,37%"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "15:00",
+        "country": "EUA",
+        "title": "2-Year FRN Auction",
+        "impact": "baixo",
+        "prev": "0,04%",
+        "forecast": "—",
+        "actual": "0,05%"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "15:00",
+        "country": "EUA",
+        "title": "5-Year Note Auction",
+        "impact": "baixo",
+        "prev": "4,84%",
+        "forecast": "—",
+        "actual": "4,72%"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "15:00",
+        "country": "EUA",
+        "title": "Money Supply",
+        "impact": "baixo",
+        "prev": "US$ 23,4 tri",
+        "forecast": "—",
+        "actual": "US$ 23,5 tri"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "17:00",
+        "country": "EUA",
+        "title": "Cold Storage Beef Stocks",
+        "impact": "baixo",
+        "prev": "400,5 mi",
+        "forecast": "—",
+        "actual": "420,9 mi"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "17:00",
+        "country": "EUA",
+        "title": "Cold Storage Frozen Orange Juice Stocks",
+        "impact": "baixo",
+        "prev": "0,48 bi",
+        "forecast": "—",
+        "actual": "0,48 bi"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "17:00",
+        "country": "EUA",
+        "title": "Cold Storage Pork Belly Stocks",
+        "impact": "baixo",
+        "prev": "20,7 mi",
+        "forecast": "—",
+        "actual": "20,9 mi"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "Estoques de Petróleo (API)",
+        "impact": "medio",
+        "prev": "5,28 mi",
+        "forecast": "1,45 mi",
+        "actual": "0,13 mi"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Crude Imports",
+        "impact": "baixo",
+        "prev": "-0,18 mi",
+        "forecast": "—",
+        "actual": "0,10 mi"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Crude Runs",
+        "impact": "baixo",
+        "prev": "0,05 mi",
+        "forecast": "—",
+        "actual": "0,44 mi"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Cushing Number",
+        "impact": "baixo",
+        "prev": "-1,69 mi",
+        "forecast": "—",
+        "actual": "-0,67 mi"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Distillate Stocks",
+        "impact": "baixo",
+        "prev": "0,35 mi",
+        "forecast": "1,40 mi",
+        "actual": "1,65 mi"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Gasoline Stocks",
+        "impact": "baixo",
+        "prev": "5,12 mi",
+        "forecast": "1,85 mi",
+        "actual": "-0,05 mi"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Heating Oil",
+        "impact": "baixo",
+        "prev": "-0,27 mi",
+        "forecast": "—",
+        "actual": "-0,09 mi"
+      },
+      {
+        "date": "2026-11-24",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Product Imports",
+        "impact": "baixo",
+        "prev": "0,15 mi",
+        "forecast": "—",
+        "actual": "-0,06 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "Juro Hipotecário 30 Anos (MBA)",
+        "impact": "medio",
+        "prev": "7,35%",
+        "forecast": "—",
+        "actual": "7,38%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA 5/1 ARM Points",
+        "impact": "medio",
+        "prev": "1,07%",
+        "forecast": "—",
+        "actual": "0,89%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Applications",
+        "impact": "baixo",
+        "prev": "-2,30%",
+        "forecast": "—",
+        "actual": "6,10%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Market Index",
+        "impact": "baixo",
+        "prev": "199,80",
+        "forecast": "—",
+        "actual": "212"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Refinance Index",
+        "impact": "baixo",
+        "prev": "532,80",
+        "forecast": "—",
+        "actual": "535,50"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Purchase Index",
+        "impact": "baixo",
+        "prev": "137,60",
+        "forecast": "—",
+        "actual": "151,60"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:00",
+        "country": "EUA",
+        "title": "Permissões para Construção (final)",
+        "impact": "baixo",
+        "prev": "1,40 mi",
+        "forecast": "—",
+        "actual": "1,30 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:00",
+        "country": "EUA",
+        "title": "Permissões para Construção (m/m) (final)",
+        "impact": "baixo",
+        "prev": "-0,40%",
+        "forecast": "—",
+        "actual": "-7,20%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Durable Goods Orders (m/m)",
+        "impact": "alto",
+        "prev": "1,80%",
+        "forecast": "0,60%",
+        "actual": "0,20%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Núcleo do PCE (m/m)",
+        "impact": "alto",
+        "prev": "0,30%",
+        "forecast": "0,30%",
+        "actual": "0,30%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "PIB (t/t) 2nd Est",
+        "impact": "alto",
+        "prev": "1,50%",
+        "forecast": "3,50%",
+        "actual": "4,30%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Personal Income (m/m)",
+        "impact": "alto",
+        "prev": "0,30%",
+        "forecast": "0,40%",
+        "actual": "0,70%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Personal Spending (m/m)",
+        "impact": "alto",
+        "prev": "0,60%",
+        "forecast": "0,40%",
+        "actual": "0,30%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Corporate Profits (t/t) (prévia)",
+        "impact": "medio",
+        "prev": "8,20%",
+        "forecast": "—",
+        "actual": "3,80%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Durable Goods Orders Ex Transp (m/m)",
+        "impact": "medio",
+        "prev": "0,50%",
+        "forecast": "0,50%",
+        "actual": "0,50%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "GDP Price Index (t/t) 2nd Est",
+        "impact": "medio",
+        "prev": "6,40%",
+        "forecast": "2,30%",
+        "actual": "1,80%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "PCE Prices ex Food, Energy & Housing (m/m)",
+        "impact": "medio",
+        "prev": "0,30%",
+        "forecast": "—",
+        "actual": "0,30%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "PCE Prices ex Food, Energy & Housing (t/t) 2nd Est",
+        "impact": "medio",
+        "prev": "3,40%",
+        "forecast": "—",
+        "actual": "2,40%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "PCE Services Prices ex Energy & Housing (m/m)",
+        "impact": "medio",
+        "prev": "0,40%",
+        "forecast": "—",
+        "actual": "0,30%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "PCE Services Prices ex Energy & Housing (t/t) 2nd Est",
+        "impact": "medio",
+        "prev": "3,70%",
+        "forecast": "—",
+        "actual": "3,00%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Pedidos Iniciais por Seguro-Desemprego",
+        "impact": "medio",
+        "prev": "202 mil",
+        "forecast": "200 mil",
+        "actual": "191 mil"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Índice de Preços PCE (a/a)",
+        "impact": "medio",
+        "prev": "3,70%",
+        "forecast": "3,80%",
+        "actual": "3,80%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Índice de Preços PCE (m/m)",
+        "impact": "medio",
+        "prev": "0,50%",
+        "forecast": "0,30%",
+        "actual": "0,30%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Durable Goods Orders ex Defense (m/m)",
+        "impact": "baixo",
+        "prev": "2,20%",
+        "forecast": "—",
+        "actual": "0,40%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "GDP Sales (t/t) 2nd Est",
+        "impact": "baixo",
+        "prev": "2,20%",
+        "forecast": "1,90%",
+        "actual": "2,60%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Jobless Claims 4-week Average",
+        "impact": "baixo",
+        "prev": "197,5 mil",
+        "forecast": "—",
+        "actual": "196,5 mil"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Non Defense Goods Orders Ex Air",
+        "impact": "baixo",
+        "prev": "0,50%",
+        "forecast": "0,70%",
+        "actual": "1,20%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Núcleo do PCE (a/a)",
+        "impact": "baixo",
+        "prev": "3,10%",
+        "forecast": "3,20%",
+        "actual": "3,30%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Núcleo do PCE Prices (t/t) 2nd Est",
+        "impact": "baixo",
+        "prev": "3,60%",
+        "forecast": "2,50%",
+        "actual": "2,50%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "PCE Prices (t/t) 2nd Est",
+        "impact": "baixo",
+        "prev": "5,30%",
+        "forecast": "2,20%",
+        "actual": "2,10%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Pedidos Contínuos por Seguro-Desemprego",
+        "impact": "baixo",
+        "prev": "1.792 mil",
+        "forecast": "1.721 mil",
+        "actual": "1.686 mil"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Real Consumer Spending (t/t) 2nd Est",
+        "impact": "baixo",
+        "prev": "3,40%",
+        "forecast": "—",
+        "actual": "4,20%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Real Personal Spending (m/m)",
+        "impact": "baixo",
+        "prev": "0,10%",
+        "forecast": "—",
+        "actual": "0,00%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Vendas de Casas Novas",
+        "impact": "medio",
+        "prev": "0,61 mi",
+        "forecast": "0,65 mi",
+        "actual": "0,70 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Vendas de Casas Novas (m/m)",
+        "impact": "medio",
+        "prev": "-9,70%",
+        "forecast": "—",
+        "actual": "14,20%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "4-Week Bill Auction",
+        "impact": "baixo",
+        "prev": "4,05%",
+        "forecast": "—",
+        "actual": "4,12%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Production",
+        "impact": "medio",
+        "prev": "1.126 mil",
+        "forecast": "—",
+        "actual": "1.129 mil"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Stocks",
+        "impact": "medio",
+        "prev": "24.908 mil",
+        "forecast": "—",
+        "actual": "25.253 mil"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Estoques de Gasolina (EIA)",
+        "impact": "medio",
+        "prev": "5,19 mi",
+        "forecast": "1,85 mi",
+        "actual": "1,73 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Estoques de Petróleo (EIA)",
+        "impact": "medio",
+        "prev": "3,38 mi",
+        "forecast": "1,30 mi",
+        "actual": "1,11 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Exportações de Petróleo (EIA)",
+        "impact": "medio",
+        "prev": "1,03 mi",
+        "forecast": "—",
+        "actual": "-1,22 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Crude Oil Imports Change",
+        "impact": "baixo",
+        "prev": "-2,15 mi",
+        "forecast": "—",
+        "actual": "1,89 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Cushing Crude Oil Stocks Change",
+        "impact": "baixo",
+        "prev": "-1,21 mi",
+        "forecast": "—",
+        "actual": "-0,53 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Distillate Fuel Production Change",
+        "impact": "baixo",
+        "prev": "0,14 mi",
+        "forecast": "—",
+        "actual": "-0,01 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Distillate Stocks Change",
+        "impact": "baixo",
+        "prev": "1,57 mi",
+        "forecast": "1,40 mi",
+        "actual": "0,71 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Gasoline Production Change",
+        "impact": "baixo",
+        "prev": "-0,20 mi",
+        "forecast": "—",
+        "actual": "0,26 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Heating Oil Stocks Change",
+        "impact": "baixo",
+        "prev": "-0,78 mi",
+        "forecast": "—",
+        "actual": "0,22 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Product Imports Change",
+        "impact": "baixo",
+        "prev": "0,57 mi",
+        "forecast": "—",
+        "actual": "-0,35 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Refinery Crude Runs Change",
+        "impact": "baixo",
+        "prev": "-0,13 mi",
+        "forecast": "—",
+        "actual": "0,43 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Refinery Utilization Change",
+        "impact": "baixo",
+        "prev": "0,50%",
+        "forecast": "0,30%",
+        "actual": "1,80%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "United States-EIA OIL STOCKS-EIA Weekly Rfg Stocks*",
+        "impact": "baixo",
+        "prev": "-0,00 mi",
+        "forecast": "—",
+        "actual": "0,00 mi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "7-Year Note Auction",
+        "impact": "baixo",
+        "prev": "4,89%",
+        "forecast": "—",
+        "actual": "4,71%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "30-Year Mortgage Rate",
+        "impact": "baixo",
+        "prev": "7,28%",
+        "forecast": "—",
+        "actual": "7,21%"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "EIA Natural Gas Stocks Change",
+        "impact": "baixo",
+        "prev": "20,0 bi",
+        "forecast": "—",
+        "actual": "-24,0 bi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "14:30",
+        "country": "BRA",
+        "title": "Fluxo Cambial",
+        "impact": "medio",
+        "prev": "US$ 1,29 bi",
+        "forecast": "—",
+        "actual": "US$ -1,53 bi"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Gás Baker Hughes",
+        "impact": "medio",
+        "prev": "128",
+        "forecast": "—",
+        "actual": "127"
+      },
+      {
+        "date": "2026-11-25",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Petróleo Baker Hughes",
+        "impact": "baixo",
+        "prev": "469",
+        "forecast": "—",
+        "actual": "470"
+      },
+      {
+        "date": "2026-11-26",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Investimento Direto no País",
+        "impact": "medio",
+        "prev": "US$ 11,3 bi",
+        "forecast": "US$ 8,00 bi",
+        "actual": "US$ 9,09 bi"
+      },
+      {
+        "date": "2026-11-26",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Transações Correntes",
+        "impact": "medio",
+        "prev": "US$ -5,65 bi",
+        "forecast": "US$ -3,10 bi",
+        "actual": "US$ -3,97 bi"
+      },
+      {
+        "date": "2026-11-26",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "IPCA-15 (a/a) (prévia)",
+        "impact": "alto",
+        "prev": "4,62%",
+        "forecast": "4,78%",
+        "actual": "4,64%"
+      },
+      {
+        "date": "2026-11-26",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "IPCA-15 (m/m) (prévia)",
+        "impact": "alto",
+        "prev": "0,32%",
+        "forecast": "0,34%",
+        "actual": "0,22%"
+      },
+      {
+        "date": "2026-11-26",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "IPP (Preços ao Produtor) (m/m)",
+        "impact": "baixo",
+        "prev": "1,53%",
+        "forecast": "—",
+        "actual": "0,98%"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "08:00",
+        "country": "BRA",
+        "title": "IGP-M (m/m)",
+        "impact": "medio",
+        "prev": "1,47%",
+        "forecast": "0,94%",
+        "actual": "1,24%"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Bank Lending (m/m)",
+        "impact": "baixo",
+        "prev": "0,40%",
+        "forecast": "—",
+        "actual": "0,40%"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Taxa de Desemprego",
+        "impact": "alto",
+        "prev": "5,20%",
+        "forecast": "5,10%",
+        "actual": "5,10%"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Goods Balança Comercial Adv",
+        "impact": "medio",
+        "prev": "US$ -134,9 bi",
+        "forecast": "US$ -133 bi",
+        "actual": "US$ -149,5 bi"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Retail Inventories Ex Autos (m/m) Adv",
+        "impact": "medio",
+        "prev": "0,40%",
+        "forecast": "—",
+        "actual": "0,60%"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Pork Gross Export Sales",
+        "impact": "medio",
+        "prev": "36,2 mil",
+        "forecast": "—",
+        "actual": "36,5 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Pork Net Export Sales",
+        "impact": "medio",
+        "prev": "32,1 mil",
+        "forecast": "—",
+        "actual": "34,6 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Wholesale Inventories (m/m) Adv",
+        "impact": "medio",
+        "prev": "0,60%",
+        "forecast": "—",
+        "actual": "0,90%"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Beef Gross Export Sales",
+        "impact": "baixo",
+        "prev": "8,80 mil",
+        "forecast": "—",
+        "actual": "6,90 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Beef Net Export Sales",
+        "impact": "baixo",
+        "prev": "7,10 mil",
+        "forecast": "—",
+        "actual": "4,90 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Gross Export Sales",
+        "impact": "baixo",
+        "prev": "1.627 mil",
+        "forecast": "—",
+        "actual": "1.964,6 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales",
+        "impact": "baixo",
+        "prev": "1.588,1 mil",
+        "forecast": "—",
+        "actual": "1.927,9 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "41,9 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "1.630 mil",
+        "forecast": "—",
+        "actual": "1.927,9 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Gross Export Sales",
+        "impact": "baixo",
+        "prev": "1.622,1 mil",
+        "forecast": "—",
+        "actual": "844,3 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales",
+        "impact": "baixo",
+        "prev": "198,1 mil",
+        "forecast": "—",
+        "actual": "543,5 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "1,00 mil",
+        "forecast": "—",
+        "actual": "3,10 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "199,1 mil",
+        "forecast": "—",
+        "actual": "546,6 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales",
+        "impact": "baixo",
+        "prev": "1.501 mil",
+        "forecast": "—",
+        "actual": "755,8 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "2,20 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "1.501 mil",
+        "forecast": "—",
+        "actual": "758 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Oil Net Export Sales",
+        "impact": "baixo",
+        "prev": "0,90 mil",
+        "forecast": "—",
+        "actual": "0,30 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Oil Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "0,90 mil",
+        "forecast": "—",
+        "actual": "0,30 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Upland Cotton Gross Export Sales",
+        "impact": "baixo",
+        "prev": "128,4 mil",
+        "forecast": "—",
+        "actual": "342,9 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Upland Cotton Net Export Sales",
+        "impact": "baixo",
+        "prev": "118,7 mil",
+        "forecast": "—",
+        "actual": "330,3 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Gross Export Sales",
+        "impact": "baixo",
+        "prev": "408,7 mil",
+        "forecast": "—",
+        "actual": "588 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales",
+        "impact": "baixo",
+        "prev": "344,8 mil",
+        "forecast": "—",
+        "actual": "564,7 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "344,8 mil",
+        "forecast": "—",
+        "actual": "564,7 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "United States-ExportSales-Soybn Oil Exp Sls Nxt Yr Net *",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Dallas Fed Trimmed Mean PCE",
+        "impact": "baixo",
+        "prev": "3,00%",
+        "forecast": "—",
+        "actual": "2,80%"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "14:30",
+        "country": "BRA",
+        "title": "Central Government Balance",
+        "impact": "baixo",
+        "prev": "R$ 4,84 bi",
+        "forecast": "R$ 47,5 bi",
+        "actual": "R$ 52,3 bi"
+      },
+      {
+        "date": "2026-11-27",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "Fed Balance Sheet",
+        "impact": "baixo",
+        "prev": "US$ 6,74 tri",
+        "forecast": "—",
+        "actual": "US$ 6,73 tri"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Gross Debt to GDP",
+        "impact": "alto",
+        "prev": "82,90%",
+        "forecast": "—",
+        "actual": "83,70%"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Net Debt to GDP",
+        "impact": "alto",
+        "prev": "70,00%",
+        "forecast": "70,00%",
+        "actual": "69,70%"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Primary Resultado Nominal do Governo",
+        "impact": "alto",
+        "prev": "R$ -5,50 bi",
+        "forecast": "R$ 47,7 bi",
+        "actual": "R$ 49,1 bi"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Nominal Resultado Nominal do Governo",
+        "impact": "baixo",
+        "prev": "R$ -113 bi",
+        "forecast": "R$ -55,0 bi",
+        "actual": "R$ -75,9 bi"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "Chicago PMI",
+        "impact": "medio",
+        "prev": "55,30",
+        "forecast": "55,10",
+        "actual": "57,40"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Dallas Fed Manufacturing Index",
+        "impact": "medio",
+        "prev": "13,40",
+        "forecast": "—",
+        "actual": "6,80"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Corn Export Inspections",
+        "impact": "baixo",
+        "prev": "1.203,9 mil",
+        "forecast": "—",
+        "actual": "721,3 mil"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Soybean Export Inspections",
+        "impact": "baixo",
+        "prev": "1.631,4 mil",
+        "forecast": "—",
+        "actual": "1.273,0 mil"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Wheat Export Inspections",
+        "impact": "baixo",
+        "prev": "350,3 mil",
+        "forecast": "—",
+        "actual": "142,3 mil"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "3-Month Bill Auction",
+        "impact": "baixo",
+        "prev": "4,18%",
+        "forecast": "—",
+        "actual": "4,22%"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "6-Month Bill Auction",
+        "impact": "baixo",
+        "prev": "4,34%",
+        "forecast": "—",
+        "actual": "4,37%"
+      },
+      {
+        "date": "2026-11-30",
+        "time": "14:30",
+        "country": "BRA",
+        "title": "Net Payrolls",
+        "impact": "alto",
+        "prev": "121,3 mil",
+        "forecast": "77,5 mil",
+        "actual": "3,27 mil"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "10:00",
+        "country": "BRA",
+        "title": "S&P Global Manufacturing PMI",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "10:55",
+        "country": "EUA",
+        "title": "Redbook (a/a)",
+        "impact": "baixo",
+        "prev": "11,30%",
+        "forecast": "—",
+        "actual": "13,00%"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "S&P Global Manufacturing PMI (final)",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "ISM Manufacturing PMI",
+        "impact": "alto",
+        "prev": "55,50",
+        "forecast": "55",
+        "actual": "55,40"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Ofertas de Emprego JOLTS",
+        "impact": "alto",
+        "prev": "7,53 mi",
+        "forecast": "7,45 mi",
+        "actual": "7,74 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Car Sales",
+        "impact": "medio",
+        "prev": "2,37 mi",
+        "forecast": "—",
+        "actual": "2,43 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "ISM Manufacturing Employment",
+        "impact": "medio",
+        "prev": "52,40",
+        "forecast": "52,50",
+        "actual": "54,20"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Truck Sales",
+        "impact": "medio",
+        "prev": "13,3 mi",
+        "forecast": "—",
+        "actual": "13,3 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Construction Spending (m/m)",
+        "impact": "baixo",
+        "prev": "-1,20%",
+        "forecast": "0,70%",
+        "actual": "1,70%"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "ISM Manufacturing New Orders",
+        "impact": "baixo",
+        "prev": "55,50",
+        "forecast": "—",
+        "actual": "56,90"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "ISM Manufacturing Prices",
+        "impact": "baixo",
+        "prev": "75,20",
+        "forecast": "72",
+        "actual": "70,20"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Pedidos de Demissão JOLTS",
+        "impact": "baixo",
+        "prev": "3,37 mi",
+        "forecast": "—",
+        "actual": "3,30 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Dallas Fed Services Index",
+        "impact": "baixo",
+        "prev": "4",
+        "forecast": "—",
+        "actual": "-2,10"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Dallas Fed Services Revenues Index",
+        "impact": "baixo",
+        "prev": "4,40",
+        "forecast": "—",
+        "actual": "4,50"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "Estoques de Petróleo (API)",
+        "impact": "medio",
+        "prev": "0,13 mi",
+        "forecast": "1,00 mi",
+        "actual": "-1,19 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Crude Imports",
+        "impact": "baixo",
+        "prev": "0,10 mi",
+        "forecast": "—",
+        "actual": "-0,84 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Crude Runs",
+        "impact": "baixo",
+        "prev": "0,44 mi",
+        "forecast": "—",
+        "actual": "-0,13 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Cushing Number",
+        "impact": "baixo",
+        "prev": "-0,67 mi",
+        "forecast": "—",
+        "actual": "-0,78 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Distillate Stocks",
+        "impact": "baixo",
+        "prev": "1,65 mi",
+        "forecast": "1,50 mi",
+        "actual": "1,60 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Gasoline Stocks",
+        "impact": "baixo",
+        "prev": "-0,05 mi",
+        "forecast": "2,27 mi",
+        "actual": "2,91 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Heating Oil",
+        "impact": "baixo",
+        "prev": "-0,09 mi",
+        "forecast": "—",
+        "actual": "0,11 mi"
+      },
+      {
+        "date": "2026-12-01",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Product Imports",
+        "impact": "baixo",
+        "prev": "-0,06 mi",
+        "forecast": "—",
+        "actual": "0,06 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "05:00",
+        "country": "BRA",
+        "title": "IPC-Fipe Inflation (m/m)",
+        "impact": "medio",
+        "prev": "0,44%",
+        "forecast": "—",
+        "actual": "0,50%"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "PIB (a/a)",
+        "impact": "alto",
+        "prev": "2,40%",
+        "forecast": "1,20%",
+        "actual": "1,10%"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "PIB (t/t)",
+        "impact": "alto",
+        "prev": "0,30%",
+        "forecast": "-0,30%",
+        "actual": "-0,40%"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "Juro Hipotecário 30 Anos (MBA)",
+        "impact": "medio",
+        "prev": "7,38%",
+        "forecast": "—",
+        "actual": "7,28%"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA 5/1 ARM Points",
+        "impact": "medio",
+        "prev": "0,89%",
+        "forecast": "—",
+        "actual": "1,14%"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Applications",
+        "impact": "baixo",
+        "prev": "6,10%",
+        "forecast": "—",
+        "actual": "-3,60%"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Market Index",
+        "impact": "baixo",
+        "prev": "212",
+        "forecast": "—",
+        "actual": "204,40"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Refinance Index",
+        "impact": "baixo",
+        "prev": "535,50",
+        "forecast": "—",
+        "actual": "468,50"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Purchase Index",
+        "impact": "baixo",
+        "prev": "151,60",
+        "forecast": "—",
+        "actual": "155"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "10:15",
+        "country": "EUA",
+        "title": "Emprego Privado ADP",
+        "impact": "medio",
+        "prev": "67,0 mil",
+        "forecast": "80,0 mil",
+        "actual": "76,0 mil"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Production",
+        "impact": "medio",
+        "prev": "1.129 mil",
+        "forecast": "—",
+        "actual": "1.142 mil"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Stocks",
+        "impact": "medio",
+        "prev": "25.253 mil",
+        "forecast": "—",
+        "actual": "25.057 mil"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Estoques de Gasolina (EIA)",
+        "impact": "medio",
+        "prev": "1,73 mi",
+        "forecast": "2,27 mi",
+        "actual": "1,14 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Estoques de Petróleo (EIA)",
+        "impact": "medio",
+        "prev": "1,11 mi",
+        "forecast": "1,00 mi",
+        "actual": "3,29 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Exportações de Petróleo (EIA)",
+        "impact": "medio",
+        "prev": "-1,22 mi",
+        "forecast": "—",
+        "actual": "0,45 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Crude Oil Imports Change",
+        "impact": "baixo",
+        "prev": "1,89 mi",
+        "forecast": "—",
+        "actual": "-1,00 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Cushing Crude Oil Stocks Change",
+        "impact": "baixo",
+        "prev": "-0,53 mi",
+        "forecast": "—",
+        "actual": "-0,59 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Distillate Fuel Production Change",
+        "impact": "baixo",
+        "prev": "-0,01 mi",
+        "forecast": "—",
+        "actual": "0,31 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Distillate Stocks Change",
+        "impact": "baixo",
+        "prev": "0,71 mi",
+        "forecast": "1,50 mi",
+        "actual": "1,19 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Gasoline Production Change",
+        "impact": "baixo",
+        "prev": "0,26 mi",
+        "forecast": "—",
+        "actual": "-0,03 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Heating Oil Stocks Change",
+        "impact": "baixo",
+        "prev": "0,22 mi",
+        "forecast": "—",
+        "actual": "0,21 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Product Imports Change",
+        "impact": "baixo",
+        "prev": "-0,35 mi",
+        "forecast": "—",
+        "actual": "-0,09 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Refinery Crude Runs Change",
+        "impact": "baixo",
+        "prev": "0,43 mi",
+        "forecast": "—",
+        "actual": "0,06 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Refinery Utilization Change",
+        "impact": "baixo",
+        "prev": "1,80%",
+        "forecast": "-0,30%",
+        "actual": "0,30%"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "United States-EIA OIL STOCKS-EIA Weekly Rfg Stocks*",
+        "impact": "baixo",
+        "prev": "0,00 mi",
+        "forecast": "—",
+        "actual": "-0,01 mi"
+      },
+      {
+        "date": "2026-12-02",
+        "time": "14:30",
+        "country": "BRA",
+        "title": "Fluxo Cambial",
+        "impact": "medio",
+        "prev": "US$ -1,53 bi",
+        "forecast": "—",
+        "actual": "US$ -1,45 bi"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "07:30",
+        "country": "EUA",
+        "title": "Challenger Job Cuts",
+        "impact": "baixo",
+        "prev": "44,0 mil",
+        "forecast": "—",
+        "actual": "75,3 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Produção Industrial (a/a)",
+        "impact": "alto",
+        "prev": "-2,60%",
+        "forecast": "-1,80%",
+        "actual": "-2,80%"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Produção Industrial (m/m)",
+        "impact": "alto",
+        "prev": "-0,90%",
+        "forecast": "0,50%",
+        "actual": "-0,20%"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:00",
+        "country": "BRA",
+        "title": "S&P Global Services PMI",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:00",
+        "country": "BRA",
+        "title": "S&P Global Composite PMI",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Pedidos Iniciais por Seguro-Desemprego",
+        "impact": "medio",
+        "prev": "191 mil",
+        "forecast": "195 mil",
+        "actual": "181 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Pork Gross Export Sales",
+        "impact": "medio",
+        "prev": "36,5 mil",
+        "forecast": "—",
+        "actual": "25,0 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Pork Net Export Sales",
+        "impact": "medio",
+        "prev": "34,6 mil",
+        "forecast": "—",
+        "actual": "21,0 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Jobless Claims 4-week Average",
+        "impact": "baixo",
+        "prev": "196,5 mil",
+        "forecast": "—",
+        "actual": "194 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Pedidos Contínuos por Seguro-Desemprego",
+        "impact": "baixo",
+        "prev": "1.686 mil",
+        "forecast": "1.720 mil",
+        "actual": "1.712 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Beef Gross Export Sales",
+        "impact": "baixo",
+        "prev": "6,90 mil",
+        "forecast": "—",
+        "actual": "9,10 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Beef Net Export Sales",
+        "impact": "baixo",
+        "prev": "4,90 mil",
+        "forecast": "—",
+        "actual": "7,50 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Gross Export Sales",
+        "impact": "baixo",
+        "prev": "1.964,6 mil",
+        "forecast": "—",
+        "actual": "1.393,9 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales",
+        "impact": "baixo",
+        "prev": "1.927,9 mil",
+        "forecast": "—",
+        "actual": "1.325,1 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "1.927,9 mil",
+        "forecast": "—",
+        "actual": "1.325,1 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Gross Export Sales",
+        "impact": "baixo",
+        "prev": "844,3 mil",
+        "forecast": "—",
+        "actual": "1.442,6 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales",
+        "impact": "baixo",
+        "prev": "543,5 mil",
+        "forecast": "—",
+        "actual": "317,7 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "3,10 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "546,6 mil",
+        "forecast": "—",
+        "actual": "317,7 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales",
+        "impact": "baixo",
+        "prev": "755,8 mil",
+        "forecast": "—",
+        "actual": "1.427,1 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "2,20 mil",
+        "forecast": "—",
+        "actual": "13,0 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "758 mil",
+        "forecast": "—",
+        "actual": "1.440,1 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Oil Net Export Sales",
+        "impact": "baixo",
+        "prev": "0,30 mil",
+        "forecast": "—",
+        "actual": "1,40 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Oil Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "0,30 mil",
+        "forecast": "—",
+        "actual": "1,40 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Upland Cotton Gross Export Sales",
+        "impact": "baixo",
+        "prev": "342,9 mil",
+        "forecast": "—",
+        "actual": "236 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Upland Cotton Net Export Sales",
+        "impact": "baixo",
+        "prev": "330,3 mil",
+        "forecast": "—",
+        "actual": "234,4 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Gross Export Sales",
+        "impact": "baixo",
+        "prev": "588 mil",
+        "forecast": "—",
+        "actual": "843,7 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales",
+        "impact": "baixo",
+        "prev": "564,7 mil",
+        "forecast": "—",
+        "actual": "836,2 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "25,7 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "564,7 mil",
+        "forecast": "—",
+        "actual": "861,9 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "United States-ExportSales-Soybn Oil Exp Sls Nxt Yr Net *",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "S&P Global Composite PMI (final)",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "S&P Global Services PMI (final)",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "ISM Services PMI",
+        "impact": "alto",
+        "prev": "54,50",
+        "forecast": "54,50",
+        "actual": "55,80"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Durable Goods Orders Ex Transp (m/m) (final)",
+        "impact": "medio",
+        "prev": "0,50%",
+        "forecast": "—",
+        "actual": "0,50%"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Factory Orders (m/m)",
+        "impact": "medio",
+        "prev": "2,00%",
+        "forecast": "0,40%",
+        "actual": "1,00%"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Durable Goods Orders",
+        "impact": "baixo",
+        "prev": "2,00%",
+        "forecast": "—",
+        "actual": "0,20%"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Durable Goods Orders ex Defense (m/m) (final)",
+        "impact": "baixo",
+        "prev": "2,40%",
+        "forecast": "—",
+        "actual": "0,40%"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Factory Orders ex Transportation",
+        "impact": "baixo",
+        "prev": "1,40%",
+        "forecast": "—",
+        "actual": "1,30%"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "ISM Services Business Activity",
+        "impact": "baixo",
+        "prev": "53,80",
+        "forecast": "—",
+        "actual": "59,40"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "ISM Services Employment",
+        "impact": "baixo",
+        "prev": "51,40",
+        "forecast": "—",
+        "actual": "48,90"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "ISM Services New Orders",
+        "impact": "baixo",
+        "prev": "55,90",
+        "forecast": "—",
+        "actual": "61,90"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "ISM Services Prices",
+        "impact": "baixo",
+        "prev": "73",
+        "forecast": "—",
+        "actual": "68,50"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Orders For Non-defense Capital Goods Excluding Aircraft",
+        "impact": "baixo",
+        "prev": "0,90%",
+        "forecast": "—",
+        "actual": "1,20%"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Natural Gas Stocks Change",
+        "impact": "baixo",
+        "prev": "-24,0 bi",
+        "forecast": "—",
+        "actual": "-24,0 bi"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "4-Week Bill Auction",
+        "impact": "baixo",
+        "prev": "4,12%",
+        "forecast": "—",
+        "actual": "4,10%"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "30-Year Mortgage Rate",
+        "impact": "baixo",
+        "prev": "7,21%",
+        "forecast": "—",
+        "actual": "7,21%"
+      },
+      {
+        "date": "2026-12-03",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "Fed Balance Sheet",
+        "impact": "baixo",
+        "prev": "US$ 6,73 tri",
+        "forecast": "—",
+        "actual": "US$ 6,74 tri"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Payroll Não-Agrícola",
+        "impact": "alto",
+        "prev": "144 mil",
+        "forecast": "90,0 mil",
+        "actual": "-6,00 mil"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Taxa de Desemprego",
+        "impact": "alto",
+        "prev": "4,10%",
+        "forecast": "4,10%",
+        "actual": "4,00%"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Ganho Médio por Hora (a/a)",
+        "impact": "medio",
+        "prev": "3,20%",
+        "forecast": "3,00%",
+        "actual": "3,00%"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Ganho Médio por Hora (m/m)",
+        "impact": "medio",
+        "prev": "0,40%",
+        "forecast": "0,30%",
+        "actual": "0,20%"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Participation Rate",
+        "impact": "medio",
+        "prev": "61,90%",
+        "forecast": "—",
+        "actual": "61,80%"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Average Weekly Hours",
+        "impact": "baixo",
+        "prev": "34,40",
+        "forecast": "34,40",
+        "actual": "34,40"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Government Payrolls",
+        "impact": "baixo",
+        "prev": "3,00 mil",
+        "forecast": "—",
+        "actual": "-12,0 mil"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Manufacturing Payrolls",
+        "impact": "baixo",
+        "prev": "20,0 mil",
+        "forecast": "15,0 mil",
+        "actual": "13,0 mil"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Nonfarm Payrolls Private",
+        "impact": "baixo",
+        "prev": "141 mil",
+        "forecast": "86,0 mil",
+        "actual": "6,00 mil"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "U6 Taxa de Desemprego",
+        "impact": "baixo",
+        "prev": "7,90%",
+        "forecast": "—",
+        "actual": "7,50%"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Confiança do Consumidor Michigan (prévia)",
+        "impact": "alto",
+        "prev": "51",
+        "forecast": "53",
+        "actual": "55,70"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan 5 Year Inflation Expectations (prévia)",
+        "impact": "baixo",
+        "prev": "3,40%",
+        "forecast": "—",
+        "actual": "3,20%"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan Consumer Expectations (prévia)",
+        "impact": "baixo",
+        "prev": "50,90",
+        "forecast": "—",
+        "actual": "58,80"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan Current Conditions (prévia)",
+        "impact": "baixo",
+        "prev": "51",
+        "forecast": "—",
+        "actual": "50,80"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan Inflation Expectations (prévia)",
+        "impact": "baixo",
+        "prev": "4,30%",
+        "forecast": "—",
+        "actual": "3,50%"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "15:00",
+        "country": "BRA",
+        "title": "Balance of Trade",
+        "impact": "medio",
+        "prev": "US$ 9,13 bi",
+        "forecast": "US$ 8,63 bi",
+        "actual": "US$ 7,66 bi"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Gás Baker Hughes",
+        "impact": "medio",
+        "prev": "127",
+        "forecast": "—",
+        "actual": "127"
+      },
+      {
+        "date": "2026-12-04",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Petróleo Baker Hughes",
+        "impact": "baixo",
+        "prev": "470",
+        "forecast": "—",
+        "actual": "470"
+      },
+      {
+        "date": "2026-12-07",
+        "time": "08:00",
+        "country": "BRA",
+        "title": "IGP-DI Inflation (m/m)",
+        "impact": "baixo",
+        "prev": "1,15%",
+        "forecast": "1,50%",
+        "actual": "1,70%"
+      },
+      {
+        "date": "2026-12-07",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Employment Trends Index",
+        "impact": "baixo",
+        "prev": "108,10",
+        "forecast": "—",
+        "actual": "109,12"
+      },
+      {
+        "date": "2026-12-07",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "United States-NY Fed Consumer Expectation-NY Fed Inflation Expectation 1yr *",
+        "impact": "medio",
+        "prev": "3,90%",
+        "forecast": "—",
+        "actual": "3,49%"
+      },
+      {
+        "date": "2026-12-07",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Corn Export Inspections",
+        "impact": "baixo",
+        "prev": "721,3 mil",
+        "forecast": "—",
+        "actual": "1.099,9 mil"
+      },
+      {
+        "date": "2026-12-07",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Soybean Export Inspections",
+        "impact": "baixo",
+        "prev": "1.273,0 mil",
+        "forecast": "—",
+        "actual": "1.502,2 mil"
+      },
+      {
+        "date": "2026-12-07",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Wheat Export Inspections",
+        "impact": "baixo",
+        "prev": "142,3 mil",
+        "forecast": "—",
+        "actual": "219,3 mil"
+      },
+      {
+        "date": "2026-12-07",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "3-Month Bill Auction",
+        "impact": "baixo",
+        "prev": "4,22%",
+        "forecast": "—",
+        "actual": "4,25%"
+      },
+      {
+        "date": "2026-12-07",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "6-Month Bill Auction",
+        "impact": "baixo",
+        "prev": "4,37%",
+        "forecast": "—",
+        "actual": "4,39%"
+      },
+      {
+        "date": "2026-12-07",
+        "time": "15:00",
+        "country": "EUA",
+        "title": "3-Year Note Auction",
+        "impact": "baixo",
+        "prev": "4,63%",
+        "forecast": "—",
+        "actual": "4,82%"
+      },
+      {
+        "date": "2026-12-07",
+        "time": "17:00",
+        "country": "EUA",
+        "title": "Consumer Credit Change",
+        "impact": "baixo",
+        "prev": "US$ 26,1 bi",
+        "forecast": "US$ 14,0 bi",
+        "actual": "US$ 6,15 bi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "08:00",
+        "country": "EUA",
+        "title": "NFIB Business Optimism Index",
+        "impact": "baixo",
+        "prev": "97,80",
+        "forecast": "—",
+        "actual": "95,20"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Vendas no Varejo (a/a)",
+        "impact": "alto",
+        "prev": "1,70%",
+        "forecast": "1,50%",
+        "actual": "1,70%"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Vendas no Varejo (m/m)",
+        "impact": "alto",
+        "prev": "0,10%",
+        "forecast": "0,00%",
+        "actual": "0,10%"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "09:15",
+        "country": "EUA",
+        "title": "Emprego Privado ADP (semanal)",
+        "impact": "medio",
+        "prev": "21.000",
+        "forecast": "—",
+        "actual": "16.500"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "10:15",
+        "country": "EUA",
+        "title": "Emprego Privado ADP (semanal)",
+        "impact": "medio",
+        "prev": "16.500",
+        "forecast": "—",
+        "actual": "12.000"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Balance of Trade",
+        "impact": "medio",
+        "prev": "US$ -104,5 bi",
+        "forecast": "US$ -119,4 bi",
+        "actual": "US$ -120,3 bi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Exports",
+        "impact": "medio",
+        "prev": "US$ 321,5 bi",
+        "forecast": "—",
+        "actual": "US$ 331,4 bi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Goods Balança Comercial",
+        "impact": "medio",
+        "prev": "US$ -135,1 bi",
+        "forecast": "—",
+        "actual": "US$ -149,7 bi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Unit Labour Costs (t/t) Revised",
+        "impact": "medio",
+        "prev": "1,90%",
+        "forecast": "-1,50%",
+        "actual": "-2,00%"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Nonfarm Productivity (t/t) Revised",
+        "impact": "baixo",
+        "prev": "2,10%",
+        "forecast": "4,50%",
+        "actual": "4,90%"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "10:55",
+        "country": "EUA",
+        "title": "Redbook (a/a)",
+        "impact": "baixo",
+        "prev": "13,00%",
+        "forecast": "—",
+        "actual": "9,60%"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "15:00",
+        "country": "EUA",
+        "title": "10-Year Note Auction",
+        "impact": "baixo",
+        "prev": "5,02%",
+        "forecast": "—",
+        "actual": "4,98%"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "Estoques de Petróleo (API)",
+        "impact": "medio",
+        "prev": "-1,19 mi",
+        "forecast": "1,50 mi",
+        "actual": "2,23 mi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Crude Imports",
+        "impact": "baixo",
+        "prev": "-0,84 mi",
+        "forecast": "—",
+        "actual": "1,20 mi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Crude Runs",
+        "impact": "baixo",
+        "prev": "-0,13 mi",
+        "forecast": "—",
+        "actual": "0,08 mi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Cushing Number",
+        "impact": "baixo",
+        "prev": "-0,78 mi",
+        "forecast": "—",
+        "actual": "-0,42 mi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Distillate Stocks",
+        "impact": "baixo",
+        "prev": "1,60 mi",
+        "forecast": "1,75 mi",
+        "actual": "5,06 mi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Gasoline Stocks",
+        "impact": "baixo",
+        "prev": "2,91 mi",
+        "forecast": "1,68 mi",
+        "actual": "5,15 mi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Heating Oil",
+        "impact": "baixo",
+        "prev": "0,11 mi",
+        "forecast": "—",
+        "actual": "-0,65 mi"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Product Imports",
+        "impact": "baixo",
+        "prev": "0,06 mi",
+        "forecast": "—",
+        "actual": "-0,19 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "Juro Hipotecário 30 Anos (MBA)",
+        "impact": "medio",
+        "prev": "7,28%",
+        "forecast": "—",
+        "actual": "7,35%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA 5/1 ARM Points",
+        "impact": "medio",
+        "prev": "1,14%",
+        "forecast": "—",
+        "actual": "0,93%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Car Production (m/m)",
+        "impact": "baixo",
+        "prev": "-5,10%",
+        "forecast": "—",
+        "actual": "-9,80%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "New Car Registrations (m/m)",
+        "impact": "baixo",
+        "prev": "-5,60%",
+        "forecast": "—",
+        "actual": "2,70%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Applications",
+        "impact": "baixo",
+        "prev": "-3,60%",
+        "forecast": "—",
+        "actual": "-0,80%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Market Index",
+        "impact": "baixo",
+        "prev": "204,40",
+        "forecast": "—",
+        "actual": "202,80"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Refinance Index",
+        "impact": "baixo",
+        "prev": "468,50",
+        "forecast": "—",
+        "actual": "505,40"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Purchase Index",
+        "impact": "baixo",
+        "prev": "155",
+        "forecast": "—",
+        "actual": "149"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Vendas de Casas Usadas",
+        "impact": "alto",
+        "prev": "3,72 mi",
+        "forecast": "3,65 mi",
+        "actual": "3,49 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Vendas de Casas Usadas (m/m)",
+        "impact": "medio",
+        "prev": "-6,30%",
+        "forecast": "—",
+        "actual": "-6,20%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Wholesale Inventories (m/m)",
+        "impact": "baixo",
+        "prev": "0,80%",
+        "forecast": "0,90%",
+        "actual": "1,00%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Wholesale Sales (m/m)",
+        "impact": "baixo",
+        "prev": "2,80%",
+        "forecast": "2,40%",
+        "actual": "1,10%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Production",
+        "impact": "medio",
+        "prev": "1.142 mil",
+        "forecast": "—",
+        "actual": "1.170 mil"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Stocks",
+        "impact": "medio",
+        "prev": "25.057 mil",
+        "forecast": "—",
+        "actual": "23.992 mil"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Estoques de Gasolina (EIA)",
+        "impact": "medio",
+        "prev": "1,14 mi",
+        "forecast": "1,68 mi",
+        "actual": "4,42 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Estoques de Petróleo (EIA)",
+        "impact": "medio",
+        "prev": "3,29 mi",
+        "forecast": "1,50 mi",
+        "actual": "2,36 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Exportações de Petróleo (EIA)",
+        "impact": "medio",
+        "prev": "0,45 mi",
+        "forecast": "—",
+        "actual": "-0,18 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Crude Oil Imports Change",
+        "impact": "baixo",
+        "prev": "-1,00 mi",
+        "forecast": "—",
+        "actual": "0,92 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Cushing Crude Oil Stocks Change",
+        "impact": "baixo",
+        "prev": "-0,59 mi",
+        "forecast": "—",
+        "actual": "-0,53 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Distillate Fuel Production Change",
+        "impact": "baixo",
+        "prev": "0,31 mi",
+        "forecast": "—",
+        "actual": "-0,06 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Distillate Stocks Change",
+        "impact": "baixo",
+        "prev": "1,19 mi",
+        "forecast": "1,75 mi",
+        "actual": "5,89 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Gasoline Production Change",
+        "impact": "baixo",
+        "prev": "-0,03 mi",
+        "forecast": "—",
+        "actual": "-0,29 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Heating Oil Stocks Change",
+        "impact": "baixo",
+        "prev": "0,21 mi",
+        "forecast": "—",
+        "actual": "-0,94 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Product Imports Change",
+        "impact": "baixo",
+        "prev": "-0,09 mi",
+        "forecast": "—",
+        "actual": "0,11 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Refinery Crude Runs Change",
+        "impact": "baixo",
+        "prev": "0,06 mi",
+        "forecast": "—",
+        "actual": "0,04 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Refinery Utilization Change",
+        "impact": "baixo",
+        "prev": "0,30%",
+        "forecast": "-0,20%",
+        "actual": "-0,10%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "United States-EIA OIL STOCKS-EIA Weekly Rfg Stocks*",
+        "impact": "baixo",
+        "prev": "-0,01 mi",
+        "forecast": "—",
+        "actual": "0,00 mi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "13:00",
+        "country": "BRA",
+        "title": "LSEG/Ipsos Primary Consumer Sentiment Index",
+        "impact": "baixo",
+        "prev": "55,70",
+        "forecast": "—",
+        "actual": "51,11"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "LSEG/Ipsos Primary Consumer Sentiment Index",
+        "impact": "baixo",
+        "prev": "49,20",
+        "forecast": "—",
+        "actual": "47,89"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "14:30",
+        "country": "BRA",
+        "title": "Fluxo Cambial",
+        "impact": "medio",
+        "prev": "US$ -1,45 bi",
+        "forecast": "—",
+        "actual": "US$ 1,77 bi"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Interest Rate",
+        "impact": "alto",
+        "prev": "4,00%",
+        "forecast": "4,25%",
+        "actual": "4,25%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Interest Rate Projection - 3rd Yr",
+        "impact": "medio",
+        "prev": "3,60%",
+        "forecast": "—",
+        "actual": "3,60%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Interest Rate on Reserve Balances",
+        "impact": "medio",
+        "prev": "3,90%",
+        "forecast": "—",
+        "actual": "4,15%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Interest Rate Projection - 1st Yr",
+        "impact": "baixo",
+        "prev": "4,10%",
+        "forecast": "—",
+        "actual": "4,60%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Interest Rate Projection - 2nd Yr",
+        "impact": "baixo",
+        "prev": "3,90%",
+        "forecast": "—",
+        "actual": "4,10%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Interest Rate Projection - Current",
+        "impact": "baixo",
+        "prev": "4,10%",
+        "forecast": "—",
+        "actual": "4,10%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Interest Rate Projection - Longer",
+        "impact": "baixo",
+        "prev": "3,20%",
+        "forecast": "—",
+        "actual": "3,40%"
+      },
+      {
+        "date": "2026-12-09",
+        "time": "18:30",
+        "country": "BRA",
+        "title": "Decisão de Juros (Selic)",
+        "impact": "alto",
+        "prev": "13,75%",
+        "forecast": "13,75%",
+        "actual": "13,75%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Services Volume (m/m)",
+        "impact": "medio",
+        "prev": "-0,10%",
+        "forecast": "0,10%",
+        "actual": "-0,30%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Services Volume (a/a)",
+        "impact": "baixo",
+        "prev": "-0,20%",
+        "forecast": "-0,60%",
+        "actual": "-1,30%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Core Inflação ao Consumidor (a/a)",
+        "impact": "alto",
+        "prev": "2,60%",
+        "forecast": "2,90%",
+        "actual": "2,90%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Core Inflação ao Consumidor (m/m)",
+        "impact": "alto",
+        "prev": "0,30%",
+        "forecast": "0,20%",
+        "actual": "0,20%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Inflação ao Consumidor (a/a)",
+        "impact": "alto",
+        "prev": "3,70%",
+        "forecast": "3,70%",
+        "actual": "3,70%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Inflação ao Consumidor (m/m)",
+        "impact": "alto",
+        "prev": "0,40%",
+        "forecast": "-0,10%",
+        "actual": "-0,10%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "IPC (Inflação ao Consumidor)",
+        "impact": "medio",
+        "prev": "337,51",
+        "forecast": "335,95",
+        "actual": "336,04"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "IPC (Inflação ao Consumidor) seasonally adjusted",
+        "impact": "medio",
+        "prev": "337,48",
+        "forecast": "—",
+        "actual": "337,20"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "IPC (Inflação ao Consumidor)-W",
+        "impact": "medio",
+        "prev": "331,15",
+        "forecast": "—",
+        "actual": "328,90"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Inflação ao Consumidor (m/m) NSA",
+        "impact": "medio",
+        "prev": "0,17%",
+        "forecast": "—",
+        "actual": "-0,44%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Pedidos Iniciais por Seguro-Desemprego",
+        "impact": "medio",
+        "prev": "181 mil",
+        "forecast": "191 mil",
+        "actual": "195 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Real Average Weekly Earnings (m/m)",
+        "impact": "medio",
+        "prev": "0,00%",
+        "forecast": "—",
+        "actual": "0,30%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Pork Gross Export Sales",
+        "impact": "medio",
+        "prev": "25,0 mil",
+        "forecast": "—",
+        "actual": "39,4 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Pork Net Export Sales",
+        "impact": "medio",
+        "prev": "21,0 mil",
+        "forecast": "—",
+        "actual": "35,5 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Core Consumer Prices",
+        "impact": "baixo",
+        "prev": "339,90",
+        "forecast": "—",
+        "actual": "340,73"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Jobless Claims 4-week Average",
+        "impact": "baixo",
+        "prev": "194 mil",
+        "forecast": "—",
+        "actual": "192,2 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Pedidos Contínuos por Seguro-Desemprego",
+        "impact": "baixo",
+        "prev": "1.712 mil",
+        "forecast": "1.715 mil",
+        "actual": "1.653 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Beef Gross Export Sales",
+        "impact": "baixo",
+        "prev": "9,10 mil",
+        "forecast": "—",
+        "actual": "15,7 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Beef Net Export Sales",
+        "impact": "baixo",
+        "prev": "7,50 mil",
+        "forecast": "—",
+        "actual": "7,80 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Gross Export Sales",
+        "impact": "baixo",
+        "prev": "1.393,9 mil",
+        "forecast": "—",
+        "actual": "967,1 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales",
+        "impact": "baixo",
+        "prev": "1.325,1 mil",
+        "forecast": "—",
+        "actual": "950,8 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "1.325,1 mil",
+        "forecast": "—",
+        "actual": "950,8 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Gross Export Sales",
+        "impact": "baixo",
+        "prev": "1.442,6 mil",
+        "forecast": "—",
+        "actual": "2.324,4 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales",
+        "impact": "baixo",
+        "prev": "317,7 mil",
+        "forecast": "—",
+        "actual": "74,3 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "317,7 mil",
+        "forecast": "—",
+        "actual": "74,3 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales",
+        "impact": "baixo",
+        "prev": "1.427,1 mil",
+        "forecast": "—",
+        "actual": "2.268,9 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "13,0 mil",
+        "forecast": "—",
+        "actual": "0,60 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "1.440,1 mil",
+        "forecast": "—",
+        "actual": "2.269,5 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Oil Net Export Sales",
+        "impact": "baixo",
+        "prev": "1,40 mil",
+        "forecast": "—",
+        "actual": "1,90 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Oil Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "1,40 mil",
+        "forecast": "—",
+        "actual": "1,90 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Upland Cotton Gross Export Sales",
+        "impact": "baixo",
+        "prev": "236 mil",
+        "forecast": "—",
+        "actual": "535 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Upland Cotton Net Export Sales",
+        "impact": "baixo",
+        "prev": "234,4 mil",
+        "forecast": "—",
+        "actual": "526,3 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Gross Export Sales",
+        "impact": "baixo",
+        "prev": "843,7 mil",
+        "forecast": "—",
+        "actual": "412,2 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales",
+        "impact": "baixo",
+        "prev": "836,2 mil",
+        "forecast": "—",
+        "actual": "399,9 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "25,7 mil",
+        "forecast": "—",
+        "actual": "12,6 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "861,9 mil",
+        "forecast": "—",
+        "actual": "412,5 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "United States-ExportSales-Soybn Oil Exp Sls Nxt Yr Net *",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Natural Gas Stocks Change",
+        "impact": "baixo",
+        "prev": "-24,0 bi",
+        "forecast": "—",
+        "actual": "-23,0 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "Cleveland Fed IPC (Inflação ao Consumidor) (m/m)",
+        "impact": "baixo",
+        "prev": "0,30%",
+        "forecast": "—",
+        "actual": "0,30%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "4-Week Bill Auction",
+        "impact": "baixo",
+        "prev": "4,10%",
+        "forecast": "—",
+        "actual": "4,11%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "BRA",
+        "title": "WASDE Corn Production (New Crop)",
+        "impact": "medio",
+        "prev": "141 mi",
+        "forecast": "141 mi",
+        "actual": "141 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "BRA",
+        "title": "WASDE Corn Production (Old Crop)",
+        "impact": "medio",
+        "prev": "144,5 mi",
+        "forecast": "—",
+        "actual": "144,5 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "BRA",
+        "title": "WASDE Soybean Production (New Crop)",
+        "impact": "medio",
+        "prev": "186 mi",
+        "forecast": "186 mi",
+        "actual": "186 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "BRA",
+        "title": "WASDE Soybean Production (Old Crop)",
+        "impact": "medio",
+        "prev": "180,5 mi",
+        "forecast": "—",
+        "actual": "180,5 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Poultry Production",
+        "impact": "medio",
+        "prev": "55,3 bi",
+        "forecast": "—",
+        "actual": "55,0 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "30-Year Mortgage Rate",
+        "impact": "baixo",
+        "prev": "7,21%",
+        "forecast": "—",
+        "actual": "7,23%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Beef Production",
+        "impact": "baixo",
+        "prev": "24,6 bi",
+        "forecast": "—",
+        "actual": "24,6 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Corn Ending Stocks (New Crop)",
+        "impact": "baixo",
+        "prev": "1,76 bi",
+        "forecast": "1,78 bi",
+        "actual": "1,86 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Corn Ending Stocks (Old Crop)",
+        "impact": "baixo",
+        "prev": "2,10 bi",
+        "forecast": "—",
+        "actual": "2,10 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Corn Exports",
+        "impact": "baixo",
+        "prev": "3,27 bi",
+        "forecast": "—",
+        "actual": "3,17 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Corn Production",
+        "impact": "baixo",
+        "prev": "15,9 bi",
+        "forecast": "—",
+        "actual": "15,9 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Corn Yield",
+        "impact": "baixo",
+        "prev": "179,60",
+        "forecast": "—",
+        "actual": "179,60"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Cotton Ending Stocks",
+        "impact": "baixo",
+        "prev": "3,70 mi",
+        "forecast": "—",
+        "actual": "3,00 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Cotton Production",
+        "impact": "baixo",
+        "prev": "13,2 mi",
+        "forecast": "—",
+        "actual": "12,7 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Pork Production",
+        "impact": "baixo",
+        "prev": "27,8 bi",
+        "forecast": "—",
+        "actual": "27,8 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Soybean Ending Stocks (New Crop)",
+        "impact": "baixo",
+        "prev": "300 mi",
+        "forecast": "300 mi",
+        "actual": "300 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Soybean Ending Stocks (Old Crop)",
+        "impact": "baixo",
+        "prev": "315 mi",
+        "forecast": "—",
+        "actual": "315 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Soybean Exports",
+        "impact": "baixo",
+        "prev": "1,72 bi",
+        "forecast": "—",
+        "actual": "1,74 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Soybean Production",
+        "impact": "baixo",
+        "prev": "4,57 bi",
+        "forecast": "—",
+        "actual": "4,57 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Soybean Yield",
+        "impact": "baixo",
+        "prev": "53,30",
+        "forecast": "—",
+        "actual": "53,30"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Wheat Ending Stocks (New Crop)",
+        "impact": "baixo",
+        "prev": "0,74 bi",
+        "forecast": "0,74 bi",
+        "actual": "0,75 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Wheat Ending Stocks (Old Crop)",
+        "impact": "baixo",
+        "prev": "0,92 bi",
+        "forecast": "—",
+        "actual": "0,92 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE Wheat Production",
+        "impact": "baixo",
+        "prev": "1,53 bi",
+        "forecast": "—",
+        "actual": "1,53 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE World Corn Ending Stocks",
+        "impact": "baixo",
+        "prev": "281,9 mi",
+        "forecast": "282,3 mi",
+        "actual": "281,4 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE World Soybean Ending Stocks",
+        "impact": "baixo",
+        "prev": "123,5 mi",
+        "forecast": "123,7 mi",
+        "actual": "124,1 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "WASDE World Wheat Ending Stocks",
+        "impact": "baixo",
+        "prev": "280,8 mi",
+        "forecast": "281,4 mi",
+        "actual": "282,9 mi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "15:00",
+        "country": "EUA",
+        "title": "30-Year Bond Auction",
+        "impact": "baixo",
+        "prev": "5,44%",
+        "forecast": "—",
+        "actual": "5,30%"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Monthly Budget Statement",
+        "impact": "medio",
+        "prev": "US$ -404 bi",
+        "forecast": "US$ -250 bi",
+        "actual": "US$ -183 bi"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "Fed Balance Sheet",
+        "impact": "baixo",
+        "prev": "US$ 6,74 tri",
+        "forecast": "—",
+        "actual": "US$ 6,74 tri"
+      },
+      {
+        "date": "2026-12-11",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "IBC-Br Atividade Econômica",
+        "impact": "alto",
+        "prev": "-0,20%",
+        "forecast": "0,15%",
+        "actual": "0,10%"
+      },
+      {
+        "date": "2026-12-11",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "IPCA (12 meses)",
+        "impact": "alto",
+        "prev": "4,63%",
+        "forecast": "4,80%",
+        "actual": "4,82%"
+      },
+      {
+        "date": "2026-12-11",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "IPCA (m/m)",
+        "impact": "alto",
+        "prev": "0,14%",
+        "forecast": "0,35%",
+        "actual": "0,36%"
+      },
+      {
+        "date": "2026-12-11",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "IPCA dessazonalizado (m/m)",
+        "impact": "alto",
+        "prev": "0,12%",
+        "forecast": "—",
+        "actual": "0,30%"
+      },
+      {
+        "date": "2026-12-11",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Índice IPCA (número-índice)",
+        "impact": "alto",
+        "prev": "7.706,59",
+        "forecast": "—",
+        "actual": "7.734,33"
+      },
+      {
+        "date": "2026-12-11",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Gás Baker Hughes",
+        "impact": "medio",
+        "prev": "127",
+        "forecast": "—",
+        "actual": "126"
+      },
+      {
+        "date": "2026-12-11",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Petróleo Baker Hughes",
+        "impact": "baixo",
+        "prev": "470",
+        "forecast": "—",
+        "actual": "472"
+      },
+      {
+        "date": "2026-12-14",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Arrecadação Federal",
+        "impact": "alto",
+        "prev": "R$ 294 bi",
+        "forecast": "—",
+        "actual": "R$ 253,9 bi"
+      },
+      {
+        "date": "2026-12-14",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Corn Export Inspections",
+        "impact": "baixo",
+        "prev": "1.099,9 mil",
+        "forecast": "—",
+        "actual": "1.078,9 mil"
+      },
+      {
+        "date": "2026-12-14",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Soybean Export Inspections",
+        "impact": "baixo",
+        "prev": "1.502,2 mil",
+        "forecast": "—",
+        "actual": "1.265,4 mil"
+      },
+      {
+        "date": "2026-12-14",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "USDA Wheat Export Inspections",
+        "impact": "baixo",
+        "prev": "219,3 mil",
+        "forecast": "—",
+        "actual": "395,0 mil"
+      },
+      {
+        "date": "2026-12-14",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "3-Month Bill Auction",
+        "impact": "baixo",
+        "prev": "4,25%",
+        "forecast": "—",
+        "actual": "4,28%"
+      },
+      {
+        "date": "2026-12-14",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "6-Month Bill Auction",
+        "impact": "baixo",
+        "prev": "4,39%",
+        "forecast": "—",
+        "actual": "4,43%"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "08:00",
+        "country": "BRA",
+        "title": "IGP-10 (m/m)",
+        "impact": "medio",
+        "prev": "0,76%",
+        "forecast": "0,69%",
+        "actual": "0,65%"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:15",
+        "country": "EUA",
+        "title": "Emprego Privado ADP (semanal)",
+        "impact": "medio",
+        "prev": "12.000",
+        "forecast": "—",
+        "actual": "1.250"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "IPP (Preços ao Produtor) (m/m)",
+        "impact": "alto",
+        "prev": "0,10%",
+        "forecast": "-0,20%",
+        "actual": "-0,10%"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "IPP (Preços ao Produtor) Machinery Manufacturing",
+        "impact": "medio",
+        "prev": "201,15",
+        "forecast": "—",
+        "actual": "201,28"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Núcleo do IPP (m/m)",
+        "impact": "medio",
+        "prev": "0,00%",
+        "forecast": "0,20%",
+        "actual": "0,40%"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Índice Industrial Empire State",
+        "impact": "medio",
+        "prev": "7,80",
+        "forecast": "10",
+        "actual": "15,90"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "IPP (Preços ao Produtor)",
+        "impact": "baixo",
+        "prev": "160,25",
+        "forecast": "—",
+        "actual": "159,73"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "IPP (Preços ao Produtor) (a/a)",
+        "impact": "baixo",
+        "prev": "6,30%",
+        "forecast": "5,90%",
+        "actual": "5,70%"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Núcleo Amplo do IPP (a/a)",
+        "impact": "baixo",
+        "prev": "4,80%",
+        "forecast": "—",
+        "actual": "4,90%"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Núcleo Amplo do IPP (m/m)",
+        "impact": "baixo",
+        "prev": "0,40%",
+        "forecast": "—",
+        "actual": "0,40%"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Núcleo do IPP (a/a)",
+        "impact": "baixo",
+        "prev": "4,70%",
+        "forecast": "5,10%",
+        "actual": "4,90%"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "10:55",
+        "country": "EUA",
+        "title": "Redbook (a/a)",
+        "impact": "baixo",
+        "prev": "9,60%",
+        "forecast": "—",
+        "actual": "9,80%"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "NOPA Soybean Oil Stocks",
+        "impact": "medio",
+        "prev": "1,17 bi",
+        "forecast": "1,21 bi",
+        "actual": "1,37 bi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "NOPA Crush Report",
+        "impact": "baixo",
+        "prev": "234,2 mi",
+        "forecast": "225,8 mi",
+        "actual": "226,3 mi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:00",
+        "country": "EUA",
+        "title": "Fluxo Líquido de Capitais (TIC)",
+        "impact": "medio",
+        "prev": "US$ 160,1 bi",
+        "forecast": "—",
+        "actual": "US$ -13,7 bi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:00",
+        "country": "EUA",
+        "title": "Foreign Bond Investment",
+        "impact": "baixo",
+        "prev": "US$ 80,8 bi",
+        "forecast": "—",
+        "actual": "US$ -22,8 bi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:00",
+        "country": "EUA",
+        "title": "Overall Net Capital Flows",
+        "impact": "baixo",
+        "prev": "US$ 265,6 bi",
+        "forecast": "—",
+        "actual": "US$ 19,1 bi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "Estoques de Petróleo (API)",
+        "impact": "medio",
+        "prev": "2,23 mi",
+        "forecast": "0,80 mi",
+        "actual": "-1,43 mi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Crude Imports",
+        "impact": "baixo",
+        "prev": "1,20 mi",
+        "forecast": "—",
+        "actual": "-0,98 mi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Crude Runs",
+        "impact": "baixo",
+        "prev": "0,08 mi",
+        "forecast": "—",
+        "actual": "-0,07 mi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Cushing Number",
+        "impact": "baixo",
+        "prev": "-0,42 mi",
+        "forecast": "—",
+        "actual": "-0,69 mi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Distillate Stocks",
+        "impact": "baixo",
+        "prev": "5,06 mi",
+        "forecast": "1,40 mi",
+        "actual": "0,26 mi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Gasoline Stocks",
+        "impact": "baixo",
+        "prev": "5,15 mi",
+        "forecast": "2,00 mi",
+        "actual": "0,49 mi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Heating Oil",
+        "impact": "baixo",
+        "prev": "-0,65 mi",
+        "forecast": "—",
+        "actual": "0,40 mi"
+      },
+      {
+        "date": "2026-12-15",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Product Imports",
+        "impact": "baixo",
+        "prev": "-0,19 mi",
+        "forecast": "—",
+        "actual": "-0,34 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "Juro Hipotecário 30 Anos (MBA)",
+        "impact": "medio",
+        "prev": "7,35%",
+        "forecast": "—",
+        "actual": "7,32%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA 5/1 ARM Points",
+        "impact": "medio",
+        "prev": "0,93%",
+        "forecast": "—",
+        "actual": "1,10%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Applications",
+        "impact": "baixo",
+        "prev": "-0,80%",
+        "forecast": "—",
+        "actual": "-0,90%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Market Index",
+        "impact": "baixo",
+        "prev": "202,80",
+        "forecast": "—",
+        "actual": "200,90"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Refinance Index",
+        "impact": "baixo",
+        "prev": "505,40",
+        "forecast": "—",
+        "actual": "502,70"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Purchase Index",
+        "impact": "baixo",
+        "prev": "149",
+        "forecast": "—",
+        "actual": "148,70"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Vendas no Varejo (m/m)",
+        "impact": "alto",
+        "prev": "0,30%",
+        "forecast": "0,00%",
+        "actual": "0,00%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Vendas no Varejo ex-autos (m/m)",
+        "impact": "medio",
+        "prev": "0,60%",
+        "forecast": "-0,10%",
+        "actual": "0,00%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Vendas no Varejo (a/a)",
+        "impact": "baixo",
+        "prev": "6,89%",
+        "forecast": "—",
+        "actual": "6,25%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Vendas no Varejo Control Group",
+        "impact": "baixo",
+        "prev": "0,40%",
+        "forecast": "0,40%",
+        "actual": "0,70%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Vendas no Varejo Ex Gas/Autos (m/m)",
+        "impact": "baixo",
+        "prev": "0,40%",
+        "forecast": "—",
+        "actual": "0,70%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "11:15",
+        "country": "EUA",
+        "title": "Produção Industrial (m/m)",
+        "impact": "medio",
+        "prev": "-0,40%",
+        "forecast": "0,10%",
+        "actual": "-0,10%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "11:15",
+        "country": "EUA",
+        "title": "Capacity Utilization",
+        "impact": "baixo",
+        "prev": "76,90%",
+        "forecast": "76,80%",
+        "actual": "76,70%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "11:15",
+        "country": "EUA",
+        "title": "Manufacturing Production (m/m)",
+        "impact": "baixo",
+        "prev": "0,40%",
+        "forecast": "0,20%",
+        "actual": "-0,20%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "11:15",
+        "country": "EUA",
+        "title": "Produção Industrial (a/a)",
+        "impact": "baixo",
+        "prev": "1,83%",
+        "forecast": "—",
+        "actual": "1,84%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "S&P Global Composite PMI Flash",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "S&P Global Manufacturing PMI Flash",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "54",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "S&P Global Services PMI Flash",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "54,40",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Estoques das Empresas (m/m)",
+        "impact": "medio",
+        "prev": "0,70%",
+        "forecast": "0,70%",
+        "actual": "0,70%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Índice do Mercado Imobiliário NAHB",
+        "impact": "medio",
+        "prev": "25",
+        "forecast": "25",
+        "actual": "24"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Retail Inventories Ex Autos (m/m)",
+        "impact": "baixo",
+        "prev": "0,70%",
+        "forecast": "—",
+        "actual": "0,60%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Production",
+        "impact": "medio",
+        "prev": "1.170 mil",
+        "forecast": "—",
+        "actual": "1.205 mil"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Stocks",
+        "impact": "medio",
+        "prev": "23.992 mil",
+        "forecast": "—",
+        "actual": "24.121 mil"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Estoques de Gasolina (EIA)",
+        "impact": "medio",
+        "prev": "4,42 mi",
+        "forecast": "2,00 mi",
+        "actual": "3,11 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Estoques de Petróleo (EIA)",
+        "impact": "medio",
+        "prev": "2,36 mi",
+        "forecast": "0,80 mi",
+        "actual": "-2,07 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Exportações de Petróleo (EIA)",
+        "impact": "medio",
+        "prev": "-0,18 mi",
+        "forecast": "—",
+        "actual": "0,75 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Crude Oil Imports Change",
+        "impact": "baixo",
+        "prev": "0,92 mi",
+        "forecast": "—",
+        "actual": "-1,69 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Cushing Crude Oil Stocks Change",
+        "impact": "baixo",
+        "prev": "-0,53 mi",
+        "forecast": "—",
+        "actual": "-0,26 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Distillate Fuel Production Change",
+        "impact": "baixo",
+        "prev": "-0,06 mi",
+        "forecast": "—",
+        "actual": "0,02 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Distillate Stocks Change",
+        "impact": "baixo",
+        "prev": "5,89 mi",
+        "forecast": "1,40 mi",
+        "actual": "0,64 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Gasoline Production Change",
+        "impact": "baixo",
+        "prev": "-0,29 mi",
+        "forecast": "—",
+        "actual": "-0,02 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Heating Oil Stocks Change",
+        "impact": "baixo",
+        "prev": "-0,94 mi",
+        "forecast": "—",
+        "actual": "0,16 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Product Imports Change",
+        "impact": "baixo",
+        "prev": "0,11 mi",
+        "forecast": "—",
+        "actual": "-0,20 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Refinery Crude Runs Change",
+        "impact": "baixo",
+        "prev": "0,04 mi",
+        "forecast": "—",
+        "actual": "-0,27 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Refinery Utilization Change",
+        "impact": "baixo",
+        "prev": "-0,10%",
+        "forecast": "-0,20%",
+        "actual": "-0,80%"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "United States-EIA OIL STOCKS-EIA Weekly Rfg Stocks*",
+        "impact": "baixo",
+        "prev": "0,00 mi",
+        "forecast": "—",
+        "actual": "0,00 mi"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "14:30",
+        "country": "BRA",
+        "title": "Fluxo Cambial",
+        "impact": "medio",
+        "prev": "US$ 1,77 bi",
+        "forecast": "—",
+        "actual": "US$ -1,51 bi"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Início de Construções",
+        "impact": "alto",
+        "prev": "1,28 mi",
+        "forecast": "1,25 mi",
+        "actual": "1,19 mi"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Permissões para Construção (prévia)",
+        "impact": "alto",
+        "prev": "1,29 mi",
+        "forecast": "1,31 mi",
+        "actual": "1,19 mi"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Início de Construções (m/m)",
+        "impact": "medio",
+        "prev": "7,10%",
+        "forecast": "—",
+        "actual": "-7,10%"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Pedidos Iniciais por Seguro-Desemprego",
+        "impact": "medio",
+        "prev": "195 mil",
+        "forecast": "195 mil",
+        "actual": "181 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Permissões para Construção (m/m) (prévia)",
+        "impact": "medio",
+        "prev": "-7,40%",
+        "forecast": "—",
+        "actual": "-8,20%"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Preços de Exportação (m/m)",
+        "impact": "medio",
+        "prev": "1,30%",
+        "forecast": "-0,80%",
+        "actual": "-0,70%"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Preços de Importação (m/m)",
+        "impact": "medio",
+        "prev": "1,10%",
+        "forecast": "-0,40%",
+        "actual": "0,80%"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Pork Gross Export Sales",
+        "impact": "medio",
+        "prev": "39,4 mil",
+        "forecast": "—",
+        "actual": "26,8 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Pork Net Export Sales",
+        "impact": "medio",
+        "prev": "35,5 mil",
+        "forecast": "—",
+        "actual": "23,9 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "United States-Imports/Exports-Preços de Exportação YY *",
+        "impact": "medio",
+        "prev": "11,70%",
+        "forecast": "—",
+        "actual": "11,90%"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Índice Industrial Fed Filadélfia",
+        "impact": "medio",
+        "prev": "6,30",
+        "forecast": "12",
+        "actual": "2,30"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Jobless Claims 4-week Average",
+        "impact": "baixo",
+        "prev": "192,2 mil",
+        "forecast": "—",
+        "actual": "187 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Pedidos Contínuos por Seguro-Desemprego",
+        "impact": "baixo",
+        "prev": "1.653 mil",
+        "forecast": "1.690 mil",
+        "actual": "1.683 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Philly Fed Business Conditions",
+        "impact": "baixo",
+        "prev": "33,60",
+        "forecast": "—",
+        "actual": "26,40"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Philly Fed CAPEX Index",
+        "impact": "baixo",
+        "prev": "18,90",
+        "forecast": "—",
+        "actual": "35,10"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Philly Fed Employment",
+        "impact": "baixo",
+        "prev": "11,60",
+        "forecast": "—",
+        "actual": "5,30"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Philly Fed New Orders",
+        "impact": "baixo",
+        "prev": "-0,40",
+        "forecast": "—",
+        "actual": "21,50"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Philly Fed Prices Paid",
+        "impact": "baixo",
+        "prev": "58,20",
+        "forecast": "—",
+        "actual": "51,30"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Preços de Exportação (a/a)",
+        "impact": "baixo",
+        "prev": "11,76%",
+        "forecast": "—",
+        "actual": "11,91%"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Preços de Importação (a/a)",
+        "impact": "baixo",
+        "prev": "8,03%",
+        "forecast": "—",
+        "actual": "9,70%"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Beef Gross Export Sales",
+        "impact": "baixo",
+        "prev": "15,7 mil",
+        "forecast": "—",
+        "actual": "11,1 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Beef Net Export Sales",
+        "impact": "baixo",
+        "prev": "7,80 mil",
+        "forecast": "—",
+        "actual": "9,20 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Gross Export Sales",
+        "impact": "baixo",
+        "prev": "967,1 mil",
+        "forecast": "—",
+        "actual": "1.039,9 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales",
+        "impact": "baixo",
+        "prev": "950,8 mil",
+        "forecast": "—",
+        "actual": "1.020,5 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Corn Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "950,8 mil",
+        "forecast": "—",
+        "actual": "1.020,5 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Gross Export Sales",
+        "impact": "baixo",
+        "prev": "2.324,4 mil",
+        "forecast": "—",
+        "actual": "1.063,6 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales",
+        "impact": "baixo",
+        "prev": "74,3 mil",
+        "forecast": "—",
+        "actual": "298,1 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Meal Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "74,3 mil",
+        "forecast": "—",
+        "actual": "298,1 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales",
+        "impact": "baixo",
+        "prev": "2.268,9 mil",
+        "forecast": "—",
+        "actual": "1.026,5 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "0,60 mil",
+        "forecast": "—",
+        "actual": "14,5 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "2.269,5 mil",
+        "forecast": "—",
+        "actual": "1.041 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Oil Net Export Sales",
+        "impact": "baixo",
+        "prev": "1,90 mil",
+        "forecast": "—",
+        "actual": "-0,90 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Soybean Oil Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "1,90 mil",
+        "forecast": "—",
+        "actual": "-0,90 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Upland Cotton Gross Export Sales",
+        "impact": "baixo",
+        "prev": "535 mil",
+        "forecast": "—",
+        "actual": "98,3 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Upland Cotton Net Export Sales",
+        "impact": "baixo",
+        "prev": "526,3 mil",
+        "forecast": "—",
+        "actual": "74,8 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Gross Export Sales",
+        "impact": "baixo",
+        "prev": "412,2 mil",
+        "forecast": "—",
+        "actual": "603,1 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales",
+        "impact": "baixo",
+        "prev": "399,9 mil",
+        "forecast": "—",
+        "actual": "493,9 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales Next Year",
+        "impact": "baixo",
+        "prev": "12,6 mil",
+        "forecast": "—",
+        "actual": "30,0 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "USDA Wheat Net Export Sales Total",
+        "impact": "baixo",
+        "prev": "412,5 mil",
+        "forecast": "—",
+        "actual": "523,9 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "United States-ExportSales-Soybn Oil Exp Sls Nxt Yr Net *",
+        "impact": "baixo",
+        "prev": "0,00 mil",
+        "forecast": "—",
+        "actual": "0,00 mil"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Vendas Pendentes de Moradias (m/m)",
+        "impact": "medio",
+        "prev": "-4,50%",
+        "forecast": "-0,10%",
+        "actual": "-0,60%"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Índice de Vendas Pendentes de Moradias",
+        "impact": "medio",
+        "prev": "63,10",
+        "forecast": "—",
+        "actual": "62,70"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Natural Gas Stocks Change",
+        "impact": "baixo",
+        "prev": "-23,0 bi",
+        "forecast": "—",
+        "actual": "-55,0 bi"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "Kansas Fed Composite Index",
+        "impact": "baixo",
+        "prev": "18",
+        "forecast": "—",
+        "actual": "14"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "13:00",
+        "country": "EUA",
+        "title": "Kansas Fed Manufacturing Index",
+        "impact": "baixo",
+        "prev": "23",
+        "forecast": "—",
+        "actual": "20"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "13:30",
+        "country": "EUA",
+        "title": "4-Week Bill Auction",
+        "impact": "baixo",
+        "prev": "4,11%",
+        "forecast": "—",
+        "actual": "4,13%"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "14:00",
+        "country": "EUA",
+        "title": "30-Year Mortgage Rate",
+        "impact": "baixo",
+        "prev": "7,23%",
+        "forecast": "—",
+        "actual": "7,15%"
+      },
+      {
+        "date": "2026-12-17",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "Fed Balance Sheet",
+        "impact": "baixo",
+        "prev": "US$ 6,74 tri",
+        "forecast": "—",
+        "actual": "US$ 6,75 tri"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Investimento Direto no País",
+        "impact": "medio",
+        "prev": "US$ 9,09 bi",
+        "forecast": "US$ 8,30 bi",
+        "actual": "US$ 11,3 bi"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Transações Correntes",
+        "impact": "medio",
+        "prev": "US$ -3,97 bi",
+        "forecast": "US$ -4,30 bi",
+        "actual": "US$ -4,38 bi"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "10:30",
+        "country": "EUA",
+        "title": "Transações Correntes",
+        "impact": "medio",
+        "prev": "US$ -260 bi",
+        "forecast": "US$ -320 bi",
+        "actual": "US$ -361,4 bi"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Confiança do Consumidor Michigan (final)",
+        "impact": "medio",
+        "prev": "51,50",
+        "forecast": "55,70",
+        "actual": "56,40"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "CB Leading Index (m/m)",
+        "impact": "baixo",
+        "prev": "-0,20%",
+        "forecast": "-0,10%",
+        "actual": "-0,50%"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan 5 Year Inflation Expectations (final)",
+        "impact": "baixo",
+        "prev": "3,30%",
+        "forecast": "—",
+        "actual": "3,20%"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan Consumer Expectations (final)",
+        "impact": "baixo",
+        "prev": "52,90",
+        "forecast": "58,20",
+        "actual": "58,70"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan Current Conditions (final)",
+        "impact": "baixo",
+        "prev": "49,40",
+        "forecast": "51,40",
+        "actual": "52,90"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "12:00",
+        "country": "EUA",
+        "title": "Michigan Inflation Expectations (final)",
+        "impact": "baixo",
+        "prev": "3,70%",
+        "forecast": "—",
+        "actual": "3,50%"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Gás Baker Hughes",
+        "impact": "medio",
+        "prev": "126",
+        "forecast": "—",
+        "actual": "126"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Petróleo Baker Hughes",
+        "impact": "baixo",
+        "prev": "472",
+        "forecast": "—",
+        "actual": "476"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "17:00",
+        "country": "EUA",
+        "title": "Cattle Marketed",
+        "impact": "baixo",
+        "prev": "95",
+        "forecast": "99,20",
+        "actual": "99"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "17:00",
+        "country": "EUA",
+        "title": "Cattle Placed on Feed",
+        "impact": "baixo",
+        "prev": "93",
+        "forecast": "101,50",
+        "actual": "95"
+      },
+      {
+        "date": "2026-12-18",
+        "time": "17:00",
+        "country": "EUA",
+        "title": "Cattle on Feed",
+        "impact": "baixo",
+        "prev": "99",
+        "forecast": "99,40",
+        "actual": "98"
+      },
       {
         "date": "2026-12-21",
         "time": "10:30",
