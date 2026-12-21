@@ -7358,8 +7358,12 @@ async function _loadMonitorData() {
       if (_nyPhase === 'PRE') {
         if (_ewzHasRealPre) {
           const [pTxt, pCls] = _fmtChg(ewzQ.preChg);
-          const vTip = Number(ewzQ.preVol) > 0 ? ` title="Volume pré-market: ${Number(ewzQ.preVol).toLocaleString('pt-BR')} ações (NYSE Arca)"` : '';
+          const vNum = Number(ewzQ.preVol) || 0;
+          const vTip = vNum > 0 ? ` title="Volume pré-market: ${vNum.toLocaleString('pt-BR')} ações (NYSE Arca)"` : '';
           chunks.push(`<span${vTip}><span class="mon-hdr-lbl">PRÉ-MARKET:</span> US$ ${_fmtPx(ewzQ.pre, 2)} (<span class="${pCls}">${pTxt}</span>)</span>`);
+          if (vNum > 0) {
+            chunks.push(`<span class="mon-hdr-lbl">VOL PRÉ:</span> ${vNum.toLocaleString('pt-BR')}`);
+          }
         } else {
           chunks.push(`<span class="mon-hdr-lbl">PRÉ-MARKET: Sem negociações</span>`);
         }
