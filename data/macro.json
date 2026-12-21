@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T21:55:53Z",
+  "updatedAt": "2026-12-21T23:51:05Z",
   "sgs": {
     "ipca": [
       [
@@ -40681,7 +40681,7 @@
     ]
   },
   "di": {
-    "asOf": "2026-12-21 18:55:53",
+    "asOf": "2026-12-21 20:51:06",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
@@ -75230,6 +75230,26 @@
         "prev": "2,80%",
         "forecast": "—",
         "actual": "—"
+      },
+      {
+        "date": "2026-12-23",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Production",
+        "impact": "medio",
+        "prev": "1.205 mil",
+        "forecast": "—",
+        "actual": "1.205 mil"
+      },
+      {
+        "date": "2026-12-23",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Stocks",
+        "impact": "medio",
+        "prev": "24.121 mil",
+        "forecast": "—",
+        "actual": "24.121 mil"
       },
       {
         "date": "2026-12-23",
