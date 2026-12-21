@@ -6106,7 +6106,7 @@ let MON_AUTO_6L = true;
 let MON_CURRENT_CHART_MODE = 'split';
 let MON_LWC_PROMISE = null;
 const MON_SCAN_TICKERS = [
-  'TVC:DJI', 'TVC:SPX', 'TVC:NDX', 'TVC:RUT', 'TVC:VIX', 'PEPPERSTONE:US30', 'PEPPERSTONE:US500', 'PEPPERSTONE:NAS100', 'PEPPERSTONE:US2000', 'PEPPERSTONE:EUSTX50', 'PEPPERSTONE:CN50', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'RUS:IRUS', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'CAPITALCOM:OIL_CRUDE', 'TVC:UKOIL', 'TVC:GOLD', 'TVC:SILVER', 'CAPITALCOM:COPPER', 'SGX:FEF1!', 'PEPPERSTONE:NATGAS', 'CAPITALCOM:CORN', 'CAPITALCOM:SOYBEAN', 'CAPITALCOM:COFFEE', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX_IDC:EURUSD', 'FX_IDC:USDJPY', 'FX_IDC:GBPUSD', 'FX_IDC:USDCAD', 'FX_IDC:USDSEK', 'FX_IDC:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX:AUDUSD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
+  'TVC:DJI', 'TVC:SPX', 'TVC:NDX', 'TVC:RUT', 'TVC:VIX', 'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME_MINI:RTY1!', 'EUREX:FESX1!', 'SGX:CN1!', 'CME:6L1!', 'BMFBOVESPA:WDO1!', 'BMFBOVESPA:WIN1!', 'TVC:SX5E', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'TVC:FTMIB', 'SIX:SMI', 'OMXSTO:OMXS30', 'RUS:IRUS', 'TVC:NI225', 'KRX:KOSPI', 'HSI:HSI', 'TWSE:IX0001', 'SSE:000001', 'NYMEX:CL1!', 'ICEEUR:BRN1!', 'COMEX:GC1!', 'COMEX:SI1!', 'COMEX:HG1!', 'SGX:FEF1!', 'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!', 'ICEUS:KC1!', 'TVC:US10Y', 'TVC:US30Y', 'TVC:DXY', 'FX_IDC:EURUSD', 'FX_IDC:USDJPY', 'FX_IDC:GBPUSD', 'FX_IDC:USDCAD', 'FX_IDC:USDSEK', 'FX_IDC:USDCHF', 'FX_IDC:USDBRL', 'FX_IDC:USDMXN', 'FX_IDC:USDZAR', 'FX:AUDUSD', 'BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT', 'AMEX:EWZ'
 ];
 function _monTheme() {
   if (typeof currentTheme === 'function') return currentTheme();
@@ -6681,8 +6681,8 @@ async function _fetchLocalPublicOp() {
 async function _fetchDirectScanner() {
   const nowBrt = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
   const payload = JSON.stringify({
-    symbols: { tickers: Array.from(new Set([...MON_SCAN_TICKERS, 'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME_MINI:RTY1!', 'EUREX:FESXZ2026', 'EUREX:FESXH2027', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'SIX:SMI', 'TVC:NI225', 'HSI:HSI', 'SSE:000001', 'NYMEX:CL1!', 'COMEX:HG1!', 'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!', 'ICEUS:KC1!'])) },
-    columns: ['name', 'close', 'change', 'change_abs', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change', 'time']
+    symbols: { tickers: Array.from(new Set([...MON_SCAN_TICKERS, 'DJ:DJI', 'SP:SPX', 'NASDAQ:NDX', 'CBOT_MINI:YM1!', 'CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CME_MINI:RTY1!', 'EUREX:FESX1!', 'EUREX:FESXH2027', 'SGX:CN1!', 'ICEEUR:BRN1!', 'COMEX:GC1!', 'COMEX:SI1!', 'FTSE:UKX', 'TVC:CAC40', 'XETR:DAX', 'SIX:SMI', 'TVC:NI225', 'HSI:HSI', 'SSE:000001', 'NYMEX:CL1!', 'COMEX:HG1!', 'NYMEX:NG1!', 'CBOT:ZC1!', 'CBOT:ZS1!', 'ICEUS:KC1!'])) },
+    columns: ['name', 'close', 'change', 'change_abs', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change', 'time', 'premarket_volume']
   });
   const [tvRes, binRes] = await Promise.allSettled([
     fetch('https://scanner.tradingview.com/global/scan', {
@@ -6709,8 +6709,12 @@ async function _fetchDirectScanner() {
         abs: d.length >= 4 && d[3] !== null ? Number(d[3]) : 0,
         time: tsReal || nowBrt
       };
-      if (d.length >= 5 && d[4] !== null && d[4] !== undefined) qitem.pre = Number(d[4]);
-      if (d.length >= 6 && d[5] !== null && d[5] !== undefined) qitem.preChg = Number(d[5]);
+      const preVol = (d.length >= 10 && d[9] !== null && d[9] !== undefined) ? Number(d[9]) : 0;
+      qitem.preVol = preVol;
+      if (preVol > 0 && d.length >= 5 && d[4] !== null && d[4] !== undefined) {
+        qitem.pre = Number(d[4]);
+        if (d.length >= 6 && d[5] !== null && d[5] !== undefined) qitem.preChg = Number(d[5]);
+      }
       if (d.length >= 7 && d[6] !== null && d[6] !== undefined) qitem.post = Number(d[6]);
       if (d.length >= 8 && d[7] !== null && d[7] !== undefined) qitem.postChg = Number(d[7]);
       quotes[sym] = qitem;
@@ -6751,29 +6755,27 @@ function _renderMonitorTables(op, br, us) {
     'TVC:DJI': 'DJ:DJI',
     'TVC:SPX': 'SP:SPX',
     'TVC:NDX': 'NASDAQ:NDX',
-    'PEPPERSTONE:US30': 'CBOT_MINI:YM1!',
-    'PEPPERSTONE:US500': 'CME_MINI:ES1!',
-    'PEPPERSTONE:NAS100': 'CME_MINI:NQ1!',
-    'PEPPERSTONE:US2000': 'CME_MINI:RTY1!',
-    'PEPPERSTONE:EUSTX50': 'EUREX:FESXZ2026',
-    'PEPPERSTONE:UK100': 'FTSE:UKX',
-    'PEPPERSTONE:FRA40': 'TVC:CAC40',
-    'PEPPERSTONE:GER40': 'XETR:DAX',
-    'PEPPERSTONE:SWI20': 'SIX:SMI',
-    'PEPPERSTONE:JPN225': 'TVC:NI225',
-    'PEPPERSTONE:HK50': 'HSI:HSI',
-    'CAPITALCOM:OIL_CRUDE': 'NYMEX:CL1!',
-    'CAPITALCOM:COPPER': 'COMEX:HG1!',
-    'PEPPERSTONE:NATGAS': 'NYMEX:NG1!',
-    'CAPITALCOM:CORN': 'CBOT:ZC1!',
-    'CAPITALCOM:SOYBEAN': 'CBOT:ZS1!',
-    'CAPITALCOM:COFFEE': 'ICEUS:KC1!',
+    'CBOT_MINI:YM1!': 'PEPPERSTONE:US30',
+    'CME_MINI:ES1!': 'PEPPERSTONE:US500',
+    'CME_MINI:NQ1!': 'PEPPERSTONE:NAS100',
+    'CME_MINI:RTY1!': 'PEPPERSTONE:US2000',
+    'EUREX:FESX1!': 'EUREX:FESXH2027',
+    'SGX:CN1!': 'PEPPERSTONE:CN50',
+    'NYMEX:CL1!': 'CAPITALCOM:OIL_CRUDE',
+    'ICEEUR:BRN1!': 'TVC:UKOIL',
+    'COMEX:GC1!': 'TVC:GOLD',
+    'COMEX:SI1!': 'TVC:SILVER',
+    'COMEX:HG1!': 'CAPITALCOM:COPPER',
+    'NYMEX:NG1!': 'PEPPERSTONE:NATGAS',
+    'CBOT:ZC1!': 'CAPITALCOM:CORN',
+    'CBOT:ZS1!': 'CAPITALCOM:SOYBEAN',
+    'ICEUS:KC1!': 'CAPITALCOM:COFFEE',
   };
   for (const [prim, fb] of Object.entries(fbMap)) {
     if (!q[prim] && q[fb]) q[prim] = q[fb];
   }
-  if (!q['PEPPERSTONE:EUSTX50'] && q['EUREX:FESXH2027']) {
-    q['PEPPERSTONE:EUSTX50'] = q['EUREX:FESXH2027'];
+  if (!q['EUREX:FESX1!'] && q['PEPPERSTONE:EUSTX50']) {
+    q['EUREX:FESX1!'] = q['PEPPERSTONE:EUSTX50'];
   }
   const real6l = _getReal6lQuote(q['CME:6L1!']);
   if (real6l) q['CME:6L1!'] = real6l;
@@ -6831,12 +6833,12 @@ function _renderMonitorTables(op, br, us) {
       { sym: 'TVC:VIX', name: 'S&P 500 VIX', dec: 2 },
     ], q, b3),
     _renderQuotePanel('Futuros', [
-      { sym: 'PEPPERSTONE:US30', name: 'Dow Jones Fut', dec: 1 },
-      { sym: 'PEPPERSTONE:US500', name: 'S&P 500 Fut', dec: 2 },
-      { sym: 'PEPPERSTONE:NAS100', name: 'Nasdaq-100 Fut', dec: 2 },
-      { sym: 'PEPPERSTONE:US2000', name: 'Russell 2000 Fut', dec: 1 },
-      { sym: 'PEPPERSTONE:EUSTX50', name: 'E. Stoxx 50 Fut', dec: 1 },
-      { sym: 'PEPPERSTONE:CN50', name: 'China A50 Fut', dec: 1 },
+      { sym: 'CBOT_MINI:YM1!', name: 'Dow Jones Fut', dec: 0 },
+      { sym: 'CME_MINI:ES1!', name: 'S&P 500 Fut', dec: 2 },
+      { sym: 'CME_MINI:NQ1!', name: 'Nasdaq-100 Fut', dec: 2 },
+      { sym: 'CME_MINI:RTY1!', name: 'Russell 2000 Fut', dec: 1 },
+      { sym: 'EUREX:FESX1!', name: 'E. Stoxx 50 Fut', dec: 1 },
+      { sym: 'SGX:CN1!', name: 'China A50 Fut', dec: 1 },
     ], q, b3),
   ].join('');
 
@@ -6862,16 +6864,16 @@ function _renderMonitorTables(op, br, us) {
 
   if (c3) c3.innerHTML = [
     _renderQuotePanel('Commodities', [
-      { sym: 'CAPITALCOM:OIL_CRUDE', name: 'Petróleo WTI', dec: 2 },
-      { sym: 'TVC:UKOIL', name: 'Petróleo Brent', dec: 2 },
-      { sym: 'TVC:GOLD', name: 'Ouro', dec: 2 },
-      { sym: 'TVC:SILVER', name: 'Prata', dec: 3 },
-      { sym: 'CAPITALCOM:COPPER', name: 'Cobre', dec: 4 },
+      { sym: 'NYMEX:CL1!', name: 'Petróleo WTI', dec: 2 },
+      { sym: 'ICEEUR:BRN1!', name: 'Petróleo Brent', dec: 2 },
+      { sym: 'COMEX:GC1!', name: 'Ouro', dec: 2 },
+      { sym: 'COMEX:SI1!', name: 'Prata', dec: 3 },
+      { sym: 'COMEX:HG1!', name: 'Cobre', dec: 4 },
       { sym: 'SGX:FEF1!', name: 'Minério Ferro', dec: 2 },
-      { sym: 'PEPPERSTONE:NATGAS', name: 'Gás Natural', dec: 3 },
-      { sym: 'CAPITALCOM:CORN', name: 'Milho', dec: 2 },
-      { sym: 'CAPITALCOM:SOYBEAN', name: 'Soja', dec: 2 },
-      { sym: 'CAPITALCOM:COFFEE', name: 'Café', dec: 4 },
+      { sym: 'NYMEX:NG1!', name: 'Gás Natural', dec: 3 },
+      { sym: 'CBOT:ZC1!', name: 'Milho', dec: 2 },
+      { sym: 'CBOT:ZS1!', name: 'Soja', dec: 2 },
+      { sym: 'ICEUS:KC1!', name: 'Café', dec: 2 },
     ], q, b3),
     _renderQuotePanel('Treasuries', [
       { sym: 'TVC:US10Y', name: 'U.S. 10 Treasury', dec: 3 },
@@ -7334,15 +7336,37 @@ async function _loadMonitorData() {
       }
     }
 
+    const _nyPhase = (() => {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+        }).formatToParts(new Date());
+        const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+        if (map.weekday === 'Sat' || map.weekday === 'Sun') return 'CLOSED';
+        const hm = Number(map.hour) * 60 + Number(map.minute);
+        if (hm >= 240 && hm < 570) return 'PRE';
+        if (hm >= 570 && hm < 960) return 'REG';
+        if (hm >= 960 && hm < 1200) return 'POST';
+        return 'CLOSED';
+      } catch { return 'PRE'; }
+    })();
     const ewzQ = qLive['AMEX:EWZ'];
+    const _ewzHasRealPre = Boolean(ewzQ && ewzQ.pre > 0 && (ewzQ.preVol === undefined || Number(ewzQ.preVol) > 0));
     const ewzPreEl = document.getElementById('monEwzPreMarket');
     if (ewzPreEl) {
       const chunks = [];
-      if (ewzQ && ewzQ.pre > 0) {
-        const [pTxt, pCls] = _fmtChg(ewzQ.preChg);
-        chunks.push(`<span class="mon-hdr-lbl">PRÉ-MARKET:</span> US$ ${_fmtPx(ewzQ.pre, 2)} (<span class="${pCls}">${pTxt}</span>)`);
-      }
-      if (ewzQ && ewzQ.post > 0) {
+      if (_nyPhase === 'PRE') {
+        if (_ewzHasRealPre) {
+          const [pTxt, pCls] = _fmtChg(ewzQ.preChg);
+          const vTip = Number(ewzQ.preVol) > 0 ? ` title="Volume pré-market: ${Number(ewzQ.preVol).toLocaleString('pt-BR')} ações (NYSE Arca)"` : '';
+          chunks.push(`<span${vTip}><span class="mon-hdr-lbl">PRÉ-MARKET:</span> US$ ${_fmtPx(ewzQ.pre, 2)} (<span class="${pCls}">${pTxt}</span>)</span>`);
+        } else {
+          chunks.push(`<span class="mon-hdr-lbl">PRÉ-MARKET: Sem negociações</span>`);
+        }
+      } else if (_nyPhase === 'POST' && ewzQ && ewzQ.post > 0) {
+        const [aTxt, aCls] = _fmtChg(ewzQ.postChg);
+        chunks.push(`<span class="mon-hdr-lbl">PÓS-MARKET:</span> US$ ${_fmtPx(ewzQ.post, 2)} (<span class="${aCls}">${aTxt}</span>)`);
+      } else if (_nyPhase === 'CLOSED' && ewzQ && ewzQ.post > 0) {
         const [aTxt, aCls] = _fmtChg(ewzQ.postChg);
         chunks.push(`<span class="mon-hdr-lbl">PÓS:</span> US$ ${_fmtPx(ewzQ.post, 2)} (<span class="${aCls}">${aTxt}</span>)`);
       }
@@ -7365,7 +7389,7 @@ async function _loadMonitorData() {
       if (rq6) parts.push(`CME 6L1! ${_fmtPx(rq6.price, 5)} (${_fmtChg(rq6.chg)[0]})`);
       if (q['AMEX:EWZ']) {
         let ewzStr = `EWZ $${_fmtPx(q['AMEX:EWZ'].price, 2)} (${_fmtChg(q['AMEX:EWZ'].chg)[0]})`;
-        if (q['AMEX:EWZ'].pre > 0) ewzStr += ` [Pré $${_fmtPx(q['AMEX:EWZ'].pre, 2)} ${_fmtChg(q['AMEX:EWZ'].preChg)[0]}]`;
+        if (_nyPhase === 'PRE' && _ewzHasRealPre) ewzStr += ` [Pré $${_fmtPx(q['AMEX:EWZ'].pre, 2)} ${_fmtChg(q['AMEX:EWZ'].preChg)[0]}]`;
         parts.push(ewzStr);
       }
       if (q['TVC:DXY']) parts.push(`DXY ${_fmtPx(q['TVC:DXY'].price, 2)} (${_fmtChg(q['TVC:DXY'].chg)[0]})`);
