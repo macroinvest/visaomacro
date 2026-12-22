@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T23:51:05Z",
+  "updatedAt": "2026-12-22T03:07:52Z",
   "sgs": {
     "ipca": [
       [
@@ -1448,10 +1448,6 @@
       ]
     ],
     "selic_ad": [
-      [
-        "23/12/2016",
-        0.050788
-      ],
       [
         "26/12/2016",
         0.050788
@@ -11478,10 +11474,6 @@
       ]
     ],
     "cdi_ad": [
-      [
-        "23/12/2016",
-        0.050718
-      ],
       [
         "26/12/2016",
         0.050718
@@ -24259,6 +24251,10 @@
       [
         "21/12/2026",
         13.75
+      ],
+      [
+        "22/12/2026",
+        13.75
       ]
     ],
     "cdi": [
@@ -26148,10 +26144,6 @@
       ]
     ],
     "ptax": [
-      [
-        "23/12/2016",
-        3.2696
-      ],
       [
         "26/12/2016",
         3.2701
@@ -40557,136 +40549,16 @@
         "Data": "2026-11-09",
         "DataReferencia": "2026",
         "Mediana": 5.36
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-11-06",
-        "DataReferencia": "2030",
-        "Mediana": 10.0
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-11-06",
-        "DataReferencia": "2029",
-        "Mediana": 10.25
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-11-06",
-        "DataReferencia": "2028",
-        "Mediana": 11.0
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-11-06",
-        "DataReferencia": "2027",
-        "Mediana": 12.5
-      },
-      {
-        "Indicador": "Selic",
-        "Data": "2026-11-06",
-        "DataReferencia": "2026",
-        "Mediana": 13.75
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-11-06",
-        "DataReferencia": "2030",
-        "Mediana": 2.0
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-11-06",
-        "DataReferencia": "2029",
-        "Mediana": 2.0
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-11-06",
-        "DataReferencia": "2028",
-        "Mediana": 1.8
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-11-06",
-        "DataReferencia": "2027",
-        "Mediana": 1.1513
-      },
-      {
-        "Indicador": "PIB Total",
-        "Data": "2026-11-06",
-        "DataReferencia": "2026",
-        "Mediana": 1.7546
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-11-06",
-        "DataReferencia": "2030",
-        "Mediana": 3.935
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-11-06",
-        "DataReferencia": "2029",
-        "Mediana": 4.0
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-11-06",
-        "DataReferencia": "2028",
-        "Mediana": 4.0
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-11-06",
-        "DataReferencia": "2027",
-        "Mediana": 4.9005
-      },
-      {
-        "Indicador": "IPCA",
-        "Data": "2026-11-06",
-        "DataReferencia": "2026",
-        "Mediana": 5.2195
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-11-06",
-        "DataReferencia": "2030",
-        "Mediana": 5.5075
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-11-06",
-        "DataReferencia": "2029",
-        "Mediana": 5.5
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-11-06",
-        "DataReferencia": "2028",
-        "Mediana": 5.45
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-11-06",
-        "DataReferencia": "2027",
-        "Mediana": 5.4
-      },
-      {
-        "Indicador": "Câmbio",
-        "Data": "2026-11-06",
-        "DataReferencia": "2026",
-        "Mediana": 5.35
       }
     ]
   },
   "di": {
-    "asOf": "2026-12-21 20:51:06",
+    "asOf": "2026-12-22 00:07:52",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
         "jan/27",
-        8,
+        7,
         13.655,
         13.655,
         0.1,
@@ -40696,9 +40568,9 @@
       ],
       [
         "fev/27",
-        28,
+        27,
         13.659,
-        13.661,
+        13.66,
         -0.3,
         182648,
         "DI1G27",
@@ -40706,9 +40578,9 @@
       ],
       [
         "mar/27",
-        46,
+        45,
         13.658,
-        13.656,
+        13.657,
         -0.4,
         150550,
         "DI1H27",
@@ -40716,9 +40588,9 @@
       ],
       [
         "abr/27",
-        68,
+        67,
         13.675,
-        13.711,
+        13.71,
         0.1,
         216951,
         "DI1J27",
@@ -40726,7 +40598,7 @@
       ],
       [
         "mai/27",
-        89,
+        88,
         13.68,
         13.696,
         1.0,
@@ -40736,9 +40608,9 @@
       ],
       [
         "jun/27",
-        109,
+        108,
         13.665,
-        13.598,
+        13.599,
         -0.2,
         8969,
         "DI1M27",
@@ -40746,9 +40618,9 @@
       ],
       [
         "jul/27",
-        131,
+        130,
         13.675,
-        13.725,
+        13.724,
         0.0,
         155339,
         "DI1N27",
@@ -40756,9 +40628,9 @@
       ],
       [
         "ago/27",
-        153,
+        152,
         13.63,
-        13.362,
+        13.364,
         -3.5,
         45,
         "DI1Q27",
@@ -40766,9 +40638,9 @@
       ],
       [
         "set/27",
-        175,
+        174,
         13.66,
-        13.869,
+        13.867,
         0.9,
         299,
         "DI1U27",
@@ -40776,9 +40648,9 @@
       ],
       [
         "out/27",
-        196,
+        195,
         13.63,
-        13.38,
+        13.382,
         -1.2,
         52874,
         "DI1V27",
@@ -40786,9 +40658,9 @@
       ],
       [
         "nov/27",
-        216,
+        215,
         13.6,
-        13.306,
+        13.308,
         -0.6,
         557,
         "DI1X27",
@@ -40796,7 +40668,7 @@
       ],
       [
         "dez/27",
-        236,
+        235,
         13.595,
         13.541,
         -0.4,
@@ -40806,9 +40678,9 @@
       ],
       [
         "jan/28",
-        259,
+        258,
         13.555,
-        13.145,
+        13.147,
         -1.9,
         324884,
         "DI1F28",
@@ -40816,9 +40688,9 @@
       ],
       [
         "abr/28",
-        322,
+        321,
         13.5,
-        13.274,
+        13.275,
         -2.8,
         16015,
         "DI1J28",
@@ -40826,7 +40698,7 @@
       ],
       [
         "jul/28",
-        383,
+        382,
         13.455,
         13.218,
         -3.0,
@@ -40836,9 +40708,9 @@
       ],
       [
         "out/28",
-        447,
+        446,
         13.435,
-        13.315,
+        13.316,
         -3.4,
         9291,
         "DI1V28",
@@ -40846,7 +40718,7 @@
       ],
       [
         "nov/28",
-        468,
+        467,
         13.445,
         13.658,
         -1.3,
@@ -40856,7 +40728,7 @@
       ],
       [
         "dez/28",
-        487,
+        486,
         13.435,
         13.189,
         -2.4,
@@ -40866,9 +40738,9 @@
       ],
       [
         "jan/29",
-        507,
+        506,
         13.43,
-        13.308,
+        13.309,
         -4.1,
         294968,
         "DI1F29",
@@ -40876,7 +40748,7 @@
       ],
       [
         "abr/29",
-        568,
+        567,
         13.465,
         13.756,
         -4.6,
@@ -40886,9 +40758,9 @@
       ],
       [
         "jul/29",
-        631,
+        630,
         13.5,
-        13.816,
+        13.815,
         -4.6,
         34015,
         "DI1N29",
@@ -40896,7 +40768,7 @@
       ],
       [
         "out/29",
-        695,
+        694,
         13.52,
         13.717,
         -4.6,
@@ -40906,9 +40778,9 @@
       ],
       [
         "nov/29",
-        717,
+        716,
         13.63,
-        17.16,
+        17.155,
         6.0,
         5,
         "DI1X29",
@@ -40916,9 +40788,9 @@
       ],
       [
         "dez/29",
-        736,
+        735,
         13.53,
-        9.82,
+        9.825,
         -4.1,
         245,
         "DI1Z29",
@@ -40926,7 +40798,7 @@
       ],
       [
         "jan/30",
-        756,
+        755,
         13.535,
         13.719,
         -5.1,
@@ -40936,7 +40808,7 @@
       ],
       [
         "abr/30",
-        817,
+        816,
         13.555,
         13.803,
         -4.5,
@@ -40946,7 +40818,7 @@
       ],
       [
         "jul/30",
-        879,
+        878,
         13.58,
         13.91,
         -4.3,
@@ -40956,9 +40828,9 @@
       ],
       [
         "out/30",
-        945,
+        944,
         13.6,
-        13.867,
+        13.866,
         -3.9,
         492,
         "DI1V30",
@@ -40966,7 +40838,7 @@
       ],
       [
         "jan/31",
-        1008,
+        1007,
         13.61,
         13.76,
         -5.2,
@@ -40976,7 +40848,7 @@
       ],
       [
         "abr/31",
-        1069,
+        1068,
         13.63,
         13.961,
         -4.5,
@@ -40986,7 +40858,7 @@
       ],
       [
         "jul/31",
-        1130,
+        1129,
         13.665,
         14.28,
         -4.5,
@@ -40996,7 +40868,7 @@
       ],
       [
         "out/31",
-        1196,
+        1195,
         13.665,
         13.665,
         -5.5,
@@ -41006,7 +40878,7 @@
       ],
       [
         "jan/32",
-        1260,
+        1259,
         13.71,
         14.554,
         -4.6,
@@ -41016,7 +40888,7 @@
       ],
       [
         "jan/33",
-        1512,
+        1511,
         13.765,
         14.04,
         -5.2,
@@ -41026,7 +40898,7 @@
       ],
       [
         "jan/34",
-        1763,
+        1762,
         13.83,
         14.222,
         -2.1,
@@ -41036,7 +40908,7 @@
       ],
       [
         "jan/35",
-        2011,
+        2010,
         13.835,
         13.871,
         -2.7,
@@ -41046,9 +40918,9 @@
       ],
       [
         "jan/36",
-        2260,
+        2259,
         13.795,
-        13.472,
+        13.473,
         -3.9,
         1985,
         "DI1F36",
@@ -41056,7 +40928,7 @@
       ],
       [
         "jan/37",
-        2513,
+        2512,
         13.83,
         14.143,
         -1.9,
@@ -41066,7 +40938,7 @@
       ],
       [
         "jan/38",
-        2762,
+        2761,
         13.785,
         13.332,
         -4.3,
@@ -41076,7 +40948,7 @@
       ],
       [
         "jan/39",
-        3013,
+        3012,
         13.8,
         13.965,
         0.0,
@@ -41086,7 +40958,7 @@
       ],
       [
         "jan/40",
-        3264,
+        3263,
         13.782,
         13.566,
         0.0,
@@ -41096,7 +40968,7 @@
       ],
       [
         "jan/41",
-        3514,
+        3513,
         13.773,
         13.656,
         0.0,
@@ -41108,7 +40980,7 @@
   },
   "calendar": {
     "from": "2026-06-23",
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "source": "TradingView",
     "events": [
       {
@@ -75618,6 +75490,216 @@
         "title": "Fed Balance Sheet",
         "impact": "baixo",
         "prev": "US$ 6,75 tri",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "08:00",
+        "country": "BRA",
+        "title": "IGP-M (m/m)",
+        "impact": "medio",
+        "prev": "1,24%",
+        "forecast": "0,40%",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "09:00",
+        "country": "BRA",
+        "title": "Taxa de Desemprego",
+        "impact": "alto",
+        "prev": "5,10%",
+        "forecast": "5,00%",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "10:55",
+        "country": "EUA",
+        "title": "Redbook (a/a)",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "S&P/Case-Shiller 20-City Home Price (m/m) (dessaz.)",
+        "impact": "medio",
+        "prev": "0,10%",
+        "forecast": "0,10%",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "S&P/Case-Shiller Home Price (a/a)",
+        "impact": "medio",
+        "prev": "2,60%",
+        "forecast": "2,40%",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "House Price Index",
+        "impact": "baixo",
+        "prev": "444,40",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "House Price Index (a/a)",
+        "impact": "baixo",
+        "prev": "2,50%",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "House Price Index (m/m)",
+        "impact": "baixo",
+        "prev": "0,00%",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "11:00",
+        "country": "EUA",
+        "title": "S&P/Case-Shiller Home Price (m/m)",
+        "impact": "baixo",
+        "prev": "-0,50%",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Dallas Fed Services Index",
+        "impact": "baixo",
+        "prev": "-2,10",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Dallas Fed Services Revenues Index",
+        "impact": "baixo",
+        "prev": "4,50",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "14:30",
+        "country": "BRA",
+        "title": "Central Government Balance",
+        "impact": "baixo",
+        "prev": "R$ 52,3 bi",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "15:00",
+        "country": "EUA",
+        "title": "7-Year Note Auction",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "Estoques de Petróleo (API)",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Crude Imports",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Crude Runs",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Cushing Number",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Distillate Stocks",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Gasoline Stocks",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Heating Oil",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "18:30",
+        "country": "EUA",
+        "title": "API Product Imports",
+        "impact": "baixo",
+        "prev": "—",
         "forecast": "—",
         "actual": "—"
       }
