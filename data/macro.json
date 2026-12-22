@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:07:42Z",
+  "updatedAt": "2026-12-22T07:30:27Z",
   "sgs": {
     "ipca": [
       [
@@ -40553,7 +40553,7 @@
     ]
   },
   "di": {
-    "asOf": "2026-12-22 01:07:42",
+    "asOf": "2026-12-22 04:30:27",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
@@ -40561,7 +40561,7 @@
         7,
         13.655,
         13.655,
-        0.1,
+        0.0,
         141879,
         "DI1F27",
         "2027-01-04"
@@ -40571,7 +40571,7 @@
         27,
         13.659,
         13.66,
-        -0.3,
+        -0.4,
         182648,
         "DI1G27",
         "2027-02-01"
@@ -74249,7 +74249,7 @@
         "country": "EUA",
         "title": "USDA Corn Export Inspections",
         "impact": "baixo",
-        "prev": "1.078,9 mil",
+        "prev": "1.088,3 mil",
         "forecast": "—",
         "actual": "984,2 mil"
       },
@@ -74259,7 +74259,7 @@
         "country": "EUA",
         "title": "USDA Soybean Export Inspections",
         "impact": "baixo",
-        "prev": "1.265,4 mil",
+        "prev": "1.287,5 mil",
         "forecast": "—",
         "actual": "1.161,7 mil"
       },
@@ -74269,7 +74269,7 @@
         "country": "EUA",
         "title": "USDA Wheat Export Inspections",
         "impact": "baixo",
-        "prev": "395,0 mil",
+        "prev": "398,5 mil",
         "forecast": "—",
         "actual": "432,0 mil"
       },
