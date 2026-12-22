@@ -1600,6 +1600,21 @@ body.mon-compact-mode #view-monitor .mon-b3-grid{gap:8px}
 @media(max-width:560px){.mon-keys-grid{grid-template-columns:1fr}}
 .mon-key-item{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:7px;background:var(--bg);color:var(--fg);border:1px solid var(--border)}
 
+
+/* === SIDE-BY-SIDE CALENDARS (D-1 | LIVE AGENDA) === */
+.mon-cal-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;width:100%;align-items:start}
+@media(max-width:1180px){.mon-cal-split{grid-template-columns:1fr}}
+.mon-cal-split > .mon-panel{width:100% !important;max-width:none !important;margin:0 !important;min-width:0}
+.mon-cal-split .mon-panel-head{padding:9px 11px;gap:8px}
+.mon-cal-split .mon-cal-title-clock{font-size:12.5px}
+.mon-cal-split .mon-btn{padding:3px 7px;font-size:11.5px}
+.mon-cal-split .mon-cal-tbl th,.mon-cal-split .mon-cal-tbl td{padding:5px 5px;font-size:11.5px}
+.mon-cal-split .mon-act-cell{white-space:nowrap;text-align:right}
+.mon-cal-split .mon-act-wrap{display:inline-flex;align-items:center;gap:3px;justify-content:flex-end}
+.mon-cal-split .mon-act-btn{margin-left:0;padding:2px 5px;font-size:10px}
+.mon-cal-split .mon-wdo-pill{font-size:10.5px;padding:2px 6px}
+.mon-pend-pill{display:inline-block;padding:2px 6px;border-radius:999px;font-size:10.5px;font-weight:600;opacity:.62;border:1px solid var(--border)}
+
 </style>
 <script>
 (function() {
@@ -2632,51 +2647,87 @@ body.mon-compact-mode #view-monitor .mon-b3-grid{gap:8px}
       </div>
     </div>
 
-    <div class="mon-panel" id="monCalD1Panel" style="margin-top:12px;">
-      <div class="mon-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="mon-cal-title-clock" id="monCalPanelTitle">AGENDA MACRO &amp; REAC&Atilde;O</span>
-          <div class="mon-controls" id="monCalScopeTabs">
-            <button type="button" class="mon-btn active" data-scope="today">Hoje</button>
-            <button type="button" class="mon-btn" data-scope="tomorrow">Amanh&atilde;</button>
-            <button type="button" class="mon-btn" data-scope="week">Semana</button>
-            <button type="button" class="mon-btn" data-scope="d1">D-1 (Boletim)</button>
+    <div class="mon-cal-split" id="monCalSplit">
+      <!-- ESQUERDA: D-1 (BOLETIM ANTERIOR) -->
+      <div class="mon-panel" id="monCalD1Panel">
+        <div class="mon-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="mon-cal-title-clock">RESULTADOS D-1 (BOLETIM)</span>
+            <div class="mon-controls" id="monCalD1Filters">
+              <button type="button" class="mon-btn active" data-imp="all">Todos</button>
+              <button type="button" class="mon-btn" data-imp="high">&#9733;&#9733;&#9733; Alta</button>
+            </div>
           </div>
-          <div class="mon-controls" id="monCalD1Filters">
-            <button type="button" class="mon-btn active" data-imp="all">Todos</button>
-            <button type="button" class="mon-btn" data-imp="high">&#9733;&#9733;&#9733; Alta</button>
-          </div>
-          <div class="mon-controls" id="monCalCountryFilters">
-            <button type="button" class="mon-btn active" data-cc="all">Global</button>
-            <button type="button" class="mon-btn" data-cc="BR">BR</button>
-            <button type="button" class="mon-btn" data-cc="US">EUA</button>
-          </div>
+          <span class="mon-sig" id="monCalD1DateBadge">Carregando D-1...</span>
         </div>
-        <span class="mon-sig" id="monCalD1DateBadge">Carregando agenda...</span>
+        <div class="mon-tbl-wrap" style="overflow-x:auto;max-height:560px;overflow-y:auto;">
+          <table class="mon-tbl mon-cal-tbl" id="monCalD1Table">
+            <thead>
+              <tr>
+                <th style="width:52px;">Hora</th>
+                <th style="width:58px;">Pa&iacute;s</th>
+                <th>Evento</th>
+                <th class="imp-col">Imp.</th>
+                <th class="num" style="width:68px;">Atual</th>
+                <th class="num" style="width:68px;">Proj.</th>
+                <th class="num" style="width:68px;">Ant.</th>
+                <th class="wdo-col">D&oacute;lar</th>
+                <th style="width:94px;text-align:right;">Mesa</th>
+              </tr>
+            </thead>
+            <tbody id="monCalD1Body">
+              <tr><td colspan="9" style="text-align:center;padding:18px;opacity:0.7;">Carregando calend&aacute;rio D-1...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-      <div class="mon-cal-next-bar" id="monCalNextBar" hidden>
-        <span id="monCalNextText">Pr&oacute;ximo evento relevante...</span>
-        <span id="monCalNextCd" style="font-family:ui-monospace,monospace;font-weight:800;"></span>
-      </div>
-      <div class="mon-tbl-wrap" style="overflow-x:auto;max-height:580px;overflow-y:auto;">
-        <table class="mon-tbl mon-cal-tbl" id="monCalD1Table">
-          <thead>
-            <tr>
-              <th style="width:68px;">Hora</th>
-              <th style="width:76px;">Moeda</th>
-              <th>Evento</th>
-              <th class="imp-col">Import.</th>
-              <th class="num" style="width:88px;">Atual</th>
-              <th class="num" style="width:88px;">Proje&ccedil;&atilde;o</th>
-              <th class="num" style="width:88px;">Anterior</th>
-              <th class="wdo-col">RACIONAL D&Oacute;LAR</th>
-              <th style="width:118px;text-align:right;">Mesa</th>
-            </tr>
-          </thead>
-          <tbody id="monCalD1Body">
-            <tr><td colspan="9" style="text-align:center;padding:18px;opacity:0.7;">Carregando agenda macro...</td></tr>
-          </tbody>
-        </table>
+
+      <!-- DIREITA: AGENDA MACRO AO VIVO (HOJE / AMANHA / SEMANA) -->
+      <div class="mon-panel" id="monCalLivePanel">
+        <div class="mon-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="mon-cal-title-clock" id="monCalPanelTitle">AGENDA MACRO AO VIVO</span>
+            <div class="mon-controls" id="monCalScopeTabs">
+              <button type="button" class="mon-btn active" data-scope="today">Hoje</button>
+              <button type="button" class="mon-btn" data-scope="tomorrow">Amanh&atilde;</button>
+              <button type="button" class="mon-btn" data-scope="week">Semana</button>
+            </div>
+            <div class="mon-controls" id="monCalLiveImpFilters">
+              <button type="button" class="mon-btn active" data-imp="all">Todos</button>
+              <button type="button" class="mon-btn" data-imp="high">&#9733;&#9733;&#9733;</button>
+            </div>
+            <div class="mon-controls" id="monCalCountryFilters">
+              <button type="button" class="mon-btn active" data-cc="all">Global</button>
+              <button type="button" class="mon-btn" data-cc="BR">BR</button>
+              <button type="button" class="mon-btn" data-cc="US">EUA</button>
+            </div>
+          </div>
+          <span class="mon-sig" id="monCalLiveDateBadge">Carregando agenda...</span>
+        </div>
+        <div class="mon-cal-next-bar" id="monCalNextBar" hidden>
+          <span id="monCalNextText">Pr&oacute;ximo evento relevante...</span>
+          <span id="monCalNextCd" style="font-family:ui-monospace,monospace;font-weight:800;"></span>
+        </div>
+        <div class="mon-tbl-wrap" style="overflow-x:auto;max-height:560px;overflow-y:auto;">
+          <table class="mon-tbl mon-cal-tbl" id="monCalLiveTable">
+            <thead>
+              <tr>
+                <th style="width:52px;">Hora</th>
+                <th style="width:58px;">Pa&iacute;s</th>
+                <th>Evento</th>
+                <th class="imp-col">Imp.</th>
+                <th class="num" style="width:68px;">Atual</th>
+                <th class="num" style="width:68px;">Proj.</th>
+                <th class="num" style="width:68px;">Ant.</th>
+                <th class="wdo-col">D&oacute;lar</th>
+                <th style="width:94px;text-align:right;">Mesa</th>
+              </tr>
+            </thead>
+            <tbody id="monCalLiveBody">
+              <tr><td colspan="9" style="text-align:center;padding:18px;opacity:0.7;">Carregando agenda ao vivo...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -8661,7 +8712,7 @@ var MON_ALERT_ENABLED = false;
 var MON_ALERT_FIRED = {};
 var MON_FOCUS_UNTIL = 0;
 var MON_FOCUS_LABEL = '';
-var MON_LAST_CAL_RENDER_KEY = '';
+var MON_LAST_D1_KEY = ''; MON_LAST_LIVE_KEY = '';
 var MON_P3_INITED = false;
 
 var MON_COPOM_DATES = [
@@ -8703,7 +8754,7 @@ function _monPrepKey(ev) {
 }
 function _monNormCountry(c) {
   var u = String(c || '').toUpperCase().trim();
-  if (u === 'BRASIL' || u === 'BRAZIL' || u === 'BRL' || u === 'BR') return 'BR';
+  if (u === 'BRASIL' || u === 'BRAZIL' || u === 'BRL' || u === 'BR' || u === 'BRA') return 'BR';
   if (u === 'EUA' || u === 'USA' || u === 'US' || u === 'USD' || u === 'ESTADOS UNIDOS') return 'US';
   if (u === 'ZONA DO EURO' || u === 'EUR' || u === 'EU' || u === 'EZ' || u === 'ALEMANHA' || u === 'EUROPA') return 'EU';
   if (u === 'REINO UNIDO' || u === 'GBP' || u === 'UK' || u === 'GB') return 'GB';
@@ -9094,14 +9145,21 @@ function _monUpdateDeskModules(q, b3, br, us) {
   var rollBody = document.getElementById('monB3RollBody');
   if (rollBody) {
     var b3Flux = (br && br.b3_fluxo) ? br.b3_fluxo : null;
-    var flLast = (b3Flux && b3Flux.last) ? b3Flux.last : null;
-    var flMes = (b3Flux && b3Flux.month_est !== undefined) ? Number(b3Flux.month_est) : null;
+    var flRows = (b3Flux && Array.isArray(b3Flux.rows)) ? b3Flux.rows : ((b3Flux && Array.isArray(b3Flux.days)) ? b3Flux.days : []);
+    var flLastObj = (b3Flux && b3Flux.last && typeof b3Flux.last === 'object') ? b3Flux.last : (flRows.length ? flRows[flRows.length - 1] : null);
+    var flDate = flLastObj ? (flLastObj.date || flLastObj.data || (Array.isArray(flLastObj) ? flLastObj[0] : '')) : (b3Flux && (b3Flux.asOf || b3Flux.lastDate) || '');
+    var flValRaw = flLastObj
+      ? (flLastObj.est ?? flLastObj.estrangeiro ?? flLastObj.foreign ?? flLastObj.est_mi ?? (Array.isArray(flLastObj) ? flLastObj[1] : null))
+      : (b3Flux ? (b3Flux.lastEst ?? b3Flux.last_est ?? null) : null);
+    var flVal = (flValRaw !== null && flValRaw !== undefined && !Number.isNaN(Number(flValRaw))) ? Number(flValRaw) : null;
+    var flMesRaw = b3Flux ? (b3Flux.month_est ?? b3Flux.monthEst ?? b3Flux.mes_est ?? b3Flux.sumMonth ?? b3Flux.monthForeign ?? null) : null;
+    var flMes = (flMesRaw !== null && flMesRaw !== undefined && !Number.isNaN(Number(flMesRaw))) ? Number(flMesRaw) : null;
     rollBody.innerHTML = ''
       + '<div class="mon-b3-kv"><span class="k">Mini D\u00f3lar vigente</span><span class="v">' + wdoC.ticker + ' \u2192 ' + wdoC.nextTicker + '</span></div>'
       + '<div class="mon-b3-kv"><span class="k">PTAX / Rolagem WDOFUT</span><span class="v">' + _fmtIsoBr(wdoC.rollIso) + ' (' + (duWdo === 0 ? 'HOJE' : duWdo + ' du') + ')</span></div>'
       + '<div class="mon-b3-kv"><span class="k">Mini \u00cdndice vigente</span><span class="v">' + winC.ticker + ' (' + _fmtIsoBr(winC.iso) + ' \u00b7 ' + (duWin === 0 ? 'HOJE' : duWin + ' du') + ')</span></div>'
       + '<div class="mon-b3-kv"><span class="k">Venc. Op\u00e7\u00f5es (3\u00aa sex)</span><span class="v">' + (optIso ? _fmtIsoBr(optIso) + (optIso >= brt.iso ? ' (' + duOpt + ' du)' : ' (passou)') : '--') + '</span></div>'
-      + '<div class="mon-b3-kv"><span class="k">Fluxo Estrang. B3 (' + (flLast ? _monCalEsc(flLast.date || '') : '--') + ')</span><span class="v ' + (flLast && Number(flLast.est) >= 0 ? 'mon-up' : 'mon-dn') + '">' + (flLast ? ((Number(flLast.est) >= 0 ? '+' : '') + Number(flLast.est).toFixed(0) + ' mi') : '--') + (flMes !== null ? ' | M\u00eas: ' + (flMes >= 0 ? '+' : '') + (flMes / 1000).toFixed(1).replace('.', ',') + ' bi' : '') + '</span></div>';
+      + '<div class="mon-b3-kv"><span class="k">Fluxo Estrang. B3 (' + (flDate ? _monCalEsc(flDate) : '--') + ')</span><span class="v ' + (flVal !== null ? (flVal >= 0 ? 'mon-up' : 'mon-dn') : '') + '">' + (flVal !== null ? ((flVal >= 0 ? '+' : '') + flVal.toFixed(0) + ' mi') : '--') + (flMes !== null ? ' | M\u00eas: ' + (flMes >= 0 ? '+' : '') + (flMes / 1000).toFixed(1).replace('.', ',') + ' bi' : '') + '</span></div>';
   }
 
   // 4. Top 5 Liquid DI1 Vertices (real B3 data from br.di.vertices)
@@ -9165,82 +9223,20 @@ function _monMergeCalendarSources(br, us) {
   return out;
 }
 
-function _renderMonitorCalMaster(calD1, br, us) {
-  MON_CAL_ALL_HIST = _monMergeCalendarSources(br, us);
-  var body = document.getElementById('monCalD1Body');
-  var badge = document.getElementById('monCalD1DateBadge');
-  var titleEl = document.getElementById('monCalPanelTitle');
-  if (!body) return;
+var MON_CAL_LIVE_IMP = 'all';
+var MON_CAL_D1_LIST = [];
+var MON_CAL_LIVE_LIST = [];
+var MON_LAST_D1_KEY = '';
+var MON_LAST_LIVE_KEY = '';
 
-  var brt = _monTodayBrtParts();
-  var todayIso = brt.iso;
-  var tomIso = _monAddDaysIso(todayIso, 1);
-  var weekEndIso = _monAddDaysIso(todayIso, 7);
-
-  var rows = [];
-  var labelHead = '';
-  if (MON_CAL_SCOPE === 'd1') {
-    if (titleEl) titleEl.textContent = 'RESULTADOS DO BOLETIM ANTERIOR (D-1)';
-    if (calD1 && Array.isArray(calD1.events) && calD1.events.length) {
-      rows = calD1.events.slice();
-      labelHead = calD1.d1DateLabel || _fmtPtFullDateJs(calD1.d1Date || '');
-    } else {
-      var past = MON_CAL_ALL_HIST.filter(function(e) { return e.date < todayIso; });
-      var lastDt = past.length ? past[past.length - 1].date : '';
-      rows = lastDt ? past.filter(function(e) { return e.date === lastDt; }) : [];
-      labelHead = _fmtPtFullDateJs(lastDt);
-    }
-  } else if (MON_CAL_SCOPE === 'today') {
-    if (titleEl) titleEl.textContent = 'AGENDA MACRO AO VIVO \u2022 HOJE';
-    rows = MON_CAL_ALL_HIST.filter(function(e) { return e.date === todayIso; });
-    labelHead = _fmtPtFullDateJs(todayIso);
-  } else if (MON_CAL_SCOPE === 'tomorrow') {
-    if (titleEl) titleEl.textContent = 'AGENDA MACRO \u2022 AMANH\u00c3';
-    rows = MON_CAL_ALL_HIST.filter(function(e) { return e.date === tomIso; });
-    labelHead = _fmtPtFullDateJs(tomIso);
-  } else {
-    if (titleEl) titleEl.textContent = 'AGENDA MACRO \u2022 PR\u00d3XIMOS 7 DIAS';
-    rows = MON_CAL_ALL_HIST.filter(function(e) { return e.date >= todayIso && e.date <= weekEndIso; });
-    labelHead = _fmtIsoBr(todayIso) + ' a ' + _fmtIsoBr(weekEndIso);
+function _monBuildCalTableRows(list, srcTag, notes, emptyMsg) {
+  if (!list.length) {
+    return '<tr><td colspan="9" style="text-align:center;padding:18px;opacity:0.72;">' + emptyMsg + '</td></tr>';
   }
-
-  var filtered = rows.filter(function(r) {
-    if (MON_CAL_IMP_FILTER === 'high') {
-      var imp = String(r.impact || '').toLowerCase();
-      if (!(r.stars === 3 || imp === 'high' || imp === 'alto')) return false;
-    }
-    if (MON_CAL_CC_FILTER !== 'all') {
-      if (_monNormCountry(r.country) !== MON_CAL_CC_FILTER) return false;
-    }
-    return true;
-  });
-
-  var indTotal = 0, indRel = 0;
-  for (var k = 0; k < filtered.length; k++) {
-    if (typeof _isSpeechEvent === 'function' && _isSpeechEvent(filtered[k])) continue;
-    indTotal++;
-    var av = String(filtered[k].actual || '').trim();
-    if (av && av !== '-' && av !== '--' && av !== '\u2014' && av !== '?') indRel++;
-  }
-  if (badge) {
-    badge.textContent = (MON_CAL_SCOPE === 'week' ? labelHead : (_fmtIsoBr(rows[0]?.date || todayIso))) + ' \u2022 ' + indRel + '/' + indTotal + ' divulgados';
-  }
-
-  var notes = _monLoadPrepNotes();
-  var rKey = MON_CAL_SCOPE + '|' + MON_CAL_IMP_FILTER + '|' + MON_CAL_CC_FILTER + '|' + filtered.length + '|' + indRel + '|' + Object.keys(notes).length;
-  if (rKey === MON_LAST_CAL_RENDER_KEY && body.children.length > 0 && !body.querySelector('td[colspan="9"]')) return;
-  MON_LAST_CAL_RENDER_KEY = rKey;
-  MON_CAL_CURRENT_LIST = filtered;
-
-  if (!filtered.length) {
-    body.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:18px;opacity:0.72;">Nenhum evento encontrado para este filtro. Tente a aba <strong>Semana</strong> ou <strong>D-1 (Boletim)</strong>.</td></tr>';
-    return;
-  }
-
   var htmlRows = '';
   var lastDateShown = '';
-  for (var i = 0; i < filtered.length; i++) {
-    var ev = filtered[i];
+  for (var i = 0; i < list.length; i++) {
+    var ev = list[i];
     if (ev.date && ev.date !== lastDateShown) {
       lastDateShown = ev.date;
       var dtTitle = (typeof _fmtPtFullDateJs === 'function') ? _fmtPtFullDateJs(ev.date) : _fmtIsoBr(ev.date);
@@ -9269,9 +9265,14 @@ function _renderMonitorCalMaster(calD1, br, us) {
     if (isSpeech) {
       actTd = '<td class="num"></td>'; fcTd = '<td class="num"></td>'; prTd = '<td class="num"></td>';
       wdoTd = '<td class="wdo-col"><span class="mon-speech-dash">&mdash;</span></td>';
+    } else if (!actRaw) {
+      actTd = '<td class="num mon-val-pend">Aguard.</td>';
+      fcTd = '<td class="num">' + _monCalEsc(fcRaw) + '</td>';
+      prTd = '<td class="num">' + _monCalEsc(prRaw) + '</td>';
+      wdoTd = '<td class="wdo-col"><span class="mon-pend-pill">Aguard.</span></td>';
     } else {
-      var actCls = !actRaw ? 'mon-val-pend' : (wdo.tone === 'pos' ? 'mon-val-pos' : (wdo.tone === 'neg' ? 'mon-val-neg' : 'mon-val-flat'));
-      actTd = '<td class="num ' + actCls + '">' + _monCalEsc(actRaw || 'Aguard.') + '</td>';
+      var actCls = (wdo.tone === 'pos' ? 'mon-val-pos' : (wdo.tone === 'neg' ? 'mon-val-neg' : 'mon-val-flat'));
+      actTd = '<td class="num ' + actCls + '">' + _monCalEsc(actRaw) + '</td>';
       fcTd = '<td class="num">' + _monCalEsc(fcRaw) + '</td>';
       prTd = '<td class="num">' + _monCalEsc(prRaw) + '</td>';
       wdoTd = '<td class="wdo-col"><span class="mon-wdo-pill ' + _monCalEsc(wdo.cls) + '" title="' + _monCalEsc(wdo.reason || '') + '">' + _monCalEsc(wdo.txt) + '</span></td>';
@@ -9279,10 +9280,10 @@ function _renderMonitorCalMaster(calD1, br, us) {
 
     var pk = _monPrepKey(ev);
     var hasNote = Boolean(notes[pk] && (notes[pk].myConsensus || notes[pk].note));
-    var actBtns = '<td class="mon-act-cell">'
-      + '<button type="button" class="mon-act-btn prep' + (hasNote ? ' has-note' : '') + '" data-mon-prep="' + i + '" title="Cen\u00e1rios pr\u00e9-divulga\u00e7\u00e3o e consenso pessoal">PREP</button>'
-      + '<button type="button" class="mon-act-btn react" data-mon-react="' + i + '" title="Hist\u00f3rico de surpresas e rea\u00e7\u00e3o real da PTAX">REA\u00c7\u00c3O</button>'
-      + '</td>';
+    var actBtns = '<td class="mon-act-cell"><span class="mon-act-wrap">'
+      + '<button type="button" class="mon-act-btn prep' + (hasNote ? ' has-note' : '') + '" data-mon-prep="' + i + '" data-mon-src="' + srcTag + '" title="Cen\u00e1rios pr\u00e9-divulga\u00e7\u00e3o e consenso pessoal">PREP</button>'
+      + '<button type="button" class="mon-act-btn react" data-mon-react="' + i + '" data-mon-src="' + srcTag + '" title="Hist\u00f3rico de surpresas e rea\u00e7\u00e3o real da PTAX">REA\u00c7.</button>'
+      + '</span></td>';
 
     htmlRows += '<tr>'
       + '<td style="white-space:nowrap;font-variant-numeric:tabular-nums;">' + _monCalEsc(ev.time || '--:--') + '</td>'
@@ -9292,7 +9293,100 @@ function _renderMonitorCalMaster(calD1, br, us) {
       + actTd + fcTd + prTd + wdoTd + actBtns
       + '</tr>';
   }
-  body.innerHTML = htmlRows;
+  return htmlRows;
+}
+
+function _renderMonitorCalMaster(calD1, br, us) {
+  MON_CAL_ALL_HIST = _monMergeCalendarSources(br, us);
+  var brt = _monTodayBrtParts();
+  var todayIso = brt.iso;
+  var tomIso = _monAddDaysIso(todayIso, 1);
+  var weekEndIso = _monAddDaysIso(todayIso, 7);
+  var notes = _monLoadPrepNotes();
+  var noteCount = Object.keys(notes).length;
+
+  // --- 1. ESQUERDA: D-1 (Boletim Anterior) ---
+  var d1Body = document.getElementById('monCalD1Body');
+  var d1Badge = document.getElementById('monCalD1DateBadge');
+  if (d1Body) {
+    var d1Rows = [];
+    var d1Iso = '';
+    if (calD1 && Array.isArray(calD1.events) && calD1.events.length) {
+      d1Rows = calD1.events.slice();
+      d1Iso = calD1.d1Date || (d1Rows[0] && d1Rows[0].date) || '';
+    } else {
+      var past = MON_CAL_ALL_HIST.filter(function(e) { return e.date < todayIso; });
+      d1Iso = past.length ? past[past.length - 1].date : '';
+      d1Rows = d1Iso ? past.filter(function(e) { return e.date === d1Iso; }) : [];
+    }
+    var d1Filt = d1Rows.filter(function(r) {
+      if (MON_CAL_IMP_FILTER === 'high') {
+        var imp = String(r.impact || '').toLowerCase();
+        return r.stars === 3 || imp === 'high' || imp === 'alto';
+      }
+      return true;
+    });
+    var d1Tot = 0, d1Rel = 0;
+    for (var k = 0; k < d1Filt.length; k++) {
+      if (typeof _isSpeechEvent === 'function' && _isSpeechEvent(d1Filt[k])) continue;
+      d1Tot++;
+      var av = String(d1Filt[k].actual || '').trim();
+      if (av && av !== '-' && av !== '--' && av !== '\u2014' && av !== '?') d1Rel++;
+    }
+    if (d1Badge) d1Badge.textContent = (_fmtIsoBr(d1Iso) || 'D-1') + ' \u2022 ' + d1Rel + '/' + d1Tot + ' divulgados';
+    var d1Key = MON_CAL_IMP_FILTER + '|' + d1Iso + '|' + d1Filt.length + '|' + d1Rel + '|' + noteCount;
+    if (d1Key !== MON_LAST_D1_KEY || !d1Body.children.length || d1Body.querySelector('td[colspan="9"]')) {
+      MON_LAST_D1_KEY = d1Key;
+      MON_CAL_D1_LIST = d1Filt;
+      d1Body.innerHTML = _monBuildCalTableRows(d1Filt, 'd1', notes, 'Nenhum evento D-1 para o filtro selecionado.');
+    }
+  }
+
+  // --- 2. DIREITA: AGENDA AO VIVO (Hoje / Amanha / Semana) ---
+  var liveBody = document.getElementById('monCalLiveBody');
+  var liveBadge = document.getElementById('monCalLiveDateBadge');
+  var titleEl = document.getElementById('monCalPanelTitle');
+  if (liveBody) {
+    var lRows = [];
+    var lLabel = '';
+    if (MON_CAL_SCOPE === 'tomorrow') {
+      if (titleEl) titleEl.textContent = 'AGENDA MACRO \u2022 AMANH\u00c3';
+      lRows = MON_CAL_ALL_HIST.filter(function(e) { return e.date === tomIso; });
+      lLabel = _fmtIsoBr(tomIso);
+    } else if (MON_CAL_SCOPE === 'week') {
+      if (titleEl) titleEl.textContent = 'AGENDA MACRO \u2022 7 DIAS';
+      lRows = MON_CAL_ALL_HIST.filter(function(e) { return e.date >= todayIso && e.date <= weekEndIso; });
+      lLabel = _fmtIsoBr(todayIso) + ' a ' + _fmtIsoBr(weekEndIso);
+    } else {
+      if (titleEl) titleEl.textContent = 'AGENDA MACRO \u2022 HOJE';
+      lRows = MON_CAL_ALL_HIST.filter(function(e) { return e.date === todayIso; });
+      lLabel = _fmtIsoBr(todayIso);
+    }
+    var lFilt = lRows.filter(function(r) {
+      if (MON_CAL_LIVE_IMP === 'high') {
+        var imp = String(r.impact || '').toLowerCase();
+        if (!(r.stars === 3 || imp === 'high' || imp === 'alto')) return false;
+      }
+      if (MON_CAL_CC_FILTER !== 'all') {
+        if (_monNormCountry(r.country) !== MON_CAL_CC_FILTER) return false;
+      }
+      return true;
+    });
+    var lTot = 0, lRel = 0;
+    for (var j = 0; j < lFilt.length; j++) {
+      if (typeof _isSpeechEvent === 'function' && _isSpeechEvent(lFilt[j])) continue;
+      lTot++;
+      var av2 = String(lFilt[j].actual || '').trim();
+      if (av2 && av2 !== '-' && av2 !== '--' && av2 !== '\u2014' && av2 !== '?') lRel++;
+    }
+    if (liveBadge) liveBadge.textContent = lLabel + ' \u2022 ' + lRel + '/' + lTot + ' divulgados';
+    var lKey = MON_CAL_SCOPE + '|' + MON_CAL_LIVE_IMP + '|' + MON_CAL_CC_FILTER + '|' + lFilt.length + '|' + lRel + '|' + noteCount;
+    if (lKey !== MON_LAST_LIVE_KEY || !liveBody.children.length || liveBody.querySelector('td[colspan="9"]')) {
+      MON_LAST_LIVE_KEY = lKey;
+      MON_CAL_LIVE_LIST = lFilt;
+      liveBody.innerHTML = _monBuildCalTableRows(lFilt, 'live', notes, 'Nenhum evento encontrado para este filtro. Tente <strong>Semana</strong>.');
+    }
+  }
 }
 
 function _monClassifyIndicator(title, cc) {
@@ -9347,8 +9441,9 @@ function _monBuildPrepScenarios(ev) {
   ];
 }
 
-function _monOpenPrepModal(idx) {
-  var ev = MON_CAL_CURRENT_LIST[idx];
+function _monOpenPrepModal(idx, srcTag) {
+  var list = (srcTag === 'd1') ? MON_CAL_D1_LIST : MON_CAL_LIVE_LIST;
+  var ev = list[idx];
   if (!ev) return;
   var modal = document.getElementById('monPrepModal');
   var titleEl = document.getElementById('monPrepTitle');
@@ -9391,7 +9486,7 @@ function _monOpenPrepModal(idx) {
       var sv = document.getElementById('monPrepSavedVal');
       if (sv) sv.textContent = mc || '\u2014';
       saveBtn.textContent = 'Salvo \u2713';
-      MON_LAST_CAL_RENDER_KEY = '';
+      MON_LAST_D1_KEY = ''; MON_LAST_LIVE_KEY = '';
       _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
     };
   }
@@ -9413,8 +9508,9 @@ function _monBuildPtaxMap(br) {
   return map;
 }
 
-function _monOpenReactModal(idx) {
-  var ev = MON_CAL_CURRENT_LIST[idx];
+function _monOpenReactModal(idx, srcTag) {
+  var list = (srcTag === 'd1') ? MON_CAL_D1_LIST : MON_CAL_LIVE_LIST;
+  var ev = list[idx];
   if (!ev) return;
   var modal = document.getElementById('monReactModal');
   var titleEl = document.getElementById('monReactTitle');
@@ -9572,7 +9668,7 @@ function _initMonitorPhase3() {
     b.onclick = function() {
       MON_CAL_SCOPE = b.dataset.scope || 'today';
       document.querySelectorAll('#monCalScopeTabs .mon-btn[data-scope]').forEach(function(x) { x.classList.toggle('active', x === b); });
-      MON_LAST_CAL_RENDER_KEY = '';
+      MON_LAST_D1_KEY = ''; MON_LAST_LIVE_KEY = '';
       _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
     };
   });
@@ -9581,21 +9677,32 @@ function _initMonitorPhase3() {
     b.onclick = function() {
       MON_CAL_CC_FILTER = b.dataset.cc || 'all';
       document.querySelectorAll('#monCalCountryFilters .mon-btn[data-cc]').forEach(function(x) { x.classList.toggle('active', x === b); });
-      MON_LAST_CAL_RENDER_KEY = '';
+      MON_LAST_D1_KEY = ''; MON_LAST_LIVE_KEY = '';
       _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
     };
   });
 
-  // Delegated click for PREP & REACAO buttons
-  var calBody = document.getElementById('monCalD1Body');
-  if (calBody) {
-    calBody.addEventListener('click', function(ev) {
+  // Live panel importance filter
+  document.querySelectorAll('#monCalLiveImpFilters .mon-btn[data-imp]').forEach(function(b) {
+    b.onclick = function() {
+      MON_CAL_LIVE_IMP = b.dataset.imp || 'all';
+      document.querySelectorAll('#monCalLiveImpFilters .mon-btn[data-imp]').forEach(function(x) { x.classList.toggle('active', x === b); });
+      MON_LAST_LIVE_KEY = '';
+      _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
+    };
+  });
+
+  // Delegated click for PREP & REACAO buttons on BOTH tables
+  ['monCalD1Body', 'monCalLiveBody'].forEach(function(bid) {
+    var tb = document.getElementById(bid);
+    if (!tb) return;
+    tb.addEventListener('click', function(ev) {
       var pBtn = ev.target.closest('[data-mon-prep]');
-      if (pBtn) { _monOpenPrepModal(Number(pBtn.getAttribute('data-mon-prep'))); return; }
+      if (pBtn) { _monOpenPrepModal(Number(pBtn.getAttribute('data-mon-prep')), pBtn.getAttribute('data-mon-src') || 'live'); return; }
       var rBtn = ev.target.closest('[data-mon-react]');
-      if (rBtn) { _monOpenReactModal(Number(rBtn.getAttribute('data-mon-react'))); return; }
+      if (rBtn) { _monOpenReactModal(Number(rBtn.getAttribute('data-mon-react')), rBtn.getAttribute('data-mon-src') || 'live'); return; }
     });
-  }
+  });
 
   // Modal close buttons + backdrop click
   ['monPrepModal', 'monReactModal', 'monKeysModal'].forEach(function(mid) {
