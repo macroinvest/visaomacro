@@ -1494,6 +1494,102 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
   .mc-hm-elec { display: inline-block; font-size: 9.5px; font-weight: 800; padding: 0 4px; border-radius: 4px; background: rgba(37,99,235,.16); color: var(--primary); margin-left: 4px; }
   .mc-hm-foot td { background: var(--card-soft); border-top: 1px solid var(--card-border); font-weight: 700; color: var(--fg); }
   .mc-svg-box { width: 100%; overflow-x: auto; }
+
+/* === PHASE 3: MONITOR MACRO DESK BAR, B3 ROLLOVER, PREP & REACAO === */
+.mon-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:var(--surface,#121826);border:1px solid var(--border,rgba(148,163,184,.18));margin-bottom:10px}
+.mon-clocks-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mon-tz-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.18);font-size:11.5px;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.mon-tz-pill .tz-lbl{opacity:.72;font-size:10.5px;letter-spacing:.3px}
+.mon-tz-dot{width:6px;height:6px;border-radius:50%;background:#64748b;display:inline-block}
+.mon-tz-dot.open{background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.65)}
+.mon-tz-dot.pre{background:#f59e0b;box-shadow:0 0 6px rgba(245,158,11,.55)}
+.mon-risk-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;border:1px solid rgba(148,163,184,.25);background:rgba(148,163,184,.12);font-variant-numeric:tabular-nums}
+.mon-risk-pill.low{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.4);color:#22c55e}
+.mon-risk-pill.mod{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.42);color:#f59e0b}
+.mon-risk-pill.high{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.48);color:#ef4444}
+.mon-desk-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mon-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:600;border:1px solid rgba(148,163,184,.24);background:rgba(148,163,184,.08);white-space:nowrap}
+.mon-chip.warn{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.45);color:#f59e0b}
+.mon-chip.alert{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.45);color:#ef4444}
+.mon-chip.info{background:rgba(59,130,246,.14);border-color:rgba(59,130,246,.42);color:#60a5fa}
+.mon-top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mon-top-btn{padding:4px 8px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid var(--border,rgba(148,163,184,.25));background:transparent;color:inherit;transition:background .15s,border-color .15s}
+.mon-top-btn:hover{background:rgba(148,163,184,.14)}
+.mon-top-btn.on{background:rgba(59,130,246,.18);border-color:rgba(59,130,246,.55);color:#60a5fa}
+.mon-top-btn.focus-on{background:rgba(239,68,68,.20);border-color:rgba(239,68,68,.58);color:#ef4444;animation:monPulse 1.6s infinite}
+@keyframes monPulse{0%,100%{opacity:1}50%{opacity:.68}}
+
+/* Compact / Pop-out mode */
+body.mon-compact-mode #portalBar{padding-top:2px;padding-bottom:2px}
+body.mon-compact-mode #view-monitor .mon-desk-grid{gap:6px}
+body.mon-compact-mode #view-monitor .mon-tbl th,body.mon-compact-mode #view-monitor .mon-tbl td{padding:3px 5px;font-size:11px}
+body.mon-compact-mode #view-monitor .mon-charts-grid{gap:8px}
+body.mon-compact-mode #view-monitor .mon-chart-frame{height:220px !important;min-height:220px !important}
+body.mon-compact-mode #view-monitor .mon-b3-grid{gap:8px}
+
+/* Focus lock banner */
+.mon-focus-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;margin-bottom:10px;border-radius:8px;background:rgba(239,68,68,.13);border:1px solid rgba(239,68,68,.48);font-size:12px;font-weight:600}
+.mon-focus-banner[hidden]{display:none !important}
+.mon-focus-cd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:800;color:#ef4444;padding:2px 7px;border-radius:5px;background:rgba(239,68,68,.15)}
+
+/* B3 Futures & DI Liquidity Panel */
+.mon-b3-panel{margin-top:12px}
+.mon-b3-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px}
+@media(max-width:1024px){.mon-b3-grid{grid-template-columns:1fr}}
+.mon-b3-card{padding:10px 12px;border-radius:8px;border:1px solid var(--border,rgba(148,163,184,.18));background:rgba(148,163,184,.04)}
+.mon-b3-card h4{margin:0 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.45px;opacity:.78;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mon-b3-kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0;font-size:12px;border-bottom:1px dashed rgba(148,163,184,.12)}
+.mon-b3-kv:last-child{border-bottom:none}
+.mon-b3-kv .k{opacity:.76}
+.mon-b3-kv .v{font-weight:700;font-variant-numeric:tabular-nums}
+.mon-ptax-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.mon-ptax-slot{text-align:center;padding:4px 3px;border-radius:5px;font-size:10.5px;font-weight:700;border:1px solid rgba(148,163,184,.2);opacity:.7}
+.mon-ptax-slot.done{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35);color:#22c55e;opacity:.92}
+.mon-ptax-slot.now{background:rgba(245,158,11,.20);border-color:rgba(245,158,11,.6);color:#f59e0b;opacity:1}
+.mon-di-mini{display:flex;flex-direction:column;gap:5px}
+.mon-di-row{display:grid;grid-template-columns:64px 52px 54px 1fr;align-items:center;gap:6px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.mon-di-barwrap{height:7px;border-radius:4px;background:rgba(148,163,184,.16);overflow:hidden}
+.mon-di-bar{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#06b6d4)}
+
+/* Calendar PREP & REACAO buttons + Countdown */
+.mon-cal-next-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 12px;border-bottom:1px solid var(--border,rgba(148,163,184,.16));background:rgba(59,130,246,.07);font-size:12px}
+.mon-cal-next-bar[hidden]{display:none !important}
+.mon-act-cell{white-space:nowrap;text-align:right}
+.mon-act-btn{padding:2px 6px;border-radius:4px;font-size:10.5px;font-weight:700;cursor:pointer;border:1px solid rgba(148,163,184,.3);background:rgba(148,163,184,.08);color:inherit;margin-left:3px;transition:all .14s}
+.mon-act-btn:hover{background:rgba(59,130,246,.2);border-color:#60a5fa;color:#60a5fa}
+.mon-act-btn.prep.has-note{border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,.14)}
+.mon-act-btn.react{border-color:rgba(16,185,129,.35)}
+.mon-act-btn.react:hover{background:rgba(16,185,129,.2);border-color:#10b981;color:#10b981}
+
+/* Phase 3 Modals */
+.mon-modal-backdrop{position:fixed;inset:0;z-index:9600;background:rgba(2,6,23,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
+.mon-modal-backdrop[hidden]{display:none !important}
+.mon-modal-card{width:min(760px,96vw);max-height:88vh;overflow-y:auto;border-radius:12px;background:var(--surface,#0f172a);color:var(--text,#e2e8f0);border:1px solid var(--border,rgba(148,163,184,.28));box-shadow:0 24px 60px rgba(0,0,0,.55);padding:16px 18px}
+.mon-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--border,rgba(148,163,184,.18));margin-bottom:12px}
+.mon-modal-title{font-size:15px;font-weight:800;margin:0}
+.mon-modal-sub{font-size:12px;opacity:.76;margin-top:3px}
+.mon-modal-close{background:transparent;border:1px solid rgba(148,163,184,.3);color:inherit;border-radius:6px;padding:3px 9px;cursor:pointer;font-size:13px;font-weight:700}
+.mon-scen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+@media(max-width:720px){.mon-scen-grid{grid-template-columns:1fr}}
+.mon-scen-box{padding:10px;border-radius:8px;border:1px solid rgba(148,163,184,.2);background:rgba(148,163,184,.05);font-size:12px;line-height:1.45}
+.mon-scen-box.up{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.07)}
+.mon-scen-box.mid{border-color:rgba(148,163,184,.32)}
+.mon-scen-box.dn{border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.07)}
+.mon-scen-box h5{margin:0 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.35px}
+.mon-prep-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:10px;padding:10px;border-radius:8px;background:rgba(148,163,184,.06);border:1px solid rgba(148,163,184,.18)}
+@media(max-width:640px){.mon-prep-form{grid-template-columns:1fr}}
+.mon-prep-form label{display:block;font-size:11px;opacity:.8;margin-bottom:3px}
+.mon-prep-form input,.mon-prep-form select{width:100%;padding:6px 8px;border-radius:6px;border:1px solid rgba(148,163,184,.3);background:var(--bg,#0b1120);color:inherit;font-size:12px}
+.mon-react-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(max-width:640px){.mon-react-kpis{grid-template-columns:repeat(2,1fr)}}
+.mon-react-kpi{padding:8px 10px;border-radius:8px;background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.18)}
+.mon-react-kpi .l{font-size:10.5px;opacity:.72;text-transform:uppercase}
+.mon-react-kpi .v{font-size:14px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.mon-kbd{display:inline-block;padding:2px 6px;border-radius:4px;border:1px solid rgba(148,163,184,.4);background:rgba(148,163,184,.14);font-family:ui-monospace,monospace;font-size:11px;font-weight:700;min-width:22px;text-align:center}
+.mon-keys-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:12.5px}
+@media(max-width:560px){.mon-keys-grid{grid-template-columns:1fr}}
+.mon-key-item{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:7px;background:rgba(148,163,184,.06);border:1px solid rgba(148,163,184,.15)}
+
 </style>
 <script>
 (function() {
@@ -2429,9 +2525,29 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
 <div id="view-monitor" class="container-wide" hidden>
   <div class="mon-shell">
     <div class="mon-topbar">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="mon-clocks-wrap">
         <span class="mon-clock" id="monClock">--:--:-- BRT</span>
+        <span class="mon-tz-pill" id="monClockNy" title="Nova York (NYSE / CME)"><span class="mon-tz-dot" id="monDotNy"></span><span class="tz-lbl">NY</span> <span id="monTimeNy">--:--</span></span>
+        <span class="mon-tz-pill" id="monClockLdn" title="Londres (LSE / FX)"><span class="mon-tz-dot" id="monDotLdn"></span><span class="tz-lbl">LDN</span> <span id="monTimeLdn">--:--</span></span>
         <span class="mon-sig off" id="monSigBadge">Conectando...</span>
+        <span class="mon-risk-pill" id="monRiskPill" title="Termômetro de Risco em tempo real (VIX, DXY, US10Y, S&amp;P, 6L1!, MXN)">Risco: --</span>
+      </div>
+      <div class="mon-desk-chips" id="monDeskChips"></div>
+      <div class="mon-top-actions">
+        <button type="button" class="mon-top-btn" id="monAlertToggleBtn" title="Alerta sonoro 5 min e 1 min antes de eventos 3 estrelas">🔔 Alerta 5m/1m: OFF</button>
+        <button type="button" class="mon-top-btn" id="monFocusLockBtn" title="Ativar/desativar trava visual de foco pós-dado (5 minutos)">🎯 Foco 5m</button>
+        <button type="button" class="mon-top-btn" id="monCompactBtn" title="Modo compacto para segundo monitor (atalho: C)">◱ Compacto</button>
+        <button type="button" class="mon-top-btn" id="monKeysBtn" title="Atalhos de teclado da mesa (atalho: ?)">⌨️ Atalhos</button>
+      </div>
+    </div>
+    <div class="mon-focus-banner" id="monFocusBanner" hidden>
+      <div>
+        <strong>🎯 TRAVA DE FOCO PÓS-DADO ATIVA</strong> &mdash;
+        <span id="monFocusText">Evite entradas impulsivas nos primeiros 5 minutos após divulgação relevante; observe absorção e fechamento do candle de 5m.</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="mon-focus-cd" id="monFocusCountdown">05:00</span>
+        <button type="button" class="mon-top-btn" id="monFocusDismissBtn">Encerrar</button>
       </div>
     </div>
 
@@ -2485,36 +2601,123 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
       </div>
     </div>
 
+    <div class="mon-panel mon-b3-panel" id="monB3DeskPanel">
+      <div class="mon-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <span class="mon-cal-title-clock">MESA B3 FUTUROS &middot; PARIDADE WDOFUT, ROLAGEM &amp; CURVA DI L&Iacute;QUIDA</span>
+        <span class="mon-sig" id="monB3DeskBadge">Aguardando dados...</span>
+      </div>
+      <div class="mon-b3-grid">
+        <div class="mon-b3-card" id="monB3ParityCard">
+          <h4><span>Paridade WDOFUT &times; 6L1! &amp; Janela PTAX</span><span id="monPtaxStatus" class="mon-chip info">PTAX</span></h4>
+          <div id="monB3ParityBody" style="font-size:12px;opacity:.75;">Calculando paridade ao vivo...</div>
+        </div>
+        <div class="mon-b3-card" id="monB3RollCard">
+          <h4><span>Contratos Vigentes &amp; Rolagem B3</span><span id="monRollAlertChip" class="mon-chip">Ciclo</span></h4>
+          <div id="monB3RollBody" style="font-size:12px;opacity:.75;">Calculando vencimentos B3...</div>
+        </div>
+        <div class="mon-b3-card" id="monB3DiCard">
+          <h4><span>Top 5 DI1 L&iacute;quidos &amp; Fluxo B3</span><span id="monDiAsOf" style="font-size:10.5px;opacity:.7;">--</span></h4>
+          <div id="monB3DiBody" style="font-size:12px;opacity:.75;">Carregando curva DI1...</div>
+        </div>
+      </div>
+    </div>
+
     <div class="mon-panel" id="monCalD1Panel" style="margin-top:12px;">
       <div class="mon-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <span class="mon-cal-title-clock">RESULTADOS DO BOLETIM ANTERIOR</span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="mon-cal-title-clock" id="monCalPanelTitle">AGENDA MACRO &amp; REAC&Atilde;O</span>
+          <div class="mon-controls" id="monCalScopeTabs">
+            <button type="button" class="mon-btn active" data-scope="today">Hoje</button>
+            <button type="button" class="mon-btn" data-scope="tomorrow">Amanh&atilde;</button>
+            <button type="button" class="mon-btn" data-scope="week">Semana</button>
+            <button type="button" class="mon-btn" data-scope="d1">D-1 (Boletim)</button>
+          </div>
           <div class="mon-controls" id="monCalD1Filters">
             <button type="button" class="mon-btn active" data-imp="all">Todos</button>
             <button type="button" class="mon-btn" data-imp="high">&#9733;&#9733;&#9733; Alta</button>
           </div>
+          <div class="mon-controls" id="monCalCountryFilters">
+            <button type="button" class="mon-btn active" data-cc="all">Global</button>
+            <button type="button" class="mon-btn" data-cc="BR">BR</button>
+            <button type="button" class="mon-btn" data-cc="US">EUA</button>
+          </div>
         </div>
-        <span class="mon-sig" id="monCalD1DateBadge">Carregando D-1...</span>
+        <span class="mon-sig" id="monCalD1DateBadge">Carregando agenda...</span>
       </div>
-      <div class="mon-tbl-wrap" style="overflow-x:auto;max-height:560px;overflow-y:auto;">
+      <div class="mon-cal-next-bar" id="monCalNextBar" hidden>
+        <span id="monCalNextText">Pr&oacute;ximo evento relevante...</span>
+        <span id="monCalNextCd" style="font-family:ui-monospace,monospace;font-weight:800;"></span>
+      </div>
+      <div class="mon-tbl-wrap" style="overflow-x:auto;max-height:580px;overflow-y:auto;">
         <table class="mon-tbl mon-cal-tbl" id="monCalD1Table">
           <thead>
             <tr>
               <th style="width:68px;">Hora</th>
-              <th style="width:86px;">Moeda</th>
+              <th style="width:76px;">Moeda</th>
               <th>Evento</th>
               <th class="imp-col">Import.</th>
-              <th class="num" style="width:95px;">Atual</th>
-              <th class="num" style="width:95px;">Proje&ccedil;&atilde;o</th>
-              <th class="num" style="width:95px;">Anterior</th>
+              <th class="num" style="width:88px;">Atual</th>
+              <th class="num" style="width:88px;">Proje&ccedil;&atilde;o</th>
+              <th class="num" style="width:88px;">Anterior</th>
               <th class="wdo-col">RACIONAL D&Oacute;LAR</th>
+              <th style="width:118px;text-align:right;">Mesa</th>
             </tr>
           </thead>
           <tbody id="monCalD1Body">
-            <tr><td colspan="8" style="text-align:center;padding:18px;opacity:0.7;">Carregando calend&aacute;rio D-1...</td></tr>
+            <tr><td colspan="9" style="text-align:center;padding:18px;opacity:0.7;">Carregando agenda macro...</td></tr>
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="mon-modal-backdrop" id="monPrepModal" hidden role="dialog" aria-modal="true">
+  <div class="mon-modal-card">
+    <div class="mon-modal-head">
+      <div>
+        <h3 class="mon-modal-title" id="monPrepTitle">PREP de Evento</h3>
+        <div class="mon-modal-sub" id="monPrepSub"></div>
+      </div>
+      <button type="button" class="mon-modal-close" data-close-modal="monPrepModal">&times;</button>
+    </div>
+    <div id="monPrepBody"></div>
+  </div>
+</div>
+
+<div class="mon-modal-backdrop" id="monReactModal" hidden role="dialog" aria-modal="true">
+  <div class="mon-modal-card">
+    <div class="mon-modal-head">
+      <div>
+        <h3 class="mon-modal-title" id="monReactTitle">REA&Ccedil;&Atilde;O Hist&oacute;rica</h3>
+        <div class="mon-modal-sub" id="monReactSub"></div>
+      </div>
+      <button type="button" class="mon-modal-close" data-close-modal="monReactModal">&times;</button>
+    </div>
+    <div id="monReactBody"></div>
+  </div>
+</div>
+
+<div class="mon-modal-backdrop" id="monKeysModal" hidden role="dialog" aria-modal="true">
+  <div class="mon-modal-card" style="width:min(540px,94vw);">
+    <div class="mon-modal-head">
+      <div>
+        <h3 class="mon-modal-title">⌨️ Atalhos de Teclado da Mesa</h3>
+        <div class="mon-modal-sub">Funcionam em qualquer aba (exceto quando o cursor est&aacute; em um campo de texto).</div>
+      </div>
+      <button type="button" class="mon-modal-close" data-close-modal="monKeysModal">&times;</button>
+    </div>
+    <div class="mon-keys-grid">
+      <div class="mon-key-item"><span>Ir para Monitor Macro</span><span class="mon-kbd">1</span></div>
+      <div class="mon-key-item"><span>Ir para Macro &amp; Carry</span><span class="mon-kbd">2</span></div>
+      <div class="mon-key-item"><span>Ir para Boletim Di&aacute;rio</span><span class="mon-kbd">3</span></div>
+      <div class="mon-key-item"><span>Ir para &Uacute;ltimas Not&iacute;cias</span><span class="mon-kbd">4</span></div>
+      <div class="mon-key-item"><span>Alternar Tema Claro/Escuro</span><span class="mon-kbd">T</span></div>
+      <div class="mon-key-item"><span>Modo Compacto (2&ordm; Monitor)</span><span class="mon-kbd">C</span></div>
+      <div class="mon-key-item"><span>Atualizar Cota&ccedil;&otilde;es / Feed</span><span class="mon-kbd">R</span></div>
+      <div class="mon-key-item"><span>Ativar Trava de Foco 5m</span><span class="mon-kbd">F</span></div>
+      <div class="mon-key-item"><span>Abrir/Fechar Atalhos</span><span class="mon-kbd">?</span></div>
+      <div class="mon-key-item"><span>Fechar Modais</span><span class="mon-kbd">Esc</span></div>
     </div>
   </div>
 </div>
@@ -7543,11 +7746,13 @@ function _update6lParity() {
 
 function _tickMonitorClock() {
   const el = document.getElementById('monClock');
-  if (!el) return;
-  try {
-    const now = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
-    el.textContent = now + ' BRT';
-  } catch {}
+  if (el) {
+    try {
+      const now = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
+      el.textContent = now + ' BRT';
+    } catch {}
+  }
+  if (typeof _monTickDeskClocks === 'function') _monTickDeskClocks();
 }
 
 function _fmtPx(v, dec) {
@@ -7857,6 +8062,7 @@ function _renderMonitorTables(op, br, us) {
     const eh = document.getElementById('monEwzHdrPrice');
     if (eh) eh.innerHTML = `US$ ${_fmtPx(qEwz.price, 2)} (<span class="${eCls}">${eTxt}</span>)`;
   }
+  if (typeof _monUpdateDeskModules === 'function') _monUpdateDeskModules(q, b3, br, us);
 }
 
 
@@ -8258,7 +8464,8 @@ async function _loadMonitorData() {
     });
 
     _renderMonitorTables(op, br, us);
-    _renderMonitorCalD1(MON_CAL_D1_SNAP, br);
+    if (typeof _renderMonitorCalMaster === 'function') _renderMonitorCalMaster(MON_CAL_D1_SNAP, br, us);
+    else _renderMonitorCalD1(MON_CAL_D1_SNAP, br);
 
     const qLive = op?.quotes || {};
     if (document.getElementById('monSpotRt')) {
@@ -8427,11 +8634,1000 @@ function initMonitorView() {
     b.onclick = () => {
       MON_CAL_IMP_FILTER = b.dataset.imp || 'all';
       document.querySelectorAll('#monCalD1Filters .mon-btn[data-imp]').forEach(x => x.classList.toggle('active', x === b));
-      _renderMonitorCalD1(MON_CAL_D1_SNAP, MON_BR_SNAP);
+      if (typeof _renderMonitorCalMaster === 'function') _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
+      else _renderMonitorCalD1(MON_CAL_D1_SNAP, MON_BR_SNAP);
     };
   });
+  if (typeof _initMonitorPhase3 === 'function') _initMonitorPhase3();
   setMonitorChartMode('split');
 }
+
+/* ============ PHASE 3: MONITOR MACRO DESK BAR, B3 ROLLOVER, PREP & REACAO ============ */
+var MON_CAL_SCOPE = 'today';
+var MON_CAL_CC_FILTER = 'all';
+var MON_CAL_CURRENT_LIST = [];
+var MON_CAL_ALL_HIST = [];
+var MON_ALERT_ENABLED = false;
+var MON_ALERT_FIRED = {};
+var MON_FOCUS_UNTIL = 0;
+var MON_FOCUS_LABEL = '';
+var MON_LAST_CAL_RENDER_KEY = '';
+var MON_P3_INITED = false;
+
+var MON_COPOM_DATES = [
+  '2025-01-29','2025-03-19','2025-05-07','2025-06-18','2025-07-30','2025-09-17','2025-11-05','2025-12-10',
+  '2026-01-28','2026-03-18','2026-04-29','2026-06-17','2026-08-05','2026-09-16','2026-11-04','2026-12-09',
+  '2027-01-27','2027-03-17','2027-04-28','2027-06-16','2027-08-04','2027-09-15','2027-11-03','2027-12-08'
+];
+var MON_FOMC_DATES = [
+  '2025-01-29','2025-03-19','2025-05-07','2025-06-18','2025-07-30','2025-09-17','2025-10-29','2025-12-10',
+  '2026-01-28','2026-03-18','2026-04-29','2026-06-17','2026-07-29','2026-09-16','2026-10-28','2026-12-09',
+  '2027-01-27','2027-03-17','2027-04-28','2027-06-09','2027-07-28','2027-09-22','2027-10-27','2027-12-08'
+];
+
+function _monLoadPrefs() {
+  try {
+    var p = JSON.parse(localStorage.getItem('vm_mon_prefs_v1') || '{}');
+    MON_ALERT_ENABLED = Boolean(p.alert5m);
+    if (p.compact) document.body.classList.add('mon-compact-mode');
+  } catch {}
+}
+function _monSavePrefs() {
+  try {
+    localStorage.setItem('vm_mon_prefs_v1', JSON.stringify({
+      alert5m: MON_ALERT_ENABLED,
+      compact: document.body.classList.contains('mon-compact-mode')
+    }));
+  } catch {}
+}
+function _monLoadPrepNotes() {
+  try { return JSON.parse(localStorage.getItem('vm_mon_prep_v1') || '{}') || {}; } catch { return {}; }
+}
+function _monSavePrepNote(key, data) {
+  var all = _monLoadPrepNotes();
+  all[key] = Object.assign({ savedAt: new Date().toISOString() }, data);
+  try { localStorage.setItem('vm_mon_prep_v1', JSON.stringify(all)); } catch {}
+}
+function _monPrepKey(ev) {
+  return (_monNormCountry(ev.country) + '|' + _monNormEventTitle(ev.title)).toLowerCase();
+}
+function _monNormCountry(c) {
+  var u = String(c || '').toUpperCase().trim();
+  if (u === 'BRASIL' || u === 'BRAZIL' || u === 'BRL' || u === 'BR') return 'BR';
+  if (u === 'EUA' || u === 'USA' || u === 'US' || u === 'USD' || u === 'ESTADOS UNIDOS') return 'US';
+  if (u === 'ZONA DO EURO' || u === 'EUR' || u === 'EU' || u === 'EZ' || u === 'ALEMANHA' || u === 'EUROPA') return 'EU';
+  if (u === 'REINO UNIDO' || u === 'GBP' || u === 'UK' || u === 'GB') return 'GB';
+  if (u === 'CHINA' || u === 'CNY' || u === 'CN') return 'CN';
+  if (u === 'JAP\u00c3O' || u === 'JAPAO' || u === 'JPY' || u === 'JP') return 'JP';
+  return u.slice(0, 4) || 'GLB';
+}
+function _monNormEventTitle(t) {
+  var s = String(t || '').trim();
+  s = s.replace(/\s*\((?:Jan|Fev|Feb|Mar|Abr|Apr|Mai|May|Jun|Jul|Ago|Aug|Set|Sep|Out|Oct|Nov|Dez|Dec|Q[1-4]|T[1-4]|1T|2T|3T|4T|Prelim|Final|Rev)[^)]*\)/gi, '');
+  s = s.replace(/\s+/g, ' ').trim();
+  return s;
+}
+function _monTodayBrtParts() {
+  var parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+  }).formatToParts(new Date());
+  var m = {};
+  parts.forEach(function(p) { m[p.type] = p.value; });
+  var y = Number(m.year), mo = Number(m.month), d = Number(m.day);
+  var h = Number(m.hour) % 24, mi = Number(m.minute), s = Number(m.second);
+  return { iso: m.year + '-' + m.month + '-' + m.day, y: y, m: mo, d: d, h: h, min: mi, sec: s, totalSec: h * 3600 + mi * 60 + s };
+}
+function _monAddDaysIso(iso, delta) {
+  var p = iso.split('-').map(Number);
+  var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2] + delta));
+  return dt.toISOString().slice(0, 10);
+}
+function _monBusinessDaysBetween(isoA, isoB) {
+  if (!isoA || !isoB || isoB <= isoA) return 0;
+  var pA = isoA.split('-').map(Number), pB = isoB.split('-').map(Number);
+  var cur = new Date(Date.UTC(pA[0], pA[1] - 1, pA[2]));
+  var end = new Date(Date.UTC(pB[0], pB[1] - 1, pB[2]));
+  var cnt = 0;
+  while (cur < end && cnt < 90) {
+    cur.setUTCDate(cur.getUTCDate() + 1);
+    var wd = cur.getUTCDay();
+    if (wd !== 0 && wd !== 6) cnt++;
+  }
+  return cnt;
+}
+function _monLastBizDayOfMonth(y, m1) {
+  var dt = new Date(Date.UTC(y, m1, 0));
+  while (dt.getUTCDay() === 0 || dt.getUTCDay() === 6) dt.setUTCDate(dt.getUTCDate() - 1);
+  return dt.toISOString().slice(0, 10);
+}
+function _monThirdFridayOfMonth(y, m1) {
+  var dt = new Date(Date.UTC(y, m1 - 1, 1));
+  var fridays = 0;
+  while (dt.getUTCMonth() === m1 - 1) {
+    if (dt.getUTCDay() === 5) {
+      fridays++;
+      if (fridays === 3) return dt.toISOString().slice(0, 10);
+    }
+    dt.setUTCDate(dt.getUTCDate() + 1);
+  }
+  return '';
+}
+function _monWinExpiry(y, m1) {
+  var em = (m1 % 2 === 0) ? m1 : (m1 + 1);
+  var ey = y;
+  if (em > 12) { em = 2; ey++; }
+  function calcFor(yy, mm) {
+    var d15 = new Date(Date.UTC(yy, mm - 1, 15));
+    var wd = d15.getUTCDay(); // 3 = Wed
+    var diff = 3 - wd;
+    if (diff > 3) diff -= 7;
+    if (diff < -3) diff += 7;
+    d15.setUTCDate(15 + diff);
+    return { iso: d15.toISOString().slice(0, 10), y: yy, m: mm };
+  }
+  var todayIso = _monTodayBrtParts().iso;
+  var cand = calcFor(ey, em);
+  if (cand.iso < todayIso) {
+    em += 2;
+    if (em > 12) { em = 2; ey++; }
+    cand = calcFor(ey, em);
+  }
+  var codes = { 2: 'G', 4: 'J', 6: 'M', 8: 'Q', 10: 'V', 12: 'Z' };
+  cand.ticker = 'WIN' + (codes[cand.m] || 'G') + String(cand.y).slice(-2);
+  return cand;
+}
+function _monWdoActiveContract(todayIso, y, m1) {
+  var letters = ['', 'F', 'G', 'H', 'J', 'K', 'M', 'N', 'Q', 'U', 'V', 'X', 'Z'];
+  var ptaxCur = _monLastBizDayOfMonth(y, m1);
+  var nextM = m1 + 1, nextY = y;
+  if (nextM > 12) { nextM = 1; nextY++; }
+  var rollIso = ptaxCur;
+  if (todayIso > ptaxCur) {
+    var nm2 = nextM + 1, ny2 = nextY;
+    if (nm2 > 12) { nm2 = 1; ny2++; }
+    return { ticker: 'WDO' + letters[nm2] + String(ny2).slice(-2), nextTicker: 'WDO' + letters[(nm2 % 12) + 1] + String(nm2 === 12 ? ny2 + 1 : ny2).slice(-2), rollIso: _monLastBizDayOfMonth(nextY, nextM) };
+  }
+  var nmAfter = (nextM % 12) + 1;
+  var nyAfter = (nextM === 12) ? (nextY + 1) : nextY;
+  return {
+    ticker: 'WDO' + letters[nextM] + String(nextY).slice(-2),
+    nextTicker: 'WDO' + letters[nmAfter] + String(nyAfter).slice(-2),
+    rollIso: rollIso
+  };
+}
+function _monPlayBeep(kind) {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = new AC();
+    var freqs = kind === '1m' ? [880, 1175] : (kind === 'release' ? [1046, 1318, 1568] : [660, 880]);
+    freqs.forEach(function(fr, idx) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = fr;
+      g.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+      g.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + idx * 0.14 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.12);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + idx * 0.14);
+      o.stop(ctx.currentTime + idx * 0.14 + 0.13);
+    });
+  } catch {}
+}
+
+function _monStartFocusLock(label, seconds) {
+  MON_FOCUS_UNTIL = Date.now() + (seconds || 300) * 1000;
+  MON_FOCUS_LABEL = label || 'Divulga\u00e7\u00e3o macro relevante';
+  var b = document.getElementById('monFocusBanner');
+  var tx = document.getElementById('monFocusText');
+  var btn = document.getElementById('monFocusLockBtn');
+  if (tx) tx.textContent = MON_FOCUS_LABEL + ' \u2014 evite entradas impulsivas nos primeiros 5 minutos; observe absor\u00e7\u00e3o e fechamento do candle de 5m.';
+  if (b) b.hidden = false;
+  if (btn) btn.classList.add('focus-on');
+}
+function _monStopFocusLock() {
+  MON_FOCUS_UNTIL = 0;
+  var b = document.getElementById('monFocusBanner');
+  var btn = document.getElementById('monFocusLockBtn');
+  if (b) b.hidden = true;
+  if (btn) btn.classList.remove('focus-on');
+}
+
+function _monRenderDeskChips(brt) {
+  var el = document.getElementById('monDeskChips');
+  if (!el) return;
+  var chips = [];
+  var today = brt.iso;
+  // Copom Blackout (7 days before decision)
+  for (var i = 0; i < MON_COPOM_DATES.length; i++) {
+    var cd = MON_COPOM_DATES[i];
+    if (cd >= today) {
+      var diffC = Math.round((Date.parse(cd + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 86400000);
+      if (diffC === 0) chips.push('<span class="mon-chip alert" title="Decis\u00e3o do Copom hoje ap\u00f3s 18h30 BRT">\U0001f3db\ufe0f COPOM HOJE</span>');
+      else if (diffC <= 7) chips.push('<span class="mon-chip warn" title="Per\u00edodo de sil\u00eancio do Banco Central (Copom em ' + _fmtIsoBr(cd) + ')">\U0001f92b Sil\u00eancio Copom (D-' + diffC + ')</span>');
+      break;
+    }
+  }
+  // FOMC Blackout (10 days before decision)
+  for (var j = 0; j < MON_FOMC_DATES.length; j++) {
+    var fd = MON_FOMC_DATES[j];
+    if (fd >= today) {
+      var diffF = Math.round((Date.parse(fd + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 86400000);
+      if (diffF === 0) chips.push('<span class="mon-chip alert" title="Decis\u00e3o do FOMC / Fed hoje">\U0001f1fa\U0001f1f8 FOMC HOJE</span>');
+      else if (diffF <= 10) chips.push('<span class="mon-chip warn" title="Fed Blackout Period (FOMC em ' + _fmtIsoBr(fd) + ')">\U0001f92b Blackout Fed (D-' + diffF + ')</span>');
+      break;
+    }
+  }
+  // PTAX & Expiries
+  var wdoC = _monWdoActiveContract(today, brt.y, brt.m);
+  var duPtax = _monBusinessDaysBetween(today, wdoC.rollIso);
+  if (today === wdoC.rollIso) chips.push('<span class="mon-chip alert" title="Forma\u00e7\u00e3o da PTAX de fechamento do m\u00eas e rolagem WDOFUT">\u26a1 PTAX HOJE (' + wdoC.ticker + ')</span>');
+  else if (duPtax <= 3) chips.push('<span class="mon-chip warn" title="PTAX em ' + _fmtIsoBr(wdoC.rollIso) + '">PTAX em ' + duPtax + ' du</span>');
+
+  var winC = _monWinExpiry(brt.y, brt.m);
+  var duWin = _monBusinessDaysBetween(today, winC.iso);
+  if (today === winC.iso) chips.push('<span class="mon-chip alert">Venc. ' + winC.ticker + ' HOJE</span>');
+  else if (duWin <= 2) chips.push('<span class="mon-chip info">' + winC.ticker + ' em ' + duWin + ' du</span>');
+
+  var optIso = _monThirdFridayOfMonth(brt.y, brt.m);
+  if (optIso >= today) {
+    var duOpt = _monBusinessDaysBetween(today, optIso);
+    var isTW = (brt.m % 3 === 0);
+    if (today === optIso) chips.push('<span class="mon-chip alert">' + (isTW ? 'Triple Witching HOJE' : 'Venc. Op\u00e7\u00f5es HOJE') + '</span>');
+    else if (duOpt <= 2) chips.push('<span class="mon-chip info">' + (isTW ? 'Triple Witching' : 'Op\u00e7\u00f5es') + ' em ' + duOpt + ' du</span>');
+  }
+  el.innerHTML = chips.join('');
+}
+
+function _monTickDeskClocks() {
+  var now = new Date();
+  function tzInfo(tz, openMin, closeMin, preMin) {
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz, weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(now);
+      var m = {};
+      parts.forEach(function(p) { m[p.type] = p.value; });
+      var hm = Number(m.hour) * 60 + Number(m.minute);
+      var wk = (m.weekday === 'Sat' || m.weekday === 'Sun');
+      var st = 'closed';
+      if (!wk) {
+        if (hm >= openMin && hm < closeMin) st = 'open';
+        else if (preMin && hm >= preMin && hm < openMin) st = 'pre';
+      }
+      return { txt: m.hour + ':' + m.minute, st: st };
+    } catch { return { txt: '--:--', st: 'closed' }; }
+  }
+  var ny = tzInfo('America/New_York', 570, 960, 240);
+  var ldn = tzInfo('Europe/London', 480, 990, 420);
+  var elNy = document.getElementById('monTimeNy'), dotNy = document.getElementById('monDotNy');
+  var elLdn = document.getElementById('monTimeLdn'), dotLdn = document.getElementById('monDotLdn');
+  if (elNy) elNy.textContent = ny.txt;
+  if (dotNy) dotNy.className = 'mon-tz-dot ' + (ny.st === 'open' ? 'open' : (ny.st === 'pre' ? 'pre' : ''));
+  if (elLdn) elLdn.textContent = ldn.txt;
+  if (dotLdn) dotLdn.className = 'mon-tz-dot ' + (ldn.st === 'open' ? 'open' : (ldn.st === 'pre' ? 'pre' : ''));
+
+  var brt = _monTodayBrtParts();
+  if (brt.sec === 0 || !document.getElementById('monDeskChips')?.children.length) {
+    _monRenderDeskChips(brt);
+  }
+
+  // Focus lock countdown
+  if (MON_FOCUS_UNTIL > 0) {
+    var remMs = MON_FOCUS_UNTIL - Date.now();
+    if (remMs <= 0) {
+      _monStopFocusLock();
+    } else {
+      var rs = Math.ceil(remMs / 1000);
+      var mm = String(Math.floor(rs / 60)).padStart(2, '0');
+      var ss = String(rs % 60).padStart(2, '0');
+      var cdEl = document.getElementById('monFocusCountdown');
+      if (cdEl) cdEl.textContent = mm + ':' + ss;
+    }
+  }
+
+  // Next high-impact event countdown + 5m / 1m alerts
+  _monTickNextEventCountdown(brt);
+}
+
+function _monTickNextEventCountdown(brt) {
+  var bar = document.getElementById('monCalNextBar');
+  var txEl = document.getElementById('monCalNextText');
+  var cdEl = document.getElementById('monCalNextCd');
+  if (!bar || !MON_CAL_ALL_HIST.length) return;
+
+  var todayEvs = MON_CAL_ALL_HIST.filter(function(e) {
+    if (e.date !== brt.iso) return false;
+    var imp = String(e.impact || '').toLowerCase();
+    return (e.stars === 3 || imp === 'high' || imp === 'alto') && /^\d{2}:\d{2}/.test(String(e.time || ''));
+  });
+  if (!todayEvs.length) { bar.hidden = true; return; }
+
+  var best = null;
+  var bestDiff = 1e9;
+  for (var i = 0; i < todayEvs.length; i++) {
+    var e = todayEvs[i];
+    var hm = String(e.time).slice(0, 5).split(':').map(Number);
+    var evSec = hm[0] * 3600 + hm[1] * 60;
+    var diff = evSec - brt.totalSec;
+    // Trigger sound alerts & auto focus lock
+    var evId = e.date + '|' + e.time + '|' + e.title;
+    if (MON_ALERT_ENABLED) {
+      if (diff <= 300 && diff > 295 && !MON_ALERT_FIRED[evId + ':5m']) {
+        MON_ALERT_FIRED[evId + ':5m'] = true;
+        _monPlayBeep('5m');
+      }
+      if (diff <= 60 && diff > 55 && !MON_ALERT_FIRED[evId + ':1m']) {
+        MON_ALERT_FIRED[evId + ':1m'] = true;
+        _monPlayBeep('1m');
+      }
+    }
+    if (diff <= 0 && diff > -5 && !MON_ALERT_FIRED[evId + ':rel']) {
+      MON_ALERT_FIRED[evId + ':rel'] = true;
+      if (MON_ALERT_ENABLED) _monPlayBeep('release');
+      _monStartFocusLock(_monNormCountry(e.country) + ' \u2022 ' + e.title + ' (' + e.time + ')', 300);
+    }
+    if (diff >= -300 && diff < bestDiff) {
+      bestDiff = diff;
+      best = e;
+    }
+  }
+  if (!best) { bar.hidden = true; return; }
+  bar.hidden = false;
+  var cc = _monNormCountry(best.country);
+  if (bestDiff > 0) {
+    var h = Math.floor(bestDiff / 3600);
+    var m = Math.floor((bestDiff % 3600) / 60);
+    var s = bestDiff % 60;
+    var cd = (h > 0 ? (h + 'h ') : '') + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
+    if (txEl) txEl.innerHTML = '<strong>\u23f1\ufe0f Pr\u00f3ximo \u2605\u2605\u2605:</strong> ' + _monCalEsc(best.time) + ' [' + _monCalEsc(cc) + '] ' + _monCalEsc(best.title) + (best.forecast && best.forecast !== '\u2014' ? ' &middot; Consenso: <strong>' + _monCalEsc(best.forecast) + '</strong>' : '');
+    if (cdEl) { cdEl.textContent = 'em ' + cd; cdEl.style.color = bestDiff <= 300 ? '#f59e0b' : '#60a5fa'; }
+  } else {
+    var ago = Math.abs(bestDiff);
+    var am = Math.floor(ago / 60), as = ago % 60;
+    if (txEl) txEl.innerHTML = '<strong>\U0001f534 REC\u00c9M-DIVULGADO:</strong> [' + _monCalEsc(cc) + '] ' + _monCalEsc(best.title);
+    if (cdEl) { cdEl.textContent = 'h\u00e1 ' + String(am).padStart(2, '0') + 'm ' + String(as).padStart(2, '0') + 's'; cdEl.style.color = '#ef4444'; }
+  }
+}
+
+function _monComputeLiveRiskScore(q) {
+  var vix = q['TVC:VIX']?.price;
+  var vixChg = q['TVC:VIX']?.chg || 0;
+  var dxyChg = q['TVC:DXY']?.chg || 0;
+  var spxChg = (q['CME_MINI:ES1!'] || q['TVC:SPX'])?.chg || 0;
+  var us10Chg = q['TVC:US10Y']?.chg || 0;
+  var brlChg = q['FX_IDC:USDBRL'] ? q['FX_IDC:USDBRL'].chg : (q['CME:6L1!'] ? -(q['CME:6L1!'].chg || 0) : 0);
+  var mxnChg = q['FX_IDC:USDMXN']?.chg || 0;
+  if (vix === undefined && !dxyChg && !spxChg) return null;
+  var s = 22;
+  if (vix !== undefined) s += Math.max(0, Math.min(34, (vix - 13) * 2.1));
+  if (vixChg > 0) s += Math.min(14, vixChg * 1.1);
+  if (dxyChg > 0) s += Math.min(12, dxyChg * 10);
+  if (spxChg < 0) s += Math.min(16, Math.abs(spxChg) * 8);
+  if (us10Chg > 0) s += Math.min(8, us10Chg * 2.2);
+  if (brlChg > 0) s += Math.min(10, brlChg * 6);
+  if (mxnChg > 0) s += Math.min(6, mxnChg * 5);
+  s = Math.max(0, Math.min(100, Math.round(s)));
+  var lbl = s >= 70 ? 'ALTO (Risk-Off)' : (s >= 45 ? 'MODERADO' : 'BAIXO (Risk-On)');
+  var cls = s >= 70 ? 'high' : (s >= 45 ? 'mod' : 'low');
+  return { score: s, lbl: lbl, cls: cls };
+}
+
+function _monUpdateDeskModules(q, b3, br, us) {
+  // 1. Live Risk Pill
+  var rk = _monComputeLiveRiskScore(q || {});
+  var rkEl = document.getElementById('monRiskPill');
+  if (rkEl && rk) {
+    rkEl.className = 'mon-risk-pill ' + rk.cls;
+    rkEl.textContent = 'Risco ' + rk.score + '/100 \u00b7 ' + rk.lbl;
+  }
+
+  // 2. B3 Parity & PTAX Window
+  var brt = _monTodayBrtParts();
+  var q6l = q ? q['CME:6L1!'] : null;
+  var qSpot = q ? q['FX_IDC:USDBRL'] : null;
+  var ptaxArr = (br && br.sgs && Array.isArray(br.sgs.ptax)) ? br.sgs.ptax : [];
+  var lastPtax = ptaxArr.length ? ptaxArr[ptaxArr.length - 1] : null;
+  var parPrice = (q6l && q6l.price > 0) ? (1 / q6l.price) : null;
+  var spotPrice = (qSpot && qSpot.price > 0) ? qSpot.price : null;
+  var ptaxVal = lastPtax ? Number(lastPtax[1]) : null;
+  var spreadPts = (parPrice && spotPrice) ? ((parPrice - spotPrice) * 1000) : null;
+  var vsPtaxPts = (parPrice && ptaxVal) ? ((parPrice - ptaxVal) * 1000) : null;
+
+  var ptaxSlots = [
+    { h: 10, lbl: '1\u00aa 10h' },
+    { h: 11, lbl: '2\u00aa 11h' },
+    { h: 12, lbl: '3\u00aa 12h' },
+    { h: 13, lbl: '4\u00aa 13h' }
+  ];
+  var curMin = brt.h * 60 + brt.min;
+  var ptaxSt = 'Fora da janela';
+  var slotsHtml = ptaxSlots.map(function(sl) {
+    var sm = sl.h * 60;
+    var cls = 'mon-ptax-slot';
+    if (curMin >= sm && curMin <= sm + 12) { cls += ' now'; ptaxSt = sl.lbl + ' ATIVA'; }
+    else if (curMin > sm + 12 && curMin < 1140) { cls += ' done'; }
+    return '<div class="' + cls + '">' + sl.lbl + '</div>';
+  }).join('');
+  if (curMin >= 793 && curMin < 1140) ptaxSt = 'PTAX Fechada';
+  else if (curMin < 600 && curMin >= 480) ptaxSt = 'Pr\u00f3x. 10h00';
+
+  var stEl = document.getElementById('monPtaxStatus');
+  if (stEl) {
+    stEl.textContent = ptaxSt;
+    stEl.className = 'mon-chip ' + (ptaxSt.indexOf('ATIVA') >= 0 ? 'alert' : 'info');
+  }
+  var parBody = document.getElementById('monB3ParityBody');
+  if (parBody) {
+    parBody.innerHTML = ''
+      + '<div class="mon-b3-kv"><span class="k">WDOFUT impl\u00edcito (1000/6L1!)</span><span class="v">' + (parPrice ? (parPrice * 1000).toFixed(1).replace('.', ',') + ' pts' : '--') + '</span></div>'
+      + '<div class="mon-b3-kv"><span class="k">D\u00f3lar Spot (USD/BRL)</span><span class="v">' + (spotPrice ? 'R$ ' + spotPrice.toFixed(4).replace('.', ',') : '--') + '</span></div>'
+      + '<div class="mon-b3-kv"><span class="k">Pr\u00eamio 6L1! vs Spot</span><span class="v ' + (spreadPts > 0 ? 'mon-up' : (spreadPts < 0 ? 'mon-dn' : '')) + '">' + (spreadPts !== null ? ((spreadPts > 0 ? '+' : '') + spreadPts.toFixed(1).replace('.', ',') + ' pts') : '--') + '</span></div>'
+      + '<div class="mon-b3-kv"><span class="k">\u00daltima PTAX (' + (lastPtax ? _monCalEsc(lastPtax[0]) : '--') + ')</span><span class="v">' + (ptaxVal ? 'R$ ' + ptaxVal.toFixed(4).replace('.', ',') : '--') + (vsPtaxPts !== null ? ' (' + (vsPtaxPts > 0 ? '+' : '') + vsPtaxPts.toFixed(0) + ' pts)' : '') + '</span></div>'
+      + '<div class="mon-ptax-strip">' + slotsHtml + '</div>';
+  }
+
+  // 3. Active Contracts & Rollover (WDO / WIN / Options)
+  var wdoC = _monWdoActiveContract(brt.iso, brt.y, brt.m);
+  var duWdo = _monBusinessDaysBetween(brt.iso, wdoC.rollIso);
+  var winC = _monWinExpiry(brt.y, brt.m);
+  var duWin = _monBusinessDaysBetween(brt.iso, winC.iso);
+  var optIso = _monThirdFridayOfMonth(brt.y, brt.m);
+  var duOpt = optIso >= brt.iso ? _monBusinessDaysBetween(brt.iso, optIso) : 0;
+  var rollChip = document.getElementById('monRollAlertChip');
+  if (rollChip) {
+    if (duWdo <= 2) { rollChip.textContent = 'ROLAGEM WDO'; rollChip.className = 'mon-chip alert'; }
+    else if (duWin <= 2) { rollChip.textContent = 'ROLAGEM WIN'; rollChip.className = 'mon-chip warn'; }
+    else { rollChip.textContent = 'Ciclo Regular'; rollChip.className = 'mon-chip'; }
+  }
+  var rollBody = document.getElementById('monB3RollBody');
+  if (rollBody) {
+    var b3Flux = (br && br.b3_fluxo) ? br.b3_fluxo : null;
+    var flLast = (b3Flux && b3Flux.last) ? b3Flux.last : null;
+    var flMes = (b3Flux && b3Flux.month_est !== undefined) ? Number(b3Flux.month_est) : null;
+    rollBody.innerHTML = ''
+      + '<div class="mon-b3-kv"><span class="k">Mini D\u00f3lar vigente</span><span class="v">' + wdoC.ticker + ' \u2192 ' + wdoC.nextTicker + '</span></div>'
+      + '<div class="mon-b3-kv"><span class="k">PTAX / Rolagem WDOFUT</span><span class="v">' + _fmtIsoBr(wdoC.rollIso) + ' (' + (duWdo === 0 ? 'HOJE' : duWdo + ' du') + ')</span></div>'
+      + '<div class="mon-b3-kv"><span class="k">Mini \u00cdndice vigente</span><span class="v">' + winC.ticker + ' (' + _fmtIsoBr(winC.iso) + ' \u00b7 ' + (duWin === 0 ? 'HOJE' : duWin + ' du') + ')</span></div>'
+      + '<div class="mon-b3-kv"><span class="k">Venc. Op\u00e7\u00f5es (3\u00aa sex)</span><span class="v">' + (optIso ? _fmtIsoBr(optIso) + (optIso >= brt.iso ? ' (' + duOpt + ' du)' : ' (passou)') : '--') + '</span></div>'
+      + '<div class="mon-b3-kv"><span class="k">Fluxo Estrang. B3 (' + (flLast ? _monCalEsc(flLast.date || '') : '--') + ')</span><span class="v ' + (flLast && Number(flLast.est) >= 0 ? 'mon-up' : 'mon-dn') + '">' + (flLast ? ((Number(flLast.est) >= 0 ? '+' : '') + Number(flLast.est).toFixed(0) + ' mi') : '--') + (flMes !== null ? ' | M\u00eas: ' + (flMes >= 0 ? '+' : '') + (flMes / 1000).toFixed(1).replace('.', ',') + ' bi' : '') + '</span></div>';
+  }
+
+  // 4. Top 5 Liquid DI1 Vertices (real B3 data from br.di.vertices)
+  var diVerts = (br && br.di && Array.isArray(br.di.vertices)) ? br.di.vertices : [];
+  var diAsOfEl = document.getElementById('monDiAsOf');
+  if (diAsOfEl && br && br.di && br.di.asOf) diAsOfEl.textContent = String(br.di.asOf).slice(0, 16);
+  var diBody = document.getElementById('monB3DiBody');
+  var b3Badge = document.getElementById('monB3DeskBadge');
+  if (diBody) {
+    if (!diVerts.length) {
+      diBody.innerHTML = '<span style="opacity:.7;">Curva DI1 indispon\u00edvel no snapshot.</span>';
+    } else {
+      var sorted = diVerts.slice().filter(function(v) { return Array.isArray(v) && Number(v[5] || 0) > 0; }).sort(function(a, b) { return Number(b[5] || 0) - Number(a[5] || 0); });
+      var top5 = sorted.slice(0, 5);
+      var maxVol = top5.length ? Number(top5[0][5] || 1) : 1;
+      var totVol = sorted.reduce(function(acc, v) { return acc + Number(v[5] || 0); }, 0);
+      if (b3Badge) b3Badge.textContent = 'DI1 Vol: ' + Math.round(totVol).toLocaleString('pt-BR') + ' cts \u00b7 ' + wdoC.ticker;
+      diBody.innerHTML = '<div class="mon-di-mini">' + top5.map(function(v) {
+        var tk = v[6] || v[0] || 'DI1';
+        var rate = Number(v[2] || 0);
+        var bps = Number(v[4] || 0);
+        var vol = Number(v[5] || 0);
+        var pct = Math.max(8, Math.round((vol / maxVol) * 100));
+        var bCls = bps > 0.2 ? 'mon-up' : (bps < -0.2 ? 'mon-dn' : 'mon-neu');
+        var bTxt = (bps > 0 ? '+' : '') + bps.toFixed(1).replace('.', ',') + ' bp';
+        return '<div class="mon-di-row" title="' + _monCalEsc(tk) + ' \u2022 Vol: ' + Math.round(vol).toLocaleString('pt-BR') + ' contratos">'
+          + '<strong>' + _monCalEsc(tk) + '</strong>'
+          + '<span>' + rate.toFixed(2).replace('.', ',') + '%</span>'
+          + '<span class="' + bCls + '">' + bTxt + '</span>'
+          + '<div class="mon-di-barwrap"><div class="mon-di-bar" style="width:' + pct + '%"></div></div>'
+          + '</div>';
+      }).join('') + '</div>';
+    }
+  }
+}
+
+function _monMergeCalendarSources(br, us) {
+  var map = {};
+  function ingest(list) {
+    if (!Array.isArray(list)) return;
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      if (!e || !e.date || !e.title) continue;
+      var k = e.date + '|' + String(e.time || '').slice(0, 5) + '|' + _monNormCountry(e.country) + '|' + String(e.title).trim().toLowerCase();
+      if (!map[k]) map[k] = e;
+      else {
+        // prefer entry with filled actual
+        var curA = String(map[k].actual || '').trim();
+        var newA = String(e.actual || '').trim();
+        if ((!curA || curA === '\u2014' || curA === '-') && newA && newA !== '\u2014' && newA !== '-') map[k] = e;
+      }
+    }
+  }
+  if (br && br.calendar) ingest(br.calendar.events);
+  if (us && us.calendar) ingest(us.calendar.events);
+  var out = Object.keys(map).map(function(k) { return map[k]; });
+  out.sort(function(a, b) {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return String(a.time || '').localeCompare(String(b.time || ''));
+  });
+  return out;
+}
+
+function _renderMonitorCalMaster(calD1, br, us) {
+  MON_CAL_ALL_HIST = _monMergeCalendarSources(br, us);
+  var body = document.getElementById('monCalD1Body');
+  var badge = document.getElementById('monCalD1DateBadge');
+  var titleEl = document.getElementById('monCalPanelTitle');
+  if (!body) return;
+
+  var brt = _monTodayBrtParts();
+  var todayIso = brt.iso;
+  var tomIso = _monAddDaysIso(todayIso, 1);
+  var weekEndIso = _monAddDaysIso(todayIso, 7);
+
+  var rows = [];
+  var labelHead = '';
+  if (MON_CAL_SCOPE === 'd1') {
+    if (titleEl) titleEl.textContent = 'RESULTADOS DO BOLETIM ANTERIOR (D-1)';
+    if (calD1 && Array.isArray(calD1.events) && calD1.events.length) {
+      rows = calD1.events.slice();
+      labelHead = calD1.d1DateLabel || _fmtPtFullDateJs(calD1.d1Date || '');
+    } else {
+      var past = MON_CAL_ALL_HIST.filter(function(e) { return e.date < todayIso; });
+      var lastDt = past.length ? past[past.length - 1].date : '';
+      rows = lastDt ? past.filter(function(e) { return e.date === lastDt; }) : [];
+      labelHead = _fmtPtFullDateJs(lastDt);
+    }
+  } else if (MON_CAL_SCOPE === 'today') {
+    if (titleEl) titleEl.textContent = 'AGENDA MACRO AO VIVO \u2022 HOJE';
+    rows = MON_CAL_ALL_HIST.filter(function(e) { return e.date === todayIso; });
+    labelHead = _fmtPtFullDateJs(todayIso);
+  } else if (MON_CAL_SCOPE === 'tomorrow') {
+    if (titleEl) titleEl.textContent = 'AGENDA MACRO \u2022 AMANH\u00c3';
+    rows = MON_CAL_ALL_HIST.filter(function(e) { return e.date === tomIso; });
+    labelHead = _fmtPtFullDateJs(tomIso);
+  } else {
+    if (titleEl) titleEl.textContent = 'AGENDA MACRO \u2022 PR\u00d3XIMOS 7 DIAS';
+    rows = MON_CAL_ALL_HIST.filter(function(e) { return e.date >= todayIso && e.date <= weekEndIso; });
+    labelHead = _fmtIsoBr(todayIso) + ' a ' + _fmtIsoBr(weekEndIso);
+  }
+
+  var filtered = rows.filter(function(r) {
+    if (MON_CAL_IMP_FILTER === 'high') {
+      var imp = String(r.impact || '').toLowerCase();
+      if (!(r.stars === 3 || imp === 'high' || imp === 'alto')) return false;
+    }
+    if (MON_CAL_CC_FILTER !== 'all') {
+      if (_monNormCountry(r.country) !== MON_CAL_CC_FILTER) return false;
+    }
+    return true;
+  });
+
+  var indTotal = 0, indRel = 0;
+  for (var k = 0; k < filtered.length; k++) {
+    if (typeof _isSpeechEvent === 'function' && _isSpeechEvent(filtered[k])) continue;
+    indTotal++;
+    var av = String(filtered[k].actual || '').trim();
+    if (av && av !== '-' && av !== '--' && av !== '\u2014' && av !== '?') indRel++;
+  }
+  if (badge) {
+    badge.textContent = (MON_CAL_SCOPE === 'week' ? labelHead : (_fmtIsoBr(rows[0]?.date || todayIso))) + ' \u2022 ' + indRel + '/' + indTotal + ' divulgados';
+  }
+
+  var notes = _monLoadPrepNotes();
+  var rKey = MON_CAL_SCOPE + '|' + MON_CAL_IMP_FILTER + '|' + MON_CAL_CC_FILTER + '|' + filtered.length + '|' + indRel + '|' + Object.keys(notes).length;
+  if (rKey === MON_LAST_CAL_RENDER_KEY && body.children.length > 0 && !body.querySelector('td[colspan="9"]')) return;
+  MON_LAST_CAL_RENDER_KEY = rKey;
+  MON_CAL_CURRENT_LIST = filtered;
+
+  if (!filtered.length) {
+    body.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:18px;opacity:0.72;">Nenhum evento encontrado para este filtro. Tente a aba <strong>Semana</strong> ou <strong>D-1 (Boletim)</strong>.</td></tr>';
+    return;
+  }
+
+  var htmlRows = '';
+  var lastDateShown = '';
+  for (var i = 0; i < filtered.length; i++) {
+    var ev = filtered[i];
+    if (ev.date && ev.date !== lastDateShown) {
+      lastDateShown = ev.date;
+      var dtTitle = (typeof _fmtPtFullDateJs === 'function') ? _fmtPtFullDateJs(ev.date) : _fmtIsoBr(ev.date);
+      htmlRows += '<tr class="mon-cal-date-row"><td colspan="9">' + _monCalEsc(dtTitle) + '</td></tr>';
+    }
+    var impLow = String(ev.impact || '').toLowerCase();
+    var isHigh = (ev.stars === 3 || impLow === 'high' || impLow === 'alto');
+    var isMed = (ev.stars === 2 || impLow === 'medium' || impLow === 'medio' || impLow === 'm\u00e9dio');
+    var starsHtml = isHigh
+      ? '<span title="Alta volatilidade esperada"><span class="mon-star-on">\u2605\u2605\u2605</span></span>'
+      : (isMed
+        ? '<span title="Volatilidade moderada"><span class="mon-star-on">\u2605\u2605</span><span class="mon-star-off">\u2605</span></span>'
+        : '<span title="Baixo impacto"><span class="mon-star-on">\u2605</span><span class="mon-star-off">\u2605\u2605</span></span>');
+
+    var wdo = (typeof _computeWdoResultFallback === 'function') ? _computeWdoResultFallback(ev) : { tone: 'neu', cls: '', txt: '--', reason: '' };
+    var isSpeech = (wdo.tone === 'speech');
+    var actRaw = String(ev.actual || '').trim();
+    var fcRaw = String(ev.forecast || '').trim();
+    var prRaw = String(ev.prev || '').trim();
+    if (actRaw === '?' || actRaw === '-' || actRaw === '\u2014') actRaw = '';
+    if (fcRaw === '?' || fcRaw === '-' || fcRaw === '\u2014') fcRaw = '';
+    if (prRaw === '?' || prRaw === '-' || prRaw === '\u2014') prRaw = '';
+
+    var titleHtml = _monCalEsc(ev.title || '') + (isSpeech && typeof _monSpeakerSvg === 'function' ? _monSpeakerSvg() : '');
+    var actTd = '', fcTd = '', prTd = '', wdoTd = '';
+    if (isSpeech) {
+      actTd = '<td class="num"></td>'; fcTd = '<td class="num"></td>'; prTd = '<td class="num"></td>';
+      wdoTd = '<td class="wdo-col"><span class="mon-speech-dash">&mdash;</span></td>';
+    } else {
+      var actCls = !actRaw ? 'mon-val-pend' : (wdo.tone === 'pos' ? 'mon-val-pos' : (wdo.tone === 'neg' ? 'mon-val-neg' : 'mon-val-flat'));
+      actTd = '<td class="num ' + actCls + '">' + _monCalEsc(actRaw || 'Aguard.') + '</td>';
+      fcTd = '<td class="num">' + _monCalEsc(fcRaw) + '</td>';
+      prTd = '<td class="num">' + _monCalEsc(prRaw) + '</td>';
+      wdoTd = '<td class="wdo-col"><span class="mon-wdo-pill ' + _monCalEsc(wdo.cls) + '" title="' + _monCalEsc(wdo.reason || '') + '">' + _monCalEsc(wdo.txt) + '</span></td>';
+    }
+
+    var pk = _monPrepKey(ev);
+    var hasNote = Boolean(notes[pk] && (notes[pk].myConsensus || notes[pk].note));
+    var actBtns = '<td class="mon-act-cell">'
+      + '<button type="button" class="mon-act-btn prep' + (hasNote ? ' has-note' : '') + '" data-mon-prep="' + i + '" title="Cen\u00e1rios pr\u00e9-divulga\u00e7\u00e3o e consenso pessoal">PREP</button>'
+      + '<button type="button" class="mon-act-btn react" data-mon-react="' + i + '" title="Hist\u00f3rico de surpresas e rea\u00e7\u00e3o real da PTAX">REA\u00c7\u00c3O</button>'
+      + '</td>';
+
+    htmlRows += '<tr>'
+      + '<td style="white-space:nowrap;font-variant-numeric:tabular-nums;">' + _monCalEsc(ev.time || '--:--') + '</td>'
+      + '<td>' + (typeof _monFlagSvg === 'function' ? _monFlagSvg(_monNormCountry(ev.country)) : _monCalEsc(ev.country || '')) + '</td>'
+      + '<td style="font-weight:600;">' + titleHtml + '</td>'
+      + '<td class="imp-col">' + starsHtml + '</td>'
+      + actTd + fcTd + prTd + wdoTd + actBtns
+      + '</tr>';
+  }
+  body.innerHTML = htmlRows;
+}
+
+function _monClassifyIndicator(title, cc) {
+  var t = String(title || '').toLowerCase();
+  if (/ipca|igp|inpc|cpi|pce|ppi|infla\u00e7|pre\u00e7o|price/.test(t)) return 'inflation';
+  if (/selic|copom|fomc|fed|juros|interest rate|taxa b\u00e1sica|bce|boe|boj/.test(t)) return 'rates';
+  if (/payroll|emprego|desemprego|caged|pnad|adp|jolts|jobless|seguro-desemprego|claims|sal\u00e1rio|earnings/.test(t)) return 'labor';
+  if (/pib|gdp|ibc|pmi|ism|varejo|retail|ind\u00fastria|industrial|servi\u00e7os|services/.test(t)) return 'activity';
+  if (/fiscal|prim\u00e1rio|d\u00edvida|balan\u00e7a|comercial|trade|conta corrente|tesouro/.test(t)) return 'fiscal';
+  if (/petr\u00f3leo|oil|eia|api|estoques|crude/.test(t)) return 'energy';
+  return 'general';
+}
+
+function _monBuildPrepScenarios(ev) {
+  var cc = _monNormCountry(ev.country);
+  var kind = _monClassifyIndicator(ev.title, cc);
+  var isBr = (cc === 'BR');
+  if (kind === 'inflation') {
+    return isBr ? [
+      { t: 'Acima do Consenso (Infla\u00e7\u00e3o mais forte)', cls: 'up', b: '<strong>DI Futuro:</strong> abertura de taxa (Copom mais duro).<br><strong>D\u00f3lar futuro:</strong> press\u00e3o mista \u2014 tende a ceder se juro real subir (carry), mas sobe se vier com desancoragem fiscal/servi\u00e7os.<br><strong>Aten\u00e7\u00e3o:</strong> n\u00facleos e servi\u00e7os subjacentes.' },
+      { t: 'Em Linha com o Consenso', cls: 'mid', b: '<strong>DI &amp; D\u00f3lar futuro:</strong> movimento inicial contido; mercado gira rapidamente para a composi\u00e7\u00e3o (difus\u00e3o e servi\u00e7os) e fluxo externo.' },
+      { t: 'Abaixo do Consenso (Al\u00edvio inflacion\u00e1rio)', cls: 'dn', b: '<strong>DI Futuro:</strong> fechamento da curva (al\u00edvio de pr\u00eamio).<br><strong>D\u00f3lar futuro:</strong> tende a aliviar com apetite a risco local, salvo se derrubar o diferencial de juros rapidamente.' }
+    ] : [
+      { t: 'Acima do Consenso (Infla\u00e7\u00e3o EUA quente)', cls: 'up', b: '<strong>Treasuries &amp; DXY:</strong> alta forte (Fed mais hawkish).<br><strong>D\u00f3lar futuro (BR):</strong> vi\u00e9s de <strong>ALTA</strong> por aperto de liquidez global e queda de emergentes.<br><strong>DI Futuro:</strong> abertura acompanhando US10Y.' },
+      { t: 'Em Linha com o Consenso', cls: 'mid', b: '<strong>DXY &amp; D\u00f3lar futuro:</strong> volatilidade curta nos primeiros 2 min; dire\u00e7\u00e3o definida pelo n\u00facleo (Core) e servi\u00e7os ex-habita\u00e7\u00e3o.' },
+      { t: 'Abaixo do Consenso (Desinfla\u00e7\u00e3o EUA)', cls: 'dn', b: '<strong>Treasuries &amp; DXY:</strong> queda (espa\u00e7o para cortes do Fed).<br><strong>D\u00f3lar futuro (BR):</strong> vi\u00e9s de <strong>BAIXA</strong> (risk-on global + carry favorece BRL).' }
+    ];
+  }
+  if (kind === 'labor' || kind === 'activity') {
+    var inv = /desemprego|unemployment|claims|seguro-desemprego/.test(String(ev.title || '').toLowerCase());
+    return isBr ? [
+      { t: 'Acima do Consenso', cls: inv ? 'up' : 'dn', b: inv ? 'Mercado de trabalho mais fraco: <strong>DI</strong> fecha e <strong>d\u00f3lar futuro</strong> tende a ganhar for\u00e7a defensiva.' : 'Atividade/emprego mais aquecido no BR: <strong>DI Futuro</strong> abre (press\u00e3o sobre Copom); <strong>d\u00f3lar futuro</strong> pode ceder via carry, mas monitorar press\u00e3o fiscal.' },
+      { t: 'Em Linha com o Consenso', cls: 'mid', b: 'Impacto limitado; mesa acompanha revis\u00f5es dos meses anteriores e o humor do DXY/Treasuries.' },
+      { t: 'Abaixo do Consenso', cls: inv ? 'dn' : 'up', b: inv ? 'Menos desemprego/pedidos: atividade firme, <strong>DI</strong> sustenta pr\u00eamio.' : 'Desacelera\u00e7\u00e3o local: <strong>DI Futuro</strong> fecha e <strong>d\u00f3lar futuro</strong> tende a subir se o carry encolher.' }
+    ] : [
+      { t: 'Acima do Consenso', cls: inv ? 'dn' : 'up', b: inv ? 'Mais pedidos/desemprego nos EUA: <strong>Treasuries &amp; DXY</strong> caem (Fed dovish) \u2192 vi\u00e9s de <strong>BAIXA</strong> para o d\u00f3lar futuro.' : 'Economia/emprego EUA forte: <strong>Treasuries &amp; DXY</strong> sobem (juros altos por mais tempo) \u2192 vi\u00e9s de <strong>ALTA</strong> para o d\u00f3lar futuro e abertura no DI.' },
+      { t: 'Em Linha com o Consenso', cls: 'mid', b: 'Aten\u00e7\u00e3o a revis\u00f5es do m\u00eas anterior e componentes de sal\u00e1rio/pre\u00e7os pagos.' },
+      { t: 'Abaixo do Consenso', cls: inv ? 'up' : 'dn', b: inv ? 'Mercado de trabalho EUA apertado: <strong>DXY</strong> sobe \u2192 press\u00e3o de <strong>ALTA</strong> no d\u00f3lar futuro.' : 'Economia EUA esfriando: <strong>Treasuries &amp; DXY</strong> caem \u2192 vi\u00e9s de <strong>BAIXA</strong> para o d\u00f3lar futuro (desde que n\u00e3o dispare p\u00e2nico recessivo no S&amp;P).' }
+    ];
+  }
+  if (kind === 'rates') {
+    return [
+      { t: 'Decis\u00e3o / Comunicado Mais Duro (Hawkish)', cls: isBr ? 'dn' : 'up', b: isBr ? '<strong>DI Futuro:</strong> abertura na ponta curta. <strong>D\u00f3lar futuro:</strong> tende a recuar com aumento do diferencial de juros (carry).' : '<strong>DXY &amp; US2Y:</strong> alta forte. <strong>D\u00f3lar futuro (BR):</strong> press\u00e3o de <strong>ALTA</strong> por aperto financeiro global.' },
+      { t: 'Em Linha / Tom Neutro', cls: 'mid', b: 'Foco 100% nas mudan\u00e7as de texto do comunicado, placar da vota\u00e7\u00e3o e entrevista coletiva.' },
+      { t: 'Decis\u00e3o / Comunicado Mais Brando (Dovish)', cls: isBr ? 'up' : 'dn', b: isBr ? '<strong>DI Futuro:</strong> fechamento. <strong>D\u00f3lar futuro:</strong> press\u00e3o de <strong>ALTA</strong> se mercado enxergar perda de credibilidade/carry.' : '<strong>DXY &amp; Treasuries:</strong> queda. <strong>D\u00f3lar futuro (BR):</strong> al\u00edvio / <strong>BAIXA</strong> com fluxo para emergentes.' }
+    ];
+  }
+  return [
+    { t: 'Acima do Consenso', cls: isBr ? 'dn' : 'up', b: isBr ? 'Dado acima do esperado no Brasil: monitorar rea\u00e7\u00e3o imediata no DI futuro e no fluxo de estrangeiros.' : 'Dado mais forte no exterior: acompanhar DXY, US10Y e apetite a risco no S&amp;P 500 para calibrar o d\u00f3lar futuro.' },
+    { t: 'Em Linha com o Consenso', cls: 'mid', b: 'Sem surpresa direcional prim\u00e1ria; preservar disciplina e aguardar o fluxo dos primeiros 5 minutos.' },
+    { t: 'Abaixo do Consenso', cls: isBr ? 'up' : 'dn', b: isBr ? 'Dado abaixo do esperado no Brasil: aten\u00e7\u00e3o \u00e0 percep\u00e7\u00e3o de risco local e inclina\u00e7\u00e3o da curva DI.' : 'Dado mais fraco no exterior: avaliar se gera al\u00edvio de juros (risk-on) ou avers\u00e3o a risco (risk-off).' }
+  ];
+}
+
+function _monOpenPrepModal(idx) {
+  var ev = MON_CAL_CURRENT_LIST[idx];
+  if (!ev) return;
+  var modal = document.getElementById('monPrepModal');
+  var titleEl = document.getElementById('monPrepTitle');
+  var subEl = document.getElementById('monPrepSub');
+  var bodyEl = document.getElementById('monPrepBody');
+  if (!modal || !bodyEl) return;
+
+  var cc = _monNormCountry(ev.country);
+  var pk = _monPrepKey(ev);
+  var saved = _monLoadPrepNotes()[pk] || {};
+  var scens = _monBuildPrepScenarios(ev);
+
+  if (titleEl) titleEl.textContent = 'PREP \u2022 ' + (ev.title || '');
+  if (subEl) subEl.textContent = '[' + cc + '] ' + _fmtIsoBr(ev.date || '') + ' \u00e0s ' + (ev.time || '--:--') + ' BRT \u2022 Proje\u00e7\u00e3o: ' + (ev.forecast || '\u2014') + ' \u2022 Anterior: ' + (ev.prev || '\u2014');
+
+  var html = '<div class="mon-react-kpis">'
+    + '<div class="mon-react-kpi"><div class="l">Proje\u00e7\u00e3o Consenso</div><div class="v">' + _monCalEsc(ev.forecast || '\u2014') + '</div></div>'
+    + '<div class="mon-react-kpi"><div class="l">Leitura Anterior</div><div class="v">' + _monCalEsc(ev.prev || '\u2014') + '</div></div>'
+    + '<div class="mon-react-kpi"><div class="l">Resultado Atual</div><div class="v">' + _monCalEsc(ev.actual && ev.actual !== '\u2014' ? ev.actual : 'Aguardando') + '</div></div>'
+    + '<div class="mon-react-kpi"><div class="l">Meu Consenso</div><div class="v" id="monPrepSavedVal">' + _monCalEsc(saved.myConsensus || '\u2014') + '</div></div>'
+    + '</div>'
+    + '<div class="mon-scen-grid">' + scens.map(function(sc) {
+        return '<div class="mon-scen-box ' + sc.cls + '"><h5>' + sc.t + '</h5><div>' + sc.b + '</div></div>';
+      }).join('') + '</div>'
+    + '<div class="mon-prep-form">'
+    + '<div><label for="monPrepMyCons">Meu Consenso / N\u00famero-Alvo</label><input id="monPrepMyCons" type="text" placeholder="Ex.: 0,35% ou 185K" value="' + _monCalEsc(saved.myConsensus || '') + '"></div>'
+    + '<div><label for="monPrepNote">Nota T\u00e1tica da Mesa</label><input id="monPrepNote" type="text" placeholder="Ex.: observar n\u00facleo de servi\u00e7os / n\u00e3o operar 1\u00ba min" value="' + _monCalEsc(saved.note || '') + '"></div>'
+    + '<div><button type="button" class="btn sm primary" id="monPrepSaveBtn">Salvar PREP</button></div>'
+    + '</div>';
+
+  bodyEl.innerHTML = html;
+  modal.hidden = false;
+
+  var saveBtn = document.getElementById('monPrepSaveBtn');
+  if (saveBtn) {
+    saveBtn.onclick = function() {
+      var mc = (document.getElementById('monPrepMyCons')?.value || '').trim();
+      var nt = (document.getElementById('monPrepNote')?.value || '').trim();
+      _monSavePrepNote(pk, { myConsensus: mc, note: nt });
+      var sv = document.getElementById('monPrepSavedVal');
+      if (sv) sv.textContent = mc || '\u2014';
+      saveBtn.textContent = 'Salvo \u2713';
+      MON_LAST_CAL_RENDER_KEY = '';
+      _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
+    };
+  }
+}
+
+function _monBuildPtaxMap(br) {
+  var arr = (br && br.sgs && Array.isArray(br.sgs.ptax)) ? br.sgs.ptax : [];
+  var map = {};
+  for (var i = 1; i < arr.length; i++) {
+    var dStr = String(arr[i][0] || '');
+    var m = dStr.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (!m) continue;
+    var iso = m[3] + '-' + m[2] + '-' + m[1];
+    var cur = Number(arr[i][1]), prev = Number(arr[i - 1][1]);
+    if (cur > 0 && prev > 0) {
+      map[iso] = { val: cur, chgPct: ((cur / prev) - 1) * 100 };
+    }
+  }
+  return map;
+}
+
+function _monOpenReactModal(idx) {
+  var ev = MON_CAL_CURRENT_LIST[idx];
+  if (!ev) return;
+  var modal = document.getElementById('monReactModal');
+  var titleEl = document.getElementById('monReactTitle');
+  var subEl = document.getElementById('monReactSub');
+  var bodyEl = document.getElementById('monReactBody');
+  if (!modal || !bodyEl) return;
+
+  var cc = _monNormCountry(ev.country);
+  var normT = _monNormEventTitle(ev.title).toLowerCase();
+  var ptaxMap = _monBuildPtaxMap(MON_BR_SNAP);
+
+  var hist = MON_CAL_ALL_HIST.filter(function(x) {
+    if (_monNormCountry(x.country) !== cc) return false;
+    var nt = _monNormEventTitle(x.title).toLowerCase();
+    return nt === normT || (normT.length >= 8 && (nt.indexOf(normT) === 0 || normT.indexOf(nt) === 0));
+  }).filter(function(x) {
+    var a = String(x.actual || '').trim();
+    return a && a !== '-' && a !== '--' && a !== '\u2014' && a !== '?';
+  }).sort(function(a, b) { return a.date > b.date ? -1 : 1; });
+
+  if (titleEl) titleEl.textContent = 'REA\u00c7\u00c3O & Hist\u00f3rico \u2022 ' + _monNormEventTitle(ev.title);
+  if (subEl) subEl.textContent = '[' + cc + '] ' + hist.length + ' divulga\u00e7\u00f5es reais encontradas nos \u00faltimos 6 meses (cruzadas com PTAX BCB no dia D0)';
+
+  if (!hist.length) {
+    bodyEl.innerHTML = '<div style="padding:18px;text-align:center;opacity:.75;">Ainda n\u00e3o h\u00e1 divulga\u00e7\u00f5es anteriores com valor num\u00e9rico para este indicador no hist\u00f3rico de 6 meses.</div>';
+    modal.hidden = false;
+    return;
+  }
+
+  var surpList = [];
+  var beatCnt = 0, missCnt = 0, ptaxAbsSum = 0, ptaxN = 0;
+  var enriched = hist.slice(0, 16).map(function(h) {
+    var av = _parseCalNumJs(h.actual), fv = _parseCalNumJs(h.forecast);
+    var surp = (av !== null && fv !== null) ? (av - fv) : null;
+    if (surp !== null) {
+      surpList.push({ date: h.date, surp: surp });
+      if (surp > 1e-6) beatCnt++;
+      else if (surp < -1e-6) missCnt++;
+    }
+    var px = ptaxMap[h.date] || null;
+    if (px) { ptaxAbsSum += Math.abs(px.chgPct); ptaxN++; }
+    return { ev: h, surp: surp, px: px };
+  });
+
+  var avgPtaxMove = ptaxN ? (ptaxAbsSum / ptaxN) : null;
+  var beatRate = surpList.length ? Math.round((beatCnt / surpList.length) * 100) : null;
+
+  // SVG bar chart of historical surprises (oldest -> newest)
+  var svgHtml = '';
+  var chartPts = surpList.slice(0, 12).reverse();
+  if (chartPts.length >= 2) {
+    var maxAbs = Math.max.apply(null, chartPts.map(function(p) { return Math.abs(p.surp); }).concat([0.0001]));
+    var W = 680, H = 110, midY = 55, bw = Math.floor((W - 30) / chartPts.length) - 6;
+    var bars = chartPts.map(function(p, idx) {
+      var x = 15 + idx * (bw + 6);
+      var bh = Math.max(3, Math.round((Math.abs(p.surp) / maxAbs) * 40));
+      var y = p.surp >= 0 ? (midY - bh) : midY;
+      var col = p.surp > 0 ? '#22c55e' : (p.surp < 0 ? '#ef4444' : '#94a3b8');
+      return '<rect x="' + x + '" y="' + y + '" width="' + Math.max(8, bw) + '" height="' + bh + '" rx="3" fill="' + col + '" opacity="0.88"><title>' + _fmtIsoBr(p.date) + ': desvio ' + (p.surp > 0 ? '+' : '') + p.surp.toFixed(3) + '</title></rect>'
+        + '<text x="' + (x + Math.max(8, bw) / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.65">' + p.date.slice(5) + '</text>';
+    }).join('');
+    svgHtml = '<div style="margin:6px 0 12px;padding:8px;border-radius:8px;background:rgba(148,163,184,.05);border:1px solid rgba(148,163,184,.16);">'
+      + '<div style="font-size:11px;opacity:.75;margin-bottom:4px;">Hist\u00f3rico de Surpresas (Atual &minus; Consenso)</div>'
+      + '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:110px;display:block;">'
+      + '<line x1="10" y1="' + midY + '" x2="' + (W - 10) + '" y2="' + midY + '" stroke="rgba(148,163,184,.35)" stroke-dasharray="3,3"/>'
+      + bars + '</svg></div>';
+  }
+
+  var rowsHtml = enriched.map(function(it) {
+    var sTxt = '\u2014', sCls = 'mon-neu';
+    if (it.surp !== null) {
+      sTxt = (it.surp > 0 ? '+' : '') + (Math.abs(it.surp) >= 100 ? it.surp.toFixed(0) : it.surp.toFixed(2).replace('.', ','));
+      sCls = it.surp > 1e-6 ? 'mon-up' : (it.surp < -1e-6 ? 'mon-dn' : 'mon-neu');
+    }
+    var pxTxt = '\u2014', pxCls = 'mon-neu';
+    if (it.px) {
+      pxTxt = (it.px.chgPct > 0 ? '+' : '') + it.px.chgPct.toFixed(2).replace('.', ',') + '%';
+      pxCls = it.px.chgPct > 0.05 ? 'mon-up' : (it.px.chgPct < -0.05 ? 'mon-dn' : 'mon-neu');
+    }
+    return '<tr>'
+      + '<td style="white-space:nowrap;">' + _fmtIsoBr(it.ev.date) + '</td>'
+      + '<td class="num"><strong>' + _monCalEsc(it.ev.actual || '') + '</strong></td>'
+      + '<td class="num">' + _monCalEsc(it.ev.forecast || '\u2014') + '</td>'
+      + '<td class="num">' + _monCalEsc(it.ev.prev || '\u2014') + '</td>'
+      + '<td class="num ' + sCls + '"><strong>' + sTxt + '</strong></td>'
+      + '<td class="num ' + pxCls + '" title="Varia\u00e7\u00e3o real da PTAX BCB no dia da divulga\u00e7\u00e3o">' + pxTxt + '</td>'
+      + '</tr>';
+  }).join('');
+
+  bodyEl.innerHTML = '<div class="mon-react-kpis">'
+    + '<div class="mon-react-kpi"><div class="l">Divulga\u00e7\u00f5es (6m)</div><div class="v">' + hist.length + '</div></div>'
+    + '<div class="mon-react-kpi"><div class="l">Acima do Consenso</div><div class="v">' + (beatRate !== null ? beatRate + '% (' + beatCnt + '/' + surpList.length + ')' : '\u2014') + '</div></div>'
+    + '<div class="mon-react-kpi"><div class="l">Abaixo do Consenso</div><div class="v">' + (surpList.length ? missCnt + '/' + surpList.length : '\u2014') + '</div></div>'
+    + '<div class="mon-react-kpi"><div class="l">Oscila\u00e7\u00e3o M\u00e9dia PTAX</div><div class="v">' + (avgPtaxMove !== null ? '\u00b1' + avgPtaxMove.toFixed(2).replace('.', ',') + '%' : '\u2014') + '</div></div>'
+    + '</div>'
+    + svgHtml
+    + '<div style="overflow-x:auto;"><table class="mon-tbl"><thead><tr><th>Data</th><th class="num">Atual</th><th class="num">Consenso</th><th class="num">Anterior</th><th class="num">Surpresa</th><th class="num">PTAX D0</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+  modal.hidden = false;
+}
+
+function _initMonitorPhase3() {
+  if (MON_P3_INITED) return;
+  MON_P3_INITED = true;
+  _monLoadPrefs();
+
+  // Sync top buttons
+  var alBtn = document.getElementById('monAlertToggleBtn');
+  function syncAlertBtn() {
+    if (!alBtn) return;
+    alBtn.textContent = MON_ALERT_ENABLED ? '\U0001f514 Alerta 5m/1m: ON' : '\U0001f514 Alerta 5m/1m: OFF';
+    alBtn.classList.toggle('on', MON_ALERT_ENABLED);
+  }
+  syncAlertBtn();
+  if (alBtn) alBtn.onclick = function() {
+    MON_ALERT_ENABLED = !MON_ALERT_ENABLED;
+    _monSavePrefs();
+    syncAlertBtn();
+    if (MON_ALERT_ENABLED) _monPlayBeep('5m');
+  };
+
+  var fBtn = document.getElementById('monFocusLockBtn');
+  if (fBtn) fBtn.onclick = function() {
+    if (MON_FOCUS_UNTIL > 0) _monStopFocusLock();
+    else _monStartFocusLock('Trava manual da mesa', 300);
+  };
+  var fDis = document.getElementById('monFocusDismissBtn');
+  if (fDis) fDis.onclick = _monStopFocusLock;
+
+  var cBtn = document.getElementById('monCompactBtn');
+  function syncCompactBtn() {
+    if (!cBtn) return;
+    cBtn.classList.toggle('on', document.body.classList.contains('mon-compact-mode'));
+  }
+  syncCompactBtn();
+  if (cBtn) cBtn.onclick = function() {
+    document.body.classList.toggle('mon-compact-mode');
+    _monSavePrefs();
+    syncCompactBtn();
+  };
+
+  var kBtn = document.getElementById('monKeysBtn');
+  if (kBtn) kBtn.onclick = function() {
+    var m = document.getElementById('monKeysModal');
+    if (m) m.hidden = !m.hidden;
+  };
+
+  var rkEl = document.getElementById('monRiskPill');
+  if (rkEl) rkEl.onclick = function() {
+    var tabN = document.getElementById('tabNoticias');
+    if (tabN && !tabN.hidden) tabN.click();
+  };
+
+  // Calendar scope tabs
+  document.querySelectorAll('#monCalScopeTabs .mon-btn[data-scope]').forEach(function(b) {
+    b.onclick = function() {
+      MON_CAL_SCOPE = b.dataset.scope || 'today';
+      document.querySelectorAll('#monCalScopeTabs .mon-btn[data-scope]').forEach(function(x) { x.classList.toggle('active', x === b); });
+      MON_LAST_CAL_RENDER_KEY = '';
+      _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
+    };
+  });
+  // Country filter tabs
+  document.querySelectorAll('#monCalCountryFilters .mon-btn[data-cc]').forEach(function(b) {
+    b.onclick = function() {
+      MON_CAL_CC_FILTER = b.dataset.cc || 'all';
+      document.querySelectorAll('#monCalCountryFilters .mon-btn[data-cc]').forEach(function(x) { x.classList.toggle('active', x === b); });
+      MON_LAST_CAL_RENDER_KEY = '';
+      _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
+    };
+  });
+
+  // Delegated click for PREP & REACAO buttons
+  var calBody = document.getElementById('monCalD1Body');
+  if (calBody) {
+    calBody.addEventListener('click', function(ev) {
+      var pBtn = ev.target.closest('[data-mon-prep]');
+      if (pBtn) { _monOpenPrepModal(Number(pBtn.getAttribute('data-mon-prep'))); return; }
+      var rBtn = ev.target.closest('[data-mon-react]');
+      if (rBtn) { _monOpenReactModal(Number(rBtn.getAttribute('data-mon-react'))); return; }
+    });
+  }
+
+  // Modal close buttons + backdrop click
+  ['monPrepModal', 'monReactModal', 'monKeysModal'].forEach(function(mid) {
+    var m = document.getElementById(mid);
+    if (!m) return;
+    m.addEventListener('click', function(ev) {
+      if (ev.target === m || ev.target.closest('[data-close-modal="' + mid + '"]')) m.hidden = true;
+    });
+  });
+
+  // Global desk keyboard shortcuts
+  document.addEventListener('keydown', function(ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ev.target && ev.target.isContentEditable)) return;
+    if (ev.key === 'Escape') {
+      ['monPrepModal', 'monReactModal', 'monKeysModal'].forEach(function(mid) {
+        var m = document.getElementById(mid);
+        if (m) m.hidden = true;
+      });
+      return;
+    }
+    var k = String(ev.key || '').toLowerCase();
+    if (k === '1') { document.getElementById('tabMonitor')?.click(); }
+    else if (k === '2') { document.getElementById('tabMacroBr')?.click(); }
+    else if (k === '3') { document.getElementById('tabBoletim')?.click(); }
+    else if (k === '4') { var tn = document.getElementById('tabNoticias'); if (tn && !tn.hidden) tn.click(); }
+    else if (k === 't') { document.getElementById('themeBtn')?.click(); }
+    else if (k === 'c') { document.getElementById('monCompactBtn')?.click(); }
+    else if (k === 'f') { document.getElementById('monFocusLockBtn')?.click(); }
+    else if (k === 'r') {
+      if (typeof ACTIVE_VIEW !== 'undefined' && ACTIVE_VIEW === 'noticias') document.getElementById('newsRefreshBtn')?.click();
+      else if (typeof _loadMonitorData === 'function') _loadMonitorData();
+    } else if (ev.key === '?') {
+      var km = document.getElementById('monKeysModal');
+      if (km) km.hidden = !km.hidden;
+    }
+  });
+
+  _monTickDeskClocks();
+}
+
 /* ============ Notícias ao Vivo (Render Direto + SSE), Drivers & Brief 08h30 ============ */
 const NEWS_API_BASE = 'https://radar-noticias-f5sv.onrender.com'.replace(/\/+$/, '');
 
