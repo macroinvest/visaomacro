@@ -1454,6 +1454,46 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
 #view-admin #usersTable td {
   vertical-align: middle;
 }
+
+  /* ===== Fase 2: Paineis Institucionais Macro & Carry ===== */
+  .mc-panel { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 15px 17px; margin-top: 12px; }
+  .mc-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 11px; }
+  .mc-panel-h { margin: 0; font-size: 15.5px; font-weight: 750; letter-spacing: -0.01em; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .mc-panel-sub { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+  .mc-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+  @media (max-width: 900px) { .mc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .mc-kpi { background: var(--card-soft); border: 1px solid var(--card-border); border-radius: 10px; padding: 9px 11px; }
+  .mc-kpi .lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .mc-kpi .val { font-size: 17px; font-weight: 750; margin-top: 3px; color: var(--fg); }
+  .mc-kpi .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .mc-pos { color: var(--success) !important; }
+  .mc-neg { color: var(--error) !important; }
+  .mc-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 960px) { .mc-grid-2 { grid-template-columns: 1fr; } }
+  .mc-tbl-wrap { overflow-x: auto; border: 1px solid var(--card-border); border-radius: 10px; }
+  .mc-tbl { width: 100%; border-collapse: collapse; font-size: 12.3px; }
+  .mc-tbl th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); padding: 8px 10px; background: var(--card-soft); border-bottom: 1px solid var(--card-border); white-space: nowrap; }
+  .mc-tbl th.sort-th { cursor: pointer; user-select: none; }
+  .mc-tbl th.sort-th:hover { color: var(--primary); }
+  .mc-tbl td { padding: 7px 10px; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
+  .mc-tbl tr:last-child td { border-bottom: none; }
+  .mc-tbl td.r, .mc-tbl th.r { text-align: right; }
+  .mc-pct-bar { width: 78px; height: 7px; border-radius: 999px; background: var(--card-soft); border: 1px solid var(--card-border); overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .mc-pct-fill { height: 100%; border-radius: 999px; background: var(--primary); }
+  .mc-pct-fill.crowd-hi { background: #16a34a; }
+  .mc-pct-fill.crowd-lo { background: #ef4444; }
+  .mc-pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--card-border); background: var(--card-soft); color: var(--muted); }
+  .mc-pill.buy { background: rgba(22,163,74,.14); color: var(--success); border-color: rgba(22,163,74,.38); }
+  .mc-pill.sell { background: rgba(239,68,68,.14); color: var(--error); border-color: rgba(239,68,68,.38); }
+  .mc-pill.crowd-buy { background: #15803d; color: #fff; border-color: #15803d; }
+  .mc-pill.crowd-sell { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .mc-hm-tbl { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: 11.5px; }
+  .mc-hm-tbl th { font-size: 10.5px; color: var(--muted); font-weight: 700; padding: 4px 5px; text-align: center; }
+  .mc-hm-tbl td { padding: 5px 4px; text-align: center; border-radius: 6px; font-weight: 650; }
+  .mc-hm-yr { text-align: left !important; font-weight: 750; color: var(--fg); padding-left: 6px !important; white-space: nowrap; }
+  .mc-hm-elec { display: inline-block; font-size: 9.5px; font-weight: 800; padding: 0 4px; border-radius: 4px; background: rgba(37,99,235,.16); color: var(--primary); margin-left: 4px; }
+  .mc-hm-foot td { background: var(--card-soft); border-top: 1px solid var(--card-border); font-weight: 700; color: var(--fg); }
+  .mc-svg-box { width: 100%; overflow-x: auto; }
 </style>
 <script>
 (function() {
@@ -1579,7 +1619,7 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
               <span id="carry-score-num" class="carry-score-val num">--</span>
               <span class="muted" style="font-size:13px;font-weight:600;"> / 100</span>
             </div>
-            <span id="carry-dolfut-bias" class="carry-badge neu" style="font-size:11.5px;">Impacto DOLFUT: --</span>
+            <span id="carry-dolfut-bias" class="carry-badge neu" style="font-size:11.5px;">Impacto Dólar Futuro: --</span>
           </div>
           <div class="carry-meter" aria-hidden="true">
             <div class="carry-meter-pin" id="carry-meter-pin" style="left:50%;"></div>
@@ -1637,7 +1677,7 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
     <section id="carry-matrix-sec" class="carry-card">
       <div class="carry-card-hdr">
         <div>
-          <h3 style="margin:0;font-size:17px;font-weight:700;">Matriz Comparativa Brasil × EUA → Efeito no Carry Trade &amp; DOLFUT</h3>
+          <h3 style="margin:0;font-size:17px;font-weight:700;">Matriz Comparativa Brasil × EUA → Efeito no Carry Trade &amp; Dólar Futuro</h3>
           <p class="muted" style="margin:4px 0 0;font-size:13px;">Todos os grandes pilares macroeconômicos lado a lado, traduzidos para a dinâmica de fluxo cambial.</p>
         </div>
       </div>
@@ -1649,7 +1689,7 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
               <th>Brasil</th>
               <th>Estados Unidos</th>
               <th>Diferencial / Relativo</th>
-              <th>Efeito no Carry Trade &amp; DOLFUT</th>
+              <th>Efeito no Carry Trade &amp; Dólar Futuro</th>
             </tr>
           </thead>
           <tbody id="carryMatrixBody"></tbody>
@@ -1698,6 +1738,25 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
       <div id="bridge-juros" class="uni-bridge-card"></div>
       <div id="slot-juros-br" class="uni-country-wrap" data-country="br"></div>
       <div id="slot-juros-us" class="uni-country-wrap" data-country="us"></div>
+  <div id="mcDiBpsPanel" class="mc-panel">
+    <div class="mc-panel-head">
+      <div>
+        <h3 class="mc-panel-h">📈 Curva DI Futuro (bps), Inclinação &amp; Copom Implícito vs. Focus <span id="mcDiAsOf" class="badge"></span></h3>
+        <p class="mc-panel-sub">Abertura (vermelho) e fechamento (verde) das taxas DI1 por vencimento, inclinação da curva e prêmio implícito frente à mediana Focus.</p>
+      </div>
+    </div>
+    <div id="mcDiKpis" class="mc-kpis num"></div>
+    <div class="mc-grid-2">
+      <div>
+        <div class="muted" style="font-size:11.5px;font-weight:700;margin-bottom:6px;">VARIAÇÃO EM PONTOS-BASE (bps) POR VENCIMENTO LÍQUIDO</div>
+        <div id="mcDiBpsChart" class="mc-svg-box"></div>
+      </div>
+      <div>
+        <div class="muted" style="font-size:11.5px;font-weight:700;margin-bottom:6px;">DI IMPLÍCITO vs. MEDIANA FOCUS (SELIC % a.a.)</div>
+        <div id="mcCopomFocusTbl" class="mc-tbl-wrap"></div>
+      </div>
+    </div>
+  </div>
     </section>
 
     <!-- PILAR 4: TRABALHO & ATIVIDADE -->
@@ -1741,6 +1800,96 @@ body.uni-filter-us .uni-country-wrap[data-country="br"] { display: none !importa
       <div id="bridge-risco" class="uni-bridge-card"></div>
       <div id="slot-risco-br" class="uni-country-wrap" data-country="br"></div>
       <div id="slot-risco-us" class="uni-country-wrap" data-country="us"></div>
+  <!-- Painel 2: CFTC COT -->
+  <div id="mcCotPanel" class="mc-panel">
+    <div class="mc-panel-head">
+      <div>
+        <h3 class="mc-panel-h">🌍 CFTC · Posicionamento dos Fundos (COT) <span id="mcCotAsOf" class="badge"></span></h3>
+        <p class="mc-panel-sub">Posição líquida especulativa (Non-Commercials) em % do Open Interest e Percentil de 52 semanas. Acima de 80 ou abaixo de 20 indica posição lotada.</p>
+      </div>
+      <div class="row" style="gap:5px;flex-wrap:wrap;" id="mcCotGroupBtns">
+        <button type="button" class="chip on" data-cotg="ALL">Todos</button>
+        <button type="button" class="chip" data-cotg="Moedas">Moedas</button>
+        <button type="button" class="chip" data-cotg="Juros">Juros</button>
+        <button type="button" class="chip" data-cotg="Ações">Ações</button>
+        <button type="button" class="chip" data-cotg="Commodities">Commodities</button>
+      </div>
+    </div>
+    <div id="mcCotTable" class="mc-tbl-wrap"></div>
+  </div>
+
+  <!-- Painel 3: Estrangeiros B3 + Setor Externo BCB + Fed NY RRP -->
+  <div id="mcFlowsPanel" class="mc-panel">
+    <div class="mc-panel-head">
+      <div>
+        <h3 class="mc-panel-h">💱 Fluxo Estrangeiro B3, Setor Externo BCB &amp; Liquidez Fed NY <span id="mcB3AsOf" class="badge"></span></h3>
+        <p class="mc-panel-sub">Entrada/saída diária de estrangeiros na B3 (D+2 oficial), balança comercial/conta corrente BCB e liquidez ON RRP no Fed de Nova York.</p>
+      </div>
+    </div>
+    <div id="mcFlowsKpis" class="mc-kpis num"></div>
+    <div class="mc-grid-2">
+      <div>
+        <div class="muted" style="font-size:11.5px;font-weight:700;margin-bottom:6px;">ESTRANGEIROS NA B3 — ÚLTIMOS 25 PREGÕES (R$ milhões)</div>
+        <div id="mcB3Chart" class="mc-svg-box"></div>
+      </div>
+      <div>
+        <div class="muted" style="font-size:11.5px;font-weight:700;margin-bottom:6px;">SETOR EXTERNO BCB (12 MESES) &amp; FED NY ON RRP (30 PREGÕES)</div>
+        <div id="mcExtRrpBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel 4: Sazonalidade Dolar PTAX -->
+  <div id="mcSeasonPanel" class="mc-panel">
+    <div class="mc-panel-head">
+      <div>
+        <h3 class="mc-panel-h">📅 Sazonalidade do Dólar (PTAX BCB) — Mês × Ano</h3>
+        <p class="mc-panel-sub">Variação percentual mensal do dólar PTAX oficial (vermelho = dólar subiu / real caiu; verde = dólar caiu). Badge <b>E</b> marca anos eleitorais no Brasil.</p>
+      </div>
+      <div class="row" style="gap:5px;flex-wrap:wrap;">
+        <div class="row" style="gap:4px;" id="mcSeasonYears">
+          <button type="button" class="chip" data-sy="5">5 Anos</button>
+          <button type="button" class="chip on" data-sy="10">10 Anos</button>
+        </div>
+        <div class="row" style="gap:4px;" id="mcSeasonElec">
+          <button type="button" class="chip on" data-se="all">Todos</button>
+          <button type="button" class="chip" data-se="elec">Só Eleição</button>
+          <button type="button" class="chip" data-se="noelec">Sem Eleição</button>
+        </div>
+      </div>
+    </div>
+    <div id="mcSeasonGrid" class="mc-tbl-wrap"></div>
+    <div id="mcSeasonNote" class="muted" style="font-size:12px;margin-top:8px;"></div>
+  </div>
+
+  <!-- Painel 5: Data Explorer -->
+  <div id="mcExplorerPanel" class="mc-panel">
+    <div class="mc-panel-head">
+      <div>
+        <h3 class="mc-panel-h">🔬 Data Explorer — Correlação &amp; Defasagem entre Séries Macro</h3>
+        <p class="mc-panel-sub">Cruze duas séries mensais oficiais (BR &amp; EUA) com cálculo de correlação de Pearson e busca automática da melhor defasagem (-6 a +6 meses).</p>
+      </div>
+      <div class="row" style="gap:6px;flex-wrap:wrap;">
+        <select id="mcExpA" class="input" style="width:auto;padding:5px 8px;font-size:12px;"></select>
+        <button type="button" class="btn sm" id="mcExpSwap" title="Inverter Série A e Série B">⇄</button>
+        <select id="mcExpB" class="input" style="width:auto;padding:5px 8px;font-size:12px;"></select>
+        <select id="mcExpPeriod" class="input" style="width:auto;padding:5px 8px;font-size:12px;">
+          <option value="24">2 Anos</option>
+          <option value="60" selected>5 Anos</option>
+          <option value="120">10 Anos</option>
+        </select>
+        <select id="mcExpLag" class="input" style="width:auto;padding:5px 8px;font-size:12px;">
+          <option value="-6">A 6m antes</option><option value="-5">A 5m antes</option><option value="-4">A 4m antes</option>
+          <option value="-3">A 3m antes</option><option value="-2">A 2m antes</option><option value="-1">A 1m antes</option>
+          <option value="0" selected>Mesmo mês (0m)</option>
+          <option value="1">B 1m antes</option><option value="2">B 2m antes</option><option value="3">B 3m antes</option>
+          <option value="4">B 4m antes</option><option value="5">B 5m antes</option><option value="6">B 6m antes</option>
+        </select>
+      </div>
+    </div>
+    <div id="mcExpKpis" class="mc-kpis num"></div>
+    <div id="mcExpChart" class="mc-svg-box"></div>
+  </div>
     </section>
 
     <!-- PILAR 7: CALENDARIO & EXPLORADOR -->
@@ -6014,6 +6163,9 @@ function _renderBridge(id, badgeCls, badgeTxt, cols, theoryHtml) {
 function buildCarryPillarBridges() {
   const br = window.MACRO_SNAPSHOT || {};
   const us = window.MACRO_EUA_SNAPSHOT || {};
+  if (typeof renderCarryInstitutionalModules === 'function') {
+    try { renderCarryInstitutionalModules(br, us); } catch (e) { console.warn('Macro panels:', e); }
+  }
   const sgs = br.sgs || {};
   const ser = us.series || {};
   const diVerts = (br.di && br.di.vertices) || [];
@@ -6134,6 +6286,586 @@ function buildCarryPillarBridges() {
   );
 }
 
+
+/* ============ Fase 2: Paineis Institucionais Macro & Carry ============ */
+let MC_COT_GROUP = 'ALL', MC_COT_SORT = { col: 'pct52w', dir: -1 };
+let MC_SEASON_YEARS = 10, MC_SEASON_ELEC = 'all';
+let MC_EXP_BOUND = false;
+
+function _mcFmtBr(v, dec = 2, sign = false) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return '--';
+  const n = Number(v);
+  const s = Math.abs(n).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  if (n < 0) return '-' + s;
+  return (sign && n > 0 ? '+' : '') + s;
+}
+function _mcFmtMoneyMi(mi, sign = true) {
+  if (mi === null || mi === undefined || Number.isNaN(Number(mi))) return '--';
+  const n = Number(mi);
+  const pre = n < 0 ? '-R$ ' : (sign && n > 0 ? '+R$ ' : 'R$ ');
+  const a = Math.abs(n);
+  if (a >= 1000) return pre + (a / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' bi';
+  return pre + a.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mi';
+}
+function _mcParseBrDate(s) {
+  if (!s) return null;
+  const m1 = String(s).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (m1) return { y: +m1[3], m: +m1[2], d: +m1[1], ym: `${m1[3]}-${m1[2]}` };
+  const m2 = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m2) return { y: +m2[1], m: +m2[2], d: +m2[3], ym: `${m2[1]}-${m2[2]}` };
+  return null;
+}
+function _mcSparkSvg(vals, stroke = '#2563eb', zeroLine = false, w = 86, h = 24) {
+  if (!vals || vals.length < 2) return '';
+  const lo = Math.min(...vals, zeroLine ? 0 : Infinity);
+  const hi = Math.max(...vals, zeroLine ? 0 : -Infinity);
+  const span = (hi - lo) || 1;
+  const pts = vals.map((v, i) => {
+    const x = (i / (vals.length - 1)) * (w - 4) + 2;
+    const y = h - 3 - ((v - lo) / span) * (h - 6);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const y0 = zeroLine ? (h - 3 - ((0 - lo) / span) * (h - 6)) : null;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="vertical-align:middle;">
+    ${zeroLine ? `<line x1="0" y1="${y0.toFixed(1)}" x2="${w}" y2="${y0.toFixed(1)}" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 2"/>` : ''}
+    <polyline fill="none" stroke="${stroke}" stroke-width="1.6" points="${pts}"/>
+  </svg>`;
+}
+
+function _renderMcDiBps(br) {
+  const di = br.di || {};
+  const verts = Array.isArray(di.vertices) ? di.vertices : [];
+  const kpiEl = $('#mcDiKpis'), chartEl = $('#mcDiBpsChart'), tblEl = $('#mcCopomFocusTbl'), asOfEl = $('#mcDiAsOf');
+  if (!kpiEl || !chartEl || !tblEl) return;
+  if (asOfEl) asOfEl.textContent = di.asOf ? di.asOf : 'Sem dados';
+  if (!verts.length) {
+    kpiEl.innerHTML = '<div class="mc-kpi"><div class="lbl">Curva DI</div><div class="val">--</div></div>';
+    chartEl.innerHTML = '<div class="muted" style="font-size:12px;">Sem vértices DI1 disponíveis.</div>';
+    return;
+  }
+
+  // Seleciona vertices liquidos (todos os jan/XX + top contratos)
+  const janVerts = verts.filter(v => /^jan\//i.test(String(v[0] || '')) && v[1] >= 100);
+  const liquid = verts.filter(v => /^jan\//i.test(String(v[0] || '')) || (Number(v[5]) || 0) >= 80000).slice(0, 14);
+  const vShort = janVerts[0] || verts.find(v => v[1] >= 180) || verts[0];
+  const vLong = janVerts.find(v => v[1] >= 900) || janVerts[janVerts.length - 1] || verts[verts.length - 1];
+  const slopeBps = (vShort && vLong) ? Math.round((Number(vLong[2]) - Number(vShort[2])) * 100) : null;
+  const slopeLbl = slopeBps === null ? '--' : (slopeBps > 20 ? 'Inclinada (Steep)' : (slopeBps < -20 ? 'Invertida' : 'Neutra / Flat'));
+  const totVol = verts.reduce((acc, v) => acc + (Number(v[5]) || 0), 0);
+  const medBps = liquid.length ? (liquid.reduce((a, v) => a + (Number(v[4]) || 0), 0) / liquid.length) : 0;
+
+  kpiEl.innerHTML = `
+    <div class="mc-kpi">
+      <div class="lbl">Inclinação (${esc(vLong[0])} − ${esc(vShort[0])})</div>
+      <div class="val ${slopeBps > 0 ? 'mc-neg' : 'mc-pos'}">${slopeBps === null ? '--' : (slopeBps > 0 ? '+' : '') + slopeBps + ' bps'}</div>
+      <div class="sub">${esc(slopeLbl)}</div>
+    </div>
+    <div class="mc-kpi">
+      <div class="lbl">DI Curto (${esc(vShort[0])})</div>
+      <div class="val">${_mcFmtBr(vShort[2], 2)}%</div>
+      <div class="sub">Var: ${_mcFmtBr(vShort[4], 1, true)} bps</div>
+    </div>
+    <div class="mc-kpi">
+      <div class="lbl">DI Longo (${esc(vLong[0])})</div>
+      <div class="val">${_mcFmtBr(vLong[2], 2)}%</div>
+      <div class="sub">Var: ${_mcFmtBr(vLong[4], 1, true)} bps</div>
+    </div>
+    <div class="mc-kpi">
+      <div class="lbl">Média da Curva / Giro</div>
+      <div class="val ${medBps > 0.5 ? 'mc-neg' : (medBps < -0.5 ? 'mc-pos' : '')}">${_mcFmtBr(medBps, 1, true)} bps</div>
+      <div class="sub">${totVol.toLocaleString('pt-BR')} contratos DI1</div>
+    </div>`;
+
+  // Grafico SVG de barras em bps
+  const W = Math.max(420, liquid.length * 42), H = 178, midY = 92;
+  const maxAbs = Math.max(5, ...liquid.map(v => Math.abs(Number(v[4]) || 0)));
+  const bars = liquid.map((v, i) => {
+    const bps = Number(v[4]) || 0;
+    const x = 18 + i * ((W - 36) / liquid.length);
+    const bw = Math.min(26, ((W - 36) / liquid.length) * 0.65);
+    const bh = Math.max(2, (Math.abs(bps) / maxAbs) * 62);
+    const y = bps >= 0 ? (midY - bh) : midY;
+    const col = bps > 0 ? '#ef4444' : (bps < 0 ? '#16a34a' : '#94a3b8');
+    const txtY = bps >= 0 ? (y - 4) : (y + bh + 11);
+    return `<g>
+      <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}" fill-opacity="0.88">
+        <title>${esc(v[6] || v[0])}: ${_mcFmtBr(v[2], 3)}% (${_mcFmtBr(bps, 1, true)} bps)</title>
+      </rect>
+      <text x="${(x + bw / 2).toFixed(1)}" y="${txtY.toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${_mcFmtBr(bps, 1, true)}</text>
+      <text x="${(x + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.72">${esc(v[0])}</text>
+    </g>`;
+  }).join('');
+  chartEl.innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block;min-width:360px;">
+    <line x1="10" y1="${midY}" x2="${W - 10}" y2="${midY}" stroke="currentColor" stroke-opacity="0.25"/>
+    ${bars}
+  </svg>`;
+
+  // Tabela DI Implicito vs Mediana Focus (Selic)
+  const focusRows = ((br.focus || {}).rows || []).filter(r => String(r.Indicador || '').toLowerCase() === 'selic');
+  const latestFocusDt = focusRows.reduce((m, r) => (r.Data > m ? r.Data : m), '');
+  const selicFocusByYear = {};
+  for (const r of focusRows) {
+    if (r.Data === latestFocusDt && r.DataReferencia) selicFocusByYear[String(r.DataReferencia)] = Number(r.Mediana);
+  }
+  const sgsSelic = (br.sgs && br.sgs.selic && br.sgs.selic.length) ? Number(br.sgs.selic[br.sgs.selic.length - 1][1]) : null;
+  const years = Object.keys(selicFocusByYear).sort().slice(0, 4);
+  const cmpRows = years.map(yr => {
+    const nxtJan = `jan/${String(Number(yr) + 1).slice(-2)}`;
+    const diV = verts.find(v => String(v[0] || '').toLowerCase() === nxtJan);
+    const foc = selicFocusByYear[yr];
+    const diTaxa = diV ? Number(diV[2]) : null;
+    const premioBps = (diTaxa !== null && !Number.isNaN(foc)) ? Math.round((diTaxa - foc) * 100) : null;
+    return `<tr>
+      <td><b>${esc(yr)}</b></td>
+      <td class="r num">${_mcFmtBr(foc, 2)}%</td>
+      <td class="r num">${diV ? `${_mcFmtBr(diTaxa, 2)}% <span class="muted">(${esc(diV[0])})</span>` : '--'}</td>
+      <td class="r num ${premioBps > 15 ? 'mc-neg' : (premioBps < -15 ? 'mc-pos' : '')}">${premioBps === null ? '--' : (premioBps > 0 ? '+' : '') + premioBps + ' bps'}</td>
+    </tr>`;
+  }).join('');
+  tblEl.innerHTML = `<table class="mc-tbl">
+    <thead><tr><th>Horizonte</th><th class="r">Focus Selic</th><th class="r">DI Implícito</th><th class="r">Prêmio Mercado</th></tr></thead>
+    <tbody>
+      <tr><td><b>Selic Atual</b></td><td class="r num">${_mcFmtBr(sgsSelic, 2)}%</td><td class="r num muted">Meta BCB</td><td class="r num muted">${latestFocusDt ? 'Focus ' + esc(latestFocusDt) : ''}</td></tr>
+      ${cmpRows || '<tr><td colspan="4" class="muted">Sem projeções Focus disponíveis.</td></tr>'}
+    </tbody>
+  </table>`;
+}
+
+function _renderMcCot(us) {
+  const cot = us.cftcCot || {};
+  const rows = Array.isArray(cot.rows) ? cot.rows : [];
+  const tblEl = $('#mcCotTable'), asOfEl = $('#mcCotAsOf');
+  if (!tblEl) return;
+  if (asOfEl) asOfEl.textContent = cot.asOf ? `Posição de ${cot.asOf}` : 'Sem dados';
+  if (!rows.length) {
+    tblEl.innerHTML = '<div class="muted" style="padding:14px;font-size:12.5px;">Dados CFTC COT indisponíveis no snapshot atual.</div>';
+    return;
+  }
+  const filtrados = rows.filter(r => MC_COT_GROUP === 'ALL' || r.group === MC_COT_GROUP).slice();
+  const { col, dir } = MC_COT_SORT;
+  filtrados.sort((a, b) => {
+    const va = a[col], vb = b[col];
+    if (typeof va === 'string') return va.localeCompare(vb) * dir;
+    return ((Number(va) || 0) - (Number(vb) || 0)) * dir;
+  });
+
+  const thSort = (key, label, cls = '') => {
+    const arr = MC_COT_SORT.col === key ? (MC_COT_SORT.dir > 0 ? ' ▴' : ' ▾') : '';
+    return `<th class="sort-th ${cls}" data-cotsort="${key}">${label}${arr}</th>`;
+  };
+
+  tblEl.innerHTML = `<table class="mc-tbl">
+    <thead><tr>
+      ${thSort('name', 'Mercado')}
+      ${thSort('group', 'Classe')}
+      ${thSort('openInterest', 'Open Interest', 'r')}
+      ${thSort('netPctOi', 'Líquida % OI', 'r')}
+      ${thSort('weekChgPp', 'Semana (p.p.)', 'r')}
+      ${thSort('pct52w', 'Percentil 52s')}
+      <th>26s</th>
+      <th>Viés</th>
+    </tr></thead>
+    <tbody>
+      ${filtrados.map(r => {
+        const pct = Number(r.pct52w) || 0;
+        const fillCls = pct >= 80 ? 'crowd-hi' : (pct <= 20 ? 'crowd-lo' : '');
+        const bCls = r.bias === 'Comprado Lotado' ? 'crowd-buy'
+                   : r.bias === 'Vendido Lotado' ? 'crowd-sell'
+                   : r.bias === 'Comprado' ? 'buy'
+                   : r.bias === 'Vendido' ? 'sell' : '';
+        const hVals = (r.history || []).map(p => Number(p[1]) || 0);
+        const spCol = r.netPctOi >= 0 ? '#16a34a' : '#ef4444';
+        return `<tr>
+          <td><b>${esc(r.name)}</b> <span class="muted num" style="font-size:11px;">${esc(r.code)}</span></td>
+          <td class="muted">${esc(r.group)}</td>
+          <td class="r num">${Number(r.openInterest || 0).toLocaleString('pt-BR')}<div class="muted" style="font-size:10.5px;">${_mcFmtBr(r.oiChg, 0, true)}</div></td>
+          <td class="r num ${r.netPctOi > 0 ? 'mc-pos' : (r.netPctOi < 0 ? 'mc-neg' : '')}" style="font-weight:750;">${_mcFmtBr(r.netPctOi, 1, true)}%</td>
+          <td class="r num ${r.weekChgPp > 0 ? 'mc-pos' : (r.weekChgPp < 0 ? 'mc-neg' : '')}">${_mcFmtBr(r.weekChgPp, 1, true)}</td>
+          <td class="num"><span class="mc-pct-bar"><span class="mc-pct-fill ${fillCls}" style="width:${Math.max(4, pct)}%;"></span></span><b>${pct}</b></td>
+          <td>${_mcSparkSvg(hVals, spCol, true, 74, 22)}</td>
+          <td><span class="mc-pill ${bCls}">${esc(r.bias)}</span></td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  </table>`;
+
+  tblEl.querySelectorAll('[data-cotsort]').forEach(th => {
+    th.onclick = () => {
+      const k = th.dataset.cotsort;
+      MC_COT_SORT = { col: k, dir: (MC_COT_SORT.col === k ? -MC_COT_SORT.dir : -1) };
+      _renderMcCot(us);
+    };
+  });
+}
+
+function _renderMcFlows(br, us) {
+  const b3 = br.b3_fluxo || {};
+  const ext = br.externo_bcb || {};
+  const rrp = us.nyfedRrp || {};
+  const kpiEl = $('#mcFlowsKpis'), chartEl = $('#mcB3Chart'), extEl = $('#mcExtRrpBox'), asOfEl = $('#mcB3AsOf');
+  if (!kpiEl || !chartEl || !extEl) return;
+  if (asOfEl) asOfEl.textContent = b3.lastDateBr ? `B3 ${b3.lastDateBr}` : '';
+
+  const last = b3.lastDay || {};
+  const est = last.estrangeiro;
+  const mes = b3.monthSum;
+  const s20 = b3.sum20d;
+  const tagDir = v => (v === null || v === undefined) ? '' : (Number(v) >= 0 ? 'ENTRADA' : 'SAÍDA');
+
+  kpiEl.innerHTML = `
+    <div class="mc-kpi">
+      <div class="lbl">Estrangeiro · Último Pregão</div>
+      <div class="val ${est >= 0 ? 'mc-pos' : 'mc-neg'}">${_mcFmtMoneyMi(est)}</div>
+      <div class="sub">${esc(b3.lastDateBr || '--')} · ${tagDir(est)}</div>
+    </div>
+    <div class="mc-kpi">
+      <div class="lbl">Estrangeiro · Acum. Mês</div>
+      <div class="val ${mes >= 0 ? 'mc-pos' : 'mc-neg'}">${_mcFmtMoneyMi(mes)}</div>
+      <div class="sub">${tagDir(mes)} no mês</div>
+    </div>
+    <div class="mc-kpi">
+      <div class="lbl">Estrangeiro · 20 Pregões</div>
+      <div class="val ${s20 >= 0 ? 'mc-pos' : 'mc-neg'}">${_mcFmtMoneyMi(s20)}</div>
+      <div class="sub">Inst: ${_mcFmtMoneyMi(last.institucional)} · PF: ${_mcFmtMoneyMi(last.pf)}</div>
+    </div>
+    <div class="mc-kpi">
+      <div class="lbl">Fed NY · Reverse Repo (RRP)</div>
+      <div class="val">${rrp.lastBi !== undefined ? 'US$ ' + _mcFmtBr(rrp.lastBi, 2) + ' bi' : '--'}</div>
+      <div class="sub">5d: ${rrp.chg5dBi !== undefined ? _mcFmtBr(rrp.chg5dBi, 2, true) + ' bi' : '--'} ${rrp.asOf ? '· ' + esc(rrp.asOf) : ''}</div>
+    </div>`;
+
+  // Grafico de barras B3 25 dias
+  const days = (b3.days || []).slice(0, 25).reverse();
+  if (days.length) {
+    const W = 500, H = 162, midY = 82;
+    const maxA = Math.max(500, ...days.map(d => Math.abs(Number(d.estrangeiro) || 0)));
+    const step = (W - 24) / days.length;
+    const bw = Math.max(6, step * 0.68);
+    const bars = days.map((d, i) => {
+      const v = Number(d.estrangeiro) || 0;
+      const bh = Math.max(2, (Math.abs(v) / maxA) * 62);
+      const x = 12 + i * step;
+      const y = v >= 0 ? (midY - bh) : midY;
+      const col = v >= 0 ? '#16a34a' : '#ef4444';
+      const lbl = (i === 0 || i === days.length - 1 || i % 5 === 0) ? `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.68">${esc((d.dateBr || '').slice(0, 5))}</text>` : '';
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${col}" fill-opacity="0.88"><title>${esc(d.dateBr)}: ${_mcFmtMoneyMi(v)}</title></rect>${lbl}`;
+    }).join('');
+    chartEl.innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block;">
+      <line x1="8" y1="${midY}" x2="${W - 8}" y2="${midY}" stroke="currentColor" stroke-opacity="0.25"/>
+      ${bars}
+    </svg>`;
+  } else {
+    chartEl.innerHTML = '<div class="muted" style="font-size:12px;">Sem histórico diário B3 disponível.</div>';
+  }
+
+  // Tabela resumo Setor Externo BCB + Sparkline RRP
+  const sum12 = arr => Array.isArray(arr) ? arr.slice(-12).reduce((a, p) => a + (Number(p[1]) || 0), 0) : null;
+  const lastPt = arr => (Array.isArray(arr) && arr.length) ? arr[arr.length - 1] : null;
+  const com12 = sum12(ext.comercial), cc12 = sum12(ext.conta_corrente);
+  const comL = lastPt(ext.comercial), ccL = lastPt(ext.conta_corrente);
+  const rrpVals = (rrp.series || []).map(p => Number(p[1]) || 0);
+  extEl.innerHTML = `<div class="mc-tbl-wrap"><table class="mc-tbl">
+    <thead><tr><th>Fluxo / Liquidez</th><th class="r">Último Dado</th><th class="r">Acum. 12m / Tend.</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Balança Comercial (BCB)</b></td>
+        <td class="r num ${comL && comL[1] >= 0 ? 'mc-pos' : 'mc-neg'}">${comL ? 'US$ ' + _mcFmtBr(comL[1] / 1000, 2, true) + ' bi' : '--'} <span class="muted" style="font-size:10.5px;">${comL ? esc(comL[0].slice(3)) : ''}</span></td>
+        <td class="r num ${com12 >= 0 ? 'mc-pos' : 'mc-neg'}">${com12 !== null ? 'US$ ' + _mcFmtBr(com12 / 1000, 1, true) + ' bi' : '--'}</td>
+      </tr>
+      <tr>
+        <td><b>Transações Correntes (BCB)</b></td>
+        <td class="r num ${ccL && ccL[1] >= 0 ? 'mc-pos' : 'mc-neg'}">${ccL ? 'US$ ' + _mcFmtBr(ccL[1] / 1000, 2, true) + ' bi' : '--'} <span class="muted" style="font-size:10.5px;">${ccL ? esc(ccL[0].slice(3)) : ''}</span></td>
+        <td class="r num ${cc12 >= 0 ? 'mc-pos' : 'mc-neg'}">${cc12 !== null ? 'US$ ' + _mcFmtBr(cc12 / 1000, 1, true) + ' bi' : '--'}</td>
+      </tr>
+      <tr>
+        <td><b>Fed NY · ON RRP (30d)</b></td>
+        <td class="r num">${rrp.lastBi !== undefined ? 'US$ ' + _mcFmtBr(rrp.lastBi, 2) + ' bi' : '--'}</td>
+        <td class="r">${_mcSparkSvg(rrpVals, '#2563eb', false, 88, 22)}</td>
+      </tr>
+    </tbody>
+  </table></div>`;
+}
+
+function _renderMcSeasonality(br) {
+  const pts = ((br.sgs || {}).ptax) || [];
+  const gridEl = $('#mcSeasonGrid'), noteEl = $('#mcSeasonNote');
+  if (!gridEl) return;
+  if (pts.length < 30) {
+    gridEl.innerHTML = '<div class="muted" style="padding:14px;font-size:12px;">Histórico PTAX insuficiente para sazonalidade.</div>';
+    return;
+  }
+  // Pega o ultimo fechamento PTAX de cada mes (YYYY-MM)
+  const monthClose = new Map();
+  for (const [dtStr, val] of pts) {
+    const p = _mcParseBrDate(dtStr);
+    const v = Number(val);
+    if (!p || Number.isNaN(v)) continue;
+    monthClose.set(p.ym, { y: p.y, m: p.m, v });
+  }
+  const sortedYm = Array.from(monthClose.keys()).sort();
+  const byYear = new Map();
+  for (let i = 1; i < sortedYm.length; i++) {
+    const prev = monthClose.get(sortedYm[i - 1]);
+    const cur = monthClose.get(sortedYm[i]);
+    if (!prev || !cur || !prev.v) continue;
+    const chg = ((cur.v / prev.v) - 1) * 100;
+    if (!byYear.has(cur.y)) byYear.set(cur.y, {});
+    byYear.get(cur.y)[cur.m] = chg;
+  }
+  const allYears = Array.from(byYear.keys()).sort((a, b) => b - a);
+  const curYear = allYears[0];
+  const isElecYear = y => (y % 4 === 2); // 2018, 2022, 2026...
+  let years = allYears.slice(0, MC_SEASON_YEARS + 1);
+  if (MC_SEASON_ELEC === 'elec') years = allYears.filter(isElecYear);
+  else if (MC_SEASON_ELEC === 'noelec') years = allYears.filter(y => !isElecYear(y)).slice(0, MC_SEASON_YEARS);
+
+  const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const cellBg = v => {
+    const a = Math.min(1, Math.abs(v) / 6.5);
+    if (v > 0.05) return `background:rgba(239,68,68,${(0.10 + a * 0.42).toFixed(2)});color:var(--fg);`;
+    if (v < -0.05) return `background:rgba(22,163,74,${(0.10 + a * 0.42).toFixed(2)});color:var(--fg);`;
+    return 'background:var(--card-soft);color:var(--muted);';
+  };
+  const stats = meses.map((_, idx) => {
+    const m = idx + 1;
+    const vals = years.filter(y => y !== curYear).map(y => byYear.get(y)[m]).filter(v => v !== undefined);
+    if (!vals.length) return { avg: null, med: null, upPct: null };
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const s = vals.slice().sort((a, b) => a - b);
+    const med = s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+    const upPct = Math.round((vals.filter(v => v > 0).length / vals.length) * 100);
+    return { avg, med, upPct, mName: meses[idx] };
+  });
+
+  gridEl.innerHTML = `<table class="mc-hm-tbl num">
+    <thead><tr><th style="text-align:left;padding-left:6px;">Ano</th>${meses.map(m => `<th>${m}</th>`).join('')}<th>Ano</th></tr></thead>
+    <tbody>
+      ${years.map(y => {
+        const row = byYear.get(y) || {};
+        let comp = 1;
+        const tds = meses.map((_, idx) => {
+          const v = row[idx + 1];
+          if (v === undefined) return '<td class="muted">--</td>';
+          comp *= (1 + v / 100);
+          return `<td style="${cellBg(v)}">${_mcFmtBr(v, 1, true)}%</td>`;
+        }).join('');
+        const yChg = (comp - 1) * 100;
+        return `<tr>
+          <td class="mc-hm-yr">${y}${isElecYear(y) ? '<span class="mc-hm-elec" title="Ano de eleição presidencial no Brasil">E</span>' : ''}</td>
+          ${tds}
+          <td style="${cellBg(yChg)}font-weight:750;">${_mcFmtBr(yChg, 1, true)}%</td>
+        </tr>`;
+      }).join('')}
+      <tr class="mc-hm-foot">
+        <td class="mc-hm-yr">Média</td>
+        ${stats.map(s => `<td class="${s.avg > 0 ? 'mc-neg' : (s.avg < 0 ? 'mc-pos' : '')}">${s.avg === null ? '--' : _mcFmtBr(s.avg, 1, true) + '%'}</td>`).join('')}
+        <td></td>
+      </tr>
+      <tr class="mc-hm-foot">
+        <td class="mc-hm-yr">Alta %</td>
+        ${stats.map(s => `<td>${s.upPct === null ? '--' : s.upPct + '%'}</td>`).join('')}
+        <td></td>
+      </tr>
+    </tbody>
+  </table>`;
+
+  const validS = stats.filter(s => s.avg !== null).sort((a, b) => b.avg - a.avg);
+  if (noteEl && validS.length >= 2) {
+    const topUp = validS.slice(0, 2).map(s => `<b>${s.mName}</b> (${_mcFmtBr(s.avg, 2, true)}%)`).join(' e ');
+    const topDn = validS.slice(-2).reverse().map(s => `<b>${s.mName}</b> (${_mcFmtBr(s.avg, 2, true)}%)`).join(' e ');
+    noteEl.innerHTML = `Padrão histórico (excluindo ano em curso): maiores altas médias do dólar em ${topUp}; maiores alívios em ${topDn}.`;
+  }
+}
+
+function _buildMonthlyMap(pts, mode = 'last') {
+  const m = new Map();
+  if (!Array.isArray(pts)) return m;
+  for (const [dtStr, val] of pts) {
+    const p = _mcParseBrDate(dtStr);
+    const v = Number(val);
+    if (!p || Number.isNaN(v)) continue;
+    m.set(p.ym, v);
+  }
+  if (mode === 'pct') {
+    const out = new Map();
+    const ks = Array.from(m.keys()).sort();
+    for (let i = 1; i < ks.length; i++) {
+      const a = m.get(ks[i - 1]), b = m.get(ks[i]);
+      if (a) out.set(ks[i], ((b / a) - 1) * 100);
+    }
+    return out;
+  }
+  return m;
+}
+function _shiftYm(ym, delta) {
+  const [y, m] = ym.split('-').map(Number);
+  const tot = y * 12 + (m - 1) + delta;
+  const ny = Math.floor(tot / 12), nm = (tot % 12) + 1;
+  return `${ny}-${String(nm).padStart(2, '0')}`;
+}
+function _pearson(xs, ys) {
+  const n = xs.length;
+  if (n < 6) return null;
+  const mx = xs.reduce((a, b) => a + b, 0) / n;
+  const my = ys.reduce((a, b) => a + b, 0) / n;
+  let num = 0, dx = 0, dy = 0;
+  for (let i = 0; i < n; i++) {
+    const ax = xs[i] - mx, ay = ys[i] - my;
+    num += ax * ay; dx += ax * ax; dy += ay * ay;
+  }
+  return (dx > 0 && dy > 0) ? (num / Math.sqrt(dx * dy)) : null;
+}
+
+function _renderMcExplorer(br, us) {
+  const selA = $('#mcExpA'), selB = $('#mcExpB'), selP = $('#mcExpPeriod'), selL = $('#mcExpLag');
+  const kpiEl = $('#mcExpKpis'), chartEl = $('#mcExpChart');
+  if (!selA || !selB || !kpiEl || !chartEl) return;
+
+  const sgs = br.sgs || {}, ext = br.externo_bcb || {}, ser = us.series || {};
+  const catalog = {
+    ptax_pct: { label: 'Dólar PTAX (Var. % mensal)', map: _buildMonthlyMap(sgs.ptax, 'pct'), unit: '%' },
+    ptax:     { label: 'Dólar PTAX (R$ fim de mês)', map: _buildMonthlyMap(sgs.ptax), unit: 'R$' },
+    selic:    { label: 'Selic Meta (% a.a.)', map: _buildMonthlyMap(sgs.selic), unit: '%' },
+    ipca:     { label: 'IPCA Mensal (%)', map: _buildMonthlyMap(sgs.ipca), unit: '%' },
+    ipca12:   { label: 'IPCA 12 Meses (%)', map: _buildMonthlyMap(sgs.ipca12), unit: '%' },
+    divida:   { label: 'Dívida Bruta BR (% PIB)', map: _buildMonthlyMap(sgs.divida), unit: '%' },
+    comercial:{ label: 'Balança Comercial BCB (US$ mi)', map: _buildMonthlyMap(ext.comercial), unit: 'US$ mi' },
+    cc:       { label: 'Transações Correntes BCB (US$ mi)', map: _buildMonthlyMap(ext.conta_corrente), unit: 'US$ mi' },
+    dxy:      { label: 'Índice DXY (EUA)', map: _buildMonthlyMap(ser.dxy), unit: 'pts' },
+    dxy_pct:  { label: 'Índice DXY (Var. % mensal)', map: _buildMonthlyMap(ser.dxy, 'pct'), unit: '%' },
+    us10y:    { label: 'Treasury 10Y EUA (% a.a.)', map: _buildMonthlyMap(ser.us10y), unit: '%' },
+    vix:      { label: 'VIX Volatilidade (pts)', map: _buildMonthlyMap(ser.vix), unit: 'pts' },
+    cpi_us:   { label: 'CPI 12m EUA (%)', map: _buildMonthlyMap(ser.cpi_yoy), unit: '%' }
+  };
+
+  if (!selA.options.length) {
+    const opts = Object.entries(catalog).map(([k, o]) => `<option value="${k}">${esc(o.label)}</option>`).join('');
+    selA.innerHTML = opts; selB.innerHTML = opts;
+    selA.value = 'dxy_pct'; selB.value = 'ptax_pct';
+  }
+
+  const runCalc = () => {
+    const aObj = catalog[selA.value], bObj = catalog[selB.value];
+    const maxMonths = Number(selP.value) || 60;
+    const lag = Number(selL.value) || 0;
+    const collectPairs = lg => {
+      const yms = Array.from(bObj.map.keys()).sort().slice(-maxMonths);
+      const pairs = [];
+      for (const ymB of yms) {
+        const ymA = _shiftYm(ymB, lg);
+        if (aObj.map.has(ymA) && bObj.map.has(ymB)) pairs.push({ ym: ymB, a: aObj.map.get(ymA), b: bObj.map.get(ymB) });
+      }
+      return pairs;
+    };
+    const pairs = collectPairs(lag);
+    const r = _pearson(pairs.map(p => p.a), pairs.map(p => p.b));
+
+    let bestLag = 0, bestR = 0;
+    for (let lg = -6; lg <= 6; lg++) {
+      const ps = collectPairs(lg);
+      const rl = _pearson(ps.map(p => p.a), ps.map(p => p.b));
+      if (rl !== null && Math.abs(rl) > Math.abs(bestR)) { bestR = rl; bestLag = lg; }
+    }
+    const rTxt = r === null ? 'Amostra curta (<6m)'
+               : Math.abs(r) >= 0.65 ? (r > 0 ? 'Forte positiva' : 'Forte inversa')
+               : Math.abs(r) >= 0.35 ? (r > 0 ? 'Moderada positiva' : 'Moderada inversa') : 'Fraca / sem padrão';
+    const lagLbl = bestLag === 0 ? 'Mesmo mês' : (bestLag < 0 ? `A ${Math.abs(bestLag)}m antes` : `B ${bestLag}m antes`);
+
+    kpiEl.innerHTML = `
+      <div class="mc-kpi">
+        <div class="lbl">Correlação (Pearson)</div>
+        <div class="val ${r !== null && r > 0.3 ? 'mc-pos' : (r !== null && r < -0.3 ? 'mc-neg' : '')}">${r === null ? '--' : _mcFmtBr(r, 2, true)}</div>
+        <div class="sub">${esc(rTxt)}</div>
+      </div>
+      <div class="mc-kpi">
+        <div class="lbl">Meses Comparados</div>
+        <div class="val">${pairs.length}</div>
+        <div class="sub">${pairs.length ? `${pairs[0].ym} → ${pairs[pairs.length - 1].ym}` : '--'}</div>
+      </div>
+      <div class="mc-kpi">
+        <div class="lbl">Defasagem Mais Forte</div>
+        <div class="val">${bestR ? _mcFmtBr(bestR, 2, true) : '--'}</div>
+        <div class="sub">${esc(lagLbl)} ${bestLag !== lag ? `<button type="button" class="btn sm" id="mcExpApplyBest" style="padding:1px 6px;font-size:10.5px;margin-left:4px;">Usar</button>` : '(ativa)'}</div>
+      </div>
+      <div class="mc-kpi">
+        <div class="lbl">Último Ponto</div>
+        <div class="val" style="font-size:13.5px;">A: ${pairs.length ? _mcFmtBr(pairs[pairs.length - 1].a, 2) : '--'}</div>
+        <div class="sub">B: ${pairs.length ? _mcFmtBr(pairs[pairs.length - 1].b, 2) : '--'}</div>
+      </div>`;
+
+    const applyBtn = $('#mcExpApplyBest');
+    if (applyBtn) applyBtn.onclick = () => { selL.value = String(bestLag); runCalc(); };
+
+    if (pairs.length < 4) {
+      chartEl.innerHTML = '<div class="muted" style="font-size:12px;padding:12px;">Poucos meses em comum para traçar o gráfico. Aumente o período ou troque uma série.</div>';
+      return;
+    }
+    const W = 720, H = 185, padL = 34, padR = 34, padT = 16, padB = 26;
+    const minA = Math.min(...pairs.map(p => p.a)), maxA = Math.max(...pairs.map(p => p.a));
+    const minB = Math.min(...pairs.map(p => p.b)), maxB = Math.max(...pairs.map(p => p.b));
+    const spanA = (maxA - minA) || 1, spanB = (maxB - minB) || 1;
+    const xAt = i => padL + (i / (pairs.length - 1)) * (W - padL - padR);
+    const yA = v => H - padB - ((v - minA) / spanA) * (H - padT - padB);
+    const yB = v => H - padB - ((v - minB) / spanB) * (H - padT - padB);
+    const ptsA = pairs.map((p, i) => `${xAt(i).toFixed(1)},${yA(p.a).toFixed(1)}`).join(' ');
+    const ptsB = pairs.map((p, i) => `${xAt(i).toFixed(1)},${yB(p.b).toFixed(1)}`).join(' ');
+    const xLbls = [0, Math.floor(pairs.length / 2), pairs.length - 1].map(i =>
+      `<text x="${xAt(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.65">${esc(pairs[i].ym)}</text>`
+    ).join('');
+    chartEl.innerHTML = `
+      <div class="row" style="gap:14px;font-size:12px;margin-bottom:4px;">
+        <span style="color:#2563eb;font-weight:700;">▬ Série A: ${esc(aObj.label)}</span>
+        <span style="color:#f59e0b;font-weight:700;">▬ Série B: ${esc(bObj.label)}</span>
+      </div>
+      <svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block;">
+        <polyline fill="none" stroke="#2563eb" stroke-width="2" points="${ptsA}"/>
+        <polyline fill="none" stroke="#f59e0b" stroke-width="2" points="${ptsB}"/>
+        ${xLbls}
+      </svg>`;
+  };
+
+  if (!MC_EXP_BOUND) {
+    MC_EXP_BOUND = true;
+    selA.onchange = selB.onchange = selP.onchange = selL.onchange = runCalc;
+    const sw = $('#mcExpSwap');
+    if (sw) sw.onclick = () => {
+      const tmp = selA.value; selA.value = selB.value; selB.value = tmp;
+      selL.value = String(-(Number(selL.value) || 0));
+      runCalc();
+    };
+  }
+  runCalc();
+}
+
+function renderCarryInstitutionalModules(br, us) {
+  _renderMcDiBps(br || {});
+  _renderMcCot(us || {});
+  _renderMcFlows(br || {}, us || {});
+  _renderMcSeasonality(br || {});
+  _renderMcExplorer(br || {}, us || {});
+
+  document.querySelectorAll('#mcCotGroupBtns .chip').forEach(b => {
+    b.onclick = () => {
+      MC_COT_GROUP = b.dataset.cotg || 'ALL';
+      document.querySelectorAll('#mcCotGroupBtns .chip').forEach(x => x.classList.toggle('on', x === b));
+      _renderMcCot(window.MACRO_EUA_SNAPSHOT || {});
+    };
+  });
+  document.querySelectorAll('#mcSeasonYears .chip').forEach(b => {
+    b.onclick = () => {
+      MC_SEASON_YEARS = Number(b.dataset.sy) || 10;
+      document.querySelectorAll('#mcSeasonYears .chip').forEach(x => x.classList.toggle('on', x === b));
+      _renderMcSeasonality(window.MACRO_SNAPSHOT || {});
+    };
+  });
+  document.querySelectorAll('#mcSeasonElec .chip').forEach(b => {
+    b.onclick = () => {
+      MC_SEASON_ELEC = b.dataset.se || 'all';
+      document.querySelectorAll('#mcSeasonElec .chip').forEach(x => x.classList.toggle('on', x === b));
+      _renderMcSeasonality(window.MACRO_SNAPSHOT || {});
+    };
+  });
+}
 
 function buildCarryChart() {
   const box = $('#carryChartBox');
