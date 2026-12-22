@@ -2671,12 +2671,11 @@ body.mon-compact-mode #view-monitor .mon-b3-grid{gap:8px}
                 <th class="num" style="width:68px;">Atual</th>
                 <th class="num" style="width:68px;">Proj.</th>
                 <th class="num" style="width:68px;">Ant.</th>
-                <th class="wdo-col">D&oacute;lar</th>
                 <th style="width:94px;text-align:right;">Mesa</th>
               </tr>
             </thead>
             <tbody id="monCalD1Body">
-              <tr><td colspan="9" style="text-align:center;padding:18px;opacity:0.7;">Carregando calend&aacute;rio D-1...</td></tr>
+              <tr><td colspan="8" style="text-align:center;padding:18px;opacity:0.7;">Carregando calend&aacute;rio D-1...</td></tr>
             </tbody>
           </table>
         </div>
@@ -2719,12 +2718,11 @@ body.mon-compact-mode #view-monitor .mon-b3-grid{gap:8px}
                 <th class="num" style="width:68px;">Atual</th>
                 <th class="num" style="width:68px;">Proj.</th>
                 <th class="num" style="width:68px;">Ant.</th>
-                <th class="wdo-col">D&oacute;lar</th>
                 <th style="width:94px;text-align:right;">Mesa</th>
               </tr>
             </thead>
             <tbody id="monCalLiveBody">
-              <tr><td colspan="9" style="text-align:center;padding:18px;opacity:0.7;">Carregando agenda ao vivo...</td></tr>
+              <tr><td colspan="8" style="text-align:center;padding:18px;opacity:0.7;">Carregando agenda ao vivo...</td></tr>
             </tbody>
           </table>
         </div>
@@ -9229,7 +9227,7 @@ var MON_LAST_LIVE_KEY = '';
 
 function _monBuildCalTableRows(list, srcTag, notes, emptyMsg) {
   if (!list.length) {
-    return '<tr><td colspan="9" style="text-align:center;padding:18px;opacity:0.72;">' + emptyMsg + '</td></tr>';
+    return '<tr><td colspan="8" style="text-align:center;padding:18px;opacity:0.72;">' + emptyMsg + '</td></tr>';
   }
   var htmlRows = '';
   var lastDateShown = '';
@@ -9238,7 +9236,7 @@ function _monBuildCalTableRows(list, srcTag, notes, emptyMsg) {
     if (ev.date && ev.date !== lastDateShown) {
       lastDateShown = ev.date;
       var dtTitle = (typeof _fmtPtFullDateJs === 'function') ? _fmtPtFullDateJs(ev.date) : _fmtIsoBr(ev.date);
-      htmlRows += '<tr class="mon-cal-date-row"><td colspan="9">' + _monCalEsc(dtTitle) + '</td></tr>';
+      htmlRows += '<tr class="mon-cal-date-row"><td colspan="8">' + _monCalEsc(dtTitle) + '</td></tr>';
     }
     var impLow = String(ev.impact || '').toLowerCase();
     var isHigh = (ev.stars === 3 || impLow === 'high' || impLow === 'alto');
@@ -9288,7 +9286,7 @@ function _monBuildCalTableRows(list, srcTag, notes, emptyMsg) {
       + '<td>' + (typeof _monFlagSvg === 'function' ? _monFlagSvg(_monNormCountry(ev.country)) : _monCalEsc(ev.country || '')) + '</td>'
       + '<td style="font-weight:600;">' + titleHtml + '</td>'
       + '<td class="imp-col">' + starsHtml + '</td>'
-      + actTd + fcTd + prTd + wdoTd + actBtns
+      + actTd + fcTd + prTd + actBtns
       + '</tr>';
   }
   return htmlRows;
@@ -9333,7 +9331,7 @@ function _renderMonitorCalMaster(calD1, br, us) {
     }
     if (d1Badge) d1Badge.textContent = (_fmtIsoBr(d1Iso) || 'D-1') + ' \u2022 ' + d1Rel + '/' + d1Tot + ' divulgados';
     var d1Key = MON_CAL_IMP_FILTER + '|' + d1Iso + '|' + d1Filt.length + '|' + d1Rel + '|' + noteCount;
-    if (d1Key !== MON_LAST_D1_KEY || !d1Body.children.length || d1Body.querySelector('td[colspan="9"]')) {
+    if (d1Key !== MON_LAST_D1_KEY || !d1Body.children.length || d1Body.querySelector('td[colspan="8"]')) {
       MON_LAST_D1_KEY = d1Key;
       MON_CAL_D1_LIST = d1Filt;
       d1Body.innerHTML = _monBuildCalTableRows(d1Filt, 'd1', notes, 'Nenhum evento D-1 para o filtro selecionado.');
@@ -9379,7 +9377,7 @@ function _renderMonitorCalMaster(calD1, br, us) {
     }
     if (liveBadge) liveBadge.textContent = lLabel + ' \u2022 ' + lRel + '/' + lTot + ' divulgados';
     var lKey = MON_CAL_SCOPE + '|' + MON_CAL_LIVE_IMP + '|' + MON_CAL_CC_FILTER + '|' + lFilt.length + '|' + lRel + '|' + noteCount;
-    if (lKey !== MON_LAST_LIVE_KEY || !liveBody.children.length || liveBody.querySelector('td[colspan="9"]')) {
+    if (lKey !== MON_LAST_LIVE_KEY || !liveBody.children.length || liveBody.querySelector('td[colspan="8"]')) {
       MON_LAST_LIVE_KEY = lKey;
       MON_CAL_LIVE_LIST = lFilt;
       liveBody.innerHTML = _monBuildCalTableRows(lFilt, 'live', notes, 'Nenhum evento encontrado para este filtro. Tente <strong>Semana</strong>.');
