@@ -1761,6 +1761,167 @@ def load_existing() -> dict[str, Any]:
         return {}
 
 
+
+CFTC_COT_SPECS = [
+    ("BRL", "Real Brasileiro (BRL)", "Moedas", "BRAZILIAN REAL - CHICAGO MERCANTILE EXCHANGE"),
+    ("DXY", "Dólar Index (DXY)", "Moedas", "U.S. DOLLAR INDEX - ICE FUTURES U.S."),
+    ("EUR", "Euro FX (EUR)", "Moedas", "EURO FX - CHICAGO MERCANTILE EXCHANGE"),
+    ("JPY", "Iene Japonês (JPY)", "Moedas", "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE"),
+    ("MXN", "Peso Mexicano (MXN)", "Moedas", "MEXICAN PESO - CHICAGO MERCANTILE EXCHANGE"),
+    ("GBP", "Libra Esterlina (GBP)", "Moedas", "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE"),
+    ("UST10Y", "Treasury 10 Anos", "Juros", "UST 10Y NOTE - CHICAGO BOARD OF TRADE"),
+    ("UST2Y", "Treasury 2 Anos", "Juros", "UST 2Y NOTE - CHICAGO BOARD OF TRADE"),
+    ("SP500", "S&P 500 E-Mini", "Ações", "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE"),
+    ("WTI", "Petróleo WTI", "Commodities", "CRUDE OIL, LIGHT SWEET - NEW YORK MERCANTILE EXCHANGE"),
+    ("GOLD", "Ouro (COMEX)", "Commodities", "GOLD - COMMODITY EXCHANGE INC."),
+    ("SOY", "Soja (CBOT)", "Commodities", "SOYBEANS - CHICAGO BOARD OF TRADE"),
+]
+
+CFTC_COT_FALLBACK_LIKE = {
+    "BRL": "BRAZILIAN REAL%",
+    "DXY": "USD INDEX%",
+    "EUR": "EURO FX -%",
+    "JPY": "JAPANESE YEN -%",
+    "MXN": "MEXICAN PESO -%",
+    "GBP": "BRITISH POUND%",
+    "UST10Y": "%10Y NOTE%",
+    "UST2Y": "%2Y NOTE%",
+    "SP500": "E-MINI S&P 500 -%",
+    "WTI": "CRUDE OIL, LIGHT SWEET%",
+    "GOLD": "GOLD - COMMODITY EXCHANGE%",
+    "SOY": "SOYBEANS - CHICAGO BOARD%",
+}
+
+
+def collect_cftc_cot(prev_cot: dict[str, Any] | None = None) -> tuple[dict[str, Any], bool]:
+    """Coleta posicionamento semanal CFTC COT (Especuladores / Non-Commercials) para 12 ativos macro."""
+    base = "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
+    rows_out: list[dict[str, Any]] = []
+    latest_date = ""
+    for code, name, group, exact_mkt in CFTC_COT_SPECS:
+        try:
+            q_exact = urllib.parse.urlencode({
+                "$where": f"market_and_exchange_names='{exact_mkt}'",
+                "$order": "report_date_as_yyyy_mm_dd DESC",
+                "$limit": "56",
+            })
+            txt = _fetch_text(f"{base}?{q_exact}", tries=2)
+            arr = json.loads(txt) if txt else []
+            if not arr:
+                like_pat = CFTC_COT_FALLBACK_LIKE.get(code, "")
+                if like_pat:
+                    q_like = urllib.parse.urlencode({
+                        "$where": f"upper(market_and_exchange_names) like '{like_pat}'",
+                        "$order": "report_date_as_yyyy_mm_dd DESC",
+                        "$limit": "56",
+                    })
+                    txt2 = _fetch_text(f"{base}?{q_like}", tries=2)
+                    arr = json.loads(txt2) if txt2 else []
+            if not arr:
+                continue
+            # Deduplica por data caso o LIKE traga contratos paralelos (pega maior OI)
+            by_dt: dict[str, dict[str, Any]] = {}
+            for r in arr:
+                dt = str(r.get("report_date_as_yyyy_mm_dd") or "")[:10]
+                oi = _parse_float(r.get("open_interest_all")) or 0.0
+                if not dt or oi <= 0:
+                    continue
+                if dt not in by_dt or oi > (_parse_float(by_dt[dt].get("open_interest_all")) or 0.0):
+                    by_dt[dt] = r
+            ordered = [by_dt[k] for k in sorted(by_dt.keys(), reverse=True)]
+            if not ordered:
+                continue
+            pts_pct: list[tuple[str, float, float, float]] = []
+            for r in ordered[:52]:
+                dt = str(r.get("report_date_as_yyyy_mm_dd") or "")[:10]
+                oi = _parse_float(r.get("open_interest_all")) or 0.0
+                lng = _parse_float(r.get("noncomm_positions_long_all")) or 0.0
+                sht = _parse_float(r.get("noncomm_positions_short_all")) or 0.0
+                if oi <= 0:
+                    continue
+                net = lng - sht
+                net_pct = (net / oi) * 100.0
+                pts_pct.append((dt, net_pct, net, oi))
+            if not pts_pct:
+                continue
+            cur_dt, cur_pct, cur_net, cur_oi = pts_pct[0]
+            if cur_dt > latest_date:
+                latest_date = cur_dt
+            prev_pct = pts_pct[1][1] if len(pts_pct) > 1 else cur_pct
+            prev_oi = pts_pct[1][3] if len(pts_pct) > 1 else cur_oi
+            wk_chg_pp = round(cur_pct - prev_pct, 2)
+            oi_chg = int(round(cur_oi - prev_oi))
+            vals_52 = [p[1] for p in pts_pct]
+            lo, hi = min(vals_52), max(vals_52)
+            pct52 = int(round(((cur_pct - lo) / (hi - lo)) * 100.0)) if hi > lo else 50
+            if pct52 >= 80 and cur_pct > 0:
+                bias = "Comprado Lotado"
+            elif pct52 <= 20 and cur_pct < 0:
+                bias = "Vendido Lotado"
+            elif cur_pct >= 2.0:
+                bias = "Comprado"
+            elif cur_pct <= -2.0:
+                bias = "Vendido"
+            else:
+                bias = "Neutro"
+            hist = [[p[0], round(p[1], 2)] for p in reversed(pts_pct[:26])]
+            rows_out.append({
+                "code": code,
+                "name": name,
+                "group": group,
+                "asOf": cur_dt,
+                "openInterest": int(round(cur_oi)),
+                "oiChg": oi_chg,
+                "netSpec": int(round(cur_net)),
+                "netPctOi": round(cur_pct, 2),
+                "weekChgPp": wk_chg_pp,
+                "pct52w": pct52,
+                "bias": bias,
+                "history": hist,
+            })
+        except Exception as exc:
+            log_warn(f"CFTC COT {code} falhou: {exc}")
+    if not rows_out:
+        return (prev_cot or {}, False)
+    return ({
+        "asOf": latest_date,
+        "source": "CFTC Commitments of Traders (Legacy Futures)",
+        "rows": rows_out,
+    }, True)
+
+
+def collect_nyfed_rrp(prev_rrp: dict[str, Any] | None = None) -> tuple[dict[str, Any], bool]:
+    """Coleta Overnight Reverse Repo (ON RRP) direto da API publica do Fed de Nova York."""
+    url = "https://markets.newyorkfed.org/api/rp/reverserepo/propositions/search.json?last=35"
+    try:
+        txt = _fetch_text(url, tries=2)
+        data = json.loads(txt) if txt else {}
+        ops = ((data.get("repo") or {}).get("operations")) or []
+        by_dt: dict[str, float] = {}
+        for op in ops:
+            if str(op.get("operationType") or "").lower().find("reverse") < 0:
+                continue
+            dt = str(op.get("operationDate") or "")[:10]
+            amt = _parse_float(op.get("totalAmtAccepted"))
+            if dt and amt is not None:
+                by_dt[dt] = round(amt / 1e9, 2)  # US$ bilhoes
+        if not by_dt:
+            return (prev_rrp or {}, False)
+        ordered = sorted(by_dt.items())
+        last_dt, last_val = ordered[-1]
+        prev_val = ordered[-6][1] if len(ordered) >= 6 else ordered[0][1]
+        return ({
+            "asOf": last_dt,
+            "source": "Federal Reserve Bank of New York (ON RRP)",
+            "lastBi": last_val,
+            "chg5dBi": round(last_val - prev_val, 2),
+            "series": [[d, v] for d, v in ordered[-30:]],
+        }, True)
+    except Exception as exc:
+        log_warn(f"NY Fed RRP falhou: {exc}")
+        return (prev_rrp or {}, False)
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -1785,6 +1946,8 @@ def main() -> int:
         f_cal = pool.submit(collect_us_calendar, today_brt, prev.get("calendar") or {})
         f_wk = pool.submit(collect_weekly_tv_series, today_brt, prev_series, prev.get("oil") or {})
         f_bb = pool.submit(collect_beige_book, today_brt, prev.get("beigeBook") or {})
+        f_cot = pool.submit(collect_cftc_cot, prev.get("cftcCot") or {})
+        f_rrp = pool.submit(collect_nyfed_rrp, prev.get("nyfedRrp") or {})
 
         bea_s, gdp_pts, bea_ok = f_bea.result()
         f_fisc = pool.submit(collect_fiscal, today_brt, gdp_pts, prev_series)
@@ -1798,6 +1961,8 @@ def main() -> int:
         bb_data, bb_ok = f_bb.result()
         fisc_s, fisc_ok = f_fisc.result()
         cme6l_data = f_6l.result()
+        cot_data, cot_ok = f_cot.result()
+        rrp_data, rrp_ok = f_rrp.result()
 
     if not any([bls_ok, bea_ok, nyf_ok, tsy_ok, fisc_ok, mkt_ok, cal_ok, wk_ok, bb_ok]) and not prev:
         log_warn("Todas as fontes do Macro EUA falharam e não há snapshot anterior.")
@@ -1817,6 +1982,8 @@ def main() -> int:
         "oil": oil_meta,
         "beigeBook": bb_data,
         "calendar": cal,
+        "cftcCot": cot_data,
+        "nyfedRrp": rrp_data,
     }
     STORAGE_DIR.mkdir(parents=True, exist_ok=True)
     MACRO_EUA_JSON_PATH.write_text(

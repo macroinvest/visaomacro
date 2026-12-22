@@ -1681,21 +1681,130 @@ def refresh_cal_d1_results(out_path: Path) -> None:
         print(f"[WARN] refresh_cal_d1_results falhou: {exc}")
 # === FIM INVESTING_CALENDAR ===
 
+
+def _parse_br_money_mi(cell_txt: str) -> float | None:
+    """Converte '2.560,30 mi' ou '-1,44 bi' ou '451,6 mi' para R$ milhoes."""
+    s = re.sub(r"<[^>]+>", "", cell_txt or "").replace("&nbsp;", " ").strip()
+    if not s or s in ("-", "--", "N/D"):
+        return None
+    low = s.lower()
+    mult = 1000.0 if "bi" in low else (0.001 if "mil" in low and "mi" not in low else 1.0)
+    m = re.search(r"([+-]?\d[\d\.]*(?:,\d+)?)", low)
+    if not m:
+        return None
+    num = m.group(1).replace(".", "").replace(",", ".")
+    try:
+        return round(float(num) * mult, 2)
+    except Exception:
+        return None
+
+
+def collect_b3_fluxo(prev_b3: dict[str, Any] | None = None) -> tuple[dict[str, Any], bool]:
+    """Coleta fluxo diario oficial de investidores na B3 (Estrangeiro, Institucional, PF, IF)."""
+    url = "https://www.dadosdemercado.com.br/fluxo"
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/125.0 Safari/537.36",
+                "Accept-Language": "pt-BR,pt;q=0.9",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=18) as resp:
+            raw_html = resp.read().decode("utf-8", errors="replace")
+        rows_out: list[dict[str, Any]] = []
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", raw_html, re.S | re.I):
+            tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S | re.I)
+            if len(tds) < 5:
+                continue
+            dt_txt = re.sub(r"<[^>]+>", "", tds[0]).strip()
+            m_dt = re.search(r"(\d{2})/(\d{2})/(\d{4})", dt_txt)
+            if not m_dt:
+                continue
+            iso_dt = f"{m_dt.group(3)}-{m_dt.group(2)}-{m_dt.group(1)}"
+            est = _parse_br_money_mi(tds[1])
+            inst = _parse_br_money_mi(tds[2])
+            pf = _parse_br_money_mi(tds[3])
+            fin = _parse_br_money_mi(tds[4])
+            out = _parse_br_money_mi(tds[5]) if len(tds) > 5 else None
+            if est is None:
+                continue
+            rows_out.append({
+                "date": iso_dt,
+                "dateBr": f"{m_dt.group(1)}/{m_dt.group(2)}/{m_dt.group(3)}",
+                "estrangeiro": est,
+                "institucional": inst,
+                "pf": pf,
+                "if": fin,
+                "outros": out,
+            })
+        if not rows_out:
+            raise ValueError("Nenhuma linha valida encontrada em dadosdemercado.com.br/fluxo")
+        rows_out.sort(key=lambda r: r["date"], reverse=True)
+        last = rows_out[0]
+        cur_ym = last["date"][:7]
+        cur_y = last["date"][:4]
+        month_sum = round(sum(r["estrangeiro"] for r in rows_out if r["date"].startswith(cur_ym)), 2)
+        year_sum = round(sum(r["estrangeiro"] for r in rows_out if r["date"].startswith(cur_y)), 2)
+        sum_20d = round(sum(r["estrangeiro"] for r in rows_out[:20]), 2)
+        return ({
+            "source": "B3 (via Dados de Mercado)",
+            "lastDate": last["date"],
+            "lastDateBr": last["dateBr"],
+            "lastDay": last,
+            "monthSum": month_sum,
+            "yearSum": year_sum,
+            "sum20d": sum_20d,
+            "days": rows_out[:45],
+        }, True)
+    except Exception as exc:
+        log_warn(f"Fluxo B3 falhou: {exc}")
+        return (prev_b3 or {}, False)
+
+
+def collect_externo_bcb(today: date, prev_ext: dict[str, Any] | None = None) -> tuple[dict[str, Any], bool]:
+    """Coleta series mensais oficiais do Setor Externo no BCB SGS (US$ milhoes, 36 meses)."""
+    start = months_ago(today, 38)
+    specs = {
+        "comercial": 22704,
+        "exportacao": 22705,
+        "importacao": 22706,
+        "conta_corrente": 22701,
+    }
+    out = dict(prev_ext or {})
+    ok_any = False
+    for key, code in specs.items():
+        try:
+            pts = fetch_sgs_series(f"ext_{key}", code, start, today)
+            if pts:
+                out[key] = pts
+                ok_any = True
+        except Exception as exc:
+            log_warn(f"BCB externo {key} ({code}) falhou: {exc}")
+    if ok_any:
+        out["source"] = "BCB SGS (BPM6, US$ milhões)"
+    return (out, ok_any)
+
+
 def main() -> int:
     now_utc = datetime.now(timezone.utc)
     today_brt = now_utc.astimezone(BRT).date()
     prev = load_existing()
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         f_sgs = pool.submit(collect_sgs, today_brt, prev.get("sgs") or {})
         f_focus = pool.submit(collect_focus, today_brt, prev.get("focus") or {})
         f_di = pool.submit(collect_di, today_brt, prev.get("di") or {})
         f_cal = pool.submit(collect_calendar, today_brt, prev.get("calendar") or {})
+        f_b3f = pool.submit(collect_b3_fluxo, prev.get("b3_fluxo") or {})
+        f_ext = pool.submit(collect_externo_bcb, today_brt, prev.get("externo_bcb") or {})
 
         sgs_data, sgs_ok, sgs_total = f_sgs.result()
         focus_data, focus_ok = f_focus.result()
         di_data, di_ok = f_di.result()
         cal_data, cal_ok = f_cal.result()
+        b3f_data, b3f_ok = f_b3f.result()
+        ext_data, ext_ok = f_ext.result()
 
     if not any([sgs_ok > 0, focus_ok, di_ok, cal_ok]) and not prev:
         log_warn("Todas as fontes falharam e não há snapshot anterior.")
@@ -1707,9 +1816,16 @@ def main() -> int:
         "focus": focus_data,
         "di": di_data,
         "calendar": cal_data,
+        "b3_fluxo": b3f_data,
+        "externo_bcb": ext_data,
     }
 
-    if prev and JSON_PATH.exists() and JS_PATH.exists() and canonical_payload(payload) == canonical_payload(prev):
+    _same_extra = (
+        bool(prev.get("b3_fluxo")) == bool(b3f_data)
+        and (prev.get("b3_fluxo") or {}).get("lastDate") == (b3f_data or {}).get("lastDate")
+        and bool(prev.get("externo_bcb")) == bool(ext_data)
+    )
+    if prev and _same_extra and JSON_PATH.exists() and JS_PATH.exists() and canonical_payload(payload) == canonical_payload(prev):
         print(
             f"Sem mudanças nos dados (sgs={len(sgs_data)}, focus={len(focus_data.get('rows', []))}, "
             f"di={len(di_data.get('vertices', []))}, cal={len(cal_data.get('events', []))})."
