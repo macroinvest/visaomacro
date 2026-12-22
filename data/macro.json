@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T07:30:27Z",
+  "updatedAt": "2026-12-22T09:06:30Z",
   "sgs": {
     "ipca": [
       [
@@ -40553,7 +40553,7 @@
     ]
   },
   "di": {
-    "asOf": "2026-12-22 04:30:27",
+    "asOf": "2026-12-22 06:06:30",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
@@ -74820,7 +74820,7 @@
         "title": "PCE Prices (t/t) (final)",
         "impact": "baixo",
         "prev": "5,00%",
-        "forecast": "—",
+        "forecast": "2,10%",
         "actual": "—"
       },
       {
@@ -75380,7 +75380,7 @@
         "title": "Goods Balança Comercial Adv",
         "impact": "medio",
         "prev": "US$ -149,5 bi",
-        "forecast": "US$ -145,6 bi",
+        "forecast": "US$ -146,4 bi",
         "actual": "—"
       },
       {
