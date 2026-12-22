@@ -8854,8 +8854,8 @@ function _monRenderDeskChips(brt) {
     var cd = MON_COPOM_DATES[i];
     if (cd >= today) {
       var diffC = Math.round((Date.parse(cd + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 86400000);
-      if (diffC === 0) chips.push('<span class="mon-chip alert" title="Decis\u00e3o do Copom hoje ap\u00f3s 18h30 BRT">\U0001f3db\ufe0f COPOM HOJE</span>');
-      else if (diffC <= 7) chips.push('<span class="mon-chip warn" title="Per\u00edodo de sil\u00eancio do Banco Central (Copom em ' + _fmtIsoBr(cd) + ')">\U0001f92b Sil\u00eancio Copom (D-' + diffC + ')</span>');
+      if (diffC === 0) chips.push('<span class="mon-chip alert" title="Decis\u00e3o do Copom hoje ap\u00f3s 18h30 BRT">🏛\ufe0f COPOM HOJE</span>');
+      else if (diffC <= 7) chips.push('<span class="mon-chip warn" title="Per\u00edodo de sil\u00eancio do Banco Central (Copom em ' + _fmtIsoBr(cd) + ')">🤫 Sil\u00eancio Copom (D-' + diffC + ')</span>');
       break;
     }
   }
@@ -8864,8 +8864,8 @@ function _monRenderDeskChips(brt) {
     var fd = MON_FOMC_DATES[j];
     if (fd >= today) {
       var diffF = Math.round((Date.parse(fd + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 86400000);
-      if (diffF === 0) chips.push('<span class="mon-chip alert" title="Decis\u00e3o do FOMC / Fed hoje">\U0001f1fa\U0001f1f8 FOMC HOJE</span>');
-      else if (diffF <= 10) chips.push('<span class="mon-chip warn" title="Fed Blackout Period (FOMC em ' + _fmtIsoBr(fd) + ')">\U0001f92b Blackout Fed (D-' + diffF + ')</span>');
+      if (diffF === 0) chips.push('<span class="mon-chip alert" title="Decis\u00e3o do FOMC / Fed hoje">🇺🇸 FOMC HOJE</span>');
+      else if (diffF <= 10) chips.push('<span class="mon-chip warn" title="Fed Blackout Period (FOMC em ' + _fmtIsoBr(fd) + ')">🤫 Blackout Fed (D-' + diffF + ')</span>');
       break;
     }
   }
@@ -8996,7 +8996,7 @@ function _monTickNextEventCountdown(brt) {
   } else {
     var ago = Math.abs(bestDiff);
     var am = Math.floor(ago / 60), as = ago % 60;
-    if (txEl) txEl.innerHTML = '<strong>\U0001f534 REC\u00c9M-DIVULGADO:</strong> [' + _monCalEsc(cc) + '] ' + _monCalEsc(best.title);
+    if (txEl) txEl.innerHTML = '<strong>🔴 REC\u00c9M-DIVULGADO:</strong> [' + _monCalEsc(cc) + '] ' + _monCalEsc(best.title);
     if (cdEl) { cdEl.textContent = 'h\u00e1 ' + String(am).padStart(2, '0') + 'm ' + String(as).padStart(2, '0') + 's'; cdEl.style.color = '#ef4444'; }
   }
 }
@@ -9524,7 +9524,7 @@ function _initMonitorPhase3() {
   var alBtn = document.getElementById('monAlertToggleBtn');
   function syncAlertBtn() {
     if (!alBtn) return;
-    alBtn.textContent = MON_ALERT_ENABLED ? '\U0001f514 Alerta 5m/1m: ON' : '\U0001f514 Alerta 5m/1m: OFF';
+    alBtn.textContent = MON_ALERT_ENABLED ? '🔔 Alerta 5m/1m: ON' : '🔔 Alerta 5m/1m: OFF';
     alBtn.classList.toggle('on', MON_ALERT_ENABLED);
   }
   syncAlertBtn();
