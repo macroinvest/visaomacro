@@ -9145,14 +9145,12 @@ function _monUpdateDeskModules(q, b3, br, us) {
   var rollBody = document.getElementById('monB3RollBody');
   if (rollBody) {
     var b3Flux = (br && br.b3_fluxo) ? br.b3_fluxo : null;
-    var flRows = (b3Flux && Array.isArray(b3Flux.rows)) ? b3Flux.rows : ((b3Flux && Array.isArray(b3Flux.days)) ? b3Flux.days : []);
-    var flLastObj = (b3Flux && b3Flux.last && typeof b3Flux.last === 'object') ? b3Flux.last : (flRows.length ? flRows[flRows.length - 1] : null);
-    var flDate = flLastObj ? (flLastObj.date || flLastObj.data || (Array.isArray(flLastObj) ? flLastObj[0] : '')) : (b3Flux && (b3Flux.asOf || b3Flux.lastDate) || '');
-    var flValRaw = flLastObj
-      ? (flLastObj.est ?? flLastObj.estrangeiro ?? flLastObj.foreign ?? flLastObj.est_mi ?? (Array.isArray(flLastObj) ? flLastObj[1] : null))
-      : (b3Flux ? (b3Flux.lastEst ?? b3Flux.last_est ?? null) : null);
+    var flLastObj = (b3Flux && b3Flux.lastDay && typeof b3Flux.lastDay === 'object') ? b3Flux.lastDay : ((b3Flux && Array.isArray(b3Flux.days) && b3Flux.days.length) ? b3Flux.days[0] : null);
+    var flDate = (b3Flux && b3Flux.lastDateBr) || (flLastObj && (flLastObj.dateBr || flLastObj.date)) || '';
+    var flValRaw = flLastObj ? (flLastObj.estrangeiro ?? flLastObj.est ?? null) : null;
     var flVal = (flValRaw !== null && flValRaw !== undefined && !Number.isNaN(Number(flValRaw))) ? Number(flValRaw) : null;
-    var flMesRaw = b3Flux ? (b3Flux.month_est ?? b3Flux.monthEst ?? b3Flux.mes_est ?? b3Flux.sumMonth ?? b3Flux.monthForeign ?? null) : null;
+    var flMesObj = b3Flux ? b3Flux.monthSum : null;
+    var flMesRaw = (flMesObj && typeof flMesObj === 'object') ? (flMesObj.estrangeiro ?? flMesObj.est ?? null) : flMesObj;
     var flMes = (flMesRaw !== null && flMesRaw !== undefined && !Number.isNaN(Number(flMesRaw))) ? Number(flMesRaw) : null;
     rollBody.innerHTML = ''
       + '<div class="mon-b3-kv"><span class="k">Mini D\u00f3lar vigente</span><span class="v">' + wdoC.ticker + ' \u2192 ' + wdoC.nextTicker + '</span></div>'
