@@ -1,25 +1,25 @@
 {
-  "updatedAt": "2026-12-22T07:58:45-03:00",
-  "d1Date": "2026-12-21",
-  "d1DateLabel": "segunda-feira, 21 de dezembro de 2026",
-  "source": "Investing.com",
+  "updatedAt": "2026-12-23T02:09:31-03:00",
+  "d1Date": "2026-12-22",
+  "d1DateLabel": "terça-feira, 22 de dezembro de 2026",
+  "source": "FXStreet",
   "events": [
     {
-      "date": "2026-12-21",
-      "time": "08:25",
-      "country": "BR",
+      "date": "2026-12-22",
+      "time": "10:15",
+      "country": "US",
       "stars": 2,
       "impact": "medium",
-      "title": "Boletim Focus",
-      "actual": "",
+      "title": "Média de 4 semanas da Mudança no Emprego ADP",
+      "actual": "4,75K",
       "forecast": "",
-      "prev": "",
+      "prev": "1,25K",
       "economySignal": "",
-      "source": "Investing.com",
-      "wdoPillTxt": "",
-      "wdoPillCls": "wdo-speech",
-      "actualTone": "speech",
-      "wdoReason": "Pronunciamento / evento institucional (sem resultado numérico)"
+      "source": "FXStreet",
+      "wdoPillTxt": "↔ Neutro WDO",
+      "wdoPillCls": "wdo-neutro",
+      "actualTone": "flat",
+      "wdoReason": "Divulgado sem projeção de consenso"
     }
   ]
 }
