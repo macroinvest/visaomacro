@@ -8585,8 +8585,9 @@ function _renderMonitorCalD1(calD1, br) {
     }
   }
 
-  var actBtn = document.querySelector('#monCalD1Filters .mon-btn.active');
-  var impFilter = actBtn ? String(actBtn.getAttribute('data-imp') || 'all').toLowerCase() : 'all';
+  var actBtns = Array.prototype.slice.call(document.querySelectorAll('#monCalD1Filters .mon-btn.active'));
+  var actVals = actBtns.map(function(x) { return String(x.getAttribute('data-imp') || 'all').toLowerCase(); });
+  var impFilter = (!actVals.length || actVals.indexOf('all') >= 0) ? 'all' : actVals.join(',');
 
   var filtered = rows.filter(function(r) {
     return typeof _monMatchImpFilter === 'function' ? _monMatchImpFilter(r, impFilter) : true;
@@ -8938,9 +8939,12 @@ function initMonitorView() {
 
   document.querySelectorAll('#monCalD1Filters .mon-btn[data-imp]').forEach(b => {
     b.onclick = () => {
-      MON_CAL_IMP_FILTER = b.dataset.imp || 'all';
+      MON_CAL_IMP_FILTER = (typeof _monToggleImpFilter === 'function')
+        ? _monToggleImpFilter(MON_CAL_IMP_FILTER, b.dataset.imp || 'all')
+        : (b.dataset.imp || 'all');
       if (typeof MON_LAST_D1_KEY !== 'undefined') MON_LAST_D1_KEY = '';
-      document.querySelectorAll('#monCalD1Filters .mon-btn[data-imp]').forEach(x => x.classList.toggle('active', x === b));
+      if (typeof _monSyncImpButtons === 'function') _monSyncImpButtons('#monCalD1Filters', MON_CAL_IMP_FILTER);
+      else document.querySelectorAll('#monCalD1Filters .mon-btn[data-imp]').forEach(x => x.classList.toggle('active', x === b));
       if (typeof _renderMonitorCalMaster === 'function') _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
       else _renderMonitorCalD1(MON_CAL_D1_SNAP, MON_BR_SNAP);
     };
@@ -9486,12 +9490,10 @@ function _monBuildCalTableRows(list, srcTag, notes, emptyMsg) {
       var dtTitle = (typeof _fmtPtFullDateJs === 'function') ? _fmtPtFullDateJs(ev.date) : _fmtIsoBr(ev.date);
       htmlRows += '<tr class="mon-cal-date-row"><td colspan="8">' + _monCalEsc(dtTitle) + '</td></tr>';
     }
-    var impLow = String(ev.impact || '').toLowerCase();
-    var isHigh = (ev.stars === 3 || impLow === 'high' || impLow === 'alto');
-    var isMed = (ev.stars === 2 || impLow === 'medium' || impLow === 'medio' || impLow === 'm\u00e9dio');
-    var starsHtml = isHigh
+    var evStars = _monGetEventStars(ev);
+    var starsHtml = evStars === 3
       ? '<span title="Alta volatilidade esperada"><span class="mon-star-on">\u2605\u2605\u2605</span></span>'
-      : (isMed
+      : (evStars === 2
         ? '<span title="Volatilidade moderada"><span class="mon-star-on">\u2605\u2605</span><span class="mon-star-off">\u2605</span></span>'
         : '<span title="Baixo impacto"><span class="mon-star-on">\u2605</span><span class="mon-star-off">\u2605\u2605</span></span>');
 
@@ -9542,23 +9544,66 @@ function _monBuildCalTableRows(list, srcTag, notes, emptyMsg) {
 
 function _monGetEventStars(r) {
   if (!r) return 1;
-  var st = Number(r.stars);
-  if (st === 1 || st === 2 || st === 3) return st;
   var imp = String(r.impact || '').toLowerCase();
-  if (imp === 'high' || imp === 'alto' || imp === 'alta' || imp === '3') return 3;
-  if (imp === 'medium' || imp === 'med' || imp === 'medio' || imp === 'm\u00e9dio' || imp === 'moderado' || imp === 'moderada' || imp === '2') return 2;
-  if (imp === 'low' || imp === 'baixo' || imp === 'baixa' || imp === '1') return 1;
+  var st = Number(r.stars);
+  if (st === 3 || imp === 'high' || imp === 'alto' || imp === 'alta' || imp === '3') return 3;
+  if (st === 2 || imp === 'medium' || imp === 'med' || imp === 'medio' || imp === 'm\u00e9dio' || imp === 'moderado' || imp === 'moderada' || imp === '2') return 2;
   return 1;
 }
 
+function _monToggleImpFilter(currentVal, clickedImp) {
+  var c = String(clickedImp || 'all').toLowerCase().trim();
+  if (!c || c === 'all') return 'all';
+  if (c === 'high' || c === 'alto') c = '3';
+  if (c === 'medium' || c === 'med' || c === 'medio') c = '2';
+  if (c === 'low' || c === 'baixo') c = '1';
+  var cur = String(currentVal || 'all').toLowerCase().trim();
+  var set = {};
+  if (cur && cur !== 'all') {
+    cur.split(',').forEach(function(p) {
+      p = p.trim();
+      if (p === 'high' || p === 'alto') p = '3';
+      if (p === 'medium' || p === 'med' || p === 'medio') p = '2';
+      if (p === 'low' || p === 'baixo') p = '1';
+      if (p === '1' || p === '2' || p === '3') set[p] = true;
+    });
+  }
+  if (set[c]) delete set[c];
+  else set[c] = true;
+  var keys = Object.keys(set).sort();
+  if (!keys.length || keys.length >= 3) return 'all';
+  return keys.join(',');
+}
+
+function _monSyncImpButtons(containerSel, filterVal) {
+  var f = String(filterVal || 'all').toLowerCase().trim();
+  var activeSet = {};
+  if (f && f !== 'all') {
+    f.split(',').forEach(function(p) {
+      p = p.trim();
+      if (p === '1' || p === '2' || p === '3') activeSet[p] = true;
+    });
+  }
+  var isAll = !Object.keys(activeSet).length;
+  document.querySelectorAll(containerSel + ' .mon-btn[data-imp]').forEach(function(btn) {
+    var v = String(btn.getAttribute('data-imp') || 'all').toLowerCase();
+    btn.classList.toggle('active', v === 'all' ? isAll : Boolean(activeSet[v]));
+  });
+}
+
 function _monMatchImpFilter(r, flt) {
-  var f = String(flt || 'all').toLowerCase();
+  var f = String(flt || 'all').toLowerCase().trim();
   if (!f || f === 'all') return true;
-  var st = _monGetEventStars(r);
-  if (f === '3' || f === 'high' || f === 'alto') return st === 3;
-  if (f === '2' || f === 'medium' || f === 'med' || f === 'medio') return st === 2;
-  if (f === '1' || f === 'low' || f === 'baixo') return st === 1;
-  return true;
+  var st = String(_monGetEventStars(r));
+  var parts = f.split(',');
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i].trim();
+    if (p === st) return true;
+    if (st === '3' && (p === 'high' || p === 'alto')) return true;
+    if (st === '2' && (p === 'medium' || p === 'med' || p === 'medio')) return true;
+    if (st === '1' && (p === 'low' || p === 'baixo')) return true;
+  }
+  return false;
 }
 
 function _renderMonitorCalMaster(calD1, br, us) {
@@ -9943,8 +9988,8 @@ function _initMonitorPhase3() {
   // Live panel importance filter
   document.querySelectorAll('#monCalLiveImpFilters .mon-btn[data-imp]').forEach(function(b) {
     b.onclick = function() {
-      MON_CAL_LIVE_IMP = b.dataset.imp || 'all';
-      document.querySelectorAll('#monCalLiveImpFilters .mon-btn[data-imp]').forEach(function(x) { x.classList.toggle('active', x === b); });
+      MON_CAL_LIVE_IMP = _monToggleImpFilter(MON_CAL_LIVE_IMP, b.dataset.imp || 'all');
+      _monSyncImpButtons('#monCalLiveImpFilters', MON_CAL_LIVE_IMP);
       MON_LAST_LIVE_KEY = '';
       _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
     };
