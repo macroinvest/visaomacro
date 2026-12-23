@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T03:05:09Z",
+  "updatedAt": "2026-12-23T04:10:08Z",
   "sgs": {
     "ipca": [
       [
@@ -40577,7 +40577,7 @@
     ]
   },
   "di": {
-    "asOf": "2026-12-23 00:05:09",
+    "asOf": "2026-12-23 01:10:08",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
@@ -69075,7 +69075,7 @@
         "impact": "medio",
         "prev": "91,90",
         "forecast": "92,50",
-        "actual": "103,30"
+        "actual": "102,40"
       },
       {
         "date": "2026-11-24",
@@ -72955,7 +72955,7 @@
         "impact": "baixo",
         "prev": "1.099,9 mil",
         "forecast": "—",
-        "actual": "1.078,9 mil"
+        "actual": "1.088,3 mil"
       },
       {
         "date": "2026-12-14",
@@ -72965,7 +72965,7 @@
         "impact": "baixo",
         "prev": "1.502,2 mil",
         "forecast": "—",
-        "actual": "1.265,4 mil"
+        "actual": "1.287,5 mil"
       },
       {
         "date": "2026-12-14",
@@ -72975,7 +72975,7 @@
         "impact": "baixo",
         "prev": "219,3 mil",
         "forecast": "—",
-        "actual": "395,0 mil"
+        "actual": "398,5 mil"
       },
       {
         "date": "2026-12-14",
@@ -73015,7 +73015,7 @@
         "impact": "medio",
         "prev": "12.000",
         "forecast": "—",
-        "actual": "1.250"
+        "actual": "2.750"
       },
       {
         "date": "2026-12-15",
