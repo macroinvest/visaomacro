@@ -1859,6 +1859,28 @@ body.mon-compact-mode #view-monitor .mon-b3-grid{gap:8px}
 #view-noticias .news-brief-body   { font-size: calc(13.5px + var(--news-zoom, 0px)) !important; }
 #view-noticias .news-brief-sub    { font-size: calc(12px + var(--news-zoom, 0px)) !important; }
 
+
+/* === CENTRAL GEOPOLITICA, ROTAS MARITIMAS & HORMUZ MONITOR === */
+.geo-hub-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 15px; margin-bottom: 12px; }
+.geo-hub-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.geo-hormuz-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding: 9px 12px; border-radius: 9px; background: var(--card-soft); border: 1px solid var(--card-border); border-left: 4px solid #dc2626; font-size: 12.2px; }
+.geo-hormuz-bar.open { border-left-color: var(--success); }
+.geo-hormuz-kpis { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.geo-hormuz-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 800; letter-spacing: .04em; background: rgba(220,38,38,.14); color: var(--error); border: 1px solid rgba(220,38,38,.42); }
+.geo-hormuz-badge.open { background: var(--success-soft); color: var(--success); border-color: rgba(21,128,61,.4); }
+.geo-hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+@media (max-width: 1120px) { .geo-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .geo-hub-grid { grid-template-columns: 1fr; } }
+.geo-hub-col { background: var(--card-soft); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 11px; }
+.geo-hub-col h4 { margin: 0 0 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--primary); }
+.geo-link-list { display: flex; flex-direction: column; gap: 5px; }
+.geo-link { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--card-border); color: var(--fg); text-decoration: none; font-size: 12px; font-weight: 600; transition: border-color .14s, color .14s, background .14s; }
+.geo-link:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.geo-link.prio { border-color: rgba(245,158,11,.55); background: rgba(245,158,11,.10); }
+.geo-link .tag { font-size: 10px; font-weight: 700; opacity: .72; white-space: nowrap; }
+.geo-link.prio .tag { color: #b45309; opacity: 1; }
+[data-theme="dark"] .geo-link.prio .tag { color: #fbbf24; }
+
 </style>
 <script>
 (function() {
@@ -3073,6 +3095,75 @@ body.mon-compact-mode #view-monitor .mon-b3-grid{gap:8px}
     <div id="newsTrendingBar" class="news-trending-bar" hidden></div>
   </section>
 
+  <section id="newsGeoHubCard" class="geo-hub-card">
+    <div class="geo-hub-head">
+      <div>
+        <strong style="font-size:14px;">&#127757; Central Geopol&iacute;tica, Rotas Mar&iacute;timas &amp; Mercados Preditivos</strong>
+        <span class="muted" style="font-size:12px;margin-left:8px;">Monitoramento priorit&aacute;rio de Hormuz + 22 fontes institucionais diretas</span>
+      </div>
+      <div class="row" style="gap:6px;">
+        <a class="btn sm primary" href="https://hormuzstraitmonitor.com/" target="_blank" rel="noopener noreferrer">&#11088; Hormuz Strait Monitor &#8599;</a>
+        <button type="button" class="btn sm" id="newsGeoHubToggleBtn">Recolher</button>
+      </div>
+    </div>
+
+    <div id="newsHormuzBar" class="geo-hormuz-bar">
+      <div class="geo-hormuz-kpis">
+        <span id="newsHormuzStatus" class="geo-hormuz-badge">HORMUZ MONITOR</span>
+        <span id="newsHormuzMetrics">Sincronizando status ao vivo do Estreito de Hormuz (tr&acirc;nsitos, petroleiros retidos e frete VLCC)...</span>
+      </div>
+      <a class="news-open-link" href="https://hormuzstraitmonitor.com/" target="_blank" rel="noopener noreferrer">Ver painel ao vivo &#8599;</a>
+    </div>
+
+    <div id="newsGeoHubBody" class="geo-hub-grid">
+      <div class="geo-hub-col">
+        <h4>1. Pain&eacute;is Globais &amp; Conflitos</h4>
+        <div class="geo-link-list">
+          <a class="geo-link prio" href="https://hormuzstraitmonitor.com/" target="_blank" rel="noopener noreferrer"><span>&#11088; Hormuz Strait Monitor</span><span class="tag">PRIORIT&Aacute;RIA</span></a>
+          <a class="geo-link" href="https://www.worldmonitor.app/" target="_blank" rel="noopener noreferrer"><span>World Monitor</span><span class="tag">63 camadas &#8599;</span></a>
+          <a class="geo-link" href="https://gdeltproject.org/globaldashboard/" target="_blank" rel="noopener noreferrer"><span>GDELT Conflict Dashboard</span><span class="tag">Tempo real &#8599;</span></a>
+          <a class="geo-link" href="https://gdeltproject.org/" target="_blank" rel="noopener noreferrer"><span>GDELT Project</span><span class="tag">Base global &#8599;</span></a>
+          <a class="geo-link" href="https://armedconflicts.org/conflict-tracking-tools.html" target="_blank" rel="noopener noreferrer"><span>ArmedConflicts.org</span><span class="tag">Teatros &#8599;</span></a>
+        </div>
+      </div>
+
+      <div class="geo-hub-col">
+        <h4>2. Estreitos &amp; Rotas Mar&iacute;timas</h4>
+        <div class="geo-link-list">
+          <a class="geo-link" href="https://portwatch.imf.org/" target="_blank" rel="noopener noreferrer"><span>IMF PortWatch (FMI)</span><span class="tag">28 gargalos &#8599;</span></a>
+          <a class="geo-link" href="https://www.seavantage.com/global-chokepoint-monitor/strait-of-hormuz" target="_blank" rel="noopener noreferrer"><span>SeaVantage &middot; Hormuz</span><span class="tag">Risco di&aacute;rio &#8599;</span></a>
+          <a class="geo-link" href="https://www.ukmto.org/" target="_blank" rel="noopener noreferrer"><span>UKMTO (Marinha UK)</span><span class="tag">Alertas &#8599;</span></a>
+          <a class="geo-link" href="https://www.marinetraffic.com/" target="_blank" rel="noopener noreferrer"><span>MarineTraffic</span><span class="tag">AIS Global &#8599;</span></a>
+          <a class="geo-link" href="https://www.vesselfinder.com/" target="_blank" rel="noopener noreferrer"><span>VesselFinder</span><span class="tag">Navios AIS &#8599;</span></a>
+        </div>
+      </div>
+
+      <div class="geo-hub-col">
+        <h4>3. Guerras &amp; Mapas T&aacute;ticos</h4>
+        <div class="geo-link-list">
+          <a class="geo-link" href="https://liveuamap.com/pt" target="_blank" rel="noopener noreferrer"><span>Liveuamap (PT)</span><span class="tag">Mapa + Feed &#8599;</span></a>
+          <a class="geo-link" href="https://deepstatemap.live/en" target="_blank" rel="noopener noreferrer"><span>DeepStateMAP</span><span class="tag">Front Ucr&acirc;nia &#8599;</span></a>
+          <a class="geo-link" href="https://understandingwar.org/analysis/map-room/" target="_blank" rel="noopener noreferrer"><span>ISW &middot; Map Room</span><span class="tag">Mapas di&aacute;rios &#8599;</span></a>
+          <a class="geo-link" href="https://acleddata.com/monitor/ukraine-conflict-monitor" target="_blank" rel="noopener noreferrer"><span>ACLED Conflict Monitor</span><span class="tag">Eventos &#8599;</span></a>
+        </div>
+      </div>
+
+      <div class="geo-hub-col">
+        <h4>4. Pol&iacute;tica, San&ccedil;&otilde;es &amp; Preditivos</h4>
+        <div class="geo-link-list">
+          <a class="geo-link" href="https://www.cfr.org/global-conflict-tracker" target="_blank" rel="noopener noreferrer"><span>CFR Conflict Tracker</span><span class="tag">27 crises &#8599;</span></a>
+          <a class="geo-link" href="https://www.crisisgroup.org/crisiswatch" target="_blank" rel="noopener noreferrer"><span>CrisisWatch (ICG)</span><span class="tag">Alerta &#8599;</span></a>
+          <a class="geo-link" href="https://www.matteoiacoviello.com/gpr.htm" target="_blank" rel="noopener noreferrer"><span>GPR Index (Fed)</span><span class="tag">S&eacute;rie di&aacute;ria &#8599;</span></a>
+          <a class="geo-link" href="https://www.policyuncertainty.com/gpr.html" target="_blank" rel="noopener noreferrer"><span>EPU / GPR Uncertainty</span><span class="tag">44 pa&iacute;ses &#8599;</span></a>
+          <a class="geo-link" href="https://www.atlanticcouncil.org/programs/geoeconomics-center/global-sanctions-dashboard/" target="_blank" rel="noopener noreferrer"><span>Atlantic Council Sanctions</span><span class="tag">San&ccedil;&otilde;es &#8599;</span></a>
+          <a class="geo-link" href="https://www.castellum.ai/insights/how-to-use-global-sanctions-index" target="_blank" rel="noopener noreferrer"><span>Castellum.AI Sanctions</span><span class="tag">OFAC/UE &#8599;</span></a>
+          <a class="geo-link" href="https://polymarket.com/" target="_blank" rel="noopener noreferrer"><span>Polymarket</span><span class="tag">Preditivo &#8599;</span></a>
+          <a class="geo-link" href="https://kalshi.com/" target="_blank" rel="noopener noreferrer"><span>Kalshi</span><span class="tag">CFTC &#8599;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div id="newsFilterCard" class="card news-filter-card">
     <div id="newsCollapsedStrip" class="news-collapsed-strip" hidden>
       <span id="newsCollapsedSummary">Barra de filtros recolhida — clique para expandir</span>
@@ -3088,6 +3179,7 @@ body.mon-compact-mode #view-monitor .mon-b3-grid{gap:8px}
           <button type="button" class="chip" data-qf="WDO_ALTA">▲ Alta Dólar</button>
           <button type="button" class="chip" data-qf="WDO_BAIXA">▼ Baixa Dólar</button>
           <button type="button" class="chip" data-qf="OFICIAL_BR">🏛️ Oficiais BR</button>
+          <button type="button" class="chip" data-qf="HORMUZ_GEO">&#128674; Hormuz &amp; Geo</button>
           <button type="button" class="chip" data-qf="FAV">⭐ Favoritos <span id="newsFavCount" class="num"></span></button>
           <button type="button" class="chip" data-qf="🇧🇷"><svg class="news-flag-svg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.2,7 10,12.4 1.8,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/><path d="M7.1,6.3 Q10,5.2 12.9,7.3" fill="none" stroke="#fff" stroke-width="0.7"/></svg> Brasil</button>
           <button type="button" class="chip" data-qf="🇺🇸"><svg class="news-flag-svg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#b22234"/><rect y="2" width="20" height="1.6" fill="#fff"/><rect y="5.2" width="20" height="1.6" fill="#fff"/><rect y="8.4" width="20" height="1.6" fill="#fff"/><rect y="11.6" width="20" height="1.6" fill="#fff"/><rect width="8.6" height="7.6" fill="#3c3b6e"/></svg> EUA</button>
@@ -6292,21 +6384,21 @@ function buildCarryTrade() {
   }
   score = Math.round(Math.max(5, Math.min(96, score)));
 
-  let regimeCls = 'neu', regimeTxt = 'Carry Atrativo com Cautela', biasTxt = 'DOLFUT: Lateral / Fluxo seletivo', headline = '';
+  let regimeCls = 'neu', regimeTxt = 'Carry Atrativo com Cautela', biasTxt = 'D\u00f3lar Futuro: Lateral / Fluxo seletivo', headline = '';
   if (score >= 66) {
     regimeCls = 'bull';
     regimeTxt = 'Carry Trade Forte';
-    biasTxt = 'DOLFUT: Press\u00e3o de Baixa (Pr\u00f3-BRL)';
+    biasTxt = 'D\u00f3lar Futuro: Press\u00e3o de Baixa (Pr\u00f3-BRL)';
     headline = `Diferencial de ${_cFmt(spreadNom, 2, true)} p.p. sustenta apetite por Carry Trade no Real`;
   } else if (score <= 42) {
     regimeCls = 'bear';
     regimeTxt = 'Risco de Desmontagem';
-    biasTxt = 'DOLFUT: Press\u00e3o de Alta (Risk-off)';
+    biasTxt = 'D\u00f3lar Futuro: Press\u00e3o de Alta (Risk-off)';
     headline = `Risco global / juros longos EUA pressionam desmontagem de Carry Trade`;
   } else {
     regimeCls = 'neu';
     regimeTxt = 'Carry Alto com Filtro de Risco';
-    biasTxt = 'DOLFUT: Equil\u00edbrio (Carrego \u00d7 DXY/US10Y)';
+    biasTxt = 'D\u00f3lar Futuro: Equil\u00edbrio (Carrego \u00d7 DXY/US10Y)';
     headline = `Carrego elevado (${_cFmt(spreadNom, 2, true)} p.p.) disputa tra\u00e7\u00e3o contra DXY (${_cFmt(dxy && dxy.val, 2)}) e US10Y (${_cFmt(us10y && us10y.val, 2)}%)`;
   }
 
@@ -6370,7 +6462,7 @@ function buildCarryTrade() {
         badge: spreadNom >= 7 ? ['bull', 'Carrego Alto'] : (spreadNom >= 4.5 ? ['neu', 'Moderado'] : ['bear', 'Comprimido']),
         val: _cFmt(spreadNom, 2, true) + ' p.p.',
         sub: `Selic ${_cFmt(selicV, 2)}% vs. EFFR ${_cFmt(effrV, 2)}% \u00b7 Carrego bruto: ~${_cFmt(dailyCarryBps, 1)} bps/dia \u00fatil (~${_cFmt(spreadNom / 12, 2)}% ao m\u00eas).`,
-        why: 'Por que importa \u2014 \u00c9 o ganho bruto de financiar em d\u00f3lar e aplicar em real. Quanto maior, mais caro fica carregar posi\u00e7\u00e3o comprada em DOLFUT.'
+        why: 'Por que importa \u2014 \u00c9 o ganho bruto de financiar em d\u00f3lar e aplicar em real. Quanto maior, mais caro fica carregar posi\u00e7\u00e3o comprada em d\u00f3lar futuro.'
       },
       {
         lbl: 'Diferencial de Juro Real (BR \u2212 EUA)',
@@ -6456,7 +6548,7 @@ function buildCarryTrade() {
         `Selic ${_cFmt(selicV, 2)}% (CDI ${_cFmt(cdi && cdi.val, 2)}%)`,
         `EFFR ${_cFmt(effrV, 2)}% (Faixa ${us.fomc ? _cFmt(us.fomc.targetFrom, 2) + '\u2013' + _cFmt(us.fomc.targetTo, 2) + '%' : '\u2014'})`,
         `${_cFmt(spreadNom, 2, true)} p.p.`,
-        spreadNom >= 7 ? ['bull', 'Pr\u00f3-Carry / Baixa DOLFUT', 'Diferencial nominal robusto incentiva tomada em USD e aplica\u00e7\u00e3o em BRL.']
+        spreadNom >= 7 ? ['bull', 'Pr\u00f3-Carry / Baixa D\u00f3lar', 'Diferencial nominal robusto incentiva tomada em USD e aplica\u00e7\u00e3o em BRL.']
           : ['neu', 'Neutro / Moderado', 'Carrego menor reduz o custo de carregar posi\u00e7\u00e3o comprada em d\u00f3lar.']
       ],
       [
@@ -6551,7 +6643,7 @@ function buildCarryTrade() {
     stEl.innerHTML =
       `<p style="margin:0 0 10px;"><strong>1. For\u00e7a do Carrego Hoje:</strong> Com spread nominal de <strong>${_cFmt(spreadNom, 2, true)} p.p.</strong> (Selic ${_cFmt(selicV, 2)}% \u2212 EFFR ${_cFmt(effrV, 2)}%) e spread real de <strong>${_cFmt(spreadReal, 2, true)} p.p.</strong> frente ao TIPS 10Y, o investidor estrangeiro recebe cerca de <strong>${_cFmt(dailyCarryBps, 1)} bps por dia \u00fatil</strong> para permanecer aplicado em Real. Na pr\u00e1tica, isso cria um <em>colch\u00e3o natural</em> contra altas cont\u00ednuas do d\u00f3lar enquanto o cen\u00e1rio externo n\u00e3o sofrer choque de liquidez.</p>` +
       `<p style="margin:0 0 10px;"><strong>2. O Filtro Americano (Onde o Carry pode travar):</strong> Do lado dos EUA, o Core PCE em <strong>${_cFmt(pceCore && pceCore.val, 2)}%</strong> (acima da meta de 2%) mant\u00e9m o Treasury 10Y em <strong>${_cFmt(us10y && us10y.val, 2)}%</strong> e o DXY em <strong>${_cFmt(dxy && dxy.val, 2)}</strong>. Se o US 10Y romper com for\u00e7a acima de 5,00% ou o VIX saltar acima de 20\u201322 pts, a raz\u00e3o Carry/VIX (hoje em <strong>${_cFmt(carryToVol, 2)}x</strong>) cai rapidamente e dispara zeragem t\u00e1tica de posi\u00e7\u00f5es vendidas em DOLFUT.</p>` +
-      `<p style="margin:0;"><strong>3. Regra Pr\u00e1tica para Operar DOLFUT:</strong> <em>Carry Trade vence em dias de VIX baixo + US 10Y est\u00e1vel/em queda + aus\u00eancia de ru\u00eddo fiscal BR</em> (priorizando vendas em repiques). <em>Desmontagem de Carry vence em dias de VIX subindo + US 10Y/DXY acelerando + curva DI abrindo por risco local</em> (quando o carrego deixa de segurar o c\u00e2mbio).</p>`;
+      `<p style="margin:0;"><strong>3. Regra Pr\u00e1tica para Operar D\u00f3lar Futuro:</strong> <em>Carry Trade vence em dias de VIX baixo + US 10Y est\u00e1vel/em queda + aus\u00eancia de ru\u00eddo fiscal BR</em> (priorizando vendas em repiques). <em>Desmontagem de Carry vence em dias de VIX subindo + US 10Y/DXY acelerando + curva DI abrindo por risco local</em> (quando o carrego deixa de segurar o c\u00e2mbio).</p>`;
   }
 
   const upEl = $('#carryUpdatedLine');
@@ -10249,6 +10341,52 @@ function _renderRiskBadge() {
   el.hidden = false;
 }
 
+var NEWS_HORMUZ = null;
+function _isBlockedClickLink(u) {
+  var low = String(u || '').toLowerCase();
+  return !low || low.indexOf('reporterpb.com.br') !== -1 || low.indexOf('t.me/') !== -1 || low.indexOf('telegram.me/') !== -1;
+}
+function _isHormuzGeoItem(n) {
+  var f = String((n && n.fonte) || '').toLowerCase();
+  if (/hormuz|ukmto|crisiswatch|crisis group|atlantic council|castellum|isw|cfr|acled|liveuamap|deepstate|world monitor|gdelt|armedconflicts|portwatch|seavantage|polymarket|kalshi/.test(f)) return true;
+  var txt = String((n && n.titulo) || '') + ' ' + String((n && n.resumo) || '');
+  if (/(hormuz|bab el-?mandeb|mar vermelho|red sea|ukmto|petroleiro|tanker|suez|chokepoint|san\u00e7\u00f5es|sanctions|polymarket|kalshi)/i.test(txt)) return true;
+  return Array.isArray(n && n.temas) && n.temas.indexOf('GUERRA') !== -1;
+}
+function _renderHormuzBar() {
+  var bar = document.getElementById('newsHormuzBar');
+  var stEl = document.getElementById('newsHormuzStatus');
+  var txEl = document.getElementById('newsHormuzMetrics');
+  if (!bar || !stEl || !txEl || !NEWS_HORMUZ || !NEWS_HORMUZ.status) return;
+  var st = String(NEWS_HORMUZ.status || '').toUpperCase();
+  var isOpen = (st === 'OPEN' || st === 'NORMAL');
+  bar.classList.toggle('open', isOpen);
+  stEl.classList.toggle('open', isOpen);
+  stEl.textContent = 'HORMUZ: ' + st;
+  var parts = [];
+  if (NEWS_HORMUZ.last24h !== null && NEWS_HORMUZ.last24h !== undefined) {
+    parts.push('Tr\u00e2nsitos 24h: <strong>' + NEWS_HORMUZ.last24h + '</strong>' + (NEWS_HORMUZ.normalDaily ? ' (normal ' + NEWS_HORMUZ.normalDaily + '/dia)' : ''));
+  }
+  if (NEWS_HORMUZ.strandedTotal !== null && NEWS_HORMUZ.strandedTotal !== undefined) {
+    parts.push('Navios retidos: <strong>' + NEWS_HORMUZ.strandedTotal + '</strong>' + (NEWS_HORMUZ.strandedTankers ? ' (' + NEWS_HORMUZ.strandedTankers + ' petroleiros)' : ''));
+  }
+  if (NEWS_HORMUZ.tankerRate !== null && NEWS_HORMUZ.tankerRate !== undefined) {
+    parts.push('Frete VLCC: <strong>' + NEWS_HORMUZ.tankerRate + ' WS</strong>' + (NEWS_HORMUZ.tankerChgPct ? ' (+' + NEWS_HORMUZ.tankerChgPct + '%)' : ''));
+  }
+  if (parts.length) txEl.innerHTML = parts.join(' &middot; ');
+}
+(function _initGeoHubToggle() {
+  var btn = document.getElementById('newsGeoHubToggleBtn');
+  var body = document.getElementById('newsGeoHubBody');
+  if (!btn || !body) return;
+  var col = false;
+  try { col = localStorage.getItem('vm_geo_hub_col_v1') === '1'; } catch {}
+  function sync() { body.hidden = col; btn.textContent = col ? 'Expandir (22 fontes)' : 'Recolher'; }
+  sync();
+  btn.onclick = function() { col = !col; try { localStorage.setItem('vm_geo_hub_col_v1', col ? '1' : '0'); } catch {} sync(); };
+})();
+
+
 function _renderBriefCard() {
   const titleEl = $('#newsBriefTitle'), badgeEl = $('#newsBriefBadge'), bodyEl = $('#newsBriefBody'), drvEl = $('#newsBriefDrivers');
   if (!titleEl || !bodyEl) return;
@@ -10421,6 +10559,7 @@ function _newsPassaFiltroAtual(n) {
     if (NEWS_QUICK_FILTER === 'WDO_ALTA' && n.vies_wdo !== 'ALTA') return false;
     if (NEWS_QUICK_FILTER === 'WDO_BAIXA' && n.vies_wdo !== 'BAIXA') return false;
     if (NEWS_QUICK_FILTER === 'OFICIAL_BR' && !_isOfficialBrItem(n)) return false;
+    if (NEWS_QUICK_FILTER === 'HORMUZ_GEO' && !_isHormuzGeoItem(n)) return false;
     if (['🇧🇷', '🇺🇸', '🇨🇳', '🇪🇺', '🇯🇵'].includes(NEWS_QUICK_FILTER) && n.bandeira !== NEWS_QUICK_FILTER) return false;
   }
   const typed = ($('#newsSearchInput') ? $('#newsSearchInput').value : '').trim();
@@ -10589,7 +10728,8 @@ function renderNoticiasFeed(freshId = null) {
     }).join('')}</div>` : '';
 
     const temLinkReal = Boolean(n.link && n.link.startsWith('http') && !n.link.includes('t.me/'));
-    const linkFinal = temLinkReal ? n.link : `https://news.google.com/search?q=${encodeURIComponent(n.titulo)}&hl=pt-BR&gl=BR`;
+    const _okLnk = temLinkReal && !_isBlockedClickLink(n.link);
+    const linkFinal = _okLnk ? n.link : `https://news.google.com/search?q=${encodeURIComponent(n.titulo)}&hl=pt-BR&gl=BR`;
     const btnTexto = isFlash ? 'Detalhes' : (temLinkReal ? 'Matéria ↗' : 'Cobertura ↗');
     const mkStyle = mk ? `style="background:${esc(mk.bg)};color:${esc(mk.fg)};border-left-color:${esc(mk.fg)};"` : '';
     const titleColorStyle = mk ? `style="color:${esc(mk.fg)};"` : '';
@@ -10670,7 +10810,8 @@ function _openNewsReader(item) {
   if (!modal) return;
   const k = _newsChave(item);
   const temLinkReal = Boolean(item.link && item.link.startsWith('http') && !item.link.includes('t.me/'));
-  const linkFinal = temLinkReal ? item.link : `https://news.google.com/search?q=${encodeURIComponent(item.titulo)}&hl=pt-BR&gl=BR`;
+  const _okLnkR = temLinkReal && !_isBlockedClickLink(item.link);
+  const linkFinal = _okLnkR ? item.link : `https://news.google.com/search?q=${encodeURIComponent(item.titulo)}&hl=pt-BR&gl=BR`;
 
   $('#newsReaderMetaTop').innerHTML = `
     ${_newsFlag(item.bandeira || '🌎')}
@@ -10864,6 +11005,7 @@ async function fetchNoticiasInitial(silencioso = false) {
 
     if (typeof data.ver === 'number') NEWS_STATE_VER = data.ver;
     if (data.risk) NEWS_RISK = data.risk;
+    if (data.hormuz) { NEWS_HORMUZ = data.hormuz; _renderHormuzBar(); }
     let newestId = null;
     if (Array.isArray(data.items)) {
       const primeiraCarga = NEWS_SEEN_KEYS.size === 0;
