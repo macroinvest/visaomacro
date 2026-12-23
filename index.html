@@ -2901,7 +2901,9 @@ body.mon-compact-mode #view-monitor .mon-b3-grid{gap:8px}
             <span class="mon-cal-title-clock">RESULTADOS D-1 (BOLETIM)</span>
             <div class="mon-controls" id="monCalD1Filters">
               <button type="button" class="mon-btn active" data-imp="all">Todos</button>
-              <button type="button" class="mon-btn" data-imp="high">&#9733;&#9733;&#9733; Alta</button>
+              <button type="button" class="mon-btn" data-imp="3" title="Alta relev&acirc;ncia (3 estrelas)">&#9733;&#9733;&#9733;</button>
+              <button type="button" class="mon-btn" data-imp="2" title="M&eacute;dia relev&acirc;ncia (2 estrelas)">&#9733;&#9733;</button>
+              <button type="button" class="mon-btn" data-imp="1" title="Baixa relev&acirc;ncia (1 estrela)">&#9733;</button>
             </div>
           </div>
           <span class="mon-sig" id="monCalD1DateBadge">Carregando D-1...</span>
@@ -2939,7 +2941,9 @@ body.mon-compact-mode #view-monitor .mon-b3-grid{gap:8px}
             </div>
             <div class="mon-controls" id="monCalLiveImpFilters">
               <button type="button" class="mon-btn active" data-imp="all">Todos</button>
-              <button type="button" class="mon-btn" data-imp="high">&#9733;&#9733;&#9733;</button>
+              <button type="button" class="mon-btn" data-imp="3" title="Alta relev&acirc;ncia (3 estrelas)">&#9733;&#9733;&#9733;</button>
+              <button type="button" class="mon-btn" data-imp="2" title="M&eacute;dia relev&acirc;ncia (2 estrelas)">&#9733;&#9733;</button>
+              <button type="button" class="mon-btn" data-imp="1" title="Baixa relev&acirc;ncia (1 estrela)">&#9733;</button>
             </div>
             <div class="mon-controls" id="monCalCountryFilters">
               <button type="button" class="mon-btn active" data-cc="all">Global</button>
@@ -8585,11 +8589,7 @@ function _renderMonitorCalD1(calD1, br) {
   var impFilter = actBtn ? String(actBtn.getAttribute('data-imp') || 'all').toLowerCase() : 'all';
 
   var filtered = rows.filter(function(r) {
-    if (impFilter === 'high' || impFilter === 'alto' || impFilter === '3') {
-      var imp = String(r.impact || '').toLowerCase();
-      return imp === 'high' || imp === 'alto' || r.stars === 3;
-    }
-    return true;
+    return typeof _monMatchImpFilter === 'function' ? _monMatchImpFilter(r, impFilter) : true;
   });
 
   var indTotal = 0, indReleased = 0;
@@ -8939,6 +8939,7 @@ function initMonitorView() {
   document.querySelectorAll('#monCalD1Filters .mon-btn[data-imp]').forEach(b => {
     b.onclick = () => {
       MON_CAL_IMP_FILTER = b.dataset.imp || 'all';
+      if (typeof MON_LAST_D1_KEY !== 'undefined') MON_LAST_D1_KEY = '';
       document.querySelectorAll('#monCalD1Filters .mon-btn[data-imp]').forEach(x => x.classList.toggle('active', x === b));
       if (typeof _renderMonitorCalMaster === 'function') _renderMonitorCalMaster(MON_CAL_D1_SNAP, MON_BR_SNAP, MON_US_SNAP);
       else _renderMonitorCalD1(MON_CAL_D1_SNAP, MON_BR_SNAP);
@@ -9539,6 +9540,27 @@ function _monBuildCalTableRows(list, srcTag, notes, emptyMsg) {
   return htmlRows;
 }
 
+function _monGetEventStars(r) {
+  if (!r) return 1;
+  var st = Number(r.stars);
+  if (st === 1 || st === 2 || st === 3) return st;
+  var imp = String(r.impact || '').toLowerCase();
+  if (imp === 'high' || imp === 'alto' || imp === 'alta' || imp === '3') return 3;
+  if (imp === 'medium' || imp === 'med' || imp === 'medio' || imp === 'm\u00e9dio' || imp === 'moderado' || imp === 'moderada' || imp === '2') return 2;
+  if (imp === 'low' || imp === 'baixo' || imp === 'baixa' || imp === '1') return 1;
+  return 1;
+}
+
+function _monMatchImpFilter(r, flt) {
+  var f = String(flt || 'all').toLowerCase();
+  if (!f || f === 'all') return true;
+  var st = _monGetEventStars(r);
+  if (f === '3' || f === 'high' || f === 'alto') return st === 3;
+  if (f === '2' || f === 'medium' || f === 'med' || f === 'medio') return st === 2;
+  if (f === '1' || f === 'low' || f === 'baixo') return st === 1;
+  return true;
+}
+
 function _renderMonitorCalMaster(calD1, br, us) {
   MON_CAL_ALL_HIST = _monMergeCalendarSources(br, us);
   var brt = _monTodayBrtParts();
@@ -9563,11 +9585,7 @@ function _renderMonitorCalMaster(calD1, br, us) {
       d1Rows = d1Iso ? past.filter(function(e) { return e.date === d1Iso; }) : [];
     }
     var d1Filt = d1Rows.filter(function(r) {
-      if (MON_CAL_IMP_FILTER === 'high') {
-        var imp = String(r.impact || '').toLowerCase();
-        return r.stars === 3 || imp === 'high' || imp === 'alto';
-      }
-      return true;
+      return _monMatchImpFilter(r, MON_CAL_IMP_FILTER);
     });
     var d1Tot = 0, d1Rel = 0;
     for (var k = 0; k < d1Filt.length; k++) {
@@ -9606,10 +9624,7 @@ function _renderMonitorCalMaster(calD1, br, us) {
       lLabel = _fmtIsoBr(todayIso);
     }
     var lFilt = lRows.filter(function(r) {
-      if (MON_CAL_LIVE_IMP === 'high') {
-        var imp = String(r.impact || '').toLowerCase();
-        if (!(r.stars === 3 || imp === 'high' || imp === 'alto')) return false;
-      }
+      if (!_monMatchImpFilter(r, MON_CAL_LIVE_IMP)) return false;
       if (MON_CAL_CC_FILTER !== 'all') {
         if (_monNormCountry(r.country) !== MON_CAL_CC_FILTER) return false;
       }
