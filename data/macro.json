@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T01:27:52Z",
+  "updatedAt": "2026-12-23T03:05:09Z",
   "sgs": {
     "ipca": [
       [
@@ -24263,6 +24263,10 @@
       [
         "22/12/2026",
         13.75
+      ],
+      [
+        "23/12/2026",
+        13.75
       ]
     ],
     "cdi": [
@@ -40573,12 +40577,12 @@
     ]
   },
   "di": {
-    "asOf": "2026-12-22 22:27:53",
+    "asOf": "2026-12-23 00:05:09",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
         "jan/27",
-        7,
+        6,
         13.655,
         13.655,
         0.0,
@@ -40588,9 +40592,9 @@
       ],
       [
         "fev/27",
-        27,
+        26,
         13.665,
-        13.669,
+        13.668,
         0.0,
         239871,
         "DI1G27",
@@ -40598,7 +40602,7 @@
       ],
       [
         "mar/27",
-        45,
+        44,
         13.663,
         13.66,
         -0.2,
@@ -40608,9 +40612,9 @@
       ],
       [
         "abr/27",
-        67,
+        66,
         13.68,
-        13.715,
+        13.714,
         0.5,
         241204,
         "DI1J27",
@@ -40618,7 +40622,7 @@
       ],
       [
         "mai/27",
-        88,
+        87,
         13.675,
         13.659,
         0.9,
@@ -40628,7 +40632,7 @@
       ],
       [
         "jun/27",
-        108,
+        107,
         13.68,
         13.702,
         0.6,
@@ -40638,9 +40642,9 @@
       ],
       [
         "jul/27",
-        130,
+        129,
         13.695,
-        13.769,
+        13.768,
         3.1,
         200907,
         "DI1N27",
@@ -40648,9 +40652,9 @@
       ],
       [
         "ago/27",
-        152,
+        151,
         13.645,
-        13.35,
+        13.352,
         -0.4,
         4159,
         "DI1Q27",
@@ -40658,7 +40662,7 @@
       ],
       [
         "set/27",
-        174,
+        173,
         13.645,
         13.645,
         1.6,
@@ -40668,9 +40672,9 @@
       ],
       [
         "out/27",
-        195,
+        194,
         13.655,
-        13.738,
+        13.737,
         4.2,
         76782,
         "DI1V27",
@@ -40678,9 +40682,9 @@
       ],
       [
         "nov/27",
-        215,
+        214,
         13.63,
-        13.387,
+        13.388,
         5.2,
         1029,
         "DI1X27",
@@ -40688,7 +40692,7 @@
       ],
       [
         "dez/27",
-        235,
+        234,
         13.62,
         13.513,
         6.8,
@@ -40698,9 +40702,9 @@
       ],
       [
         "jan/28",
-        258,
+        257,
         13.58,
-        13.172,
+        13.174,
         5.2,
         345448,
         "DI1F28",
@@ -40708,9 +40712,9 @@
       ],
       [
         "abr/28",
-        321,
+        320,
         13.525,
-        13.3,
+        13.301,
         5.5,
         24959,
         "DI1J28",
@@ -40718,9 +40722,9 @@
       ],
       [
         "jul/28",
-        382,
+        381,
         13.47,
-        13.181,
+        13.182,
         5.9,
         50564,
         "DI1N28",
@@ -40728,7 +40732,7 @@
       ],
       [
         "out/28",
-        446,
+        445,
         13.445,
         13.296,
         5.9,
@@ -40738,9 +40742,9 @@
       ],
       [
         "nov/28",
-        467,
+        466,
         13.37,
-        11.789,
+        11.792,
         0.0,
         0,
         "DI1X28",
@@ -40748,7 +40752,7 @@
       ],
       [
         "dez/28",
-        486,
+        485,
         13.375,
         13.498,
         1.0,
@@ -40758,9 +40762,9 @@
       ],
       [
         "jan/29",
-        506,
+        505,
         13.44,
-        15.031,
+        15.028,
         6.9,
         355291,
         "DI1F29",
@@ -40768,9 +40772,9 @@
       ],
       [
         "abr/29",
-        567,
+        566,
         13.465,
-        13.673,
+        13.672,
         6.3,
         3832,
         "DI1J29",
@@ -40778,7 +40782,7 @@
       ],
       [
         "jul/29",
-        630,
+        629,
         13.49,
         13.715,
         5.8,
@@ -40788,9 +40792,9 @@
       ],
       [
         "out/29",
-        694,
+        693,
         13.52,
-        13.816,
+        13.815,
         7.2,
         1417,
         "DI1V29",
@@ -40798,9 +40802,9 @@
       ],
       [
         "nov/29",
-        716,
+        715,
         13.485,
-        12.386,
+        12.388,
         3.5,
         135,
         "DI1X29",
@@ -40808,9 +40812,9 @@
       ],
       [
         "dez/29",
-        735,
+        734,
         13.465,
-        12.714,
+        12.715,
         1.5,
         24,
         "DI1Z29",
@@ -40818,9 +40822,9 @@
       ],
       [
         "jan/30",
-        755,
+        754,
         13.525,
-        15.752,
+        15.749,
         6.1,
         134695,
         "DI1F30",
@@ -40828,9 +40832,9 @@
       ],
       [
         "abr/30",
-        816,
+        815,
         13.555,
-        13.927,
+        13.926,
         8.1,
         513,
         "DI1J30",
@@ -40838,7 +40842,7 @@
       ],
       [
         "jul/30",
-        878,
+        877,
         13.55,
         13.484,
         5.2,
@@ -40848,7 +40852,7 @@
       ],
       [
         "out/30",
-        944,
+        943,
         13.55,
         13.55,
         3.9,
@@ -40858,9 +40862,9 @@
       ],
       [
         "jan/31",
-        1007,
+        1006,
         13.585,
-        14.111,
+        14.11,
         4.6,
         242890,
         "DI1F31",
@@ -40868,7 +40872,7 @@
       ],
       [
         "abr/31",
-        1068,
+        1067,
         13.6,
         13.848,
         4.0,
@@ -40878,9 +40882,9 @@
       ],
       [
         "jul/31",
-        1129,
+        1128,
         13.65,
-        14.529,
+        14.528,
         6.4,
         4018,
         "DI1N31",
@@ -40888,7 +40892,7 @@
       ],
       [
         "out/31",
-        1195,
+        1194,
         13.665,
         13.922,
         7.2,
@@ -40898,7 +40902,7 @@
       ],
       [
         "jan/32",
-        1259,
+        1258,
         13.68,
         13.96,
         5.3,
@@ -40908,7 +40912,7 @@
       ],
       [
         "jan/33",
-        1511,
+        1510,
         13.745,
         14.07,
         5.5,
@@ -40918,7 +40922,7 @@
       ],
       [
         "jan/34",
-        1762,
+        1761,
         13.76,
         13.85,
         3.2,
@@ -40928,7 +40932,7 @@
       ],
       [
         "jan/35",
-        2010,
+        2009,
         13.77,
         13.841,
         2.7,
@@ -40938,9 +40942,9 @@
       ],
       [
         "jan/36",
-        2259,
+        2258,
         13.79,
-        13.952,
+        13.951,
         6.5,
         691,
         "DI1F36",
@@ -40948,9 +40952,9 @@
       ],
       [
         "jan/37",
-        2512,
+        2511,
         13.76,
-        13.492,
+        13.493,
         2.4,
         20486,
         "DI1F37",
@@ -40958,7 +40962,7 @@
       ],
       [
         "jan/38",
-        2761,
+        2760,
         13.76,
         13.76,
         5.8,
@@ -40968,9 +40972,9 @@
       ],
       [
         "jan/39",
-        3012,
+        3011,
         13.695,
-        12.982,
+        12.983,
         2.7,
         806,
         "DI1F39",
@@ -40978,9 +40982,9 @@
       ],
       [
         "jan/40",
-        3263,
+        3262,
         13.67,
-        13.37,
+        13.371,
         2.0,
         579,
         "DI1F40",
@@ -40988,7 +40992,7 @@
       ],
       [
         "jan/41",
-        3513,
+        3512,
         13.641,
         13.263,
         0.0,
@@ -41000,7 +41004,7 @@
   },
   "calendar": {
     "from": "2026-06-23",
-    "to": "2026-12-29",
+    "to": "2026-12-30",
     "source": "TradingView",
     "events": [
       {
@@ -75730,6 +75734,286 @@
         "title": "API Product Imports",
         "impact": "baixo",
         "prev": "0,25 mi",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Gross Debt to GDP",
+        "impact": "alto",
+        "prev": "83,70%",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "08:30",
+        "country": "BRA",
+        "title": "Net Debt to GDP",
+        "impact": "alto",
+        "prev": "69,70%",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "Juro Hipotecário 30 Anos (MBA)",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA 5/1 ARM Points",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Applications",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Market Index",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Mortgage Refinance Index",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "09:00",
+        "country": "EUA",
+        "title": "MBA Purchase Index",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "11:45",
+        "country": "EUA",
+        "title": "Chicago PMI",
+        "impact": "medio",
+        "prev": "57,40",
+        "forecast": "56,50",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Production",
+        "impact": "medio",
+        "prev": "1.205 mil",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Ethanol Stocks",
+        "impact": "medio",
+        "prev": "24.121 mil",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Estoques de Gasolina (EIA)",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Estoques de Petróleo (EIA)",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "Exportações de Petróleo (EIA)",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Crude Oil Imports Change",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Cushing Crude Oil Stocks Change",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Distillate Fuel Production Change",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Distillate Stocks Change",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Gasoline Production Change",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Heating Oil Stocks Change",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Product Imports Change",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Refinery Crude Runs Change",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "EIA Refinery Utilization Change",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "12:30",
+        "country": "EUA",
+        "title": "United States-EIA OIL STOCKS-EIA Weekly Rfg Stocks*",
+        "impact": "baixo",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "14:30",
+        "country": "BRA",
+        "title": "Net Payrolls",
+        "impact": "alto",
+        "prev": "3,27 mil",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "14:30",
+        "country": "BRA",
+        "title": "Fluxo Cambial",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Gás Baker Hughes",
+        "impact": "medio",
+        "prev": "—",
+        "forecast": "—",
+        "actual": "—"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "16:00",
+        "country": "EUA",
+        "title": "Sondas de Petróleo Baker Hughes",
+        "impact": "baixo",
+        "prev": "—",
         "forecast": "—",
         "actual": "—"
       }
