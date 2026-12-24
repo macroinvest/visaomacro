@@ -1810,12 +1810,24 @@ def main() -> int:
         log_warn("Todas as fontes falharam e não há snapshot anterior.")
         return 1
 
+    # Deduplicacao cross-tab: macro_eua.json ja guarda o historico completo de eventos EUA;
+    # em macro.json mantemos 100% dos eventos BRA + janela de 7 dias EUA (suficiente para cal_d1.json).
+    _cut_us_d0 = (today_brt - timedelta(days=7)).isoformat()
+    _cut_us_d1 = (today_brt + timedelta(days=7)).isoformat()
+    _ev_orig = list((cal_data or {}).get("events") or [])
+    _ev_slim = [
+        e for e in _ev_orig
+        if str(e.get("country") or "").upper() not in ("EUA", "US", "USA")
+        or (_cut_us_d0 <= str(e.get("date") or "") <= _cut_us_d1)
+    ]
+    cal_slim = {**(cal_data or {}), "events": _ev_slim}
+
     payload = {
         "updatedAt": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sgs": sgs_data,
         "focus": focus_data,
         "di": di_data,
-        "calendar": cal_data,
+        "calendar": cal_slim,
         "b3_fluxo": b3f_data,
         "externo_bcb": ext_data,
     }

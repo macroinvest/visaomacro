@@ -4996,8 +4996,20 @@ function buildTicker() {
 }
 
 function getCalEvents() {
-  const cal = window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.calendar;
-  return cal && Array.isArray(cal.events) ? cal.events : [];
+  const brEv = (window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.calendar && Array.isArray(window.MACRO_SNAPSHOT.calendar.events))
+    ? window.MACRO_SNAPSHOT.calendar.events : [];
+  const usEv = (window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.calendar && Array.isArray(window.MACRO_EUA_SNAPSHOT.calendar.events))
+    ? window.MACRO_EUA_SNAPSHOT.calendar.events : [];
+  if (!usEv.length) return brEv;
+  const seen = new Set(), merged = [];
+  for (const e of brEv.concat(usEv)) {
+    const k = `${e.date || ''}|${e.time || ''}|${String(e.country || '').toUpperCase()}|${String(e.title || '').toLowerCase()}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    merged.push(e);
+  }
+  merged.sort((a, b) => (a.date !== b.date ? (a.date < b.date ? -1 : 1) : String(a.time || '').localeCompare(String(b.time || ''))));
+  return merged;
 }
 
 function buildHero() {
@@ -6058,7 +6070,7 @@ function reloadMacroUS(forceRefresh = false, triggerServerRefresh = false) {
       });
       US_SERIES.gdp_qoq = usPts('gdp_qoq', monthsAgo(48));
       US_SERIES.dxy = usPts('dxy', monthsAgo(12));
-      buildUSTicker(); buildUSHero(); buildUSKeyMonitor(); buildUSCards(); buildUSInflation(); buildUSJuros(); buildUSExpectations(); buildUSTreasury(); buildUSClaims(); buildUSBeigeBook(); buildUSOil(); buildUSFX(); buildUSCal(); buildUSExplore(); _scheduleBuildCarryTrade();
+      buildUSTicker(); buildUSHero(); buildUSKeyMonitor(); buildUSCards(); buildUSInflation(); buildUSJuros(); buildUSExpectations(); buildUSTreasury(); buildUSClaims(); buildUSBeigeBook(); buildUSOil(); buildUSFX(); buildUSCal(); buildUSExplore(); if (BR_LOADED && typeof buildCal === 'function') buildCal(); _scheduleBuildCarryTrade();
       if (st) { st.hidden = true; st.innerHTML = ''; }
       const snapAt = window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.updatedAt
         ? new Date(window.MACRO_EUA_SNAPSHOT.updatedAt).toLocaleString('pt-BR')
@@ -8916,7 +8928,7 @@ function initMonitorView() {
   }, 1000);
   MONITOR_DATA_TIMER = setInterval(() => {
     if (ACTIVE_VIEW === 'monitor' && !document.hidden) _loadMonitorData();
-  }, 2000);
+  }, 4000);
   window.addEventListener('offline', () => {
     const sig = document.getElementById('monSigBadge');
     if (sig) {
@@ -11275,7 +11287,12 @@ function initNoticiasView() {
     setInterval(() => {
       if (document.hidden || NEWS_HIST_MODE !== 'LIVE') return;
       const sseOk = NEWS_SSE && NEWS_SSE.readyState === 1;
-      const gap = sseOk ? 60000 : 12000;
+      if (ACTIVE_VIEW !== 'noticias') {
+        if (sseOk) return;
+        if (Date.now() - NEWS_LAST_POLL_TS >= 120000) { NEWS_LAST_POLL_TS = Date.now(); fetchNoticiasInitial(true); }
+        return;
+      }
+      const gap = sseOk ? 90000 : 15000;
       if (Date.now() - NEWS_LAST_POLL_TS >= gap) { NEWS_LAST_POLL_TS = Date.now(); fetchNoticiasInitial(true); }
     }, 5000);
   }
