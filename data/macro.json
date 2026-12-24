@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T03:06:44Z",
+  "updatedAt": "2026-12-24T04:10:22Z",
   "sgs": {
     "ipca": [
       [
@@ -40605,7 +40605,7 @@
     ]
   },
   "di": {
-    "asOf": "2026-12-24 00:06:45",
+    "asOf": "2026-12-24 01:10:22",
     "source": "B3 (cotacao.b3.com.br)",
     "vertices": [
       [
@@ -40811,10 +40811,10 @@
       [
         "jul/29",
         628,
-        13.43,
-        13.699,
-        1.7,
-        76898,
+        13.425,
+        13.649,
+        1.2,
+        76892,
         "DI1N29",
         "2029-07-02"
       ],
@@ -40822,7 +40822,7 @@
         "out/29",
         692,
         13.455,
-        13.701,
+        13.75,
         1.0,
         1459,
         "DI1V29",
@@ -69183,7 +69183,7 @@
         "impact": "baixo",
         "prev": "400,5 mi",
         "forecast": "—",
-        "actual": "420,9 mi"
+        "actual": "419,7 mi"
       },
       {
         "date": "2026-11-24",
@@ -69203,7 +69203,7 @@
         "impact": "baixo",
         "prev": "20,7 mi",
         "forecast": "—",
-        "actual": "20,9 mi"
+        "actual": "21,0 mi"
       },
       {
         "date": "2026-11-24",
@@ -69381,7 +69381,7 @@
         "country": "EUA",
         "title": "Núcleo do PCE (m/m)",
         "impact": "alto",
-        "prev": "0,30%",
+        "prev": "0,40%",
         "forecast": "0,30%",
         "actual": "0,30%"
       },
@@ -69403,7 +69403,7 @@
         "impact": "alto",
         "prev": "0,30%",
         "forecast": "0,40%",
-        "actual": "0,70%"
+        "actual": "0,80%"
       },
       {
         "date": "2026-11-25",
@@ -69413,7 +69413,7 @@
         "impact": "alto",
         "prev": "0,60%",
         "forecast": "0,40%",
-        "actual": "0,30%"
+        "actual": "0,20%"
       },
       {
         "date": "2026-11-25",
@@ -69451,7 +69451,7 @@
         "country": "EUA",
         "title": "PCE Prices ex Food, Energy & Housing (m/m)",
         "impact": "medio",
-        "prev": "0,30%",
+        "prev": "0,40%",
         "forecast": "—",
         "actual": "0,30%"
       },
@@ -69503,7 +69503,7 @@
         "impact": "medio",
         "prev": "3,70%",
         "forecast": "3,80%",
-        "actual": "3,80%"
+        "actual": "3,90%"
       },
       {
         "date": "2026-11-25",
@@ -69561,7 +69561,7 @@
         "country": "EUA",
         "title": "Núcleo do PCE (a/a)",
         "impact": "baixo",
-        "prev": "3,10%",
+        "prev": "3,20%",
         "forecast": "3,20%",
         "actual": "3,30%"
       },
@@ -69613,7 +69613,7 @@
         "impact": "baixo",
         "prev": "0,10%",
         "forecast": "—",
-        "actual": "0,00%"
+        "actual": "-0,10%"
       },
       {
         "date": "2026-11-25",
@@ -69623,7 +69623,7 @@
         "impact": "medio",
         "prev": "0,61 mi",
         "forecast": "0,65 mi",
-        "actual": "0,70 mi"
+        "actual": "0,63 mi"
       },
       {
         "date": "2026-11-25",
@@ -69631,9 +69631,9 @@
         "country": "EUA",
         "title": "Vendas de Casas Novas (m/m)",
         "impact": "medio",
-        "prev": "-9,70%",
+        "prev": "-7,50%",
         "forecast": "—",
-        "actual": "14,20%"
+        "actual": "2,80%"
       },
       {
         "date": "2026-11-25",
@@ -71213,7 +71213,7 @@
         "impact": "baixo",
         "prev": "2,00%",
         "forecast": "—",
-        "actual": "0,20%"
+        "actual": "0,10%"
       },
       {
         "date": "2026-12-03",
@@ -71283,7 +71283,7 @@
         "impact": "baixo",
         "prev": "0,90%",
         "forecast": "—",
-        "actual": "1,20%"
+        "actual": "1,10%"
       },
       {
         "date": "2026-12-03",
