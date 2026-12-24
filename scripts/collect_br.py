@@ -1834,7 +1834,7 @@ def main() -> int:
         return 0
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    json_text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    json_text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
     js_text = "window.MACRO_SNAPSHOT = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
     JSON_PATH.write_text(json_text, encoding="utf-8")
     JS_PATH.write_text(js_text, encoding="utf-8")

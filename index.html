@@ -5282,6 +5282,46 @@ function buildExplore() {
   lineChart($('#chart-ex'), series, { fmt: v => nf(v, 0), tipfmt: v => nf(v, 1), tipx: t => fmtDia(new Date(t)) });
 }
 
+const _SHARED_MACRO_CACHE = { br: { data: null, ts: 0, inflight: null }, us: { data: null, ts: 0, inflight: null } };
+let _CARRY_RAF = 0;
+function _scheduleBuildCarryTrade() {
+  if (typeof buildCarryTrade !== 'function') return;
+  if (_CARRY_RAF) return;
+  _CARRY_RAF = requestAnimationFrame(() => {
+    _CARRY_RAF = 0;
+    try { buildCarryTrade(); } catch {}
+  });
+}
+function _fetchSharedMacroSnap(kind, forceRefresh = false) {
+  const slot = _SHARED_MACRO_CACHE[kind];
+  const now = Date.now();
+  const ttl = STATIC_MODE ? 300000 : 60000;
+  if (!forceRefresh && slot.data && (now - slot.ts) < ttl) {
+    return Promise.resolve(slot.data);
+  }
+  if (!forceRefresh && slot.inflight) return slot.inflight;
+  const baseUrl = kind === 'us'
+    ? (STATIC_MODE ? './data/macro_eua.json' : '/api/macro-eua')
+    : (STATIC_MODE ? './data/macro.json' : '/api/macro');
+  const bustBucket = forceRefresh ? now : Math.floor(now / ttl);
+  const url = baseUrl + (STATIC_MODE ? ('?v=' + bustBucket) : ('?v=' + bustBucket));
+  const opts = STATIC_MODE ? { cache: forceRefresh ? 'no-store' : 'default' } : { credentials: 'same-origin', cache: 'no-store' };
+  const fetcher = (typeof apiFetch === 'function') ? apiFetch : fetch;
+  const p = fetcher(url, opts).then(async r => {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    slot.data = data;
+    slot.ts = Date.now();
+    if (kind === 'br') window.MACRO_SNAPSHOT = data;
+    else window.MACRO_EUA_SNAPSHOT = data;
+    return data;
+  }).finally(() => {
+    if (slot.inflight === p) slot.inflight = null;
+  });
+  slot.inflight = p;
+  return p;
+}
+
 function reloadMacro(forceRefresh = false, triggerServerRefresh = false) {
   if (!CAN_MACRO_BR || !$('#sixty')) return Promise.resolve();
   if (!forceRefresh && BR_PROMISE) return BR_PROMISE;
@@ -5296,17 +5336,15 @@ function reloadMacro(forceRefresh = false, triggerServerRefresh = false) {
       if (forceRefresh && triggerServerRefresh && !STATIC_MODE && IS_ADMIN) {
         await apiFetch('/api/admin/refresh-macro', { method: 'POST' });
       }
-      const snapUrl = (STATIC_MODE ? './data/macro.json' : '/api/macro') + '?v=' + (forceRefresh ? Date.now() : Math.floor(Date.now() / 60000));
-      const rSnap = await apiFetch(snapUrl, { cache: 'no-store' });
-      if (!rSnap.ok) throw new Error('HTTP ' + rSnap.status);
-      window.MACRO_SNAPSHOT = await rSnap.json();
+      window.MACRO_SNAPSHOT = await _fetchSharedMacroSnap('br', forceRefresh);
+      if (typeof MON_BR_SNAP !== 'undefined') MON_BR_SNAP = window.MACRO_SNAPSHOT;
       rebuildBRPointsCache();
       BR_LOADED = true;
       buildCal();
       loadMacroSeries();
       buildFocus();
       loadDI();
-      buildTicker(); buildCards(); buildHero(); buildInflation(); buildJuros(); buildDI(); buildFX(); buildExplore(); if (typeof buildCarryTrade === 'function') buildCarryTrade();
+      buildTicker(); buildCards(); buildHero(); buildInflation(); buildJuros(); buildDI(); buildFX(); buildExplore(); _scheduleBuildCarryTrade();
       if (st) { st.hidden = true; st.innerHTML = ''; }
       const snapAt = window.MACRO_SNAPSHOT && window.MACRO_SNAPSHOT.updatedAt
         ? new Date(window.MACRO_SNAPSHOT.updatedAt).toLocaleString('pt-BR')
@@ -6011,10 +6049,8 @@ function reloadMacroUS(forceRefresh = false, triggerServerRefresh = false) {
       if (forceRefresh && triggerServerRefresh && !STATIC_MODE && IS_ADMIN) {
         await apiFetch('/api/admin/refresh-macro-eua', { method: 'POST' });
       }
-      const usUrl = (STATIC_MODE ? './data/macro_eua.json' : '/api/macro-eua') + '?v=' + (forceRefresh ? Date.now() : Math.floor(Date.now() / 60000));
-      const r = await apiFetch(usUrl, { cache: 'no-store' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      window.MACRO_EUA_SNAPSHOT = await r.json();
+      window.MACRO_EUA_SNAPSHOT = await _fetchSharedMacroSnap('us', forceRefresh);
+      if (typeof MON_US_SNAP !== 'undefined') MON_US_SNAP = window.MACRO_EUA_SNAPSHOT;
       US_LOADED = true;
       const m24 = monthsAgo(24);
       ['core_pce_mom', 'core_pce_yoy', 'pce_mom', 'pce_yoy', 'cpi_mom', 'cpi_yoy', 'core_cpi_mom', 'core_cpi_yoy', 'ppi_mom', 'ppi_yoy', 'unrate', 'payroll', 'ahe_usd', 'ahe_mom', 'ahe_yoy', 'jolts', 'jolts_chg', 'initial_claims', 'initial_claims_ma4', 'eia_crude_chg', 'eia_crude_ma4', 'pce_real_idx', 'pce_real_mom', 'fed_meta', 'effr', 'sofr', 'us3m', 'us2y', 'us10y', 'us30y', 'tips10y', 'breakeven10y', 'debt_tri', 'debt_gdp', 'fiscal_bal_12m_tri', 'fiscal_bal_12m_gdp', 'vix'].forEach(k => {
@@ -6022,7 +6058,7 @@ function reloadMacroUS(forceRefresh = false, triggerServerRefresh = false) {
       });
       US_SERIES.gdp_qoq = usPts('gdp_qoq', monthsAgo(48));
       US_SERIES.dxy = usPts('dxy', monthsAgo(12));
-      buildUSTicker(); buildUSHero(); buildUSKeyMonitor(); buildUSCards(); buildUSInflation(); buildUSJuros(); buildUSExpectations(); buildUSTreasury(); buildUSClaims(); buildUSBeigeBook(); buildUSOil(); buildUSFX(); buildUSCal(); buildUSExplore(); if (typeof buildCarryTrade === 'function') buildCarryTrade();
+      buildUSTicker(); buildUSHero(); buildUSKeyMonitor(); buildUSCards(); buildUSInflation(); buildUSJuros(); buildUSExpectations(); buildUSTreasury(); buildUSClaims(); buildUSBeigeBook(); buildUSOil(); buildUSFX(); buildUSCal(); buildUSExplore(); _scheduleBuildCarryTrade();
       if (st) { st.hidden = true; st.innerHTML = ''; }
       const snapAt = window.MACRO_EUA_SNAPSHOT && window.MACRO_EUA_SNAPSHOT.updatedAt
         ? new Date(window.MACRO_EUA_SNAPSHOT.updatedAt).toLocaleString('pt-BR')
@@ -8707,9 +8743,8 @@ async function _loadMonitorData() {
   try {
     const bust = Date.now();
     const fetchOpts = STATIC_MODE ? { cache: 'no-store' } : { credentials: 'same-origin' };
-    const needMacro = !MON_BR_SNAP || !MON_US_SNAP || (bust - MON_LAST_MACRO_TS) >= 60000;
-    const brUrl = STATIC_MODE ? `./data/macro.json?t=${Math.floor(bust / 60000)}` : '/api/macro';
-    const usUrl = STATIC_MODE ? `./data/macro_eua.json?t=${Math.floor(bust / 60000)}` : '/api/macro-eua';
+    const macroTtl = STATIC_MODE ? 300000 : 60000;
+    const needMacro = !MON_BR_SNAP || !MON_US_SNAP || (bust - MON_LAST_MACRO_TS) >= macroTtl;
 
     const opPromise = STATIC_MODE
       ? _fetchLocalPublicOp().then(d => {
@@ -8722,16 +8757,16 @@ async function _loadMonitorData() {
           .catch(() => _fetchDirectScanner().catch(() => null));
 
     const brPromise = (needMacro && CAN_MACRO_BR)
-      ? fetch(brUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
+      ? _fetchSharedMacroSnap('br', false).catch(() => MON_BR_SNAP)
       : Promise.resolve(MON_BR_SNAP);
     const calD1Promise = (needMacro || !MON_CAL_D1_SNAP)
-      ? (STATIC_MODE ? fetch(`./data/cal_d1.json?t=${bust}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null))
+      ? (STATIC_MODE ? fetch(`./data/cal_d1.json?v=${Math.floor(bust / 300000)}`, { cache: 'default' }).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null))
       : Promise.resolve(MON_CAL_D1_SNAP);
     const usPromise = (needMacro && CAN_MACRO_EUA)
-      ? fetch(usUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
+      ? _fetchSharedMacroSnap('us', false).catch(() => MON_US_SNAP)
       : Promise.resolve(MON_US_SNAP);
 
-    const chartsPromise = (STATIC_MODE && (bust - MON_LAST_STATIC_CHARTS_TS) >= 28000)
+    const chartsPromise = (STATIC_MODE && (bust - MON_LAST_STATIC_CHARTS_TS) >= 60000)
       ? fetch(`./data/charts.json?t=${bust}`, { cache: 'no-store' }).then(r => {
           if (r.ok) { MON_LAST_STATIC_CHARTS_TS = bust; return r.json(); }
           return null;
