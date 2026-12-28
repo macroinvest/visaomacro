@@ -17,9 +17,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Verificar calendario oficial de pregao da B3
+        id: b3
+        env:
+          FORCE_HOLIDAY: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python scripts/b3_calendar.py --github-output
       - name: Atualizar graficos CME 6L1 e EWZ
+        if: ${{ steps.b3.outputs.run_boletim == 'true' }}
         run: python scripts/collect_charts.py
       - name: Commit se houve mudanca
+        if: ${{ steps.b3.outputs.run_boletim == 'true' }}
         run: |
           git config user.name "macro-brasil-bot"
           git config user.email "macro-brasil-bot@users.noreply.github.com"
