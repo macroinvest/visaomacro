@@ -1,8 +1,8 @@
 name: Atualizar dados Macro Brasil e EUA
 on:
   schedule:
-    - cron: '0 10,15 * * 1-5'
-    - cron: '17 10-23 * * 1-5'
+    - cron: '5 10 * * 1-5'
+    - cron: '17 11-23 * * 1-5'
     - cron: '17 14 * * 6,0'
   workflow_dispatch:
 permissions:
@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "macro-brasil-bot"
           git config user.email "macro-brasil-bot@users.noreply.github.com"
-          git add data/macro.json data/macro.js data/macro_eua.json
+          git add data/macro.json data/macro_eua.json
           [ -f data/cal_d1.json ] && git add data/cal_d1.json || true
           if git diff --cached --quiet; then
             echo "sem mudanças"

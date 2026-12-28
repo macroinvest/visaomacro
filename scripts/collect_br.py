@@ -1837,7 +1837,7 @@ def main() -> int:
         and (prev.get("b3_fluxo") or {}).get("lastDate") == (b3f_data or {}).get("lastDate")
         and bool(prev.get("externo_bcb")) == bool(ext_data)
     )
-    if prev and _same_extra and JSON_PATH.exists() and JS_PATH.exists() and canonical_payload(payload) == canonical_payload(prev):
+    if prev and _same_extra and JSON_PATH.exists() and canonical_payload(payload) == canonical_payload(prev):
         print(
             f"Sem mudanças nos dados (sgs={len(sgs_data)}, focus={len(focus_data.get('rows', []))}, "
             f"di={len(di_data.get('vertices', []))}, cal={len(cal_data.get('events', []))})."
@@ -1847,9 +1847,7 @@ def main() -> int:
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     json_text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
-    js_text = "window.MACRO_SNAPSHOT = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
     JSON_PATH.write_text(json_text, encoding="utf-8")
-    JS_PATH.write_text(js_text, encoding="utf-8")
 
     print(
         f"Snapshot atualizado em {DATA_DIR}: sgs={len(sgs_data)} ({sgs_ok}/{sgs_total} ao vivo), "

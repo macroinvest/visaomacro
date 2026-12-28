@@ -6156,13 +6156,6 @@ function syncSubnavActive() {
 let MACRO_SUB_VIEW = 'carry';
 let CARRY_RANGE_MONTHS = 24;
 
-function _defaultMacroSub() {
-  if (CAN_MACRO_BR && CAN_MACRO_EUA) return 'carry';
-  if (CAN_MACRO_BR) return 'br';
-  if (CAN_MACRO_EUA) return 'eua';
-  return 'carry';
-}
-
 function syncMacroSubVisibility() {
   if (typeof _mountUnifiedMacroLayout === 'function') _mountUnifiedMacroLayout();
   const bar = $('#macroUnifiedBar');
@@ -8444,16 +8437,6 @@ function _parseCalNumJs(raw) {
   return m ? Number(m[0]) * mult : null;
 }
 
-function _calSurpriseFallback(actual, forecast) {
-  const a = String(actual || '').trim();
-  if (!a || a === '?' || a === '-' || a.toLowerCase() === 'a divulgar') return ['neu', 'Aguardando'];
-  const av = _parseCalNumJs(a), fv = _parseCalNumJs(forecast);
-  if (av === null || fv === null) return ['neu', 'Divulgado'];
-  const diff = av - fv;
-  if (Math.abs(diff) <= Math.max(1e-6, Math.abs(fv) * 1e-4)) return ['neu', 'Em linha'];
-  return diff > 0 ? ['up', 'Acima do consenso'] : ['dn', 'Abaixo do consenso'];
-}
-
 function _fmtIsoBr(iso) {
   const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso || '--');
@@ -8778,7 +8761,7 @@ async function _loadMonitorData() {
       ? _fetchSharedMacroSnap('us', false).catch(() => MON_US_SNAP)
       : Promise.resolve(MON_US_SNAP);
 
-    const chartsPromise = (STATIC_MODE && (bust - MON_LAST_STATIC_CHARTS_TS) >= 60000)
+    const chartsPromise = (STATIC_MODE && (MON_LAST_STATIC_CHARTS_TS === 0 || (bust - MON_LAST_STATIC_CHARTS_TS) >= 300000))
       ? fetch(`./data/charts.json?t=${bust}`, { cache: 'no-store' }).then(r => {
           if (r.ok) { MON_LAST_STATIC_CHARTS_TS = bust; return r.json(); }
           return null;

@@ -1932,7 +1932,6 @@ def main() -> int:
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
         f_bls = pool.submit(collect_bls, today_brt, prev_series)
-        f_6l = pool.submit(collect_cme_6l_bars, prev.get("cme6l") if isinstance(prev.get("cme6l"), dict) else {})
         f_bea = pool.submit(collect_bea, today_brt, prev_series)
         f_nyf = pool.submit(collect_nyfed, today_brt, prev_series, prev.get("fomc") or {})
         f_tsy = pool.submit(
@@ -1960,7 +1959,6 @@ def main() -> int:
         wk_s, oil_meta, wk_ok = f_wk.result()
         bb_data, bb_ok = f_bb.result()
         fisc_s, fisc_ok = f_fisc.result()
-        cme6l_data = f_6l.result()
         cot_data, cot_ok = f_cot.result()
         rrp_data, rrp_ok = f_rrp.result()
 
@@ -1972,11 +1970,27 @@ def main() -> int:
     for chunk in (bls_s, bea_s, nyf_s, tsy_s, fisc_s, mkt_s, wk_s):
         series.update(chunk)
 
+    # Poda calendario EUA para janela [-60d..+60d] e remove duplicatas exatas (-400 KB)
+    if isinstance(cal, dict) and isinstance(cal.get("events"), list):
+        _min_ev = (today_brt - timedelta(days=60)).isoformat()
+        _max_ev = (today_brt + timedelta(days=60)).isoformat()
+        _seen_ev: set[tuple] = set()
+        _pruned_ev = []
+        for _ev in cal["events"]:
+            _d = str(_ev.get("date") or "")[:10]
+            if _d and (_d < _min_ev or _d > _max_ev):
+                continue
+            _k = (_ev.get("date"), _ev.get("title"), _ev.get("country"), _ev.get("actual"), _ev.get("forecast"))
+            if _k in _seen_ev:
+                continue
+            _seen_ev.add(_k)
+            _pruned_ev.append(_ev)
+        cal = {**cal, "events": _pruned_ev}
+
     payload = {
         "updatedAt": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fomc": fomc,
         "series": series,
-        "cme6l": cme6l_data,
         "treasury": tsy,
         "expectations": exp,
         "oil": oil_meta,
