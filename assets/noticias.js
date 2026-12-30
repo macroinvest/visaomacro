@@ -1,5 +1,5 @@
 /* ============ Notícias ao Vivo (Render Direto + SSE), Drivers & Brief 08h30 ============ */
-const NEWS_API_BASE = 'https://radar-noticias-f5sv.onrender.com'.replace(/\/+$/, '');
+const NEWS_API_BASE = 'https://radar-noticias-n5ux.onrender.com'.replace(/\/+$/, '');
 
 const NEWS_FLAGS_SVG = {
   '🇧🇷': '<svg class="news-flag-svg" viewBox="0 0 20 14" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.2,7 10,12.4 1.8,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/><path d="M7.1,6.3 Q10,5.2 12.9,7.3" fill="none" stroke="#fff" stroke-width="0.7"/></svg>',
